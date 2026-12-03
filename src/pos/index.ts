@@ -111,7 +111,7 @@ export {
 } from './lager.js';
 export {
   CARD_ACCOUNT_STATES, CARD_ACCOUNT_METHODS, CARD_READER_STATUSES, CARD_READER_PAYMENT_STATUSES, CARD_READER_REASONS,
-  CARD_READER_DECISIONS, CARD_READER_BLUETOOTH, CARD_READER_MIN_CENTS, CARD_READER_MAX_CENTS,
+  CARD_READER_DECISIONS, CARD_READER_BLUETOOTH, CARD_READER_TAP_TO_PAY, CARD_READER_MIN_CENTS, CARD_READER_MAX_CENTS,
   type CardAccountState, type CardAccountMethod, type CardReaderStatus, type CardReaderPaymentStatus,
   type CardReaderReason, type CardReaderDecision, type CardAccountConnection, type CardReader, type CardReaderSetup,
   type CardReaderTransaction, type SumupCloudProviderData, type CardReaderReceiptPayment, type CardReaderPayment,

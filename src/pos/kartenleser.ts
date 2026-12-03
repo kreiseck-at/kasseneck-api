@@ -36,6 +36,8 @@ export const CARD_READER_DECISIONS = Object.freeze(['receipt', 'discard'] as con
 export type CardReaderDecision = (typeof CARD_READER_DECISIONS)[number];
 /** Kennung fuer „Leser am Geraet per Bluetooth“ (`setDeviceCardReader`). */
 export const CARD_READER_BLUETOOTH = 'bluetooth';
+/** Kennung fuer „Tap to Pay am Geraet selbst“ (`setDeviceCardReader`); die Browser-Kasse kann ihn nicht, behandelt ihn wie einen externen Leser. */
+export const CARD_READER_TAP_TO_PAY = 'tap_to_pay';
 /** Kleinster und groesster Betrag einer Kartenzahlung in Cent (1 € bis 10.000 €). */
 export const CARD_READER_MIN_CENTS = 100;
 export const CARD_READER_MAX_CENTS = 1_000_000;
@@ -547,18 +549,21 @@ export type CardReaderChoice =
   | { kind: 'reader'; reader: CardReader }
   | { kind: 'choose'; readers: CardReader[] }
   | { kind: 'bluetooth' }
+  | { kind: 'tap_to_pay' }
   | { kind: 'none'; why: 'not_connected' | 'expired' | 'no_reader' };
 
 /**
  * Welchen Leser die Kasse nimmt (gleiche Regel in Browser-Kasse und App).
  * Es zaehlen nur gekoppelte Solos (`status === 'paired'`). Reihenfolge:
- * Bluetooth am Geraet (der Air-Leser haengt nicht an der Cloud-Verbindung,
- * gilt also auch bei nicht verbundenem oder abgelaufenem Konto), dann Konto
+ * Tap to Pay am Geraet selbst und Bluetooth am Geraet (beide haengen nicht an
+ * der Cloud-Verbindung, gelten also auch bei nicht verbundenem oder
+ * abgelaufenem Konto), dann Konto
  * nicht verbunden oder abgelaufen, der zugewiesene gekoppelte Solo, genau ein
  * gekoppelter, mehrere zur Auswahl (besetzte bleiben drin, die Kasse graut sie
  * aus), sonst kein Leser.
  */
 export function cardReaderFor(input: CardReaderSetup): CardReaderChoice {
+  if (input.deviceReader === CARD_READER_TAP_TO_PAY) return { kind: 'tap_to_pay' };
   if (input.deviceReader === CARD_READER_BLUETOOTH) return { kind: 'bluetooth' };
   const stand = input.connection.state;
   if (stand === 'none') return { kind: 'none', why: 'not_connected' };
