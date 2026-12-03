@@ -854,6 +854,101 @@
         "kind": "none",
         "why": "no_reader"
       }
+    },
+    {
+      "name": "Konto nicht verbunden, Tap to Pay zugewiesen",
+      "setup": {
+        "connection": {
+          "state": "none",
+          "method": null,
+          "merchantCode": null,
+          "refundsEnabled": true,
+          "connectAvailable": true
+        },
+        "readers": [],
+        "deviceReader": "tap_to_pay",
+        "canManage": true
+      },
+      "expected": {
+        "kind": "tap_to_pay"
+      }
+    },
+    {
+      "name": "Konto abgelaufen, Tap to Pay zugewiesen",
+      "setup": {
+        "connection": {
+          "state": "expired",
+          "method": null,
+          "merchantCode": null,
+          "refundsEnabled": true,
+          "connectAvailable": true
+        },
+        "readers": [],
+        "deviceReader": "tap_to_pay",
+        "canManage": true
+      },
+      "expected": {
+        "kind": "tap_to_pay"
+      }
+    },
+    {
+      "name": "Tap to Pay zugewiesen, ohne Solo",
+      "setup": {
+        "connection": {
+          "state": "connected",
+          "method": "oauth",
+          "merchantCode": "MDEMO0001",
+          "refundsEnabled": true,
+          "connectAvailable": true
+        },
+        "readers": [],
+        "deviceReader": "tap_to_pay",
+        "canManage": true
+      },
+      "expected": {
+        "kind": "tap_to_pay"
+      }
+    },
+    {
+      "name": "Tap to Pay zugewiesen, trotz gekoppelter Solos",
+      "setup": {
+        "connection": {
+          "state": "connected",
+          "method": "oauth",
+          "merchantCode": "MDEMO0001",
+          "refundsEnabled": true,
+          "connectAvailable": true
+        },
+        "readers": [
+          {
+            "readerId": "rdr_a",
+            "name": "Solo rdr_a",
+            "serial": null,
+            "model": "solo",
+            "status": "paired",
+            "online": null,
+            "battery": null,
+            "busy": false,
+            "busyDevice": null
+          },
+          {
+            "readerId": "rdr_b",
+            "name": "Solo rdr_b",
+            "serial": null,
+            "model": "solo",
+            "status": "paired",
+            "online": null,
+            "battery": null,
+            "busy": false,
+            "busyDevice": null
+          }
+        ],
+        "deviceReader": "tap_to_pay",
+        "canManage": true
+      },
+      "expected": {
+        "kind": "tap_to_pay"
+      }
     }
   ]
 }

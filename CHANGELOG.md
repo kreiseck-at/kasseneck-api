@@ -4,6 +4,14 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.44.0 - 2026-12-04
+
+SumUp Tap to Pay: the reader path (backend spec 2026-11-27-sumup-paket-tap-to-pay-design). Additive; every existing call, golden and text behaves as before. The contract is not refreshed here, so the `getCardSdkToken` call and its codes come in a later version together with the full contract refresh.
+
+- **`CARD_READER_TAP_TO_PAY = 'tap_to_pay'`** (`src/pos/kartenleser.ts`), exported like `CARD_READER_BLUETOOTH`: the `deviceReader` value for "Tap to Pay on the device itself" (`setDeviceCardReader`). Reason: the device, not the account, carries this reader, so the register needs a stable name for it.
+- **`cardReaderFor` learns `tap_to_pay`**: a device set to `tap_to_pay` chooses `{ kind: 'tap_to_pay' }` first, before the connection is even checked, exactly as the Bluetooth reader does, because Tap to Pay does not depend on the cloud connection. New `CardReaderChoice` variant `{ kind: 'tap_to_pay' }`; cases in `fixtures/card-reader-choice-cases.json`. Reason: both sides (Dart and TypeScript) must choose the same reader; the browser register cannot use it and maps the kind to an external reader.
+- **Printing of a Tap to Pay payment**: the receipt prints the card payment like a reader payment (card type, last digits); the `channel` on the payment's provider data does not change the printed block. Reason: the customer sees the same receipt whichever reader took the payment.
+
 ## 1.43.0 - 2026-11-23
 
 SumUp Solo: the 13 card reader calls of the register (backend spec 2026-11-18-sumup-solo-cloud-design, keck#1010) with types, the choice of the reader, sentences and printing. Additive; every existing call, golden and text behaves as before. Contract pulled from the deployed backend (keck#1010).

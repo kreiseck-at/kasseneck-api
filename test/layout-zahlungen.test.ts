@@ -199,6 +199,21 @@ test('Eine Zahlung ohne providerData neben den Altfeldern: der bisherige Kartenb
   assert.deepEqual(ueberschriften(zwei).filter((t) => /Beleg$/.test(t)), []);
 });
 
+test('Tap to Pay druckt wie eine Leser-Zahlung: der Kanal aendert den Kartenblock nicht', () => {
+  // SumUp-Zahlung mit Terminaldaten. `channel` unterscheidet Leser-SDK von Tap to Pay; der Bon druckt beide gleich
+  // (Kartentyp, Endziffern), der Kanal steht nicht am Beleg. Spec 2026-11-27-sumup-paket-tap-to-pay, Abschnitt "Beleg".
+  const daten = { cardType: 'MASTERCARD', cardLastDigits: '4720', paymentType: 'CONTACTLESS', amount: 120, currency: 'EUR', transactionCode: 'TEZBA9K7QK', entryMode: 'contactless' };
+  const zahlung = (channel: string): ReceiptPaymentPayload => ({ id: 'p1', method: 'creditCard', amountCents: 12000, provider: 'sumup', providerPaymentId: 'TEZBA9K7QK', providerData: { ...daten, channel } });
+  const leser = layoutMit('card-sumup', { payments: [zahlung('sdk')] });
+  const tapToPay = layoutMit('card-sumup', { payments: [zahlung('tap_to_pay')] });
+  assert.deepEqual(tapToPay, leser);
+  // Und beide zeigen Kartentyp und Endziffern wie eine Leser-Zahlung.
+  const zeilen = raster(tapToPay, 32);
+  assert.deepEqual(ueberschriften(tapToPay).filter((t) => /Beleg$/.test(t)), ['Sumup Beleg']);
+  assert.ok(zeilen.some((z) => z.includes('MASTERCARD')), zeilen.join('\n'));
+  assert.ok(zeilen.some((z) => z.includes('4720')), zeilen.join('\n'));
+});
+
 test('0-Cent-Zahlung: ohne Gutschein bleibt sie in der Liste, mit Gutschein-Einloesung entfaellt sie', () => {
   const payments: ReceiptPaymentPayload[] = [{ id: 'p1', method: 'cash', amountCents: 0 }, { id: 'p2', method: 'creditCard', amountCents: 500, provider: 'custom' }];
   const ohne = raster(layoutMit('split-card-card-cash', { payments }), 32);
