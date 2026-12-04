@@ -17,6 +17,38 @@
       "blatt32": "0a962e57fc410f0dc2f9db16c9b6f30d54461c3c2aa8ba3ee4ccb612b69ef31f",
       "blatt48": "75115bc512b5e06be690aa15934ebe26a3b806ddc379a6e8187e5218d76fcbee"
     },
+    "geschaeftsname": {
+      "eingabe": "20dff6b8dee2bd5a939ab923336f602ce5be23140b6143db9395f0b08ff103fe",
+      "erwartet": "881d5d3ae9fc8fea20857ab8ee841cf0b1372f4806af6c215a7eacafbb6c71df",
+      "grid32": "d4bc03e79ea0517d9b83e8886efacc0ca9203dc07de601e4a7b4cf0bd91ae91d",
+      "grid48": "aed267c34fa1d8b4edd243806499e682b3aa412114be7d15d048b0c03a5eccdc",
+      "blatt32": "f811f8e316649480bb7cf0fa875e81c8be87290002f13afb14867469cd24f09a",
+      "blatt48": "19db0f0f45199847cc3d506caa152b042200603251258ecc53c4299ded26cda4"
+    },
+    "geschaeftsname-gleich": {
+      "eingabe": "7f4c7f9c1e5522dc048a88052696f2cf939d86b990f0c6e0f9972776997388d6",
+      "erwartet": "de3feb1d301f28bee636d17b99dd7132e2a412364c1ed1bbd366988de4e2d114",
+      "grid32": "c777d9fd2f5890cf317ced34a910915e6e070b5df4224e03b7ea2934986f8c00",
+      "grid48": "4354fc1acea1e2c2a1d2828184b1efea62c0ff0581c11e9ab4357696c9568882",
+      "blatt32": "f61b6f83175811a065f1c94b19dfa8037ee24787ba04f796f682847eeaf83c7a",
+      "blatt48": "4ca5c3f94fad86b7a0724eb0cc51356779b6a9f5bee5d0eebdc6994e0ab541ec"
+    },
+    "geschaeftsname-lang": {
+      "eingabe": "51095653eb8762dd10367cff152a5c7fa87f2ef1f02bc9577b828848c9a2501a",
+      "erwartet": "105f830ddd09093545ea9a7374f588618d3b6a9bbdc6bd5f3236f955d63b8e9d",
+      "grid32": "8036ae992b8d85e4d41ebf80d06ba4c9b33a98fe54d39db171be774963fb80b7",
+      "grid48": "488642f0085e77fe6171032d797ce1e9491d6292b836150d0a4b1fd1f0c0d21c",
+      "blatt32": "4991332925c66c7d9ee150452590bb830fcc5c46b34ea619c97cf14a99bca5e8",
+      "blatt48": "20c8656758eba0f5cd2208003933ab7dc4c0d3c3e888a7c107e953a2b2f40185"
+    },
+    "geschaeftsname-nullbeleg": {
+      "eingabe": "7890fae17b782e3451aab76e88f9abddd75410ebb15153e2ef08ca19156e2424",
+      "erwartet": "db47ec75b1308817bd39f65a785dc6fd0db28539a9b6b34f16d7c0f63c844ddc",
+      "grid32": "656f90e9299344ab94333ce18c2be890b344665366a1b941cde6d71ab03dce2d",
+      "grid48": "5b15bfffa740498477794beeacef9e9c2f6e2cc0c215f143e7635756042245d0",
+      "blatt32": "cfa67eaf0fa22d679be45e8413d38a749ba858d66c22d1a0000d74beaf357e7c",
+      "blatt48": "97e9f150e9b55d1e0e17e3cda8c94f2739864fe461937854536d7bdf22c718ae"
+    },
     "gutschein-auszahlung": {
       "eingabe": "9f50c4d26bda61688a981d5a970b9d6fdb1cf5c1d821d30e4ec72148812bb244",
       "erwartet": "1a50145165d3afa8c877f4c17aa5488dcdd1bf5fc2e45cea7cf74be5f1f3f840",

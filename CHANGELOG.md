@@ -4,7 +4,19 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 0.42.0 (unveröffentlicht)
+## 0.43.0 (unveröffentlicht)
+
+Geschäftsname (Fantasiename) im Belegkopf. Manche Betriebe treten unter einem anderen Namen auf als ihrem rechtlichen
+(„Massage am Bach“ statt „Mirela Weinzierl“); der Beleg muss den Unternehmer aber weiter mit Namen und Adresse bezeichnen
+(Registrierkassenerlass Abschnitt 4.6.1). Darum steht der Geschäftsname zusätzlich, nie statt des Namens.
+
+- **Modell:** `ReceiptCompany.tradeName` (Kann-Feld), gelesen aus `trade_name`; leer oder `null` ergibt kein Feld.
+- **Layout:** Mit Geschäftsnamen steht er fett über dem Firmennamen, der dann normal gesetzt wird. Ohne Geschäftsnamen,
+  bei gleichem Namen (Groß/Klein und Leerzeichen egal) und auf Nullbelegen (alle Arten) bleibt der Kopf byte-gleich.
+- **Fixtures:** `geschaeftsname`, `geschaeftsname-lang` (bricht auf 58 mm um), `geschaeftsname-gleich`,
+  `geschaeftsname-nullbeleg`; alle bestehenden Goldens unverändert.
+
+## 0.42.0 (veröffentlicht 30.11.2026)
 
 Umsatzsteuer anderer Länder je Rechnungsposition (Stufe 1: Deutschland, Personenbeförderung). Das Backend vendort die 0.x-Linie;
 eine Taxifahrt über die Grenze trägt für den deutschen Streckenanteil deutsche Umsatzsteuer, und die Rechnung muss beide Länder
