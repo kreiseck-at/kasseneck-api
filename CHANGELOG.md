@@ -4,7 +4,7 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.46.0 - unreleased
+## 1.46.0 - 2026-12-05
 
 Trade name on the receipt header. Some businesses trade under another name than their legal one ("Massage am Bach" for "Mirela Weinzierl"); the receipt must still name the business with its legal name and address (Registrierkassenerlass section 4.6.1), so the trade name is shown in addition, never instead (backend spec 2026-12-04-beleg-geschaeftsname).
 
