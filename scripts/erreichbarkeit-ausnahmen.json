@@ -19,11 +19,5 @@
     "Seit 1.0 leer: die frueheren Eintraege galten dem Kassenweg unter api.kasseneck.at/v1. 1.0 schickt",
     "die reinen Kassenaufrufe an kasse.kasseneck.at/api/v3, und dort antworten sie alle."
   ],
-  "ausnahmen": [
-    {
-      "aufruf": "getCardSdkToken",
-      "art": "offen",
-      "issue": "web#721"
-    }
-  ]
+  "ausnahmen": []
 }
