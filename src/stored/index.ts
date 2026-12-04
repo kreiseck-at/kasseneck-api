@@ -132,7 +132,7 @@ function pruefangabenFuer(beleg: Objekt, angabe: RegistrationInfo | undefined): 
 
 // ---- Firma ------------------------------------------------------------------
 
-const KOPF_FELDER = ['companyName', 'street', 'zip', 'city', 'phone', 'uid', 'taxnr', 'isSmallBusiness',
+const KOPF_FELDER = ['companyName', 'tradeName', 'street', 'zip', 'city', 'phone', 'uid', 'taxnr', 'isSmallBusiness',
   'footer1', 'footer2', 'footer3', 'footer4', 'thanksMessage', 'showKreiseckLogo', 'logoUrl'] as const;
 
 /** Zwilling von `beleg-kopf-core.nurKopf`: Luecken der Version mit denselben Vorgaben. */
@@ -144,7 +144,7 @@ function nurKopf(version: unknown): Objekt {
     raus[f] = v[f] !== undefined ? v[f]
       : f === 'thanksMessage' ? []
         : f === 'isSmallBusiness' || f === 'showKreiseckLogo' ? false
-          : f === 'uid' || f.startsWith('footer') ? null : '';
+          : f === 'uid' || f === 'tradeName' || f.startsWith('footer') ? null : '';
   }
   return raus;
 }
@@ -165,7 +165,10 @@ function betriebsfelder(version: unknown, account: unknown, beleg: { receiptType
   else if (istObjekt(version) && version.logoUrl !== undefined) logo = version.logoUrl || null;
   else logo = (typeof konto.logo_url === 'string' && konto.logo_url) || null;
   return {
-    company: k.companyName, street: k.street, zip: k.zip, city: k.city, phone: k.phone,
+    company: k.companyName,
+    // Kann-Feld wie am Server (alsBetriebPayload): nur mit Geschaeftsnamen.
+    ...(k.tradeName ? { trade_name: k.tradeName } : {}),
+    street: k.street, zip: k.zip, city: k.city, phone: k.phone,
     uid: k.uid, taxnr: k.taxnr, is_small_business: k.isSmallBusiness,
     footer1: k.footer1, footer2: k.footer2, footer3: k.footer3, footer4: k.footer4,
     thanks_message: dank.length ? dank.join('\n') : null,

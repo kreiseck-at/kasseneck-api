@@ -19,6 +19,12 @@
  */
 export interface ReceiptCompany {
   companyName: string;
+  /**
+   * Geschaeftsname (Fantasiename), unter dem der Betrieb auftritt -- steht im
+   * Belegkopf fett ueber [companyName], dem rechtlichen Namen. Fehlt, wenn
+   * keiner gepflegt ist; Nullbelege zeigen ihn nie.
+   */
+  tradeName?: string;
   street: string;
   zip: string;
   city: string;
@@ -49,6 +55,7 @@ export interface ReceiptCompany {
  */
 export interface ReceiptCompanyPayload {
   company?: string | null;
+  trade_name?: string | null;
   street?: string | null;
   zip?: string | null;
   city?: string | null;
@@ -100,6 +107,7 @@ export function fromReceiptCompanyPayload(payload: ReceiptCompanyPayload): Recei
   // Die vier Kann-Felder bleiben weg, wenn sie leer sind — ein leerer String
   // in `footer3` erzeugte sonst eine leere Zeile auf dem Beleg.
   if (payload.vatId) firma.vatId = payload.vatId;
+  if (payload.trade_name) firma.tradeName = payload.trade_name;
   if (payload.footer3) firma.footer3 = payload.footer3;
   if (payload.footer4) firma.footer4 = payload.footer4;
   if (payload.logo_url) firma.logoUrl = payload.logo_url;

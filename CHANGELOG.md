@@ -4,6 +4,15 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.46.0 - unreleased
+
+Trade name on the receipt header. Some businesses trade under another name than their legal one ("Massage am Bach" for "Mirela Weinzierl"); the receipt must still name the business with its legal name and address (Registrierkassenerlass section 4.6.1), so the trade name is shown in addition, never instead (backend spec 2026-12-04-beleg-geschaeftsname).
+
+- **Model:** `ReceiptCompany.tradeName` (optional), read from the wire field `trade_name` that `/v3` and `/api/v3` deliver when a business has one; empty or `null` gives no field. `fromStoredCompany` reads `tradeName` from a stored header version.
+- **Layout:** with a trade name it stands bold above the company name, which is then set in normal weight. Without one, when it equals the company name (case and spaces ignored) and on zero receipts of every kind, the header stays byte-identical.
+- **Contract:** the vendored `/v3` export gains `sale_with_trade_name` and `get_receipt_with_trade_name` in both channels (provenance `backendPackage@0.43.0`); every existing case is unchanged.
+- **Fixtures:** `geschaeftsname`, `geschaeftsname-lang` (wraps on 58 mm), `geschaeftsname-gleich`, `geschaeftsname-nullbeleg`; all existing goldens unchanged.
+
 ## 1.45.0 - 2026-12-04
 
 The full contract refresh promised in 1.44.0: the vendored `/v3` vocabulary is refreshed from the current backend export (provenance `backendPackage@0.42.0`; the contract's identity stays its hashes, not that number), and the package's hand-kept lists follow it. Additive; `/api` and `/api/v3` behave as before, every existing golden and text is unchanged except where a new code appears.
