@@ -1199,6 +1199,16 @@ function vermerkZeilen(vermerk: BelegVermerk): LayoutLine[] {
 }
 
 /** Ist das ein Nullbeleg (Start-, Monats-, Jahres-, Schluss-, Pruefbeleg)? */
+/**
+ * Geschaeftsname fuer den Kopf, oder '' -- auch wenn er (Gross/Klein und
+ * Leerzeichen egal) dem Firmennamen gleicht: dann stuende derselbe Name zweimal.
+ */
+function kopfGeschaeftsname(company: ReceiptCompany): string {
+  const name = (company.tradeName ?? '').trim();
+  const norm = (s: string): string => s.trim().replace(/\s+/g, ' ').toLowerCase();
+  return name && norm(name) !== norm(company.companyName) ? name : '';
+}
+
 export function receiptIsZero(receipt: Receipt): boolean {
   const t = belegtyp(receipt);
   return t === 'zero' || t === 'start';
@@ -1370,8 +1380,12 @@ export function buildReceiptLayout(
   // --- Warnrahmen oben (Testkasse/Testsignatur): ueber dem Kopf, damit ihn niemand uebersieht.
   lines.push(...warnungen);
 
-  // --- Belegkopf: Firma, Anschrift, Steuerangabe, Telefon
-  lines.push(textZeile(company.companyName, 'center', true));
+  // --- Belegkopf: Firma, Anschrift, Steuerangabe, Telefon. Ein Geschaeftsname
+  //     steht fett darueber, der rechtliche Name dann normal (Registrierkassen-
+  //     erlass Abschnitt 4.6.1: Name und Adresse bleiben). Nullbelege nie.
+  const geschaeftsname = receiptIsZero(receipt) ? '' : kopfGeschaeftsname(company);
+  if (geschaeftsname) lines.push(textZeile(geschaeftsname, 'center', true));
+  lines.push(textZeile(company.companyName, 'center', !geschaeftsname));
   lines.push(textZeile(company.street, 'center'));
   lines.push(textZeile(`${company.zip} ${company.city}`, 'center'));
   lines.push(textZeile(receiptCompanyTaxInfo(company), 'center'));
