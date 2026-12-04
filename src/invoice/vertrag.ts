@@ -93,6 +93,14 @@ export const INVOICE_ERROR_CODES = [
   'invalid_deposit_quantity', // die Pfandmenge passt nicht zur Menge der Position
   'invalid_deposit', // sonstige Pfandangabe unzulaessig, `index` nennt die Position
   'cash_receipt_pending', // Rechnung bar bezahlt, der Kassenbeleg der Zahlung ist noch nicht fertig: PDF spaeter abrufen
+  // USt anderer Laender je Position (vatCountry): Land/Satz/Befreiung und gemischte Schemata.
+  'vat_country_not_supported',
+  'vat_country_not_registered',
+  'vat_rate_date_not_covered',
+  'vat_exemption_unknown',
+  'foreign_vat_kind_not_supported',
+  'mixed_tax_scheme',
+  'customer_address_required',
 ] as const;
 export type InvoiceErrorCode = (typeof INVOICE_ERROR_CODES)[number];
 
@@ -129,6 +137,7 @@ export const INVOICE_REQUEST_ERROR_CODES = [
   'second_factor_required',
   'session_expired',
   'session_other_cashregister',
+  'terms_acceptance_required',
   'unauthorized',
   'user_disabled',
   'user_verification_failed',

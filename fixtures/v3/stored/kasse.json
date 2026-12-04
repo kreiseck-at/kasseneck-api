@@ -4,8 +4,8 @@
     "default": {
       "sha256": "e5ed8eb2bdb2b8cba51102c6e00f73fe20bcaa0d8c355ed93901508fa7abc97e",
       "head": [],
-      "inputsSha256": "9803c40e450448257ef4e1f34ea46d030b66be529a1a389a9677029f3ae34865",
-      "backendPackage": "@kreiseck/kasseneck-api@0.41.1",
+      "inputsSha256": "075fcf760caabb25b79b4f18a52aecd0f132502353900c3b6658cf0a8144c342",
+      "backendPackage": "@kreiseck/kasseneck-api@0.42.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
         "functions/gemeinsam/api-rand.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "251cf556c0a02e9826cb2215d2ad2907e94bc46336348d8f32b89251b9d5ca80",
+      "sha256": "6c62f7c223abc092a980a2d74d9bf53ab6e524c4f3bad283e162664a68dfa24a",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "ea7b1bc1eab2e6976922f381d25bf484d2b5afc02276cd8b52fd5c72af063bdf",
+      "inputsSha256": "792fe6a9bf9be9128a6436483b005b344d2d43f78f5425055d7f50ae03b8ee2c",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -10319,6 +10319,50 @@
               "sumupLeser": null
             }
           }
+        },
+        "success_manager": {
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "kartenterminal",
+            "aktion": "geaendert",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_chef",
+              "rolle": "kassenbenutzer",
+              "name": "Anna Chef"
+            },
+            "geraetId": "dev_pin",
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "sumupLeser",
+                "alt": null,
+                "neu": "tap_to_pay"
+              }
+            ],
+            "geraet": {
+              "id": "dev_pin",
+              "name": "Tablet vorne"
+            }
+          },
+          "users/kw_betrieb1/register_devices/dev_pin": {
+            "secretHash": "<geheim>",
+            "label": "Tablet vorne",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "loginMode": "pin",
+            "createdAt": 1790323200000,
+            "lastSeenAt": 1790406000000,
+            "lastUserId": null,
+            "failedAttempts": 0,
+            "lockedUntil": 0,
+            "kasse": {
+              "layout": "links",
+              "papier": "mm58",
+              "kartenanbieter": "sumup",
+              "sumupLeser": "tap_to_pay"
+            }
+          }
         }
       }
     },
@@ -10681,8 +10725,25 @@
             "angelegtMs": 1790409600000,
             "fertigMs": 1790409600000,
             "gefragtMs": null,
-            "nachsehen": false,
-            "nachsehenAbMs": null
+            "nachsehen": true,
+            "nachsehenAbMs": 1790413200000
+          }
+        }
+      }
+    },
+    "getCardSdkToken": {
+      "codebase": "kasse",
+      "cases": {
+        "success_cashier": {
+          "users/kw_betrieb1/register_devices/dev_pin/zaehler/sumup_sdk_token": {
+            "tag": "2026-09-26",
+            "anzahl": 1
+          }
+        },
+        "sumup_unavailable": {
+          "users/kw_betrieb1/register_devices/dev_pin/zaehler/sumup_sdk_token": {
+            "tag": "2026-09-26",
+            "anzahl": 1
           }
         }
       }

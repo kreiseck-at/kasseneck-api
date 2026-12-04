@@ -1,5 +1,5 @@
 {
-  "version": "1.44.0",
+  "version": "1.45.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -188,7 +188,8 @@
       "cancelCardReaderPayment",
       "resolveCardReaderPayment",
       "refundCardReaderPayment",
-      "getCardReaderRefund"
+      "getCardReaderRefund",
+      "getCardSdkToken"
     ]
   },
   "routes": {
@@ -386,7 +387,8 @@
       "cancelCardReaderPayment",
       "resolveCardReaderPayment",
       "refundCardReaderPayment",
-      "getCardReaderRefund"
+      "getCardReaderRefund",
+      "getCardSdkToken"
     ]
   },
   "unknownOutcomeCalls": [
@@ -702,6 +704,7 @@
     "session_not_running",
     "session_other_cashregister",
     "terminal_id_mismatch",
+    "terms_acceptance_required",
     "too_many_attempts",
     "too_many_changes",
     "unauthorized",
@@ -805,6 +808,11 @@
       "pairing",
       "paired",
       "expired"
+    ],
+    "cardSdkTokenReasons": [
+      "method",
+      "device",
+      "disabled"
     ],
     "cartWidth": [
       "narrow",
@@ -990,6 +998,8 @@
       "card_refund_amount_invalid",
       "card_refund_not_enabled",
       "card_refund_not_possible",
+      "card_sdk_token_limit",
+      "card_sdk_token_unavailable",
       "cash_movement_exceeds_balance",
       "cashregister_not_assigned",
       "cashregister_not_found",
@@ -1061,6 +1071,7 @@
       "stocktake_not_found",
       "stocktake_not_open",
       "sumup_merchant_already_bound",
+      "terms_acceptance_required",
       "tip_payout_exceeds_claim",
       "too_many_card_readers",
       "too_many_counts",
@@ -1292,6 +1303,7 @@
       "unknown_version",
       "text_changed",
       "already_accepted",
+      "copy_not_stored",
       "activation_failed",
       "activation_in_progress",
       "webhook_limit",
@@ -1468,7 +1480,14 @@
       "deposit_set_by_server",
       "invalid_deposit_quantity",
       "invalid_deposit",
-      "cash_receipt_pending"
+      "cash_receipt_pending",
+      "vat_country_not_supported",
+      "vat_country_not_registered",
+      "vat_rate_date_not_covered",
+      "vat_exemption_unknown",
+      "foreign_vat_kind_not_supported",
+      "mixed_tax_scheme",
+      "customer_address_required"
     ],
     "invoiceLanguages": [
       "de",
@@ -1518,6 +1537,7 @@
       "second_factor_required",
       "session_expired",
       "session_other_cashregister",
+      "terms_acceptance_required",
       "unauthorized",
       "user_disabled",
       "user_verification_failed",
@@ -1786,6 +1806,7 @@
       "second_factor_required",
       "session_expired",
       "session_other_cashregister",
+      "terms_acceptance_required",
       "unauthorized",
       "user_disabled",
       "user_verification_failed",

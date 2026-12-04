@@ -606,6 +606,7 @@
     "unknown_version",
     "text_changed",
     "already_accepted",
+    "copy_not_stored",
     "activation_failed",
     "activation_in_progress",
     "webhook_limit",

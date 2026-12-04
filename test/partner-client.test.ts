@@ -545,13 +545,14 @@ test('Partner: der Fehlerkatalog ist vollstaendig: 37 Codes der Schnittstelle, 1
     'unknown_version',
     'text_changed',
     'already_accepted',
+    'copy_not_stored',
     'activation_failed',
     'activation_in_progress',
     'webhook_limit',
     'webhook_inactive',
     'event_not_subscribed',
   ]);
-  assert.equal(PARTNER_ERROR_CODES.length, 37);
+  assert.equal(PARTNER_ERROR_CODES.length, 38);
 
   assert.deepEqual([...PARTNER_PORTAL_ERROR_CODES], [
     'app_locked',
