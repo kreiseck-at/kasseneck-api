@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 import * as wurzel from '../src/index.js';
 import * as receipt from '../src/receipt/index.js';
@@ -28,6 +29,9 @@ import * as stored from '../src/stored/index.js';
 const README = readFileSync(new URL('../../README.md', import.meta.url), 'utf8');
 /** Die kurze deutsche Einstiegsseite; reist nicht im Tarball mit, wird aber genauso geprueft. */
 const README_DE = readFileSync(new URL('../../README.de.md', import.meta.url), 'utf8');
+const VERTRAG = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../../fixtures/v3/v3-vokabular.json', import.meta.url)), 'utf8'),
+) as { errorCodes: { auth: string[] } };
 const PAKET = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
   name: string;
   files: string[];
@@ -192,4 +196,19 @@ test('README: der erste Absatz nennt die Suchbegriffe, unter denen das Paket gef
   for (const begriff of ['Austria', 'RKSV', 'fiscal cash register', 'Registrierkasse', 'receipt signing', 'TypeScript']) {
     assert.ok(absatz.includes(begriff), `der erste Absatz nennt "${begriff}" nicht`);
   }
+});
+
+test('README: die Anmeldecodes der Geld-Aufrufe sind errorCodes.auth ohne die sieben Partner-Zugang-Codes, in Reihenfolge', () => {
+  // Der Absatz nennt sie "errorCodes.auth without the seven of the partner
+  // access"; diese sieben stehen am Ende der auth-Liste. Driftet die Liste
+  // (ein neuer auth-Code, den das README nicht nachzieht), faellt dieser Test.
+  const soll = VERTRAG.errorCodes.auth.slice(0, -7);
+  const start = README.indexOf('the sign-in codes');
+  assert.ok(start >= 0, 'der Absatz der Geld-Aufruf-Anmeldecodes fehlt');
+  const absatz = README.slice(start, README.indexOf('- the edge codes', start));
+  assert.ok(absatz.length > 0 && absatz.length < README.length, 'das Ende des Absatzes wurde nicht gefunden');
+  // `errorCodes.auth` und `errorCodes.edge` sind Verweise (mit Punkt) und
+  // passen nicht auf dieses Muster; nur die reinen Codes bleiben.
+  const genannt = [...absatz.matchAll(/`([a-z_]+)`/g)].map((m) => m[1]);
+  assert.deepEqual(genannt, soll, 'die README-Liste der Anmeldecodes weicht vom Vertrag ab');
 });

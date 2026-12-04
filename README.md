@@ -487,8 +487,11 @@ provider is called, taken from the `/v3` contract (`errorCodes`):
   goes on: `method_not_allowed`, `validation` (a required field is missing
   or has the wrong type), `cashregister_token_missing`,
   `cashregister_token_invalid`, `cashregister_not_found`,
-  `account_not_found`, `live_not_enabled`, `unauthorized`, `mfa_required`,
-  `user_verification_failed`, `admin_required`, `register_user_not_allowed`,
+  `account_not_found`, `live_not_enabled`, `api_not_approved`,
+  `unauthorized`, `password_change_required`, `second_factor_required`,
+  `action_confirmation_required`, `terms_acceptance_required`,
+  `mfa_required`, `user_verification_failed`, `admin_required`,
+  `app_check_missing`, `app_check_invalid`, `register_user_not_allowed`,
   `register_user_no_business`, `register_user_not_found`, `user_disabled`,
   `session_expired`, `cashregister_not_assigned`,
   `session_other_cashregister`;
