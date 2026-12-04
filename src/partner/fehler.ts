@@ -102,6 +102,7 @@ export const PARTNER_ERROR_CODES = [
   'unknown_version',
   'text_changed',
   'already_accepted',
+  'copy_not_stored',
   'activation_failed',
   'activation_in_progress',
   // Webhooks
@@ -243,6 +244,8 @@ const RAT: Record<PartnerCode, string> = {
   text_changed:
     'Der gezeigte Vertragstext hat sich seit dem Laden geaendert (data.textHash traegt die aktuell geltende Pruefsumme). Neu laden und danach erneut bestaetigen lassen.',
   already_accepted: 'Diese Fassung ist bereits bestaetigt (data.contractId). Nichts weiter zu tun.',
+  copy_not_stored:
+    'Die Kopie der Bestaetigung liess sich gerade nicht ablegen; nichts wurde bestaetigt. Den Aufruf wiederholen - er gelingt in der Regel.',
   activation_failed:
     'Die Inbetriebnahme blieb an data.step haengen (ggf. data.rc). activateCashregister erneut aufrufen — jeder Schritt ist idempotent, der Lauf setzt an der Bruchstelle an.',
   activation_in_progress:

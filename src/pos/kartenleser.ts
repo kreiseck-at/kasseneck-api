@@ -73,6 +73,26 @@ export interface CardReaderSetup {
   canManage: boolean;
 }
 
+/**
+ * OAuth-SDK-Token fuer Tap to Pay am Geraet (SumUp). Der Token geht an das
+ * SumUp-SDK auf dem Geraet, nie in Log oder Fehler; `expiresAt` ist ein
+ * ISO-Zeitpunkt, `merchantCode` die Haendlernummer des verbundenen Kontos.
+ */
+export interface CardSdkToken {
+  accessToken: string;
+  expiresAt: string;
+  merchantCode: string;
+}
+
+/**
+ * Warum `card_sdk_token_unavailable` kam: `method` (das Konto zahlt mit
+ * API-Schluessel statt per OAuth), `device` (das Geraet steht nicht auf
+ * Tap to Pay) oder `disabled` (Tap to Pay ist fuer das Konto nicht
+ * freigeschaltet).
+ */
+export const CARD_SDK_TOKEN_REASONS = Object.freeze(['method', 'device', 'disabled'] as const);
+export type CardSdkTokenReason = (typeof CARD_SDK_TOKEN_REASONS)[number];
+
 export interface CardReaderTransaction {
   id: string | null;
   code: string | null;
@@ -357,6 +377,37 @@ export async function startCardAccountConnection(transport: InternerTransport, o
     throw antwortfehler(name, 'Antwort enthaelt keine Adresse (data.authorizeUrl fehlt)');
   }
   return { authorizeUrl: d.authorizeUrl };
+}
+
+/**
+ * Holt das OAuth-SDK-Token fuer Tap to Pay am Geraet der Sitzung. Keine
+ * Buchung, aber ein Tageszaehler am Geraet (`card_sdk_token_limit`, wenn die
+ * Tagesgrenze erreicht ist); erneut holen ist sicher. Das Token steht nie in
+ * Log oder Fehler. Gibt es keine verwendbare Verbindung: `card_sdk_token_unavailable`.
+ */
+export async function getCardSdkToken(transport: InternerTransport, options: CardReaderDeviceOptions): Promise<CardSdkToken> {
+  const name = 'getCardSdkToken';
+  const d = objekt(await transport(name, { deviceId: geraet(name, options) }));
+  if (!d || typeof d.accessToken !== 'string' || d.accessToken === '') {
+    throw antwortfehler(name, 'Antwort enthaelt kein Token (data.accessToken fehlt)');
+  }
+  if (typeof d.expiresAt !== 'string' || d.expiresAt === '') {
+    throw antwortfehler(name, 'Antwort enthaelt keine Gueltigkeit (data.expiresAt fehlt)');
+  }
+  if (typeof d.merchantCode !== 'string' || d.merchantCode === '') {
+    throw antwortfehler(name, 'Antwort enthaelt keine Haendlernummer (data.merchantCode fehlt)');
+  }
+  return { accessToken: d.accessToken, expiresAt: d.expiresAt, merchantCode: d.merchantCode };
+}
+
+/**
+ * Liest den Grund aus einem `card_sdk_token_unavailable`-Fehler
+ * (`error.details.reason`): einer aus [CARD_SDK_TOKEN_REASONS], sonst `null`.
+ * Bei jedem anderen Fehler `null`.
+ */
+export function cardSdkTokenReason(error: unknown): CardSdkTokenReason | null {
+  if (!(error instanceof KasseneckApiError) || error.code !== 'card_sdk_token_unavailable') return null;
+  return inKatalog(CARD_SDK_TOKEN_REASONS, error.details['reason']);
 }
 
 /** Trennt das Konto. Solange ein Leser belegt ist: `card_reader_busy`. */

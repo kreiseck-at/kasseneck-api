@@ -205,6 +205,7 @@ export const ALL_CALLS = [
   'resolveCardReaderPayment',
   'refundCardReaderPayment',
   'getCardReaderRefund',
+  'getCardSdkToken',
 ] as const;
 
 export type ApiCall = typeof ALL_CALLS[number];
@@ -444,6 +445,8 @@ export const POS_CALLS = [
   'resolveCardReaderPayment',
   'refundCardReaderPayment',
   'getCardReaderRefund',
+  // SumUp Tap to Pay: OAuth-Zugriffstoken fuer das Geraet, nur ueber den Kassenweg.
+  'getCardSdkToken',
 ] as const;
 
 export type PublicCall = typeof PUBLIC_CALLS[number];
@@ -594,6 +597,9 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   getCardReaderSetup: 'read',
   getCardReaderPayment: 'read',
   getCardReaderRefund: 'read',
+  // SumUp Tap to Pay: OAuth-Zugriffstoken fuer das Geraet holen. Keine Buchung, aber ein Tageszaehler am Geraet
+  // (bremst Schleifen bei einer Stoerung); erneut holen ist darum sicher, nur die Tagesgrenze (card_sdk_token_limit) zieht.
+  getCardSdkToken: 'repeatable',
   // SumUp Solo: legt nur einen Anmeldelink an (verfaellt nach 15 min); dieselbe Zuweisung noch einmal aendert nichts.
   startCardAccountConnection: 'repeatable',
   setDeviceCardReader: 'repeatable',

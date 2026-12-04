@@ -359,6 +359,7 @@ export const INVENTORY_REQUEST_ERROR_CODES = [
   'second_factor_required',
   'session_expired',
   'session_other_cashregister',
+  'terms_acceptance_required',
   'unauthorized',
   'user_disabled',
   'user_verification_failed',

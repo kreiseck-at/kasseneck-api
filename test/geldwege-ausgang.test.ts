@@ -290,8 +290,8 @@ test('Geldwege: Ablehnungscodes = Anmeldung ohne Partner + Rand vor dem Handler 
     'not_permitted',
     'route_missing',
   ]);
-  // 29 seit 1.11.0: second_factor_required und action_confirmation_required (Bestaetigung in der Kasseneck-App, keck#657).
-  assert.equal(erwartet.size, 29);
+  // 30 seit 1.45.0: terms_acceptance_required (erstes Vertragswerk offen, vor dem Handler abgewiesen).
+  assert.equal(erwartet.size, 30);
   assert.deepEqual([...PAYMENT_CALL_REJECTED_CODES].sort(), [...erwartet].sort());
   assert.ok(Object.isFrozen(PAYMENT_CALL_REJECTED_CODES));
 });
@@ -338,6 +338,8 @@ test('Geldwege: Ablehnungscodes stehen im Vertrag (errorCodes.all) und gleichen 
     'second_factor_required',
     'session_expired',
     'session_other_cashregister',
+    // Seit 1.45.0 (Vertrag: erstes Vertragswerk offen, vor dem Handler abgewiesen).
+    'terms_acceptance_required',
     'unauthorized',
     'user_disabled',
     'user_verification_failed',

@@ -450,7 +450,7 @@ test('setMyCashregisterStockLocation: sendet wie der Fall, leerer Standort heiss
 const KARTENLESER_ENDPUNKTE = [
   'getCardReaderSetup', 'startCardAccountConnection', 'disconnectCardAccount', 'pairCardReader', 'renameCardReader',
   'removeCardReader', 'setDeviceCardReader', 'startCardReaderPayment', 'getCardReaderPayment', 'cancelCardReaderPayment',
-  'resolveCardReaderPayment', 'refundCardReaderPayment', 'getCardReaderRefund',
+  'resolveCardReaderPayment', 'refundCardReaderPayment', 'getCardReaderRefund', 'getCardSdkToken',
 ];
 const LESER_VORGABE = { serial: null, model: null, status: null, online: null, battery: null, busy: false, busyDevice: null };
 const leserErwartet = (r: Json): Json => ({ ...LESER_VORGABE, ...r });
@@ -472,6 +472,7 @@ test('Kartenleser: jeder Aufruf sendet wie der Fall und liest die Antwort wie im
     resolveCardReaderPayment: (r, p) => kasse.resolveCardReaderPayment(r, p as never),
     refundCardReaderPayment: (r, p) => kasse.refundCardReaderPayment(r, p as never),
     getCardReaderRefund: (r, p) => kasse.getCardReaderRefund(r, p as never),
+    getCardSdkToken: (r, p) => kasse.getCardSdkToken(r, p as never),
   };
   assert.deepEqual(Object.keys(rufe), KARTENLESER_ENDPUNKTE);
   for (const endpunkt of KARTENLESER_ENDPUNKTE) {
@@ -488,7 +489,7 @@ test('Kartenleser: jeder Aufruf sendet wie der Fall und liest die Antwort wie im
             readers: daten.readers.map(leserErwartet), deviceReader: daten.deviceReader, canManage: daten.canManage,
           };
           break;
-        case 'startCardAccountConnection': soll = daten; break;
+        case 'startCardAccountConnection': case 'getCardSdkToken': soll = daten; break;
         case 'disconnectCardAccount': case 'removeCardReader': soll = undefined; break;
         case 'pairCardReader': case 'renameCardReader': soll = leserErwartet(daten); break;
         case 'setDeviceCardReader': soll = daten.deviceReader; break;
@@ -714,6 +715,31 @@ test('Anmeldung: jeder Fehlerfall des Vertrags wird am Code erkannt, samt seinen
   assert.ok(gezaehlt > 60, `nur ${gezaehlt} Fehlerfaelle`);
 });
 
+// --- SDK-Token (Tap to Pay) -------------------------------------------------------
+
+test('getCardSdkToken: eine Antwort ohne Token, Gueltigkeit oder Haendlernummer ist ein Antwortfehler', async () => {
+  const f = fall('getCardSdkToken', 'success_cashier');
+  for (const feld of ['accessToken', 'expiresAt', 'merchantCode']) {
+    const data: Json = { ...(f.response.data as Json) };
+    delete data[feld];
+    const leer = { ...f, response: { ...f.response, data } } as Fall;
+    const e = await wurf(kasse.getCardSdkToken(kassenweg(leer).rufen, { deviceId: 'dev_pin' }));
+    assert.ok(isKasseneckValidationError(e), feld);
+  }
+});
+
+test('cardSdkTokenReason: liest method, device und disabled, sonst null', async () => {
+  for (const [fallName, reason] of [['api_key', 'method'], ['device_card_reader', 'device'], ['account_not_enabled', 'disabled']] as const) {
+    const f = fall('getCardSdkToken', fallName);
+    const e = await wurf(kasse.getCardSdkToken(kassenweg(f).rufen, { deviceId: 'dev_pin' }));
+    assert.equal(kasse.cardSdkTokenReason(e), reason, fallName);
+  }
+  // Ein anderer Fehler (Tagesgrenze) traegt keinen Grund.
+  const g = fall('getCardSdkToken', 'limit_full');
+  const e = await wurf(kasse.getCardSdkToken(kassenweg(g).rufen, { deviceId: 'dev_pin' }));
+  assert.equal(kasse.cardSdkTokenReason(e), null);
+});
+
 // --- Terminal-Adresse melden (Ausweis des Geraets) ---------------------------------
 
 test('reportMyTerminalAddress: jeder Erfolgsfall sendet genau Ausweis, TID und Adresse und liest changed', async () => {
@@ -854,6 +880,7 @@ test('Kasse: jeder Fehlerfall der uebrigen Kassen-Aufrufe wird am Code erkannt',
     resolveCardReaderPayment: (r) => kasse.resolveCardReaderPayment(r, { deviceId: 'dev_pin', reference: 'payment-0001', decision: 'discard' }),
     refundCardReaderPayment: (r) => kasse.refundCardReaderPayment(r, { deviceId: 'dev_pin', reference: 'refund-0001', paymentReference: 'payment-0001', amountCents: 590 }),
     getCardReaderRefund: (r) => kasse.getCardReaderRefund(r, { deviceId: 'dev_pin', reference: 'refund-0001' }),
+    getCardSdkToken: (r) => kasse.getCardSdkToken(r, { deviceId: 'dev_pin' }),
   };
   for (const [endpunkt, aufruf] of Object.entries(aufrufe)) {
     for (const f of fehler(endpunkt)) {

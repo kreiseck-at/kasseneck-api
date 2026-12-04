@@ -71,6 +71,7 @@ const NACH_DEM_ABZUG: Record<string, readonly string[]> = {
     'tax_number_missing', 'contracts_pending',
     'kind_not_allowed', 'mode_not_allowed', 'power_of_attorney_missing',
     'not_found', 'no_version', 'unknown_version', 'text_changed', 'already_accepted',
+    'copy_not_stored',
   ],
   // Die Vertragsereignisse bietet das Backend seit dem Vollmachtsweg an; seit
   // 1.0 stehen sie hier in der Reihenfolge des Backend-Katalogs.

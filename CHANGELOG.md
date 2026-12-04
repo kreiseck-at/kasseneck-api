@@ -4,6 +4,15 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.45.0 - 2026-12-04
+
+The full contract refresh promised in 1.44.0: the vendored `/v3` vocabulary is refreshed from the current backend export (provenance `backendPackage@0.42.0`; the contract's identity stays its hashes, not that number), and the package's hand-kept lists follow it. Additive; `/api` and `/api/v3` behave as before, every existing golden and text is unchanged except where a new code appears.
+
+- **`getCardSdkToken`** is a new cash-register call: the typed method `getCardSdkToken(transport, { deviceId })` returns `CardSdkToken` (`accessToken`, `expiresAt`, `merchantCode`), and the name joins `POS_CALLS` and `ALL_CALLS` (cash-register path only). It is `repeatable` in `CALLS_WITHOUT_EFFECT`: it books nothing, but each call ticks a daily counter on the device (`card_sdk_token_limit` once the day is full), so fetching again is safe and only the limit applies. `POS_ERROR_CODES` gains `card_sdk_token_limit` and `card_sdk_token_unavailable`; `cardSdkTokenReason(error)` reads the `method` / `device` / `disabled` reason off a `card_sdk_token_unavailable`. Reason: the Tap to Pay reader shipped in 1.44.0 needs the token at runtime, and the refresh is the first version whose contract carries the call.
+- **USt anderer Laender je Position**: the invoice error list gains `vat_country_not_supported`, `vat_country_not_registered`, `vat_rate_date_not_covered`, `vat_exemption_unknown`, `foreign_vat_kind_not_supported`, `mixed_tax_scheme` and `customer_address_required` (backend spec 2026-11-27-ust-ausland-design). Reason: an invoice line may now carry a foreign `vatCountry`, and the caller must be able to recognise why the server rejected it.
+- **`terms_acceptance_required`** joins the login gate of every authenticated endpoint (`errorCodes.auth`, between `action_confirmation_required` and `mfa_required` there; the per-endpoint lists and `PAYMENT_CALL_REJECTED_CODES` keep their own order): the business has not yet accepted the current contract set, so the handler is refused before it runs. Reason: the gate is a universal authentication outcome, like the other login refusals on the money paths.
+- **`copy_not_stored`** joins `PARTNER_ERROR_CODES` with its sentence: the copy of a contract confirmation could not be stored just now, nothing was confirmed, and calling again usually succeeds. Reason: the partner contract path can fail at storage, and the twin keeps both languages in step.
+
 ## 1.44.0 - 2026-12-04
 
 SumUp Tap to Pay: the reader path (backend spec 2026-11-27-sumup-paket-tap-to-pay-design). Additive; every existing call, golden and text behaves as before. The contract is not refreshed here, so the `getCardSdkToken` call and its codes come in a later version together with the full contract refresh.
