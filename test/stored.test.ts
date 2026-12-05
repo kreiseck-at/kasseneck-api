@@ -499,5 +499,5 @@ test('stored: englische Werte (Form 1.0) gehen unveraendert durch, zugesagt seit
     assert.deepEqual(buildReceiptLayout(modell, f.company, f.options ?? {}), golden, name);
     geprueft++;
   }
-  assert.equal(geprueft, 92);
+  assert.equal(geprueft, 96);
 });

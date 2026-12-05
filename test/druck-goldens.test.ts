@@ -72,6 +72,11 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * SumUp-Block) und `cancellation-sumup-cloud` (Storno mit Rueckbuchungszeile, ohne SumUp-Block) sind neu aufgenommen.
  * `card-sumup-cloud` und alle anderen vorhandenen Digests blieben.
  *
+ * Geschaeftsname (04.12.2026, 1.46.0, Backend-Spec 2026-12-04-beleg-geschaeftsname): neu aufgenommen die Golden-Belege
+ * `trade-name`, `trade-name-equal`, `trade-name-long`, `trade-name-zero` und die Server-Layouts `sale_with_trade_name`
+ * und `get_receipt_with_trade_name` je in `belege` und `kasse-belege` (Vertrag vom Backend mit vendortem Paket 0.43.0).
+ * Alle vorhandenen Digests blieben (reine Ergaenzung).
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen

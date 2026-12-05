@@ -28,7 +28,7 @@
     {
       "datei": "functions/beleg-kopf-core.js",
       "marke": null,
-      "sha256": "e92a1031efc98bfa156157247ea06cd5c2bdf3f1d39a51f66ea71555fe474cb0"
+      "sha256": "5a8c9bbba37dd788907d0f9e19f24c70e23b52518888c996800b04ea031aa2b3"
     },
     {
       "datei": "functions/beleg-kopf.js",
@@ -140,6 +140,6 @@
     "src/stored/bon-layout.ts": "a032c4c58d794fab0cf97cfe0be74ead3842ec6201d4318bbd554e8360561bbe",
     "src/stored/draht.ts": "048b77f495f176622df48a8fd3c27cb014dc2036665bac519c72e2d94ecad9ef",
     "src/stored/einstellungen.ts": "dd73073dbb94987d1410fc2659997fed12336a718841d7a5c5fb218ae771b6ef",
-    "src/stored/index.ts": "065b444c7c6c118c1a127d4d8bcdd66036ed813a620d9bed85004a59a7ea692b"
+    "src/stored/index.ts": "949e6ad7d35fbd49c5276598ca0c9ef6edefacc3e58e899b5d8598ebf5bca20c"
   }
 }

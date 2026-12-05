@@ -1,0 +1,27 @@
+                Mirela Weinzierl                
+                 Musterstraße 1                 
+                   1010 Wien                    
+                  91-123/4565                   
+                                                
+                                                
+================================================
+                   STARTBELEG                   
+================================================
+          Nullbeleg zur Inbetriebnahme          
+                                                
+Datum:                       02.01.2026 08:00:00
+Kassen-ID:                                KASSE1
+Beleg-ID:                           AT0-KASSE1-1
+                                                
+------------------------------------------------
+                  Prüfangaben                   
+Barumsatz:                                0,00 €
+Signatur:                               signiert
+Signaturkarte:                        0x5A1C3E07
+Zertifizierungsdienst:             A-Trust (AT1)
+Karte registriert:                    12.03.2024
+Kasse registriert:                    12.03.2024
+------------------------------------------------
+                                                
+                   [QR-Code]                    
+                                                
