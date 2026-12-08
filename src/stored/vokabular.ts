@@ -2,7 +2,7 @@
 // Nicht von Hand aendern: test/stored.test.ts vergleicht mit dem Vertrag.
 
 /** Fingerabdruck des Vertrags-Exports, aus dem diese Datei stammt (`_quelle.sha256`). */
-export const VOKABULAR_QUELLE = "4e093369e7ed1904f7437719351bd4253e4cfb113de853db302f9503b0727b75";
+export const VOKABULAR_QUELLE = "9ed350fdd0cfe17209fc4dbe9924773015b538d84933a01c96058dcfccee1d5c";
 
 /** Schema-Notation des Vertrags: Blatt 'aussen': 'innen', Objekt { __: 'innen', ... }, Liste [ { __: 'innen', ... } ]. */
 export type SchemaEintrag = string | SchemaObjekt | readonly [SchemaObjekt];
@@ -517,6 +517,13 @@ export const SCHEMAS: Readonly<Record<'getReceipt' | 'getKasseSettings' | 'listM
               "quantity": "menge",
               "ownFilling": "eigen"
             }
+          ],
+          "additionalCodes": [
+            {
+              "__": "zusatzCodes",
+              "code": "code",
+              "factor": "faktor"
+            }
           ]
         }
       ]
@@ -569,7 +576,8 @@ export const ARTIKEL_FELDER: readonly string[] = [
   "reference",
   "addOns",
   "externalVoucher",
-  "deposits"
+  "deposits",
+  "additionalCodes"
 ];
 
 /** Wertkataloge innen (deutsch) -> aussen (englisch). */

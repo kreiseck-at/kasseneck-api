@@ -1149,6 +1149,36 @@ counting screen are in the catalogue as `stocktake.*`
 (`stocktake_not_open`, `article_not_in_scope`, `count_already_voided` …) are in
 `POS_ERROR_CODES`.
 
+**Receiving goods at the register.** Eight calls on the register path, all
+with the permission `stockMove` (learning a code also with `articles`); values
+only with `stockCosts`, otherwise they are absent. The owner turns a booked
+purchase invoice into a delivery in the panel; the register counts against it
+(see [Inbound deliveries](#inbound-deliveries) for the rules).
+
+```ts
+import { listMyInboundDeliveries, getMyInboundDelivery, recordMyInboundDeliveryCounts, closeMyInboundDelivery, messageText } from '@kreiseck/kasseneck-api/pos';
+
+const { inboundDeliveries } = await listMyInboundDeliveries(transport);   // open and partial first
+if (!inboundDeliveries.length) showHint(messageText('delivery.none_open'));
+const id = inboundDeliveries[0]!.id;
+const { positions, serverMs } = await getMyInboundDelivery(transport, { inboundDeliveryId: id });
+// match scans locally (gtin, article codes, learned codes with factor), collect them, send a batch:
+const counts = [{ idempotencyKey: crypto.randomUUID(), code: '9001234567896', quantity: 1000 }];   // keep the keys
+const { results } = await recordMyInboundDeliveryCounts(transport, { inboundDeliveryId: id, counts });
+// results[i].result: 'counted' | 'repeated' | 'not_expected' | 'unknown_code' | 'error' (with error.code, error.message)
+await closeMyInboundDelivery(transport, { idempotencyKey: crypto.randomUUID(), inboundDeliveryId: id, type: 'partial' });
+```
+
+An error of one count never throws: it stands in its result
+(`messageText('delivery.count_failed', { name, reason: error.message })`).
+After `outcome: 'unknown'` send the **same** batch with the **same** keys
+(`labelText('delivery.resend')`); every count takes effect once. A later
+`getMyInboundDelivery` with `changedSince: serverMs` brings only what changed
+since. The texts of the receiving screen are in the catalogue as `delivery.*`;
+the error codes (`inbound_delivery_closed`, `inbound_delivery_closing`,
+`invoice_missing`, `count_already_booked`, `code_taken` …) are in
+`POS_ERROR_CODES`, and their sentences come from the server.
+
 `stockViewOf(perms)` (also exported from the package root) tells whether a
 register user may see locations and quantities: a missing `stockView` counts
 as granted, only an explicit `false` blocks it, and the other stock
@@ -1873,7 +1903,9 @@ create and update articles, book goods receipts, transfers, losses and
 condition changes, and reserve stock at checkout (see
 [Shop: reserve and invoice](#shop-reserve-and-invoice)); since 1.6.0 variant
 groups (sizes, colours, see [Variants](#variants)); since 1.8.0 stocktakes
-(see [Stocktake](#stocktake)). Uses the `api_key` of
+(see [Stocktake](#stocktake)); since 1.47.0 inbound deliveries, receiving goods
+against the expected delivery of a purchase invoice (see
+[Inbound deliveries](#inbound-deliveries)). Uses the `api_key` of
 the account and belongs on a **server**. Reading needs the module `lager`,
 writing additionally the account switch *Lager-API schreiben*, which Kasseneck
 turns on (always on in the test environment, `kr_test_…`; otherwise
@@ -2390,6 +2422,100 @@ else await download(pdf.download.url, pdf.download.sha256);   // over 9 MiB: sig
   another), `STOCKTAKE_RECOUNT_ITEMS_MAX` (200) items per recount and
   `STOCKTAKE_COUNTS_PER_ITEM_MAX` (200) counts per item and round
   (`too_many_counts`). The server checks them, not the client.
+
+### Inbound deliveries
+
+An inbound delivery is the goods a purchase invoice announces: its lines are
+the positions with the expected quantity. Goods are counted against it (by
+scan, article or position, from several devices at once), and closing books
+what was counted as a goods receipt of the stock ledger. The owner creates a
+delivery from a booked purchase invoice or by hand in the panel; linking an
+invoice later, resolving deviations and cancelling happen there too. The
+inventory API and the register (`./pos`, above) read, count, void, close and
+learn codes.
+
+Example: Bäckerei Kornblum receives the flour order. Livia Lindmayr scans one
+carton (a learned code with factor 12000: one scan counts 12 pieces) and
+counts 24 Kornspitz by hand.
+
+```ts
+import { createInventoryClient } from '@kreiseck/kasseneck-api/inventory';
+
+const inventory = createInventoryClient({ apiKey: process.env.KASSENECK_API_KEY! });
+
+// 1. Open deliveries, then everything for matching scans in one call.
+const { inboundDeliveries } = await inventory.listInboundDeliveries({ status: 'open' });
+const id = inboundDeliveries[0]!.id;
+let detail = await inventory.getInboundDelivery(id);   // inboundDelivery, positions (with article and codes), unknownCodes, serverMs
+
+// 2. Count in batches of up to 50, one key per count.
+const { results } = await inventory.recordInboundDeliveryCounts({
+  inboundDeliveryId: id,
+  counts: [
+    { idempotencyKey: 'scan-1', code: 'MK-KARTON-12', quantity: 1000 },   // one carton scan: 12000 in the base unit
+    { idempotencyKey: 'scan-2', articleId: 'kornspitz', quantity: 24000, batch: 'CH-8', expiresOn: '2027-01-15' },
+  ],
+  operatorName: 'Livia Lindmayr',
+});
+for (const r of results) if (r.result === 'error') console.log(r.idempotencyKey, r.error!.code);
+
+// 3. A second device catches up with only what changed.
+detail = await inventory.getInboundDelivery(id, { changedSince: detail.serverMs });
+
+// 4. Close: 'partial' books what is counted, 'complete' also records the rest as missing.
+const { inboundDelivery, warnings } = await inventory.closeInboundDelivery({ idempotencyKey: 'close-1', inboundDeliveryId: id, type: 'complete' });
+if (warnings.some((w) => w.code === 'booking_failed')) {
+  // a part was refused and stays open; inboundDelivery.status is 'partial'
+}
+```
+
+- **Counting.** Each count names exactly one of `positionId`, `articleId` or
+  `code` (up to 100 characters). `quantity` is in thousandths of the counted
+  unit: for a learned code its `factor` applies, so `quantity: 1000` on a
+  carton code with factor 12000 counts 12 pieces. Goods that match no
+  expected line land in a position `x_<articleId>` (`origin: 'not_expected'`,
+  result `not_expected`); a closing never books them, the owner resolves them
+  in the panel. A code without an article is kept as `unknown_code`
+  and listed in `unknownCodes` until a code is learned for it. A batch is one
+  call, but every count has its own result: `invalid_quantity`,
+  `invalid_expiry`, `article_not_found`, `position_not_found`,
+  `serial_articles_not_supported` and `idempotency_conflict` stand in
+  `results[i].error` and never throw. Only what concerns the whole batch
+  throws (`inbound_delivery_closed`, `inbound_delivery_closing`,
+  `too_many_counts`, `validation`). After `outcome: 'unknown'` send the same
+  batch with the same keys; each count takes effect once (`repeated`).
+- **Closing.** `partial` books what is counted and keeps the delivery open;
+  `complete` books and records what is missing per position
+  (`closings[].missing`), after that nothing can be counted. Without an invoice
+  only `partial` (`invoice_missing`). Each part is booked as one goods receipt
+  (`operationIds`). A part the stock ledger refuses is not booked: `warnings`
+  carries `booking_failed` with the position and the reason code, those
+  quantities stay open, and a `complete` ends as `partial`. While a closing
+  runs, the head carries `closing` (no `completedAt` yet), counting and voiding
+  answer `inbound_delivery_closing`, and calling `closeInboundDelivery` again
+  resumes it.
+- **Without invoice.** `startInboundDelivery` starts an empty delivery (goods
+  arrive, the invoice later). Every count becomes goods not expected, so
+  nothing is booked until the owner links the invoice in the panel.
+- **Voiding and codes.** `voidInboundDeliveryCount` takes back an unbooked
+  count with a reason of 1 to 200 characters (`count_already_booked`,
+  `count_already_voided`). `learnArticleCode` assigns a code to an article with
+  a `factor` (4 to 40 printable characters, a GTIN with a correct check digit,
+  at most 20 learned codes per article: `invalid_code`, `too_many_codes`;
+  never over an existing code: `code_taken`). With `inboundDeliveryId` the
+  unbooked counts of that code in the delivery move to the article, and the
+  answer carries the positions this touched.
+- **Values.** `goodsValueCents`, `landedCosts`, `lineValueCents`,
+  `bookedValueCents` and `closings[].operations` appear only with `costs`;
+  without, they are absent, not `null`.
+- **Rights.** Reading works with any key; everything that writes, counting and
+  learning codes included, needs the account switch *Lager-API schreiben*.
+  `operatorName` (1 to 60 characters) names the person at the device; the
+  server records it as stated, it does not vouch for it.
+- **Lists.** `listInboundDeliveries` (filter `status`, `locationId`) and
+  `listInboundDeliveryCounts({ inboundDeliveryId, positionId })` (newest first,
+  voided ones included) page with `cursor`; `iterateInboundDeliveries` and
+  `iterateInboundDeliveryCounts` follow `nextCursor`.
 
 ## Migrating from 0.x
 

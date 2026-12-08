@@ -141,6 +141,15 @@ export const ALL_CALLS = [
   'closeStocktake',
   'cancelStocktake',
   'getStocktakePdf',
+  // Lieferungen: Wareneingang gegen erwartete Lieferung (Lager-API, ./inventory)
+  'listInboundDeliveries',
+  'getInboundDelivery',
+  'listInboundDeliveryCounts',
+  'startInboundDelivery',
+  'recordInboundDeliveryCounts',
+  'voidInboundDeliveryCount',
+  'closeInboundDelivery',
+  'learnArticleCode',
   // Signaturkarte bestellen und Bestellung lesen
   'orderSignatureCard',
   'getSignatureCardOrder',
@@ -150,6 +159,15 @@ export const ALL_CALLS = [
   'listMyStocktakeCounts',
   'recordMyStocktakeCount',
   'voidMyStocktakeCount',
+  // Lieferungen zaehlen an der Kasse (./pos)
+  'listMyInboundDeliveries',
+  'getMyInboundDelivery',
+  'listMyInboundDeliveryCounts',
+  'startMyInboundDelivery',
+  'recordMyInboundDeliveryCounts',
+  'voidMyInboundDeliveryCount',
+  'closeMyInboundDelivery',
+  'learnMyArticleCode',
   // Gutschein pruefen und Etikett nachdrucken (./pos)
   'checkVoucher',
   'reprintVoucherLabel',
@@ -329,6 +347,14 @@ export const PUBLIC_CALLS = [
   'closeStocktake',
   'cancelStocktake',
   'getStocktakePdf',
+  'listInboundDeliveries',
+  'getInboundDelivery',
+  'listInboundDeliveryCounts',
+  'startInboundDelivery',
+  'recordInboundDeliveryCounts',
+  'voidInboundDeliveryCount',
+  'closeInboundDelivery',
+  'learnArticleCode',
   'orderSignatureCard',
   'getSignatureCardOrder',
   // Belege einer Kasse auflisten, nur unter /v3 (Nachfolger von getReportV2 fuer Listen).
@@ -447,6 +473,15 @@ export const POS_CALLS = [
   'getCardReaderRefund',
   // SumUp Tap to Pay: OAuth-Zugriffstoken fuer das Geraet, nur ueber den Kassenweg.
   'getCardSdkToken',
+  // Lieferungen: Wareneingang an der Kasse, nur ueber den Kassenweg.
+  'listMyInboundDeliveries',
+  'getMyInboundDelivery',
+  'listMyInboundDeliveryCounts',
+  'startMyInboundDelivery',
+  'recordMyInboundDeliveryCounts',
+  'voidMyInboundDeliveryCount',
+  'closeMyInboundDelivery',
+  'learnMyArticleCode',
 ] as const;
 
 export type PublicCall = typeof PUBLIC_CALLS[number];
@@ -482,6 +517,8 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'cancelReceipt',
   'cancelStocktake',
   'changeStockCondition',
+  'closeInboundDelivery',
+  'closeMyInboundDelivery',
   'closeMyShift',
   'closeStocktake',
   'createArticle',
@@ -508,6 +545,8 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'hobexPayApi',
   'hobexRefundApi',
   'issueInvoice',
+  'learnArticleCode',
+  'learnMyArticleCode',
   'learnMyLeergutCode',
   'logMyDrawerOpenings',
   'logReceiptOutputs',
@@ -516,8 +555,10 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'pairCardReader',
   'pairRegisterDevice',
   'receiveGoods',
+  'recordInboundDeliveryCounts',
   'recordInvoicePayment',
   'recordMyCashMovement',
+  'recordMyInboundDeliveryCounts',
   'recordMyShiftCount',
   'recordMyStocktakeCount',
   'recordStockLoss',
@@ -547,6 +588,8 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'setMyKasseSettings',
   'setMyRegisterDeviceSettings',
   'startCardReaderPayment',
+  'startInboundDelivery',
+  'startMyInboundDelivery',
   'stripeCaptureIntent',
   'transferStock',
   'unpairRegisterDevice',
@@ -556,6 +599,8 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'updatePartnerWebhook',
   'updateVariantGroup',
   'updateWebhook',
+  'voidInboundDeliveryCount',
+  'voidMyInboundDeliveryCount',
   'voidMyStocktakeCount',
   'voidStocktakeCount',
   'withdrawInvoiceItem',
@@ -600,6 +645,8 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   // SumUp Tap to Pay: OAuth-Zugriffstoken fuer das Geraet holen. Keine Buchung, aber ein Tageszaehler am Geraet
   // (bremst Schleifen bei einer Stoerung); erneut holen ist darum sicher, nur die Tagesgrenze (card_sdk_token_limit) zieht.
   getCardSdkToken: 'repeatable',
+  getInboundDelivery: 'read',
+  getMyInboundDelivery: 'read',
   // SumUp Solo: legt nur einen Anmeldelink an (verfaellt nach 15 min); dieselbe Zuweisung noch einmal aendert nichts.
   startCardAccountConnection: 'repeatable',
   setDeviceCardReader: 'repeatable',
@@ -658,12 +705,16 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   listArticles: 'read',
   listBrands: 'read',
   listCustomerCashregisters: 'read',
+  listInboundDeliveries: 'read',
+  listInboundDeliveryCounts: 'read',
   listInvoiceItems: 'read',
   listInvoices: 'read',
   listLocations: 'read',
   listMyArticleGroups: 'read',
   listMyArticles: 'read',
   listMyCashregisters: 'read',
+  listMyInboundDeliveries: 'read',
+  listMyInboundDeliveryCounts: 'read',
   listMyPrinters: 'read',
   listMyReceipts: 'read',
   listMyStock: 'read',
@@ -724,13 +775,13 @@ const OEFFENTLICH: ReadonlySet<string> = new Set(PUBLIC_CALLS);
 const KASSENWEG: ReadonlySet<string> = new Set(POS_CALLS);
 const NUR_KASSE: ReadonlySet<string> = new Set(POS_CALLS.filter((name) => !OEFFENTLICH.has(name)));
 
-/** Einer der 68 Aufrufe des Kassenwegs. */
+/** Einer der 77 Aufrufe des Kassenwegs. */
 export function isPosCall(name: string): boolean {
   return KASSENWEG.has(name);
 }
 
 /**
- * Nur ueber den Kassenweg erreichbar (57 Namen): unter `api.kasseneck.at/v3`
+ * Nur ueber den Kassenweg erreichbar (66 Namen): unter `api.kasseneck.at/v3`
  * gibt es sie nicht. Der Transport schickt sie darum ohne eigene Basis an
  * [POS_BASE_URL] statt an die oeffentliche Basis.
  */

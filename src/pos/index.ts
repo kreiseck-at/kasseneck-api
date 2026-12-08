@@ -140,6 +140,28 @@ export type {
 } from '../inventory/typen.js';
 export type { StocktakeStatus } from '../inventory/vertrag.js';
 
+// Wareneingang an der Kasse (Lieferungen, 1.47.0); die Modelle sind dieselben wie in ./inventory.
+export {
+  type ListMyInboundDeliveriesOptions, type GetMyInboundDeliveryOptions, type ListMyInboundDeliveryCountsOptions,
+  type StartMyInboundDeliveryOptions, type RecordMyInboundDeliveryCountsOptions, type VoidMyInboundDeliveryCountOptions,
+  type CloseMyInboundDeliveryOptions, type LearnMyArticleCodeOptions,
+  listMyInboundDeliveries, getMyInboundDelivery, listMyInboundDeliveryCounts, startMyInboundDelivery,
+  recordMyInboundDeliveryCounts, voidMyInboundDeliveryCount, closeMyInboundDelivery, learnMyArticleCode,
+} from './lieferung.js';
+export type {
+  InboundDelivery, InboundDeliveryPosition, InboundDeliveryArticle, ArticleAdditionalCode, InboundDeliveryCount,
+  InboundDeliveryCountPart, InboundDeliveryCountInput, InboundDeliveryCountOutcome, InboundDeliveryCountResult,
+  InboundDeliveryCountResultKind, InboundDeliveryVoidResult, InboundDeliveryCloseResult, InboundDeliveryClosing,
+  InboundDeliveryClosingType, InboundDeliveryWarning, InboundDeliveryMissing, InboundDeliveryOperationValue,
+  InboundDeliveryDetail, InboundDeliveryPage, InboundDeliveryCountPage, InboundDeliverySource, InboundDeliverySourceType,
+  InboundDeliverySupplier, InboundDeliveryInvoice, InboundDeliveryLandedCost, InboundDeliveryCancellation,
+  InboundDeliveryActor, InboundDeliveryPositionOrigin, InboundDeliveryPriceBasis, ArticleCodeLearnResult, LearnedArticleCode,
+} from '../inventory/typen.js';
+export {
+  INBOUND_DELIVERY_STATUSES, INBOUND_DELIVERY_CLOSE_TYPES, INBOUND_DELIVERY_COUNTS_MAX,
+  type InboundDeliveryStatus, type InboundDeliveryCloseType,
+} from '../inventory/vertrag.js';
+
 // Gutschein pruefen und Etikett nachdrucken an der Kasse; Gutschein-Sorten (Stufe 4b, 1.17.0).
 export {
   VOUCHER_KINDS, VOUCHER_STATUSES, checkVoucher, reprintVoucherLabel, VOUCHER_SETTINGS_DEFAULTS, posVoucherSettingsFromWire,

@@ -1,6 +1,6 @@
 /**
  * Der Vertrag der Lager-API (Backend Stufe 5a lesen, 5b schreiben und
- * reservieren, 5c Varianten, Lager-Kern Stufe 3 Inventur) als Daten:
+ * reservieren, 5c Varianten, Lager-Kern Stufe 3 Inventur, Lieferungen) als Daten:
  * Endpunkte, Wertkataloge, Ereignisse, Fehler- und Hinweiscodes, englisch wie
  * am Draht `/v3`.
  *
@@ -10,11 +10,16 @@
  * `LAGER_ABGANG_GRUND`, `LAGER_ENTNAHME_ART`, `LAGER_NEBENKOSTEN_ART`,
  * `LAGER_VERTEILUNG`, `RESERVIERUNG_STATUS`, die Inventur-Kataloge `INVENTUR_*`,
  * dazu `events`, `errorCodes.inventory`
- * und `warningCodes.inventory`. `test/inventory.test.ts` haelt jede Liste
+ * und `warningCodes.inventory`; die Werte der Lieferungen (Status,
+ * Abschlussart) aus `schemas.<name>.paramWerte`, weil der Vertrag sie nicht als
+ * eigenen Katalog fuehrt. `test/inventory.test.ts` haelt jede Liste
  * deckungsgleich mit dieser Datei; nichts hier wird geraten.
  */
 
-/** Die 44 Endpunkte (14 aus 5a, 13 aus 5b, 5 aus 5c, 12 der Inventur), in der Reihenfolge von `endpoints.public`. */
+/**
+ * Die 52 Endpunkte (14 aus 5a, 13 aus 5b, 5 aus 5c, 12 der Inventur, seit
+ * 1.47.0 die 8 der Lieferungen), in der Reihenfolge von `endpoints.public`.
+ */
 export const INVENTORY_ENDPOINTS = [
   'getArticle',
   'listArticles',
@@ -60,6 +65,14 @@ export const INVENTORY_ENDPOINTS = [
   'closeStocktake',
   'cancelStocktake',
   'getStocktakePdf',
+  'listInboundDeliveries',
+  'getInboundDelivery',
+  'listInboundDeliveryCounts',
+  'startInboundDelivery',
+  'recordInboundDeliveryCounts',
+  'voidInboundDeliveryCount',
+  'closeInboundDelivery',
+  'learnArticleCode',
 ] as const;
 export type InventoryEndpoint = (typeof INVENTORY_ENDPOINTS)[number];
 
@@ -238,6 +251,24 @@ export const INVENTORY_LIST_LIMIT_MAX = 200;
  * [STOCKTAKE_COUNTS_PER_ITEM_MAX] Zaehlungen je Position und Runde) und
  * `stocktake_not_closed` (das Protokoll gibt es erst nach dem Abschluss, auch
  * nicht fuer eine abgebrochene Inventur).
+ *
+ * Seit 1.47.0 dahinter die Codes der Lieferungen, in der Reihenfolge des
+ * Vertrags: `inbound_delivery_not_found`, `inbound_delivery_closed`
+ * (erledigt oder storniert: nichts mehr zu zaehlen), `inbound_delivery_closing`
+ * (ein Abschluss bucht gerade; spaeter dieselben Zaehlungen erneut senden),
+ * `inbound_delivery_has_bookings`, `invoice_has_no_lines`,
+ * `invoice_already_linked`, `invoice_missing` (ohne Rechnung nur als Teil
+ * abschliessen), `position_not_found`, `count_already_booked` (gebuchte
+ * Zaehlungen lassen sich nicht stornieren), `deviation_not_found`,
+ * `deviation_already_resolved`, `price_required`, `invalid_code` (4 bis 40
+ * druckbare Zeichen, eine GTIN mit richtiger Pruefziffer), `too_many_codes`
+ * (hoechstens 20 gelernte Codes je Artikel), `serial_articles_not_supported`,
+ * `invalid_expiry`, `invoice_not_found` und `code_not_found`. Einige davon
+ * kommen nur ueber Aufrufe des Kundenbereichs (Klaeren, Verknuepfen); der
+ * Vertrag fuehrt einen Katalog je Thema. Fehler **je Zaehlung** eines Stapels
+ * (`invalid_quantity`, `invalid_expiry`, `article_not_found`,
+ * `position_not_found`, `serial_articles_not_supported`,
+ * `idempotency_conflict`) stehen im Ergebnis der Zaehlung und werfen nie.
  */
 export const INVENTORY_ERROR_CODES = [
   'validation',
@@ -324,6 +355,24 @@ export const INVENTORY_ERROR_CODES = [
   'serial_already_counted',
   'too_many_counts',
   'stocktake_not_closed',
+  'inbound_delivery_not_found',
+  'inbound_delivery_closed',
+  'inbound_delivery_closing',
+  'inbound_delivery_has_bookings',
+  'invoice_has_no_lines',
+  'invoice_already_linked',
+  'invoice_missing',
+  'position_not_found',
+  'count_already_booked',
+  'deviation_not_found',
+  'deviation_already_resolved',
+  'price_required',
+  'invalid_code',
+  'too_many_codes',
+  'serial_articles_not_supported',
+  'invalid_expiry',
+  'invoice_not_found',
+  'code_not_found',
 ] as const;
 export type InventoryErrorCode = (typeof INVENTORY_ERROR_CODES)[number];
 
@@ -384,6 +433,11 @@ export type InventoryRequestErrorCode = (typeof INVENTORY_REQUEST_ERROR_CODES)[n
  * gebucht, Grund an der Position, `notBooked`) und `recount_uncounted`
  * (Positionen zum Nachzaehlen blieben ungezaehlt; die Antwort von
  * `closeStocktake` traegt ihn).
+ *
+ * Seit 1.47.0 `booking_failed` am Abschluss einer Lieferung: ein Teil wurde
+ * fachlich abgewiesen und nicht gebucht (`reason` nennt den Code, dazu
+ * `positionId` und `articleId` bzw. `operationId`). Die Mengen bleiben offen;
+ * ein Abschluss `complete` endet dann als `partial`.
  */
 export const INVENTORY_WARNING_CODES = [
   'insufficient_stock',
@@ -394,6 +448,7 @@ export const INVENTORY_WARNING_CODES = [
   'uncounted_items',
   'not_booked',
   'recount_uncounted',
+  'booking_failed',
 ] as const;
 export type InventoryWarningCode = (typeof INVENTORY_WARNING_CODES)[number];
 
@@ -527,3 +582,32 @@ export type StocktakeInventoryAsOf = (typeof STOCKTAKE_INVENTORY_AS_OF)[number];
 export const STOCKTAKE_ITEMS_MAX = 5000;
 export const STOCKTAKE_RECOUNT_ITEMS_MAX = 200;
 export const STOCKTAKE_COUNTS_PER_ITEM_MAX = 200;
+
+// ---- Lieferungen (Wareneingang gegen erwartete Lieferung, seit 1.47.0) -------------
+
+/**
+ * Stand einer Lieferung (`status`, auch der Filter von
+ * `listInboundDeliveries`): `open` (noch nichts gebucht), `partial` (ein Teil
+ * gebucht, weiterzaehlen geht), `completed` (erledigt: Rest als fehlend
+ * vermerkt, keine Zaehlung mehr), `cancelled` (storniert). Der Vertrag fuehrt
+ * die Werte in `schemas.listInboundDeliveries.paramWerte.status`.
+ */
+export const INBOUND_DELIVERY_STATUSES = ['open', 'partial', 'completed', 'cancelled'] as const;
+export type InboundDeliveryStatus = (typeof INBOUND_DELIVERY_STATUSES)[number];
+
+/**
+ * Wie eine Lieferung abgeschlossen wird (`closeInboundDelivery.type`):
+ * `partial` bucht, was gezaehlt ist, und laesst den Rest offen; `complete`
+ * bucht und vermerkt den Rest als fehlend. Ohne Rechnung nur `partial`
+ * (`invoice_missing`). Der Vertrag fuehrt die Werte in
+ * `schemas.closeInboundDelivery.paramWerte.type`.
+ */
+export const INBOUND_DELIVERY_CLOSE_TYPES = ['partial', 'complete'] as const;
+export type InboundDeliveryCloseType = (typeof INBOUND_DELIVERY_CLOSE_TYPES)[number];
+
+/**
+ * Hoechstens so viele Zaehlungen je `recordInboundDeliveryCounts`
+ * (`too_many_counts`). Wie die Grenzen der Inventur prueft das Paket sie
+ * **nicht** vor dem Senden; die Kasse schneidet ihre Stapel danach.
+ */
+export const INBOUND_DELIVERY_COUNTS_MAX = 50;

@@ -61,6 +61,18 @@ import {
   voidStocktakeCount,
 } from './inventur.js';
 import {
+  closeInboundDelivery,
+  getInboundDelivery,
+  iterateInboundDeliveries,
+  iterateInboundDeliveryCounts,
+  learnArticleCode,
+  listInboundDeliveries,
+  listInboundDeliveryCounts,
+  recordInboundDeliveryCounts,
+  startInboundDelivery,
+  voidInboundDeliveryCount,
+} from './lieferung.js';
+import {
   addVariant,
   createVariantGroup,
   getVariantGroup,
@@ -69,6 +81,23 @@ import {
   updateVariantGroup,
 } from './varianten.js';
 import type {
+  ArticleCodeLearnResult,
+  CloseInboundDeliveryRequest,
+  GetInboundDeliveryOptions,
+  InboundDelivery,
+  InboundDeliveryCloseResult,
+  InboundDeliveryCount,
+  InboundDeliveryCountListQuery,
+  InboundDeliveryCountPage,
+  InboundDeliveryCountResult,
+  InboundDeliveryDetail,
+  InboundDeliveryListQuery,
+  InboundDeliveryPage,
+  InboundDeliveryVoidResult,
+  LearnArticleCodeRequest,
+  RecordInboundDeliveryCountsRequest,
+  StartInboundDeliveryRequest,
+  VoidInboundDeliveryCountRequest,
   CancelStocktakeRequest,
   CloseStocktakeRequest,
   CloseStocktakeResult,
@@ -223,6 +252,23 @@ export interface InventoryClient {
   cancelStocktake(request: CancelStocktakeRequest): Promise<Stocktake>;
   /** Das Inventurprotokoll: die Datei (`kind: 'pdf'`) oder, ueber 9 MiB, ein Lese-Link (`kind: 'download'`). */
   getStocktakePdf(stocktakeId: string): Promise<StocktakePdf>;
+
+  // Lieferungen (Wareneingang gegen erwartete Lieferung, seit 1.47.0): lesen,
+  // im Stapel zaehlen, stornieren, abschliessen, Code lernen. Schreiben mit
+  // `idempotencyKey` (beim Zaehlen je Zaehlung) und dem Konto-Schalter
+  // „Lager-API schreiben“; Fehler je Zaehlung stehen im Ergebnis.
+  listInboundDeliveries(query?: InboundDeliveryListQuery): Promise<InboundDeliveryPage>;
+  iterateInboundDeliveries(query?: InboundDeliveryListQuery): AsyncGenerator<InboundDelivery, void, undefined>;
+  /** Alles fuer das Zuordnen; mit `changedSince` (serverMs der letzten Antwort) nur Geaendertes. */
+  getInboundDelivery(inboundDeliveryId: string, options?: GetInboundDeliveryOptions): Promise<InboundDeliveryDetail>;
+  listInboundDeliveryCounts(query: InboundDeliveryCountListQuery): Promise<InboundDeliveryCountPage>;
+  iterateInboundDeliveryCounts(query: InboundDeliveryCountListQuery): AsyncGenerator<InboundDeliveryCount, void, undefined>;
+  startInboundDelivery(request: StartInboundDeliveryRequest): Promise<InboundDelivery>;
+  recordInboundDeliveryCounts(request: RecordInboundDeliveryCountsRequest): Promise<InboundDeliveryCountResult>;
+  voidInboundDeliveryCount(request: VoidInboundDeliveryCountRequest): Promise<InboundDeliveryVoidResult>;
+  /** `complete` kann als `partial` enden (`booking_failed`); die Mengen bleiben dann offen. */
+  closeInboundDelivery(request: CloseInboundDeliveryRequest): Promise<InboundDeliveryCloseResult>;
+  learnArticleCode(request: LearnArticleCodeRequest): Promise<ArticleCodeLearnResult>;
 }
 
 export function createInventoryClient(options: InventoryClientOptions): InventoryClient {
@@ -296,5 +342,16 @@ export function createInventoryClient(options: InventoryClientOptions): Inventor
     closeStocktake: (r) => closeStocktake(rufen, r),
     cancelStocktake: (r) => cancelStocktake(rufen, r),
     getStocktakePdf: (id) => getStocktakePdf(rufenDatei, id),
+
+    listInboundDeliveries: (q) => listInboundDeliveries(rufen, q),
+    iterateInboundDeliveries: (q) => iterateInboundDeliveries(rufen, q),
+    getInboundDelivery: (id, o) => getInboundDelivery(rufen, id, o),
+    listInboundDeliveryCounts: (q) => listInboundDeliveryCounts(rufen, q),
+    iterateInboundDeliveryCounts: (q) => iterateInboundDeliveryCounts(rufen, q),
+    startInboundDelivery: (r) => startInboundDelivery(rufen, r),
+    recordInboundDeliveryCounts: (r) => recordInboundDeliveryCounts(rufen, r),
+    voidInboundDeliveryCount: (r) => voidInboundDeliveryCount(rufen, r),
+    closeInboundDelivery: (r) => closeInboundDelivery(rufen, r),
+    learnArticleCode: (r) => learnArticleCode(rufen, r),
   };
 }

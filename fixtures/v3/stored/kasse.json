@@ -4,7 +4,7 @@
     "default": {
       "sha256": "e5ed8eb2bdb2b8cba51102c6e00f73fe20bcaa0d8c355ed93901508fa7abc97e",
       "head": [],
-      "inputsSha256": "22d78dbc4ccb233f34472875f158dd01ec37943484152d672d004f3bc379991b",
+      "inputsSha256": "f3ff11d8e27c472bf9383772252d81972aa32448746c592f66f02f8426a20f78",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "6c62f7c223abc092a980a2d74d9bf53ab6e524c4f3bad283e162664a68dfa24a",
+      "sha256": "63baffd4b83af024e539613ea5ab4aa43bf228cc6b52cdf3af59002b6b42a087",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "d2e8ecae397856a30e692fa253ab4b0a22c474f68bb74b4b0d014b569b4d89b4",
+      "inputsSha256": "7aed67dddabf56006299b5bfa8b600ad2d8a9304b2939d0d1898a5b2259b51fb",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -10744,6 +10744,1660 @@
           "users/kw_betrieb1/register_devices/dev_pin/zaehler/sumup_sdk_token": {
             "tag": "2026-09-26",
             "anzahl": 1
+          }
+        }
+      }
+    },
+    "startMyInboundDelivery": {
+      "codebase": "kasse",
+      "cases": {
+        "success_manager": {
+          "users/kw_betrieb1/lager_idempotenz/89131f8d47ce31d6bfe0fb93ef127272378fd63defbe4ee17837ea40a3c63233": {
+            "anfrageHash": "34362e18a5b63806bea2bc1edf6132833ea246ca02f11823d990cd1aad112644",
+            "antwort": {
+              "lieferungId": "auto1"
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/auto1": {
+            "status": "offen",
+            "quelle": {
+              "art": "ohne_rechnung",
+              "ledgerId": null
+            },
+            "lieferant": null,
+            "beleg": null,
+            "standortId": "auto1",
+            "preisbasis": null,
+            "warenwertCents": null,
+            "nebenkosten": [],
+            "nebenkostenGebucht": false,
+            "abschluss": null,
+            "abschluesse": [],
+            "offeneAbweichungen": 0,
+            "notiz": "Abholung beim Großhandel",
+            "positionenJeArtikel": {},
+            "nummern": {},
+            "angelegtAt": 1790409600000,
+            "angelegtVon": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "angelegtUeber": {
+              "art": "kasse"
+            },
+            "geaendertAt": 1790409600000
+          }
+        },
+        "success_default": {
+          "users/kw_betrieb1/lager_idempotenz/a0a83a2346f4dc68faf6b3877cee86d768e7e2378b3e9f206f58954fefc1b859": {
+            "anfrageHash": "1c8c978262738e78383c67bfc719cd2fccd072cd3e546453d12ac18a3c625c0b",
+            "antwort": {
+              "lieferungId": "auto1"
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/auto1": {
+            "status": "offen",
+            "quelle": {
+              "art": "ohne_rechnung",
+              "ledgerId": null
+            },
+            "lieferant": null,
+            "beleg": null,
+            "standortId": "haupt",
+            "preisbasis": null,
+            "warenwertCents": null,
+            "nebenkosten": [],
+            "nebenkostenGebucht": false,
+            "abschluss": null,
+            "abschluesse": [],
+            "offeneAbweichungen": 0,
+            "notiz": null,
+            "positionenJeArtikel": {},
+            "nummern": {},
+            "angelegtAt": 1790409600000,
+            "angelegtVon": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "angelegtUeber": {
+              "art": "kasse"
+            },
+            "geaendertAt": 1790409600000
+          }
+        }
+      }
+    },
+    "recordMyInboundDeliveryCounts": {
+      "codebase": "kasse",
+      "cases": {
+        "success_manager": {
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/001": {
+            "articleId": "art_kaffee",
+            "herkunft": "rechnung",
+            "zeile": 0,
+            "text": "Kaffeebohnen 1 kg",
+            "artikelnummer": "GK-1042",
+            "gtin": "4006381333931",
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 10000,
+            "zeileCents": 3000,
+            "gezaehlt": 5000,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 2,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/002": {
+            "articleId": "art_kuchen",
+            "herkunft": "rechnung",
+            "zeile": 1,
+            "text": "Kuchen tiefgekühlt",
+            "artikelnummer": "GK-2210",
+            "gtin": null,
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 5000,
+            "zeileCents": 2500,
+            "gezaehlt": 5000,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 3,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/6e98558b817a9e3a3cba617ff1ddaebc312b3ee2": {
+            "teile": [
+              {
+                "positionId": "001",
+                "menge": 3000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "001"
+            ],
+            "articleId": "art_kaffee",
+            "code": "4006381333931",
+            "faktor": 1000,
+            "menge": 3000,
+            "charge": "CH-8",
+            "ablaufAm": "2027-07-31",
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409600000,
+            "folge": 0,
+            "anfrageHash": "0d41be89a0ded62cb9f7e1d82dd34f2feb131b3d8e88bc3ded1762b182854cfc",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/f464254c9926aedb42ce7f1e98305808a0f44ba8": {
+            "teile": [
+              {
+                "positionId": "002",
+                "menge": 5000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "002"
+            ],
+            "articleId": "art_kuchen",
+            "code": null,
+            "faktor": 1000,
+            "menge": 5000,
+            "charge": null,
+            "ablaufAm": null,
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409600000,
+            "folge": 1,
+            "anfrageHash": "a81f7bfe8a3e5378695d871af9d7407555dbaaabf8401628916f850765ce0605",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false
+          }
+        },
+        "success_cashier": {
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/001": {
+            "articleId": "art_kaffee",
+            "herkunft": "rechnung",
+            "zeile": 0,
+            "text": "Kaffeebohnen 1 kg",
+            "artikelnummer": "GK-1042",
+            "gtin": "4006381333931",
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 10000,
+            "zeileCents": 3000,
+            "gezaehlt": 3000,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 2,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/fc164a8cc093c00e66a03c5e024122b4158cad76": {
+            "teile": [
+              {
+                "positionId": "001",
+                "menge": 1000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "001"
+            ],
+            "articleId": "art_kaffee",
+            "code": null,
+            "faktor": 1000,
+            "menge": 1000,
+            "charge": null,
+            "ablaufAm": null,
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409600000,
+            "folge": 0,
+            "anfrageHash": "c23acc1c51f0c3bdb629699701a2fa153ee84342810b88af36e2abe5be65ed46",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false
+          }
+        },
+        "success_owner": {
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/001": {
+            "articleId": "art_kaffee",
+            "herkunft": "rechnung",
+            "zeile": 0,
+            "text": "Kaffeebohnen 1 kg",
+            "artikelnummer": "GK-1042",
+            "gtin": "4006381333931",
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 10000,
+            "zeileCents": 3000,
+            "gezaehlt": 5000,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 2,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/002": {
+            "articleId": "art_kuchen",
+            "herkunft": "rechnung",
+            "zeile": 1,
+            "text": "Kuchen tiefgekühlt",
+            "artikelnummer": "GK-2210",
+            "gtin": null,
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 5000,
+            "zeileCents": 2500,
+            "gezaehlt": 5000,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 3,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/25ed343a2a2d14b8a4a88a53f75172d24db775fe": {
+            "teile": [
+              {
+                "positionId": "001",
+                "menge": 3000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "001"
+            ],
+            "articleId": "art_kaffee",
+            "code": "4006381333931",
+            "faktor": 1000,
+            "menge": 3000,
+            "charge": "CH-8",
+            "ablaufAm": "2027-07-31",
+            "akteur": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "panel"
+            },
+            "zeit": 1790409600000,
+            "folge": 0,
+            "anfrageHash": "0d41be89a0ded62cb9f7e1d82dd34f2feb131b3d8e88bc3ded1762b182854cfc",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/b7a2e6d99e60f189481e9f9fc748e030ea14e3f1": {
+            "teile": [
+              {
+                "positionId": "002",
+                "menge": 5000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "002"
+            ],
+            "articleId": "art_kuchen",
+            "code": null,
+            "faktor": 1000,
+            "menge": 5000,
+            "charge": null,
+            "ablaufAm": null,
+            "akteur": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "panel"
+            },
+            "zeit": 1790409600000,
+            "folge": 1,
+            "anfrageHash": "a81f7bfe8a3e5378695d871af9d7407555dbaaabf8401628916f850765ce0605",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false
+          }
+        },
+        "success_unknown_code": {
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/2d12ec17d7015104f9662b5db6f5edf1baa6548b": {
+            "teile": [],
+            "positionIds": [],
+            "articleId": null,
+            "code": "GW-NEU-77",
+            "faktor": 1000,
+            "menge": 1000,
+            "charge": null,
+            "ablaufAm": null,
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409600000,
+            "folge": 0,
+            "anfrageHash": "523593145c92010ecfb25f1e8a18e3e18b1b9deb59f820d592939662b2ff7375",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": true
+          }
+        },
+        "success_partial_errors": {
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/002": {
+            "articleId": "art_kuchen",
+            "herkunft": "rechnung",
+            "zeile": 1,
+            "text": "Kuchen tiefgekühlt",
+            "artikelnummer": "GK-2210",
+            "gtin": null,
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 5000,
+            "zeileCents": 2500,
+            "gezaehlt": 1000,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 3,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/9969b170a80c5e5166a9044821f1266483273eee": {
+            "teile": [
+              {
+                "positionId": "002",
+                "menge": 1000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "002"
+            ],
+            "articleId": "art_kuchen",
+            "code": null,
+            "faktor": 1000,
+            "menge": 1000,
+            "charge": null,
+            "ablaufAm": null,
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409600000,
+            "folge": 4,
+            "anfrageHash": "5f0f3b4ac86ae44a8e74d792f63f59296b876d20b9e5f65ff35078e7a3cdb303",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false
+          }
+        }
+      }
+    },
+    "voidMyInboundDeliveryCount": {
+      "codebase": "kasse",
+      "cases": {
+        "success_manager": {
+          "users/kw_betrieb1/lager_idempotenz/4f586224db81c5d2928abd90290b49fde6326cf122d4da1c0e887aa002328375": {
+            "anfrageHash": "2ea1bed96f65e7092a79ae9a706209b139b9a0759ce834adfd400e89f35286a0",
+            "antwort": {
+              "lieferungId": "lf_rechnung",
+              "zaehlungId": "lz_kellner"
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/001": {
+            "articleId": "art_kaffee",
+            "herkunft": "rechnung",
+            "zeile": 0,
+            "text": "Kaffeebohnen 1 kg",
+            "artikelnummer": "GK-1042",
+            "gtin": "4006381333931",
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 10000,
+            "zeileCents": 3000,
+            "gezaehlt": 0,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 2,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/lz_kellner": {
+            "teile": [
+              {
+                "positionId": "001",
+                "menge": 2000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "001"
+            ],
+            "articleId": "art_kaffee",
+            "code": "4006381333931",
+            "faktor": 1000,
+            "menge": 2000,
+            "charge": "CH-7",
+            "ablaufAm": "2027-06-30",
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409300000,
+            "folge": 0,
+            "anfrageHash": "vorab",
+            "abschlussNr": null,
+            "storniert": {
+              "at": 1790409600000,
+              "akteur": {
+                "art": "kassenbenutzer",
+                "id": "ru_chef",
+                "name": "Anna Chef"
+              },
+              "grund": "Doppelt gescannt"
+            },
+            "geklaert": null,
+            "offenerCode": false
+          }
+        },
+        "success_cashier": {
+          "users/kw_betrieb1/lager_idempotenz/4f586224db81c5d2928abd90290b49fde6326cf122d4da1c0e887aa002328375": {
+            "anfrageHash": "c895fa47cf61a96406d4f4aae0868997751207af07657bfea92015d446bd083c",
+            "antwort": {
+              "lieferungId": "lf_rechnung",
+              "zaehlungId": "lz_kellner"
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/001": {
+            "articleId": "art_kaffee",
+            "herkunft": "rechnung",
+            "zeile": 0,
+            "text": "Kaffeebohnen 1 kg",
+            "artikelnummer": "GK-1042",
+            "gtin": "4006381333931",
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 10000,
+            "zeileCents": 3000,
+            "gezaehlt": 0,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 2,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/lz_kellner": {
+            "teile": [
+              {
+                "positionId": "001",
+                "menge": 2000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "001"
+            ],
+            "articleId": "art_kaffee",
+            "code": "4006381333931",
+            "faktor": 1000,
+            "menge": 2000,
+            "charge": "CH-7",
+            "ablaufAm": "2027-06-30",
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409300000,
+            "folge": 0,
+            "anfrageHash": "vorab",
+            "abschlussNr": null,
+            "storniert": {
+              "at": 1790409600000,
+              "akteur": {
+                "art": "kassenbenutzer",
+                "id": "ru_kellner",
+                "name": "Ben Kellner"
+              },
+              "grund": "Doppelt gescannt"
+            },
+            "geklaert": null,
+            "offenerCode": false
+          }
+        }
+      }
+    },
+    "closeMyInboundDelivery": {
+      "codebase": "kasse",
+      "cases": {
+        "success_partial": {
+          "users/kw_betrieb1/articles/art_kaffee": {
+            "name": "Kaffee",
+            "priceCents": 320,
+            "vatRate": 20,
+            "unit": "Stk",
+            "active": true,
+            "groupId": "grp_warm",
+            "create_time": 111,
+            "update_time": 1790409600000,
+            "kasse": {
+              "farbe": "#aa5500",
+              "symbol": "kaffee"
+            },
+            "stockTracked": true,
+            "ean": "4006381333931",
+            "stockQty": 2,
+            "einkauf": {
+              "letzterMicros": 3000000,
+              "letzterAm": 1790409600000
+            }
+          },
+          "users/kw_betrieb1/lager_bestand/art_kaffee__haupt": {
+            "articleId": "art_kaffee",
+            "standortId": "haupt",
+            "verkaufbar": 14000,
+            "defekt": 0,
+            "reserviert": 2000,
+            "unterMindestSeit": null,
+            "letzteBewegungAt": 1790409600000,
+            "geaendertAt": 1790409600000,
+            "sequence": 1
+          },
+          "users/kw_betrieb1/lager_bewegungen/lieferung_lf_rechnung_1_1_0": {
+            "basisCents": 600,
+            "nebenkostenCents": 0,
+            "art": "zugang",
+            "articleId": "art_kaffee",
+            "standortId": "haupt",
+            "zustand": "verkaufbar",
+            "mengeDelta": 2000,
+            "wertDeltaCents": 600,
+            "lose": [
+              {
+                "losId": "lieferung_lf_rechnung_1_1_L0",
+                "ursprungLosId": "lieferung_lf_rechnung_1_1_L0",
+                "zugangAt": 1790409600000,
+                "ablaufAm": "2027-06-30",
+                "charge": "CH-7",
+                "seriennummer": null,
+                "menge": 2000,
+                "wertCents": 600
+              }
+            ],
+            "bestandNachher": {
+              "verkaufbar": 14000,
+              "defekt": 0
+            },
+            "vorgangId": "lieferung_lf_rechnung_1_1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "zeit": 1790409600000,
+            "zeitMs": 1790409600000,
+            "wienerTag": "2026-09-26",
+            "sequenz": 1
+          },
+          "users/kw_betrieb1/lager_bewertung/art_kaffee": {
+            "menge": 18000,
+            "wertCents": 5400,
+            "methode": "durchschnitt",
+            "fehl": {},
+            "aktualisiertAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_idempotenz/5593c0e2ab382bacdd90b47acb6710f22bac2c7bddfcc52ba63b78441a20aacb": {
+            "anfrageHash": "d0fa95bba6fbe2698a5fff909c1bfc4e7442beaf1937203d7b71cb144cf957d8",
+            "antwort": {
+              "nr": 1
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung": {
+            "status": "teilweise",
+            "quelle": {
+              "art": "rechnung",
+              "ledgerId": "led_glanz"
+            },
+            "lieferant": {
+              "name": "Glanzwerk Kosmetik GmbH",
+              "uid": "DE123456788",
+              "anschrift": "Musterstraße 1, 80331 München"
+            },
+            "beleg": {
+              "nummer": "R-2026-118",
+              "datum": "2026-12-01"
+            },
+            "standortId": "haupt",
+            "preisbasis": "netto",
+            "warenwertCents": null,
+            "nebenkosten": [],
+            "nebenkostenGebucht": false,
+            "abschluss": null,
+            "abschluesse": [
+              {
+                "nr": 1,
+                "art": "teil",
+                "at": 1790409600000,
+                "endeAt": 1790409600000,
+                "akteur": {
+                  "art": "kassenbenutzer",
+                  "id": "ru_chef",
+                  "name": "Anna Chef"
+                },
+                "quelle": {
+                  "art": "kasse"
+                },
+                "vorgangIds": [
+                  "lieferung_lf_rechnung_1_1"
+                ],
+                "vorgaenge": [
+                  {
+                    "id": "lieferung_lf_rechnung_1_1",
+                    "wertCents": 600
+                  }
+                ],
+                "warnungen": []
+              }
+            ],
+            "offeneAbweichungen": 1,
+            "notiz": null,
+            "positionenJeArtikel": {
+              "art_kaffee": [
+                "001"
+              ],
+              "art_kuchen": [
+                "002"
+              ]
+            },
+            "nummern": {
+              "GK-1042": "art_kaffee",
+              "GK-2210": "art_kuchen"
+            },
+            "angelegtAt": 1790406000000,
+            "angelegtVon": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "geaendertAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/abschluss_teile/1_1": {
+            "nr": 1,
+            "teil": 1,
+            "vorgangId": "lieferung_lf_rechnung_1_1",
+            "schritte": [
+              {
+                "positionId": "001",
+                "articleId": "art_kaffee",
+                "menge": 2000,
+                "wertCents": 600,
+                "nkCents": 0,
+                "preisSetzen": true,
+                "charge": "CH-7",
+                "ablaufAm": "2027-06-30",
+                "zaehlungen": [
+                  {
+                    "id": "lz_kellner",
+                    "menge": 2000,
+                    "bis": 2000
+                  }
+                ]
+              }
+            ],
+            "status": "gebucht",
+            "warnungen": [],
+            "zaehlungenGesetzt": true
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/001": {
+            "articleId": "art_kaffee",
+            "herkunft": "rechnung",
+            "zeile": 0,
+            "text": "Kaffeebohnen 1 kg",
+            "artikelnummer": "GK-1042",
+            "gtin": "4006381333931",
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 10000,
+            "zeileCents": 3000,
+            "gezaehlt": 2000,
+            "gebucht": 2000,
+            "gebuchtCents": 600,
+            "stand": 2,
+            "geaendertMs": 1790409600000,
+            "klaerungGebucht": 0,
+            "klaerungGebuchtCents": 0
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/lz_kellner": {
+            "teile": [
+              {
+                "positionId": "001",
+                "menge": 2000,
+                "gebuchtMenge": 2000
+              }
+            ],
+            "positionIds": [
+              "001"
+            ],
+            "articleId": "art_kaffee",
+            "code": "4006381333931",
+            "faktor": 1000,
+            "menge": 2000,
+            "charge": "CH-7",
+            "ablaufAm": "2027-06-30",
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409300000,
+            "folge": 0,
+            "anfrageHash": "vorab",
+            "abschlussNr": 1,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false
+          },
+          "users/kw_betrieb1/lager_lose/lieferung_lf_rechnung_1_1_L0": {
+            "articleId": "art_kaffee",
+            "standortId": "haupt",
+            "zustand": "verkaufbar",
+            "zugangMenge": 2000,
+            "restMenge": 2000,
+            "zugangWertCents": 600,
+            "restWertCents": 600,
+            "zugangAt": 1790409600000,
+            "ablaufAm": "2027-06-30",
+            "charge": "CH-7",
+            "seriennummer": null,
+            "ursprungLosId": "lieferung_lf_rechnung_1_1_L0",
+            "herkunftLosId": null,
+            "vorgangId": "lieferung_lf_rechnung_1_1",
+            "offen": true
+          },
+          "users/kw_betrieb1/lager_standorte/haupt": {
+            "name": "Hauptstandort",
+            "typ": "geschaeft",
+            "adresse": null,
+            "kennzeichen": null,
+            "aktiv": true,
+            "angelegtAt": 1790409600000,
+            "angelegtVon": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            }
+          },
+          "users/kw_betrieb1/lager_vorgaenge/lieferung_lf_rechnung_1_1": {
+            "art": "wareneingang",
+            "kopf": {
+              "lieferant": {
+                "name": "Glanzwerk Kosmetik GmbH",
+                "uid": "DE123456788",
+                "anschrift": "Musterstraße 1, 80331 München"
+              },
+              "beleg": "R-2026-118",
+              "belegDatum": "2026-12-01",
+              "lieferungId": "lf_rechnung",
+              "ledgerId": "led_glanz",
+              "standortId": "haupt",
+              "notiz": null,
+              "nebenkosten": [],
+              "verteilung": "wert"
+            },
+            "quelle": {
+              "art": "kasse"
+            },
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "zeitMs": 1790409600000,
+            "wienerTag": "2026-09-26",
+            "bewegungIds": [
+              "lieferung_lf_rechnung_1_1_0"
+            ],
+            "bezugVorgangId": null,
+            "antwort": {
+              "vorgangId": "lieferung_lf_rechnung_1_1",
+              "bewegungIds": [
+                "lieferung_lf_rechnung_1_1_0"
+              ],
+              "losIds": [
+                "lieferung_lf_rechnung_1_1_L0"
+              ],
+              "warnungen": []
+            }
+          },
+          "users/kw_betrieb1/settings/lager": {
+            "methode": "durchschnitt"
+          }
+        },
+        "success_completed_owner": {
+          "users/kw_betrieb1/articles/art_kaffee": {
+            "name": "Kaffee",
+            "priceCents": 320,
+            "vatRate": 20,
+            "unit": "Stk",
+            "active": true,
+            "groupId": "grp_warm",
+            "create_time": 111,
+            "update_time": 1790409600000,
+            "kasse": {
+              "farbe": "#aa5500",
+              "symbol": "kaffee"
+            },
+            "stockTracked": true,
+            "ean": "4006381333931",
+            "stockQty": 2,
+            "einkauf": {
+              "letzterMicros": 3000000,
+              "letzterAm": 1790409600000
+            }
+          },
+          "users/kw_betrieb1/lager_bestand/art_kaffee__haupt": {
+            "articleId": "art_kaffee",
+            "standortId": "haupt",
+            "verkaufbar": 14000,
+            "defekt": 0,
+            "reserviert": 2000,
+            "unterMindestSeit": null,
+            "letzteBewegungAt": 1790409600000,
+            "geaendertAt": 1790409600000,
+            "sequence": 1
+          },
+          "users/kw_betrieb1/lager_bewegungen/lieferung_lf_rechnung_1_1_0": {
+            "basisCents": 600,
+            "nebenkostenCents": 0,
+            "art": "zugang",
+            "articleId": "art_kaffee",
+            "standortId": "haupt",
+            "zustand": "verkaufbar",
+            "mengeDelta": 2000,
+            "wertDeltaCents": 600,
+            "lose": [
+              {
+                "losId": "lieferung_lf_rechnung_1_1_L0",
+                "ursprungLosId": "lieferung_lf_rechnung_1_1_L0",
+                "zugangAt": 1790409600000,
+                "ablaufAm": "2027-06-30",
+                "charge": "CH-7",
+                "seriennummer": null,
+                "menge": 2000,
+                "wertCents": 600
+              }
+            ],
+            "bestandNachher": {
+              "verkaufbar": 14000,
+              "defekt": 0
+            },
+            "vorgangId": "lieferung_lf_rechnung_1_1",
+            "quelle": {
+              "art": "panel"
+            },
+            "akteur": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "zeit": 1790409600000,
+            "zeitMs": 1790409600000,
+            "wienerTag": "2026-09-26",
+            "sequenz": 1
+          },
+          "users/kw_betrieb1/lager_bewertung/art_kaffee": {
+            "menge": 18000,
+            "wertCents": 5400,
+            "methode": "durchschnitt",
+            "fehl": {},
+            "aktualisiertAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_idempotenz/5593c0e2ab382bacdd90b47acb6710f22bac2c7bddfcc52ba63b78441a20aacb": {
+            "anfrageHash": "a1a677c2cb4efd78dd0fae19a03afd7605befa6698250d19e786408a9f7d9fdb",
+            "antwort": {
+              "nr": 1
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung": {
+            "status": "erledigt",
+            "quelle": {
+              "art": "rechnung",
+              "ledgerId": "led_glanz"
+            },
+            "lieferant": {
+              "name": "Glanzwerk Kosmetik GmbH",
+              "uid": "DE123456788",
+              "anschrift": "Musterstraße 1, 80331 München"
+            },
+            "beleg": {
+              "nummer": "R-2026-118",
+              "datum": "2026-12-01"
+            },
+            "standortId": "haupt",
+            "preisbasis": "netto",
+            "warenwertCents": null,
+            "nebenkosten": [],
+            "nebenkostenGebucht": false,
+            "abschluss": null,
+            "abschluesse": [
+              {
+                "nr": 1,
+                "art": "erledigt",
+                "at": 1790409600000,
+                "endeAt": 1790409600000,
+                "akteur": {
+                  "art": "inhaber",
+                  "id": "kw_betrieb1",
+                  "name": null
+                },
+                "quelle": {
+                  "art": "panel"
+                },
+                "vorgangIds": [
+                  "lieferung_lf_rechnung_1_1"
+                ],
+                "vorgaenge": [
+                  {
+                    "id": "lieferung_lf_rechnung_1_1",
+                    "wertCents": 600
+                  }
+                ],
+                "warnungen": [],
+                "fehlt": [
+                  {
+                    "positionId": "001",
+                    "menge": 8000
+                  },
+                  {
+                    "positionId": "002",
+                    "menge": 5000
+                  }
+                ]
+              }
+            ],
+            "offeneAbweichungen": 3,
+            "notiz": null,
+            "positionenJeArtikel": {
+              "art_kaffee": [
+                "001"
+              ],
+              "art_kuchen": [
+                "002"
+              ]
+            },
+            "nummern": {
+              "GK-1042": "art_kaffee",
+              "GK-2210": "art_kuchen"
+            },
+            "angelegtAt": 1790406000000,
+            "angelegtVon": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "geaendertAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/abschluss_teile/1_1": {
+            "nr": 1,
+            "teil": 1,
+            "vorgangId": "lieferung_lf_rechnung_1_1",
+            "schritte": [
+              {
+                "positionId": "001",
+                "articleId": "art_kaffee",
+                "menge": 2000,
+                "wertCents": 600,
+                "nkCents": 0,
+                "preisSetzen": true,
+                "charge": "CH-7",
+                "ablaufAm": "2027-06-30",
+                "zaehlungen": [
+                  {
+                    "id": "lz_kellner",
+                    "menge": 2000,
+                    "bis": 2000
+                  }
+                ]
+              }
+            ],
+            "status": "gebucht",
+            "warnungen": [],
+            "zaehlungenGesetzt": true
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/001": {
+            "articleId": "art_kaffee",
+            "herkunft": "rechnung",
+            "zeile": 0,
+            "text": "Kaffeebohnen 1 kg",
+            "artikelnummer": "GK-1042",
+            "gtin": "4006381333931",
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 10000,
+            "zeileCents": 3000,
+            "gezaehlt": 2000,
+            "gebucht": 2000,
+            "gebuchtCents": 600,
+            "stand": 2,
+            "geaendertMs": 1790409600000,
+            "klaerungGebucht": 0,
+            "klaerungGebuchtCents": 0
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/lz_kellner": {
+            "teile": [
+              {
+                "positionId": "001",
+                "menge": 2000,
+                "gebuchtMenge": 2000
+              }
+            ],
+            "positionIds": [
+              "001"
+            ],
+            "articleId": "art_kaffee",
+            "code": "4006381333931",
+            "faktor": 1000,
+            "menge": 2000,
+            "charge": "CH-7",
+            "ablaufAm": "2027-06-30",
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409300000,
+            "folge": 0,
+            "anfrageHash": "vorab",
+            "abschlussNr": 1,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false
+          },
+          "users/kw_betrieb1/lager_lose/lieferung_lf_rechnung_1_1_L0": {
+            "articleId": "art_kaffee",
+            "standortId": "haupt",
+            "zustand": "verkaufbar",
+            "zugangMenge": 2000,
+            "restMenge": 2000,
+            "zugangWertCents": 600,
+            "restWertCents": 600,
+            "zugangAt": 1790409600000,
+            "ablaufAm": "2027-06-30",
+            "charge": "CH-7",
+            "seriennummer": null,
+            "ursprungLosId": "lieferung_lf_rechnung_1_1_L0",
+            "herkunftLosId": null,
+            "vorgangId": "lieferung_lf_rechnung_1_1",
+            "offen": true
+          },
+          "users/kw_betrieb1/lager_standorte/haupt": {
+            "name": "Hauptstandort",
+            "typ": "geschaeft",
+            "adresse": null,
+            "kennzeichen": null,
+            "aktiv": true,
+            "angelegtAt": 1790409600000,
+            "angelegtVon": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            }
+          },
+          "users/kw_betrieb1/lager_vorgaenge/lieferung_lf_rechnung_1_1": {
+            "art": "wareneingang",
+            "kopf": {
+              "lieferant": {
+                "name": "Glanzwerk Kosmetik GmbH",
+                "uid": "DE123456788",
+                "anschrift": "Musterstraße 1, 80331 München"
+              },
+              "beleg": "R-2026-118",
+              "belegDatum": "2026-12-01",
+              "lieferungId": "lf_rechnung",
+              "ledgerId": "led_glanz",
+              "standortId": "haupt",
+              "notiz": null,
+              "nebenkosten": [],
+              "verteilung": "wert"
+            },
+            "quelle": {
+              "art": "panel"
+            },
+            "akteur": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "zeitMs": 1790409600000,
+            "wienerTag": "2026-09-26",
+            "bewegungIds": [
+              "lieferung_lf_rechnung_1_1_0"
+            ],
+            "bezugVorgangId": null,
+            "antwort": {
+              "vorgangId": "lieferung_lf_rechnung_1_1",
+              "bewegungIds": [
+                "lieferung_lf_rechnung_1_1_0"
+              ],
+              "losIds": [
+                "lieferung_lf_rechnung_1_1_L0"
+              ],
+              "warnungen": []
+            }
+          },
+          "users/kw_betrieb1/settings/lager": {
+            "methode": "durchschnitt"
+          }
+        }
+      }
+    },
+    "learnMyArticleCode": {
+      "codebase": "kasse",
+      "cases": {
+        "success_cashier_only_stock_permission": {
+          "users/kw_betrieb1/articles/art_kuchen": {
+            "name": "Kuchen",
+            "priceCents": 450,
+            "vatRate": 10,
+            "unit": "Stk",
+            "active": true,
+            "stockTracked": true,
+            "zusatzCodes": [
+              {
+                "code": "GW-KARTON-12",
+                "faktor": 12000,
+                "gelerntAt": "2026-09-26T08:00:00.000Z",
+                "gelerntVon": {
+                  "art": "kassenbenutzer",
+                  "id": "ru_kellner",
+                  "name": "Ben Kellner"
+                }
+              }
+            ],
+            "update_time": 1790409600000
+          },
+          "users/kw_betrieb1/code_index/GW-KARTON-12": {
+            "articleId": "art_kuchen",
+            "type": "gelernt",
+            "faktor": 12000
+          },
+          "users/kw_betrieb1/lager_idempotenz/19a1a0c6fb75e9a8b7f22a5b3fe6a90b81f7fab29cf81502b00262cd7cdd1a48": {
+            "anfrageHash": "0936bcb3bfc9542d894a437721fbeb05e7e1505f31368f3a142eb5e3e218861f",
+            "antwort": {
+              "code": {
+                "code": "GW-KARTON-12",
+                "faktor": 12000,
+                "neu": true
+              },
+              "positionIds": [
+                "002"
+              ]
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung": {
+            "status": "offen",
+            "quelle": {
+              "art": "rechnung",
+              "ledgerId": "led_glanz"
+            },
+            "lieferant": {
+              "name": "Glanzwerk Kosmetik GmbH",
+              "uid": "DE123456788",
+              "anschrift": "Musterstraße 1, 80331 München"
+            },
+            "beleg": {
+              "nummer": "R-2026-118",
+              "datum": "2026-12-01"
+            },
+            "standortId": "haupt",
+            "preisbasis": "netto",
+            "warenwertCents": null,
+            "nebenkosten": [],
+            "nebenkostenGebucht": false,
+            "abschluss": null,
+            "abschluesse": [],
+            "offeneAbweichungen": 1,
+            "notiz": null,
+            "positionenJeArtikel": {
+              "art_kaffee": [
+                "001"
+              ],
+              "art_kuchen": [
+                "002"
+              ]
+            },
+            "nummern": {
+              "GK-1042": "art_kaffee",
+              "GK-2210": "art_kuchen"
+            },
+            "angelegtAt": 1790406000000,
+            "angelegtVon": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "geaendertAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/002": {
+            "articleId": "art_kuchen",
+            "herkunft": "rechnung",
+            "zeile": 1,
+            "text": "Kuchen tiefgekühlt",
+            "artikelnummer": "GK-2210",
+            "gtin": null,
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 5000,
+            "zeileCents": 2500,
+            "gezaehlt": 12000,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 3,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/lz_code": {
+            "teile": [
+              {
+                "positionId": "002",
+                "menge": 12000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "002"
+            ],
+            "articleId": "art_kuchen",
+            "code": "GW-KARTON-12",
+            "faktor": 12000,
+            "menge": 12000,
+            "charge": null,
+            "ablaufAm": null,
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409350000,
+            "folge": 0,
+            "anfrageHash": "vorab",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false,
+            "zugeordnet": {
+              "at": 1790409600000,
+              "akteur": {
+                "art": "kassenbenutzer",
+                "id": "ru_kellner",
+                "name": "Ben Kellner"
+              },
+              "klaerungId": null
+            }
+          }
+        },
+        "success_delivery_completed": {
+          "users/kw_betrieb1/articles/art_kuchen": {
+            "name": "Kuchen",
+            "priceCents": 450,
+            "vatRate": 10,
+            "unit": "Stk",
+            "active": true,
+            "stockTracked": true,
+            "zusatzCodes": [
+              {
+                "code": "GW-KARTON-12",
+                "faktor": 12000,
+                "gelerntAt": "2026-09-26T08:00:00.000Z",
+                "gelerntVon": {
+                  "art": "kassenbenutzer",
+                  "id": "ru_chef",
+                  "name": "Anna Chef"
+                }
+              }
+            ],
+            "update_time": 1790409600000
+          },
+          "users/kw_betrieb1/code_index/GW-KARTON-12": {
+            "articleId": "art_kuchen",
+            "type": "gelernt",
+            "faktor": 12000
+          },
+          "users/kw_betrieb1/lager_idempotenz/19a1a0c6fb75e9a8b7f22a5b3fe6a90b81f7fab29cf81502b00262cd7cdd1a48": {
+            "anfrageHash": "35e05b135a70d7ed5dea2295ec4578d09b9efb9ca64a731d75286b241bb973dd",
+            "antwort": {
+              "code": {
+                "code": "GW-KARTON-12",
+                "faktor": 12000,
+                "neu": true
+              },
+              "positionIds": []
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_alt": {
+            "status": "erledigt",
+            "quelle": {
+              "art": "rechnung",
+              "ledgerId": "led_glanz"
+            },
+            "lieferant": {
+              "name": "Glanzwerk Kosmetik GmbH",
+              "uid": "DE123456788",
+              "anschrift": "Musterstraße 1, 80331 München"
+            },
+            "beleg": {
+              "nummer": "R-2026-097",
+              "datum": "2026-11-20"
+            },
+            "standortId": "haupt",
+            "preisbasis": "netto",
+            "warenwertCents": null,
+            "nebenkosten": [],
+            "nebenkostenGebucht": false,
+            "abschluss": null,
+            "abschluesse": [],
+            "offeneAbweichungen": 0,
+            "notiz": null,
+            "positionenJeArtikel": {},
+            "nummern": {},
+            "angelegtAt": 1790319600000,
+            "angelegtVon": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "geaendertAt": 1790409600000
+          }
+        },
+        "success_manager": {
+          "users/kw_betrieb1/articles/art_kuchen": {
+            "name": "Kuchen",
+            "priceCents": 450,
+            "vatRate": 10,
+            "unit": "Stk",
+            "active": true,
+            "stockTracked": true,
+            "zusatzCodes": [
+              {
+                "code": "GW-KARTON-12",
+                "faktor": 12000,
+                "gelerntAt": "2026-09-26T08:00:00.000Z",
+                "gelerntVon": {
+                  "art": "kassenbenutzer",
+                  "id": "ru_chef",
+                  "name": "Anna Chef"
+                }
+              }
+            ],
+            "update_time": 1790409600000
+          },
+          "users/kw_betrieb1/code_index/GW-KARTON-12": {
+            "articleId": "art_kuchen",
+            "type": "gelernt",
+            "faktor": 12000
+          },
+          "users/kw_betrieb1/lager_idempotenz/19a1a0c6fb75e9a8b7f22a5b3fe6a90b81f7fab29cf81502b00262cd7cdd1a48": {
+            "anfrageHash": "0936bcb3bfc9542d894a437721fbeb05e7e1505f31368f3a142eb5e3e218861f",
+            "antwort": {
+              "code": {
+                "code": "GW-KARTON-12",
+                "faktor": 12000,
+                "neu": true
+              },
+              "positionIds": [
+                "002"
+              ]
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung": {
+            "status": "offen",
+            "quelle": {
+              "art": "rechnung",
+              "ledgerId": "led_glanz"
+            },
+            "lieferant": {
+              "name": "Glanzwerk Kosmetik GmbH",
+              "uid": "DE123456788",
+              "anschrift": "Musterstraße 1, 80331 München"
+            },
+            "beleg": {
+              "nummer": "R-2026-118",
+              "datum": "2026-12-01"
+            },
+            "standortId": "haupt",
+            "preisbasis": "netto",
+            "warenwertCents": null,
+            "nebenkosten": [],
+            "nebenkostenGebucht": false,
+            "abschluss": null,
+            "abschluesse": [],
+            "offeneAbweichungen": 1,
+            "notiz": null,
+            "positionenJeArtikel": {
+              "art_kaffee": [
+                "001"
+              ],
+              "art_kuchen": [
+                "002"
+              ]
+            },
+            "nummern": {
+              "GK-1042": "art_kaffee",
+              "GK-2210": "art_kuchen"
+            },
+            "angelegtAt": 1790406000000,
+            "angelegtVon": {
+              "art": "inhaber",
+              "id": "kw_betrieb1",
+              "name": null
+            },
+            "geaendertAt": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/positionen/002": {
+            "articleId": "art_kuchen",
+            "herkunft": "rechnung",
+            "zeile": 1,
+            "text": "Kuchen tiefgekühlt",
+            "artikelnummer": "GK-2210",
+            "gtin": null,
+            "einheitText": "Stk",
+            "faktor": 1000,
+            "sollMenge": 5000,
+            "zeileCents": 2500,
+            "gezaehlt": 12000,
+            "gebucht": 0,
+            "gebuchtCents": 0,
+            "stand": 3,
+            "geaendertMs": 1790409600000
+          },
+          "users/kw_betrieb1/lager_lieferungen/lf_rechnung/zaehlungen/lz_code": {
+            "teile": [
+              {
+                "positionId": "002",
+                "menge": 12000,
+                "gebuchtMenge": 0
+              }
+            ],
+            "positionIds": [
+              "002"
+            ],
+            "articleId": "art_kuchen",
+            "code": "GW-KARTON-12",
+            "faktor": 12000,
+            "menge": 12000,
+            "charge": null,
+            "ablaufAm": null,
+            "akteur": {
+              "art": "kassenbenutzer",
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "bedienerAngegeben": null,
+            "kasseId": "KASSE1",
+            "quelle": {
+              "art": "kasse"
+            },
+            "zeit": 1790409350000,
+            "folge": 0,
+            "anfrageHash": "vorab",
+            "abschlussNr": null,
+            "storniert": null,
+            "geklaert": null,
+            "offenerCode": false,
+            "zugeordnet": {
+              "at": 1790409600000,
+              "akteur": {
+                "art": "kassenbenutzer",
+                "id": "ru_chef",
+                "name": "Anna Chef"
+              },
+              "klaerungId": null
+            }
+          }
+        },
+        "success_without_delivery": {
+          "users/kw_betrieb1/articles/art_kuchen": {
+            "name": "Kuchen",
+            "priceCents": 450,
+            "vatRate": 10,
+            "unit": "Stk",
+            "active": true,
+            "stockTracked": true,
+            "zusatzCodes": [
+              {
+                "code": "GW-KUCHEN-4",
+                "faktor": 4000,
+                "gelerntAt": "2026-09-26T08:00:00.000Z",
+                "gelerntVon": {
+                  "art": "inhaber",
+                  "id": "kw_betrieb1",
+                  "name": null
+                }
+              }
+            ],
+            "update_time": 1790409600000
+          },
+          "users/kw_betrieb1/code_index/GW-KUCHEN-4": {
+            "articleId": "art_kuchen",
+            "type": "gelernt",
+            "faktor": 4000
+          },
+          "users/kw_betrieb1/lager_idempotenz/ec38596d0ba7b423c6dec9311b6dfc5ac8ab998b0a94645315a1788d98e60ee4": {
+            "anfrageHash": "bb97981142a6d035268a65c1ef088d2f0cb8510abf96de5f07545b00bffcbed7",
+            "antwort": {
+              "code": {
+                "code": "GW-KUCHEN-4",
+                "faktor": 4000,
+                "neu": true
+              },
+              "positionIds": []
+            },
+            "zeitMs": 1790409600000,
+            "loeschenAb": 1793001600000,
+            "geschriebenAt": 1790409600000
           }
         }
       }

@@ -235,6 +235,9 @@ test('stored-backend: Artikel wie listMyArticles und Rand des Servers', (t: Test
     ['a10', { unitPriceCents: 2500, fremdgutschein: 'mehrzweck' }],
     ['a11', { unitPriceCents: 2500, vatRate: 20, fremdgutschein: 'einzweck' }],
     ['a12', { unitPriceCents: 2500, fremdgutschein: 'leistung' }],
+    // Gelernte Codes (1.47.0, Lieferungen): je Eintrag nur code und factor; was kein Objekt ist, faellt weg.
+    ['a13', { zusatzCodes: [{ code: 'MK-KARTON-12', faktor: 12000 }] }],
+    ['a14', { zusatzCodes: [{ code: 'MK-KARTON-12', faktor: 12000, gelerntAm: 1 }, null, 'kaputt', { code: 'MK-PALETTE' }] }],
   ];
   for (const [id, doc] of faelle) {
     const erwartet = artikelServer(id, doc);

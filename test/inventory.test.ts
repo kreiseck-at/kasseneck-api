@@ -117,13 +117,13 @@ const ZUSTELLUNG: Json = daten('list_webhook_deliveries').deliveries[0];
 
 const AEUSSER = (namen: string[]) => namen.map((n) => (VOKABULAR.names as Record<string, string>)[n] ?? n);
 
-test('Lager-API: INVENTORY_ENDPOINTS sind die 44 Endpunkte von Stufe 5a, 5b, 5c und der Inventur in endpoints.public, in Vertragsreihenfolge', () => {
+test('Lager-API: INVENTORY_ENDPOINTS sind die 52 Endpunkte von Stufe 5a, 5b, 5c, der Inventur und der Lieferungen in endpoints.public, in Vertragsreihenfolge', () => {
   const oeffentlich = AEUSSER(VOKABULAR.endpoints.public as string[]);
   const start = oeffentlich.indexOf('getArticle');
   assert.ok(start > 0, 'getArticle fehlt im Vertrag');
-  assert.deepEqual([...INVENTORY_ENDPOINTS], oeffentlich.slice(start, start + 44));
-  assert.equal(INVENTORY_ENDPOINTS.length, 44);
-  assert.deepEqual(oeffentlich.slice(start + 44), [
+  assert.deepEqual([...INVENTORY_ENDPOINTS], oeffentlich.slice(start, start + 52));
+  assert.equal(INVENTORY_ENDPOINTS.length, 52);
+  assert.deepEqual(oeffentlich.slice(start + 52), [
     'orderSignatureCard', 'getSignatureCardOrder', 'listReceipts', 'createDepExport', 'getDepExport', 'getDepExportFile', 'createDepHandoverLink', 'revokeDepHandoverLink',
     'registerTerminalDevice', 'getTerminalAccess', 'claimTerminal', 'requestTerminalCode', 'getTerminalCode', 'reportTerminalLogin', 'reportTerminalReady', 'unfixTerminal', 'listDepositTypes',
     'getEwpReport', 'setEwpExtraQuantities',
@@ -132,7 +132,12 @@ test('Lager-API: INVENTORY_ENDPOINTS sind die 44 Endpunkte von Stufe 5a, 5b, 5c 
   assert.equal(INVENTORY_ENDPOINTS[26], 'listReservations');
   assert.equal(INVENTORY_ENDPOINTS[31], 'addVariant');
   assert.equal(INVENTORY_ENDPOINTS[32], 'createStocktake');
-  assert.equal(INVENTORY_ENDPOINTS.at(-1), 'getStocktakePdf');
+  assert.equal(INVENTORY_ENDPOINTS[43], 'getStocktakePdf');
+  // Seit 1.47.0 die Lieferungen (Wareneingang gegen erwartete Lieferung) hinter der Inventur.
+  assert.deepEqual(INVENTORY_ENDPOINTS.slice(44), [
+    'listInboundDeliveries', 'getInboundDelivery', 'listInboundDeliveryCounts', 'startInboundDelivery',
+    'recordInboundDeliveryCounts', 'voidInboundDeliveryCount', 'closeInboundDelivery', 'learnArticleCode',
+  ]);
   for (const name of INVENTORY_ENDPOINTS) {
     assert.ok((PUBLIC_CALLS as readonly string[]).includes(name), `${name} fehlt in PUBLIC_CALLS`);
     assert.ok((ALL_CALLS as readonly string[]).includes(name), `${name} fehlt in ALL_CALLS`);
@@ -300,6 +305,14 @@ const RUFE: Record<string, (l: Lager, p: Json) => Promise<unknown>> = {
   closeStocktake: (l, p) => l.closeStocktake(p as never),
   cancelStocktake: (l, p) => l.cancelStocktake(p as never),
   getStocktakePdf: (l, p) => l.getStocktakePdf(p['stocktakeId']),
+  listInboundDeliveries: (l, p) => l.listInboundDeliveries(p),
+  getInboundDelivery: (l, { inboundDeliveryId, ...optionen }) => l.getInboundDelivery(inboundDeliveryId, optionen),
+  listInboundDeliveryCounts: (l, p) => l.listInboundDeliveryCounts(p as never),
+  startInboundDelivery: (l, p) => l.startInboundDelivery(p as never),
+  recordInboundDeliveryCounts: (l, p) => l.recordInboundDeliveryCounts(p as never),
+  voidInboundDeliveryCount: (l, p) => l.voidInboundDeliveryCount(p as never),
+  closeInboundDelivery: (l, p) => l.closeInboundDelivery(p as never),
+  learnArticleCode: (l, p) => l.learnArticleCode(p as never),
 };
 
 /**
@@ -312,6 +325,7 @@ const VOR_DEM_SENDEN: Record<string, string> = {
   error_receive_goods_validation: 'quantity 1.5 ist keine Ganzzahl (Tausendstel)',
   error_create_reservation_validation: 'expiresInMinutes 2 liegt unter 5',
   error_create_variant_group_validation: 'createMatrix true zusammen mit variants',
+  error_record_inbound_delivery_counts_validation: 'counts[0] ohne quantity (Tausendstel)',
 };
 
 test('Vertrag antworten/lager.json: jeder Endpunkt kommt vor, jeder Fall laeuft durch den Client', async () => {
@@ -383,7 +397,7 @@ test('Vertrag antworten/lager.json: jedes zugestellte Ereignis liest sich typisi
   assert.ok(zugang.every((c: string) => (STOCK_CHANGE_CAUSES as readonly string[]).includes(c)), zugang.join());
 });
 
-test('Lager-API: INVENTORY_ERROR_CODES = errorCodes.inventory (ohne register_user_not_allowed), 5a-Reihenfolge vorn, 5b, 5c und Inventur hinten', () => {
+test('Lager-API: INVENTORY_ERROR_CODES = errorCodes.inventory (ohne register_user_not_allowed), 5a-Reihenfolge vorn, 5b, 5c, Inventur und Lieferungen hinten', () => {
   const alle = new Set(VOKABULAR.errorCodes.all as string[]);
   assert.deepEqual(INVENTORY_ERROR_CODES.filter((c) => !alle.has(c)), []);
   const vertrag = (VOKABULAR.errorCodes.inventory as string[]).filter((c) => c !== 'register_user_not_allowed');
@@ -396,16 +410,22 @@ test('Lager-API: INVENTORY_ERROR_CODES = errorCodes.inventory (ohne register_use
     'webhook_event_not_available',
   ]);
   assert.deepEqual(INVENTORY_ERROR_CODES.slice(12), vertrag.slice(vertrag.indexOf('server_error') + 1));
-  // 5c haengt hinter 5b an (die Reihenfolge der 1.5-Codes bleibt), die Inventur (1.8.0) dahinter.
+  // 5c haengt hinter 5b an (die Reihenfolge der 1.5-Codes bleibt), die Inventur (1.8.0) dahinter, die Lieferungen (1.47.0) zuletzt.
   const fuenfC = INVENTORY_ERROR_CODES.indexOf('variant_group_not_found');
   assert.deepEqual(INVENTORY_ERROR_CODES.slice(fuenfC - 1, fuenfC + 5), [
     'reservation_not_active', 'variant_group_not_found', 'variant_already_exists', 'invalid_variant_attributes',
     'variant_group_inactive', 'variant_limit',
   ]);
-  assert.deepEqual(INVENTORY_ERROR_CODES.slice(fuenfC + 5), [
+  assert.deepEqual(INVENTORY_ERROR_CODES.slice(fuenfC + 5, fuenfC + 20), [
     'stocktake_not_found', 'stocktake_not_open', 'stocktake_closed', 'stocktake_not_in_review', 'stocktake_closing',
     'stocktake_location_busy', 'stocktake_review_running', 'stocktake_recount_open', 'article_not_in_scope', 'article_not_tracked',
     'count_not_found', 'count_already_voided', 'serial_already_counted', 'too_many_counts', 'stocktake_not_closed',
+  ]);
+  assert.deepEqual(INVENTORY_ERROR_CODES.slice(fuenfC + 20), [
+    'inbound_delivery_not_found', 'inbound_delivery_closed', 'inbound_delivery_closing', 'inbound_delivery_has_bookings',
+    'invoice_has_no_lines', 'invoice_already_linked', 'invoice_missing', 'position_not_found', 'count_already_booked',
+    'deviation_not_found', 'deviation_already_resolved', 'price_required', 'invalid_code', 'too_many_codes',
+    'serial_articles_not_supported', 'invalid_expiry', 'invoice_not_found', 'code_not_found',
   ]);
   // Hinweise sind nie Fehler.
   for (const w of INVENTORY_WARNING_CODES) assert.ok(!(INVENTORY_ERROR_CODES as readonly string[]).includes(w), w);
