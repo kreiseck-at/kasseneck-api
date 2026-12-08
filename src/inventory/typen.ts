@@ -12,6 +12,9 @@
  */
 
 import type {
+  InboundDeliveryCloseType,
+  InboundDeliveryStatus,
+  InventoryErrorCode,
   InventoryWarningCode,
   InventoryWebhookEventType,
   LandedCostAllocation,
@@ -1439,3 +1442,417 @@ export interface StocktakePdfDownload {
 export type StocktakePdf =
   | { kind: 'pdf'; pdf: Uint8Array }
   | { kind: 'download'; download: StocktakePdfDownload };
+
+// ---- Lieferungen (Wareneingang gegen erwartete Lieferung, seit 1.47.0) -------------
+
+/**
+ * Woher eine Lieferung kommt (`source.type`): aus einer Eingangsrechnung
+ * (`invoice`), von Hand im Kundenbereich angelegt (`manual`) oder ohne
+ * Rechnung gestartet (`without_invoice`; gebucht wird erst, wenn die Inhaberin
+ * die Rechnung verknuepft). Der Vertrag fuehrt diese Werte nicht als Katalog;
+ * das Modell laesst darum jeden Text stehen.
+ */
+export type InboundDeliverySourceType = 'invoice' | 'manual' | 'without_invoice';
+
+/**
+ * Woher eine Position kommt (`origin`): Zeile der Rechnung, von Hand ergaenzt
+ * oder gezaehlt, ohne erwartet zu sein (`not_expected`, Position `x_<articleId>`).
+ */
+export type InboundDeliveryPositionOrigin = 'invoice' | 'manual' | 'not_expected';
+
+/**
+ * Art eines Abschlusses (`closings[].type`): die beiden Abschluesse aus
+ * [InboundDeliveryCloseType], dazu `resolution` (Klaerung einer Abweichung)
+ * und `invoice_link` (Rechnung spaeter verknuepft), beide nur im Kundenbereich.
+ */
+export type InboundDeliveryClosingType = InboundDeliveryCloseType | 'resolution' | 'invoice_link';
+
+/** Preisbasis der Rechnungszeilen (`priceBasis`): netto oder brutto; ohne Rechnung `null`. */
+export type InboundDeliveryPriceBasis = 'net' | 'gross';
+
+/**
+ * Ergebnis einer Zaehlung im Stapel (`results[].result`): `counted` (neu
+ * gezaehlt), `repeated` (Schluessel schon da, gleicher Inhalt, nichts
+ * geaendert), `not_expected` (gezaehlt, steht nicht auf der Rechnung),
+ * `unknown_code` (gezaehlt als unbekannter Code, als Abweichung vermerkt) oder
+ * `error` (diese Zaehlung wurde nicht geschrieben, `error` sagt warum).
+ */
+export type InboundDeliveryCountResultKind = 'counted' | 'repeated' | 'not_expected' | 'unknown_code' | 'error';
+
+/** Wer handelte; dieselbe Form wie bei der Inventur (`owner`, `admin`, `register_user`, `api`). */
+export type InboundDeliveryActor = StocktakeActor;
+
+export interface InboundDeliverySource {
+  type: InboundDeliverySourceType | (string & {}) | null;
+  /** Journal-Eintrag der Rechnung; ohne Rechnung `null`. */
+  ledgerId: string | null;
+}
+
+/** Lieferant laut Rechnung. */
+export interface InboundDeliverySupplier {
+  name: string | null;
+  vatId: string | null;
+  address: string | null;
+}
+
+/** Die Rechnung: Nummer und Datum (`YYYY-MM-DD`). */
+export interface InboundDeliveryInvoice {
+  number: string | null;
+  date: string | null;
+}
+
+/** Nebenkosten der Rechnung (Fracht, Zoll …); nur mit `lagerApi.kosten` bzw. `stockCosts`. */
+export interface InboundDeliveryLandedCost {
+  type: LandedCostType | (string & {}) | null;
+  /** Zeile der Rechnung; `null` bei Nebenkosten von Hand. */
+  line: number | null;
+  amountCents: number;
+  text: string | null;
+}
+
+/**
+ * Ein Hinweis am Abschluss, z. B. `booking_failed`: ein Teil wurde fachlich
+ * abgewiesen und nicht gebucht. `reason` nennt den Code der Abweisung; je
+ * nach Hinweis steht die Position (`positionId`, `articleId`) oder der
+ * Vorgang (`operationId`).
+ */
+export interface InboundDeliveryWarning {
+  code: InventoryWarningCode | (string & {});
+  positionId: string | null;
+  articleId: string | null;
+  operationId: string | null;
+  reason: string | null;
+}
+
+/** Was nach einem Abschluss `complete` je Position fehlt (Tausendstel). */
+export interface InboundDeliveryMissing {
+  positionId: string;
+  quantity: number;
+}
+
+/** Ein gebuchter Vorgang des Abschlusses mit seinem Wert; nur mit Kosten-Recht. */
+export interface InboundDeliveryOperationValue {
+  id: string;
+  valueCents: number | null;
+}
+
+/**
+ * Ein Abschluss: der laufende am Kopf (`closing`, dann ohne `completedAt`) oder
+ * ein fertiger in `closings[]`.
+ */
+export interface InboundDeliveryClosing {
+  /** Laufende Nummer des Abschlusses (ab 1). */
+  number: number;
+  type: InboundDeliveryClosingType | (string & {}) | null;
+  /** Teile des laufenden Abschlusses; an fertigen Abschluessen `null`. */
+  parts: number | null;
+  startedAt: string | null;
+  /** `null`, solange der Abschluss laeuft. */
+  completedAt: string | null;
+  by: InboundDeliveryActor | null;
+  /** Woher der Abschluss kam (`register`, `panel`, `api`). */
+  source: StocktakeSource | (string & {}) | null;
+  /** Die gebuchten Vorgaenge (Wareneingaenge); leer, solange der Abschluss laeuft oder nichts buchbar war. */
+  operationIds: string[];
+  /** Werte der Vorgaenge; nur mit Kosten-Recht, sonst fehlt das Feld. */
+  operations?: InboundDeliveryOperationValue[];
+  warnings: InboundDeliveryWarning[];
+  /**
+   * Nur an einem Abschluss `complete`, der die Lieferung erledigt hat: was je
+   * Position fehlt. Endet `complete` wegen `booking_failed` als `partial`,
+   * fehlt das Feld.
+   */
+  missing?: InboundDeliveryMissing[];
+  /** Klaerung, die den Abschluss ausloeste (nur Kundenbereich); sonst `null`. */
+  resolutionId: string | null;
+}
+
+export interface InboundDeliveryCancellation {
+  reason: string | null;
+  cancelledAt: string | null;
+  cancelledBy: InboundDeliveryActor | null;
+}
+
+/**
+ * Eine Lieferung (Kopf), wie jeder Lieferungs-Aufruf ausser den Zaehlungen sie
+ * sendet. Werte (`goodsValueCents`, `landedCosts`) stehen nur mit
+ * `lagerApi.kosten` bzw. `stockCosts` im Modell; ohne Recht fehlen sie ganz,
+ * mit Recht koennen sie `null` sein.
+ */
+export interface InboundDelivery {
+  id: string;
+  status: InboundDeliveryStatus | (string & {}) | null;
+  source: InboundDeliverySource | null;
+  supplier: InboundDeliverySupplier | null;
+  invoice: InboundDeliveryInvoice | null;
+  locationId: string | null;
+  priceBasis: InboundDeliveryPriceBasis | (string & {}) | null;
+  /** Warenwert der Rechnung in Cent; nur mit Kosten-Recht. */
+  goodsValueCents?: number | null;
+  /** Nebenkosten der Rechnung; nur mit Kosten-Recht. */
+  landedCosts?: InboundDeliveryLandedCost[];
+  landedCostsBooked: boolean;
+  /** Der laufende Abschluss; `null`, wenn keiner laeuft. Solange er steht, weist der Server Zaehlen und Stornieren ab. */
+  closing: InboundDeliveryClosing | null;
+  closings: InboundDeliveryClosing[];
+  /** Offene Abweichungen (zu viel, fehlt, nicht erwartet, unbekannter Code …); geklaert wird im Kundenbereich. */
+  openDeviations: number;
+  note: string | null;
+  createdAt: string | null;
+  createdBy: InboundDeliveryActor | null;
+  updatedAt: string | null;
+  cancellation: InboundDeliveryCancellation | null;
+  /** Zahl der Positionen; nur in den Listen. */
+  positionCount?: number;
+  /** Summe der offenen Mengen (Tausendstel); nur in den Listen. */
+  openQuantity?: number;
+}
+
+/** Ein gelernter Code eines Artikels samt Faktor (Tausendstel der Basiseinheit je Scan, z. B. `6000` fuer einen Karton zu 6 Stueck). */
+export interface ArticleAdditionalCode {
+  code: string;
+  factor: number;
+}
+
+/** Der Artikel an einer Position: alles, was die App zum lokalen Zuordnen eines Scans braucht. */
+export interface InboundDeliveryArticle {
+  name: string | null;
+  number: string | null;
+  ean: string | null;
+  internalCode: string | null;
+  unit: string | null;
+  variantGroupId: string | null;
+  variantGroupName: string | null;
+  variantAttributes: Record<string, string> | null;
+  externalIds: Record<string, string> | null;
+  /** Gelernte Codes mit Faktor; leer, wenn es keine gibt. */
+  additionalCodes: ArticleAdditionalCode[];
+  active: boolean;
+}
+
+/**
+ * Eine Position der Lieferung. Mengen in Tausendstel der Basiseinheit;
+ * `openQuantity` ist `expectedQuantity − countedQuantity`, nie negativ.
+ * `revision` und `changedMs` wachsen mit jeder Aenderung (Abgleich mit
+ * `changedSince`).
+ */
+export interface InboundDeliveryPosition {
+  positionId: string;
+  articleId: string | null;
+  origin: InboundDeliveryPositionOrigin | (string & {}) | null;
+  /** Zeile der Rechnung; `null` bei Positionen von Hand und nicht erwarteten. */
+  line: number | null;
+  text: string | null;
+  supplierArticleNumber: string | null;
+  gtin: string | null;
+  /** Einheit laut Rechnung („Karton“). */
+  unitText: string | null;
+  /** Tausendstel der Basiseinheit je Einheit der Rechnung. */
+  factor: number;
+  expectedQuantity: number;
+  countedQuantity: number;
+  bookedQuantity: number;
+  openQuantity: number;
+  /** Wert der Rechnungszeile in Cent; nur mit Kosten-Recht. */
+  lineValueCents?: number | null;
+  /** Schon gebuchter Wert in Cent; nur mit Kosten-Recht. */
+  bookedValueCents?: number | null;
+  revision: number;
+  changedMs: number;
+  /** `null`, wenn der Artikel nicht (mehr) da ist. */
+  article: InboundDeliveryArticle | null;
+}
+
+/** Ein Teil einer Zaehlung: eine Zaehlung kann auf zwei Positionen fallen (ein Schluessel, zwei Teile). */
+export interface InboundDeliveryCountPart {
+  positionId: string;
+  quantity: number;
+  bookedQuantity: number;
+}
+
+/**
+ * Eine Zaehlung. `quantity` in Tausendstel der Basiseinheit (bei einem
+ * gelernten Packungscode schon mit dessen `factor` gerechnet). Eine Zaehlung
+ * mit unbekanntem Code hat keinen Artikel (`articleId: null`, `parts: []`,
+ * `unknownCode: true`). `operatorName` ist der ueber die Lager-API angegebene
+ * Bediener, fuer den der Server nicht buergt.
+ */
+export interface InboundDeliveryCount {
+  countId: string;
+  parts: InboundDeliveryCountPart[];
+  articleId: string | null;
+  code: string | null;
+  factor: number;
+  quantity: number;
+  batch: string | null;
+  /** Ablaufdatum `YYYY-MM-DD`. */
+  expiresOn: string | null;
+  countedBy: InboundDeliveryActor | null;
+  operatorName: string | null;
+  cashregisterId: string | null;
+  countedAt: string | null;
+  /** Nummer des Abschlusses, der sie gebucht hat; ungebucht `null`. */
+  closingNumber: number | null;
+  voided: { reason: string | null; voidedAt: string | null; voidedBy: InboundDeliveryActor | null } | null;
+  unknownCode: boolean;
+}
+
+/** Ergebnis einer Zaehlung im Stapel; ein Fehler gilt nur fuer diese Zaehlung. */
+export interface InboundDeliveryCountOutcome {
+  idempotencyKey: string;
+  result: InboundDeliveryCountResultKind | (string & {});
+  /** Die Zaehlung; bei `error` `null`. */
+  countId: string | null;
+  /** Nur bei `error`: Code und Satz des Servers (`invalid_quantity`, `invalid_expiry`, `idempotency_conflict` …); sonst `null`. */
+  error: { code: InventoryErrorCode | (string & {}); message: string | null } | null;
+}
+
+export interface InboundDeliveryListQuery {
+  /** Nur dieser Stand; ohne Angabe offene und teilweise gelieferte zuerst. */
+  status?: InboundDeliveryStatus;
+  locationId?: string;
+  cursor?: string;
+}
+
+export interface InboundDeliveryPage {
+  inboundDeliveries: InboundDelivery[];
+  nextCursor: string | null;
+}
+
+export interface GetInboundDeliveryOptions {
+  /**
+   * `serverMs` der letzten Antwort: dann kommen nur Positionen und unbekannte
+   * Codes, die sich seither geaendert haben (ein zweites Geraet zieht so
+   * guenstig nach). Eine Zahl, nie ein Datum.
+   */
+  changedSince?: number;
+}
+
+/** Alles fuer das Zuordnen in einem Aufruf: Kopf, Positionen, offene Codes, Serverzeit. */
+export interface InboundDeliveryDetail {
+  inboundDelivery: InboundDelivery;
+  positions: InboundDeliveryPosition[];
+  /** Ungeklaerte Zaehlungen mit unbekanntem Code. */
+  unknownCodes: InboundDeliveryCount[];
+  /** Serverzeit in Millisekunden; beim naechsten Abruf als `changedSince` senden. */
+  serverMs: number;
+}
+
+export interface InboundDeliveryCountListQuery {
+  inboundDeliveryId: string;
+  /** Nur die Zaehlungen dieser Position. */
+  positionId?: string;
+  cursor?: string;
+}
+
+export interface InboundDeliveryCountPage {
+  /** Neueste zuerst, auch stornierte. */
+  counts: InboundDeliveryCount[];
+  nextCursor: string | null;
+}
+
+export interface StartInboundDeliveryRequest {
+  idempotencyKey: string;
+  /** Ohne Angabe der Standard-Standort. */
+  locationId?: string;
+  /** Hoechstens 500 Zeichen. */
+  note?: string;
+  /** Bediener (1–60 Zeichen), steht am Akteur als „angegeben“. */
+  operatorName?: string;
+}
+
+/**
+ * Eine Zaehlung im Stapel: genau eines von `positionId`, `articleId` oder
+ * `code`. `quantity` in Tausendsteln der **gezaehlten Einheit**: bei `code`
+ * die des Codes (ein Karton-Scan mit `quantity: 1000` zaehlt dessen Faktor),
+ * sonst die Basiseinheit.
+ */
+export interface InboundDeliveryCountInput {
+  /** Je Zaehlung ein eigener Schluessel (z. B. eine UUID); bei unklarem Ausgang denselben Stapel mit denselben Schluesseln erneut senden. */
+  idempotencyKey: string;
+  positionId?: string;
+  articleId?: string;
+  code?: string;
+  quantity: number;
+  /** Charge, hoechstens 40 Zeichen. */
+  batch?: string | null;
+  /** Ablaufdatum `YYYY-MM-DD`. */
+  expiresOn?: string | null;
+}
+
+export interface RecordInboundDeliveryCountsRequest {
+  inboundDeliveryId: string;
+  /** 1 bis 50 Zaehlungen ([INBOUND_DELIVERY_COUNTS_MAX]). */
+  counts: InboundDeliveryCountInput[];
+  operatorName?: string;
+}
+
+/**
+ * Antwort auf einen Stapel: je Zaehlung ein Ergebnis, dazu jede beruehrte
+ * Position in derselben Form wie [InboundDeliveryDetail.positions], damit die
+ * App ohne Neuladen weiterzeigt.
+ */
+export interface InboundDeliveryCountResult {
+  results: InboundDeliveryCountOutcome[];
+  positions: InboundDeliveryPosition[];
+  serverMs: number;
+}
+
+export interface VoidInboundDeliveryCountRequest {
+  idempotencyKey: string;
+  inboundDeliveryId: string;
+  countId: string;
+  /** 1–200 Zeichen. */
+  reason: string;
+  operatorName?: string;
+}
+
+/** Antwort auf ein Storno: die Zaehlung (mit `voided`) und die beruehrten Positionen. */
+export interface InboundDeliveryVoidResult {
+  count: InboundDeliveryCount;
+  positions: InboundDeliveryPosition[];
+  serverMs: number;
+}
+
+export interface CloseInboundDeliveryRequest {
+  idempotencyKey: string;
+  inboundDeliveryId: string;
+  type: InboundDeliveryCloseType;
+  operatorName?: string;
+}
+
+/**
+ * Antwort auf einen Abschluss. `warnings` traegt `booking_failed`, wenn ein
+ * Teil fachlich abgewiesen wurde: dann bleiben diese Mengen offen, und ein
+ * `complete` endet als `partial` (Status am Kopf).
+ */
+export interface InboundDeliveryCloseResult {
+  inboundDelivery: InboundDelivery;
+  operationIds: string[];
+  warnings: InboundDeliveryWarning[];
+}
+
+export interface LearnArticleCodeRequest {
+  idempotencyKey: string;
+  /** 4–40 druckbare Zeichen; eine GTIN (8, 12, 13 oder 14 Ziffern) mit richtiger Pruefziffer. */
+  code: string;
+  articleId: string;
+  /** Tausendstel der Basiseinheit je Scan; Vorgabe 1000. */
+  factor?: number;
+  /** Mit Lieferung haengt der Server deren ungebuchte Zaehlungen dieses Codes auf den Artikel um. */
+  inboundDeliveryId?: string;
+  operatorName?: string;
+}
+
+/** Der gelernte Code; `created: false`, wenn er schon so am Artikel stand. */
+export interface LearnedArticleCode {
+  code: string;
+  factor: number;
+  created: boolean;
+}
+
+/** Antwort auf `learnArticleCode`: der Code und die Positionen, die das Umhaengen beruehrt hat. */
+export interface ArticleCodeLearnResult {
+  code: LearnedArticleCode;
+  positions: InboundDeliveryPosition[];
+}

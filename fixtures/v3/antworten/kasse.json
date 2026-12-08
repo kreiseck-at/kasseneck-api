@@ -4,7 +4,7 @@
     "default": {
       "sha256": "b3ed9b5e54fb6a0c27c2e9b494c8676926b80b4527236f0f4f71403c455fa477",
       "head": [],
-      "inputsSha256": "22d78dbc4ccb233f34472875f158dd01ec37943484152d672d004f3bc379991b",
+      "inputsSha256": "f3ff11d8e27c472bf9383772252d81972aa32448746c592f66f02f8426a20f78",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "04381cf39f41a912bc69c0a7c7db9dca4669f9804ba5980f9e3a54742d56a1fb",
+      "sha256": "5ceb11e1a93775626c84538c72e4daf878fe2f2c79d3bd78cfbb872f087a30f8",
       "head": [
         "channel",
         "note"
       ],
-      "inputsSha256": "d2e8ecae397856a30e692fa253ab4b0a22c474f68bb74b4b0d014b569b4d89b4",
+      "inputsSha256": "7aed67dddabf56006299b5bfa8b600ad2d8a9304b2939d0d1898a5b2259b51fb",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -30246,6 +30246,5137 @@
             "Kasseneck-Api-Version": "v3",
             "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
             "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "listMyInboundDeliveries": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lager\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung für diesen Lagervorgang.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDeliveries": [
+                {
+                  "id": "lf_ohne",
+                  "status": "open",
+                  "source": {
+                    "type": "without_invoice",
+                    "ledgerId": null
+                  },
+                  "supplier": null,
+                  "invoice": null,
+                  "locationId": "auto1",
+                  "priceBasis": null,
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": "Abholung beim Großhandel",
+                  "createdAt": "2026-09-26T07:00:01.000Z",
+                  "createdBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "updatedAt": "2026-09-26T07:00:01.000Z",
+                  "cancellation": null,
+                  "positionCount": 0,
+                  "openQuantity": 0
+                },
+                {
+                  "id": "lf_rechnung",
+                  "status": "open",
+                  "source": {
+                    "type": "invoice",
+                    "ledgerId": "led_glanz"
+                  },
+                  "supplier": {
+                    "name": "Glanzwerk Kosmetik GmbH",
+                    "vatId": "DE123456788",
+                    "address": "Musterstraße 1, 80331 München"
+                  },
+                  "invoice": {
+                    "number": "R-2026-118",
+                    "date": "2026-12-01"
+                  },
+                  "locationId": "haupt",
+                  "priceBasis": "net",
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": null,
+                  "createdAt": "2026-09-26T07:00:00.000Z",
+                  "createdBy": {
+                    "type": "owner",
+                    "id": "kw_betrieb1",
+                    "name": null
+                  },
+                  "updatedAt": "2026-09-26T07:56:40.000Z",
+                  "cancellation": null,
+                  "positionCount": 2,
+                  "openQuantity": 13000
+                },
+                {
+                  "id": "lf_laeuft",
+                  "status": "open",
+                  "source": {
+                    "type": "invoice",
+                    "ledgerId": "led_glanz"
+                  },
+                  "supplier": {
+                    "name": "Glanzwerk Kosmetik GmbH",
+                    "vatId": "DE123456788",
+                    "address": "Musterstraße 1, 80331 München"
+                  },
+                  "invoice": {
+                    "number": "R-2026-121",
+                    "date": "2026-12-03"
+                  },
+                  "locationId": "haupt",
+                  "priceBasis": "net",
+                  "landedCostsBooked": false,
+                  "closing": {
+                    "number": 1,
+                    "type": "partial",
+                    "parts": 1,
+                    "startedAt": "2026-09-26T07:59:55.000Z",
+                    "by": {
+                      "type": "register_user",
+                      "id": "ru_chef",
+                      "name": "Anna Chef"
+                    },
+                    "source": "register",
+                    "warnings": [],
+                    "resolutionId": null
+                  },
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": null,
+                  "createdAt": "2026-09-26T06:59:58.000Z",
+                  "createdBy": {
+                    "type": "owner",
+                    "id": "kw_betrieb1",
+                    "name": null
+                  },
+                  "updatedAt": "2026-09-26T07:59:55.000Z",
+                  "cancellation": null,
+                  "positionCount": 0,
+                  "openQuantity": 0
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "success_cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDeliveries": [
+                {
+                  "id": "lf_ohne",
+                  "status": "open",
+                  "source": {
+                    "type": "without_invoice",
+                    "ledgerId": null
+                  },
+                  "supplier": null,
+                  "invoice": null,
+                  "locationId": "auto1",
+                  "priceBasis": null,
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": "Abholung beim Großhandel",
+                  "createdAt": "2026-09-26T07:00:01.000Z",
+                  "createdBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "updatedAt": "2026-09-26T07:00:01.000Z",
+                  "cancellation": null,
+                  "positionCount": 0,
+                  "openQuantity": 0
+                },
+                {
+                  "id": "lf_rechnung",
+                  "status": "open",
+                  "source": {
+                    "type": "invoice",
+                    "ledgerId": "led_glanz"
+                  },
+                  "supplier": {
+                    "name": "Glanzwerk Kosmetik GmbH",
+                    "vatId": "DE123456788",
+                    "address": "Musterstraße 1, 80331 München"
+                  },
+                  "invoice": {
+                    "number": "R-2026-118",
+                    "date": "2026-12-01"
+                  },
+                  "locationId": "haupt",
+                  "priceBasis": "net",
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": null,
+                  "createdAt": "2026-09-26T07:00:00.000Z",
+                  "createdBy": {
+                    "type": "owner",
+                    "id": "kw_betrieb1",
+                    "name": null
+                  },
+                  "updatedAt": "2026-09-26T07:56:40.000Z",
+                  "cancellation": null,
+                  "positionCount": 2,
+                  "openQuantity": 13000
+                },
+                {
+                  "id": "lf_laeuft",
+                  "status": "open",
+                  "source": {
+                    "type": "invoice",
+                    "ledgerId": "led_glanz"
+                  },
+                  "supplier": {
+                    "name": "Glanzwerk Kosmetik GmbH",
+                    "vatId": "DE123456788",
+                    "address": "Musterstraße 1, 80331 München"
+                  },
+                  "invoice": {
+                    "number": "R-2026-121",
+                    "date": "2026-12-03"
+                  },
+                  "locationId": "haupt",
+                  "priceBasis": "net",
+                  "landedCostsBooked": false,
+                  "closing": {
+                    "number": 1,
+                    "type": "partial",
+                    "parts": 1,
+                    "startedAt": "2026-09-26T07:59:55.000Z",
+                    "by": {
+                      "type": "register_user",
+                      "id": "ru_chef",
+                      "name": "Anna Chef"
+                    },
+                    "source": "register",
+                    "warnings": [],
+                    "resolutionId": null
+                  },
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": null,
+                  "createdAt": "2026-09-26T06:59:58.000Z",
+                  "createdBy": {
+                    "type": "owner",
+                    "id": "kw_betrieb1",
+                    "name": null
+                  },
+                  "updatedAt": "2026-09-26T07:59:55.000Z",
+                  "cancellation": null,
+                  "positionCount": 0,
+                  "openQuantity": 0
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "success_owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDeliveries": [
+                {
+                  "id": "lf_ohne",
+                  "status": "open",
+                  "source": {
+                    "type": "without_invoice",
+                    "ledgerId": null
+                  },
+                  "supplier": null,
+                  "invoice": null,
+                  "locationId": "auto1",
+                  "priceBasis": null,
+                  "goodsValueCents": null,
+                  "landedCosts": [],
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": "Abholung beim Großhandel",
+                  "createdAt": "2026-09-26T07:00:01.000Z",
+                  "createdBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "updatedAt": "2026-09-26T07:00:01.000Z",
+                  "cancellation": null,
+                  "positionCount": 0,
+                  "openQuantity": 0
+                },
+                {
+                  "id": "lf_rechnung",
+                  "status": "open",
+                  "source": {
+                    "type": "invoice",
+                    "ledgerId": "led_glanz"
+                  },
+                  "supplier": {
+                    "name": "Glanzwerk Kosmetik GmbH",
+                    "vatId": "DE123456788",
+                    "address": "Musterstraße 1, 80331 München"
+                  },
+                  "invoice": {
+                    "number": "R-2026-118",
+                    "date": "2026-12-01"
+                  },
+                  "locationId": "haupt",
+                  "priceBasis": "net",
+                  "goodsValueCents": null,
+                  "landedCosts": [],
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": null,
+                  "createdAt": "2026-09-26T07:00:00.000Z",
+                  "createdBy": {
+                    "type": "owner",
+                    "id": "kw_betrieb1",
+                    "name": null
+                  },
+                  "updatedAt": "2026-09-26T07:56:40.000Z",
+                  "cancellation": null,
+                  "positionCount": 2,
+                  "openQuantity": 13000
+                },
+                {
+                  "id": "lf_laeuft",
+                  "status": "open",
+                  "source": {
+                    "type": "invoice",
+                    "ledgerId": "led_glanz"
+                  },
+                  "supplier": {
+                    "name": "Glanzwerk Kosmetik GmbH",
+                    "vatId": "DE123456788",
+                    "address": "Musterstraße 1, 80331 München"
+                  },
+                  "invoice": {
+                    "number": "R-2026-121",
+                    "date": "2026-12-03"
+                  },
+                  "locationId": "haupt",
+                  "priceBasis": "net",
+                  "goodsValueCents": null,
+                  "landedCosts": [],
+                  "landedCostsBooked": false,
+                  "closing": {
+                    "number": 1,
+                    "type": "partial",
+                    "parts": 1,
+                    "startedAt": "2026-09-26T07:59:55.000Z",
+                    "by": {
+                      "type": "register_user",
+                      "id": "ru_chef",
+                      "name": "Anna Chef"
+                    },
+                    "source": "register",
+                    "warnings": [],
+                    "resolutionId": null
+                  },
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": null,
+                  "createdAt": "2026-09-26T06:59:58.000Z",
+                  "createdBy": {
+                    "type": "owner",
+                    "id": "kw_betrieb1",
+                    "name": null
+                  },
+                  "updatedAt": "2026-09-26T07:59:55.000Z",
+                  "cancellation": null,
+                  "positionCount": 0,
+                  "openQuantity": 0
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "success_completed",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "status": "completed"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDeliveries": [
+                {
+                  "id": "lf_alt",
+                  "status": "completed",
+                  "source": {
+                    "type": "invoice",
+                    "ledgerId": "led_glanz"
+                  },
+                  "supplier": {
+                    "name": "Glanzwerk Kosmetik GmbH",
+                    "vatId": "DE123456788",
+                    "address": "Musterstraße 1, 80331 München"
+                  },
+                  "invoice": {
+                    "number": "R-2026-097",
+                    "date": "2026-11-20"
+                  },
+                  "locationId": "haupt",
+                  "priceBasis": "net",
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": null,
+                  "createdAt": "2026-09-25T07:00:00.000Z",
+                  "createdBy": {
+                    "type": "owner",
+                    "id": "kw_betrieb1",
+                    "name": null
+                  },
+                  "updatedAt": "2026-09-25T08:46:40.000Z",
+                  "cancellation": null,
+                  "positionCount": 0,
+                  "openQuantity": 0
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "success_cancelled",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "status": "cancelled"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDeliveries": [
+                {
+                  "id": "lf_storniert",
+                  "status": "cancelled",
+                  "source": {
+                    "type": "invoice",
+                    "ledgerId": "led_glanz"
+                  },
+                  "supplier": {
+                    "name": "Glanzwerk Kosmetik GmbH",
+                    "vatId": "DE123456788",
+                    "address": "Musterstraße 1, 80331 München"
+                  },
+                  "invoice": {
+                    "number": "R-2026-095",
+                    "date": "2026-11-18"
+                  },
+                  "locationId": "haupt",
+                  "priceBasis": "net",
+                  "goodsValueCents": null,
+                  "landedCosts": [],
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": null,
+                  "createdAt": "2026-09-25T06:00:00.000Z",
+                  "createdBy": {
+                    "type": "owner",
+                    "id": "kw_betrieb1",
+                    "name": null
+                  },
+                  "updatedAt": "2026-09-25T06:16:40.000Z",
+                  "cancellation": {
+                    "reason": "Rechnung doppelt erfasst",
+                    "cancelledAt": "2026-09-25T06:16:40.000Z",
+                    "cancelledBy": {
+                      "type": "owner",
+                      "id": "kw_betrieb1",
+                      "name": null
+                    }
+                  },
+                  "positionCount": 0,
+                  "openQuantity": 0
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "success_location",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "locationId": "auto1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDeliveries": [
+                {
+                  "id": "lf_ohne",
+                  "status": "open",
+                  "source": {
+                    "type": "without_invoice",
+                    "ledgerId": null
+                  },
+                  "supplier": null,
+                  "invoice": null,
+                  "locationId": "auto1",
+                  "priceBasis": null,
+                  "landedCostsBooked": false,
+                  "closing": null,
+                  "closings": [],
+                  "openDeviations": 0,
+                  "note": "Abholung beim Großhandel",
+                  "createdAt": "2026-09-26T07:00:01.000Z",
+                  "createdBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "updatedAt": "2026-09-26T07:00:01.000Z",
+                  "cancellation": null,
+                  "positionCount": 0,
+                  "openQuantity": 0
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "status_invalid",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "status": "gibtsnicht"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "errors": [
+                {
+                  "field": "status",
+                  "message": "Unbekannter Status."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "cursor_invalid",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "cursor": "kaputt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Blätter-Zeiger ist ungültig oder abgelaufen.",
+            "data": {
+              "code": "invalid_cursor"
+            },
+            "code": "invalid_cursor"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "getMyInboundDelivery": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lager\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung für diesen Lagervorgang.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "lf_rechnung",
+                "status": "open",
+                "source": {
+                  "type": "invoice",
+                  "ledgerId": "led_glanz"
+                },
+                "supplier": {
+                  "name": "Glanzwerk Kosmetik GmbH",
+                  "vatId": "DE123456788",
+                  "address": "Musterstraße 1, 80331 München"
+                },
+                "invoice": {
+                  "number": "R-2026-118",
+                  "date": "2026-12-01"
+                },
+                "locationId": "haupt",
+                "priceBasis": "net",
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [],
+                "openDeviations": 0,
+                "note": null,
+                "createdAt": "2026-09-26T07:00:00.000Z",
+                "createdBy": {
+                  "type": "owner",
+                  "id": "kw_betrieb1",
+                  "name": null
+                },
+                "updatedAt": "2026-09-26T07:56:40.000Z",
+                "cancellation": null
+              },
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 2000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 8000,
+                  "revision": 1,
+                  "changedMs": 1790409300000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                },
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 0,
+                  "bookedQuantity": 0,
+                  "openQuantity": 5000,
+                  "revision": 2,
+                  "changedMs": 1790409400000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "unknownCodes": [
+                {
+                  "countId": "lz_code",
+                  "parts": [],
+                  "articleId": null,
+                  "code": "GW-KARTON-12",
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:50.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": true
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "lf_rechnung",
+                "status": "open",
+                "source": {
+                  "type": "invoice",
+                  "ledgerId": "led_glanz"
+                },
+                "supplier": {
+                  "name": "Glanzwerk Kosmetik GmbH",
+                  "vatId": "DE123456788",
+                  "address": "Musterstraße 1, 80331 München"
+                },
+                "invoice": {
+                  "number": "R-2026-118",
+                  "date": "2026-12-01"
+                },
+                "locationId": "haupt",
+                "priceBasis": "net",
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [],
+                "openDeviations": 0,
+                "note": null,
+                "createdAt": "2026-09-26T07:00:00.000Z",
+                "createdBy": {
+                  "type": "owner",
+                  "id": "kw_betrieb1",
+                  "name": null
+                },
+                "updatedAt": "2026-09-26T07:56:40.000Z",
+                "cancellation": null
+              },
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 2000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 8000,
+                  "revision": 1,
+                  "changedMs": 1790409300000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                },
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 0,
+                  "bookedQuantity": 0,
+                  "openQuantity": 5000,
+                  "revision": 2,
+                  "changedMs": 1790409400000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "unknownCodes": [
+                {
+                  "countId": "lz_code",
+                  "parts": [],
+                  "articleId": null,
+                  "code": "GW-KARTON-12",
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:50.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": true
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "lf_rechnung",
+                "status": "open",
+                "source": {
+                  "type": "invoice",
+                  "ledgerId": "led_glanz"
+                },
+                "supplier": {
+                  "name": "Glanzwerk Kosmetik GmbH",
+                  "vatId": "DE123456788",
+                  "address": "Musterstraße 1, 80331 München"
+                },
+                "invoice": {
+                  "number": "R-2026-118",
+                  "date": "2026-12-01"
+                },
+                "locationId": "haupt",
+                "priceBasis": "net",
+                "goodsValueCents": null,
+                "landedCosts": [],
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [],
+                "openDeviations": 0,
+                "note": null,
+                "createdAt": "2026-09-26T07:00:00.000Z",
+                "createdBy": {
+                  "type": "owner",
+                  "id": "kw_betrieb1",
+                  "name": null
+                },
+                "updatedAt": "2026-09-26T07:56:40.000Z",
+                "cancellation": null
+              },
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 2000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 8000,
+                  "lineValueCents": 3000,
+                  "bookedValueCents": 0,
+                  "revision": 1,
+                  "changedMs": 1790409300000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                },
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 0,
+                  "bookedQuantity": 0,
+                  "openQuantity": 5000,
+                  "lineValueCents": 2500,
+                  "bookedValueCents": 0,
+                  "revision": 2,
+                  "changedMs": 1790409400000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "unknownCodes": [
+                {
+                  "countId": "lz_code",
+                  "parts": [],
+                  "articleId": null,
+                  "code": "GW-KARTON-12",
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:50.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": true
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: inboundDeliveryId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "inboundDeliveryId",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "delivery_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "gibtsnicht"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Lieferung nicht gefunden.",
+            "data": {
+              "code": "inbound_delivery_not_found"
+            },
+            "code": "inbound_delivery_not_found"
+          }
+        },
+        {
+          "case": "success_changed_since",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "changedSince": 1790409350000
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "lf_rechnung",
+                "status": "open",
+                "source": {
+                  "type": "invoice",
+                  "ledgerId": "led_glanz"
+                },
+                "supplier": {
+                  "name": "Glanzwerk Kosmetik GmbH",
+                  "vatId": "DE123456788",
+                  "address": "Musterstraße 1, 80331 München"
+                },
+                "invoice": {
+                  "number": "R-2026-118",
+                  "date": "2026-12-01"
+                },
+                "locationId": "haupt",
+                "priceBasis": "net",
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [],
+                "openDeviations": 0,
+                "note": null,
+                "createdAt": "2026-09-26T07:00:00.000Z",
+                "createdBy": {
+                  "type": "owner",
+                  "id": "kw_betrieb1",
+                  "name": null
+                },
+                "updatedAt": "2026-09-26T07:56:40.000Z",
+                "cancellation": null
+              },
+              "positions": [
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 0,
+                  "bookedQuantity": 0,
+                  "openQuantity": 5000,
+                  "revision": 2,
+                  "changedMs": 1790409400000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "unknownCodes": [
+                {
+                  "countId": "lz_code",
+                  "parts": [],
+                  "articleId": null,
+                  "code": "GW-KARTON-12",
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:50.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": true
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "since_invalid",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "changedSince": "gestern"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Typen stimmen nicht überein: changedSince",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "changedSince",
+                  "message": "Falscher Typ."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "listMyInboundDeliveryCounts": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lager\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung für diesen Lagervorgang.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "counts": [
+                {
+                  "countId": "lz_code",
+                  "parts": [],
+                  "articleId": null,
+                  "code": "GW-KARTON-12",
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:50.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": true
+                },
+                {
+                  "countId": "lz_kellner",
+                  "parts": [
+                    {
+                      "positionId": "001",
+                      "quantity": 2000,
+                      "bookedQuantity": 0
+                    }
+                  ],
+                  "articleId": "art_kaffee",
+                  "code": "4006381333931",
+                  "factor": 1000,
+                  "quantity": 2000,
+                  "batch": "CH-7",
+                  "expiresOn": "2027-06-30",
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_kellner",
+                    "name": "Ben Kellner"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:00.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": false
+                },
+                {
+                  "countId": "lz_storniert",
+                  "parts": [
+                    {
+                      "positionId": "002",
+                      "quantity": 1000,
+                      "bookedQuantity": 0
+                    }
+                  ],
+                  "articleId": "art_kuchen",
+                  "code": null,
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:53:20.000Z",
+                  "closingNumber": null,
+                  "voided": {
+                    "reason": "Falsch gescannt",
+                    "voidedAt": "2026-09-26T07:56:40.000Z",
+                    "voidedBy": {
+                      "type": "register_user",
+                      "id": "ru_chef",
+                      "name": "Anna Chef"
+                    }
+                  },
+                  "unknownCode": false
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "success_cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "counts": [
+                {
+                  "countId": "lz_code",
+                  "parts": [],
+                  "articleId": null,
+                  "code": "GW-KARTON-12",
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:50.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": true
+                },
+                {
+                  "countId": "lz_kellner",
+                  "parts": [
+                    {
+                      "positionId": "001",
+                      "quantity": 2000,
+                      "bookedQuantity": 0
+                    }
+                  ],
+                  "articleId": "art_kaffee",
+                  "code": "4006381333931",
+                  "factor": 1000,
+                  "quantity": 2000,
+                  "batch": "CH-7",
+                  "expiresOn": "2027-06-30",
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_kellner",
+                    "name": "Ben Kellner"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:00.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": false
+                },
+                {
+                  "countId": "lz_storniert",
+                  "parts": [
+                    {
+                      "positionId": "002",
+                      "quantity": 1000,
+                      "bookedQuantity": 0
+                    }
+                  ],
+                  "articleId": "art_kuchen",
+                  "code": null,
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:53:20.000Z",
+                  "closingNumber": null,
+                  "voided": {
+                    "reason": "Falsch gescannt",
+                    "voidedAt": "2026-09-26T07:56:40.000Z",
+                    "voidedBy": {
+                      "type": "register_user",
+                      "id": "ru_chef",
+                      "name": "Anna Chef"
+                    }
+                  },
+                  "unknownCode": false
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "success_owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "counts": [
+                {
+                  "countId": "lz_code",
+                  "parts": [],
+                  "articleId": null,
+                  "code": "GW-KARTON-12",
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:50.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": true
+                },
+                {
+                  "countId": "lz_kellner",
+                  "parts": [
+                    {
+                      "positionId": "001",
+                      "quantity": 2000,
+                      "bookedQuantity": 0
+                    }
+                  ],
+                  "articleId": "art_kaffee",
+                  "code": "4006381333931",
+                  "factor": 1000,
+                  "quantity": 2000,
+                  "batch": "CH-7",
+                  "expiresOn": "2027-06-30",
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_kellner",
+                    "name": "Ben Kellner"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:00.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": false
+                },
+                {
+                  "countId": "lz_storniert",
+                  "parts": [
+                    {
+                      "positionId": "002",
+                      "quantity": 1000,
+                      "bookedQuantity": 0
+                    }
+                  ],
+                  "articleId": "art_kuchen",
+                  "code": null,
+                  "factor": 1000,
+                  "quantity": 1000,
+                  "batch": null,
+                  "expiresOn": null,
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:53:20.000Z",
+                  "closingNumber": null,
+                  "voided": {
+                    "reason": "Falsch gescannt",
+                    "voidedAt": "2026-09-26T07:56:40.000Z",
+                    "voidedBy": {
+                      "type": "register_user",
+                      "id": "ru_chef",
+                      "name": "Anna Chef"
+                    }
+                  },
+                  "unknownCode": false
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "delivery_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "gibtsnicht"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Lieferung nicht gefunden.",
+            "data": {
+              "code": "inbound_delivery_not_found"
+            },
+            "code": "inbound_delivery_not_found"
+          }
+        },
+        {
+          "case": "success_position",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "positionId": "001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "counts": [
+                {
+                  "countId": "lz_kellner",
+                  "parts": [
+                    {
+                      "positionId": "001",
+                      "quantity": 2000,
+                      "bookedQuantity": 0
+                    }
+                  ],
+                  "articleId": "art_kaffee",
+                  "code": "4006381333931",
+                  "factor": 1000,
+                  "quantity": 2000,
+                  "batch": "CH-7",
+                  "expiresOn": "2027-06-30",
+                  "countedBy": {
+                    "type": "register_user",
+                    "id": "ru_kellner",
+                    "name": "Ben Kellner"
+                  },
+                  "operatorName": null,
+                  "cashregisterId": "KASSE1",
+                  "countedAt": "2026-09-26T07:55:00.000Z",
+                  "closingNumber": null,
+                  "voided": null,
+                  "unknownCode": false
+                }
+              ],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "success_position_without_count",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "positionId": "999"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "counts": [],
+              "nextCursor": null
+            }
+          }
+        },
+        {
+          "case": "position_invalid",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "positionId": "a/b"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Position nicht gefunden.",
+            "data": {
+              "code": "position_not_found"
+            },
+            "code": "position_not_found"
+          }
+        },
+        {
+          "case": "cursor_invalid",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cursor": "kaputt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Blätter-Zeiger ist ungültig oder abgelaufen.",
+            "data": {
+              "code": "invalid_cursor"
+            },
+            "code": "invalid_cursor"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "startMyInboundDelivery": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "locationId": "auto1",
+            "note": "Abholung beim Großhandel",
+            "idempotencyKey": "st-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "locationId": "auto1",
+            "note": "Abholung beim Großhandel",
+            "idempotencyKey": "st-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lager\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "locationId": "auto1",
+            "note": "Abholung beim Großhandel",
+            "idempotencyKey": "st-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung für diesen Lagervorgang.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "key_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "locationId": "auto1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "idempotencyKey fehlt.",
+            "data": {
+              "code": "idempotency_key_required"
+            },
+            "code": "idempotency_key_required"
+          }
+        },
+        {
+          "case": "location_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "locationId": "gibtsnicht",
+            "note": "Abholung beim Großhandel",
+            "idempotencyKey": "st-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Standort nicht gefunden.",
+            "data": {
+              "code": "location_not_found"
+            },
+            "code": "location_not_found"
+          }
+        },
+        {
+          "case": "location_inactive",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "locationId": "alt",
+            "note": "Abholung beim Großhandel",
+            "idempotencyKey": "st-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Standort ist aufgelöst.",
+            "data": {
+              "code": "location_inactive"
+            },
+            "code": "location_inactive"
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "locationId": "auto1",
+            "note": "Abholung beim Großhandel",
+            "idempotencyKey": "st-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "auto1",
+                "status": "open",
+                "source": {
+                  "type": "without_invoice",
+                  "ledgerId": null
+                },
+                "supplier": null,
+                "invoice": null,
+                "locationId": "auto1",
+                "priceBasis": null,
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [],
+                "openDeviations": 0,
+                "note": "Abholung beim Großhandel",
+                "createdAt": "2026-09-26T08:00:00.000Z",
+                "createdBy": {
+                  "type": "register_user",
+                  "id": "ru_chef",
+                  "name": "Anna Chef"
+                },
+                "updatedAt": "2026-09-26T08:00:00.000Z",
+                "cancellation": null
+              }
+            }
+          }
+        },
+        {
+          "case": "success_default",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "idempotencyKey": "st-2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "auto1",
+                "status": "open",
+                "source": {
+                  "type": "without_invoice",
+                  "ledgerId": null
+                },
+                "supplier": null,
+                "invoice": null,
+                "locationId": "haupt",
+                "priceBasis": null,
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [],
+                "openDeviations": 0,
+                "note": null,
+                "createdAt": "2026-09-26T08:00:00.000Z",
+                "createdBy": {
+                  "type": "register_user",
+                  "id": "ru_chef",
+                  "name": "Anna Chef"
+                },
+                "updatedAt": "2026-09-26T08:00:00.000Z",
+                "cancellation": null
+              }
+            }
+          }
+        },
+        {
+          "case": "success_same_key",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "locationId": "auto1",
+            "note": "Abholung beim Großhandel",
+            "idempotencyKey": "st-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "auto1",
+                "status": "open",
+                "source": {
+                  "type": "without_invoice",
+                  "ledgerId": null
+                },
+                "supplier": null,
+                "invoice": null,
+                "locationId": "auto1",
+                "priceBasis": null,
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [],
+                "openDeviations": 0,
+                "note": "Abholung beim Großhandel",
+                "createdAt": "2026-09-26T07:59:00.000Z",
+                "createdBy": {
+                  "type": "register_user",
+                  "id": "ru_chef",
+                  "name": "Anna Chef"
+                },
+                "updatedAt": "2026-09-26T07:59:00.000Z",
+                "cancellation": null
+              }
+            }
+          }
+        },
+        {
+          "case": "key_conflict",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "locationId": "auto1",
+            "note": "Andere Notiz",
+            "idempotencyKey": "st-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Derselbe idempotencyKey wurde mit anderem Inhalt verwendet.",
+            "data": {
+              "code": "idempotency_conflict"
+            },
+            "code": "idempotency_conflict"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "recordMyInboundDeliveryCounts": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lager\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung für diesen Lagervorgang.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "foreign_cashregister",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE2",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "delivery_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "gibtsnicht",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Lieferung nicht gefunden.",
+            "data": {
+              "code": "inbound_delivery_not_found"
+            },
+            "code": "inbound_delivery_not_found"
+          }
+        },
+        {
+          "case": "closed",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_alt",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Lieferung ist abgeschlossen.",
+            "data": {
+              "code": "inbound_delivery_closed"
+            },
+            "code": "inbound_delivery_closed"
+          }
+        },
+        {
+          "case": "cancelled",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_storniert",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Lieferung ist abgeschlossen.",
+            "data": {
+              "code": "inbound_delivery_closed"
+            },
+            "code": "inbound_delivery_closed"
+          }
+        },
+        {
+          "case": "closing_running",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_laeuft",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Lieferung wird gerade abgeschlossen. Bitte gleich noch einmal senden.",
+            "data": {
+              "code": "inbound_delivery_closing"
+            },
+            "code": "inbound_delivery_closing"
+          }
+        },
+        {
+          "case": "counts_empty",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": []
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "errors": [
+                {
+                  "field": "counts",
+                  "message": "Mindestens eine Zählung als Liste."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "too_many",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "v-0",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-1",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-2",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-3",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-4",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-5",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-6",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-7",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-8",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-9",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-10",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-11",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-12",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-13",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-14",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-15",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-16",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-17",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-18",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-19",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-20",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-21",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-22",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-23",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-24",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-25",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-26",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-27",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-28",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-29",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-30",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-31",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-32",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-33",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-34",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-35",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-36",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-37",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-38",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-39",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-40",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-41",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-42",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-43",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-44",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-45",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-46",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-47",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-48",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-49",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "v-50",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Höchstens 50 Zählungen je Aufruf.",
+            "data": {
+              "code": "too_many_counts"
+            },
+            "code": "too_many_counts"
+          }
+        },
+        {
+          "case": "key_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Jede Zählung braucht einen idempotencyKey.",
+            "data": {
+              "code": "idempotency_key_required"
+            },
+            "code": "idempotency_key_required"
+          }
+        },
+        {
+          "case": "target_duplicate",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-9",
+                "articleId": "art_kuchen",
+                "code": "4006381333931",
+                "quantity": 1000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "errors": [
+                {
+                  "field": "counts[0]",
+                  "message": "Genau eines von positionId, articleId oder code."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "results": [
+                {
+                  "idempotencyKey": "z-1",
+                  "result": "counted",
+                  "countId": "6e98558b817a9e3a3cba617ff1ddaebc312b3ee2"
+                },
+                {
+                  "idempotencyKey": "z-2",
+                  "result": "counted",
+                  "countId": "f464254c9926aedb42ce7f1e98305808a0f44ba8"
+                }
+              ],
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 5000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 5000,
+                  "revision": 2,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                },
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 5000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 0,
+                  "revision": 3,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-k",
+                "positionId": "001",
+                "quantity": 1000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "results": [
+                {
+                  "idempotencyKey": "z-k",
+                  "result": "counted",
+                  "countId": "fc164a8cc093c00e66a03c5e024122b4158cad76"
+                }
+              ],
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 3000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 7000,
+                  "revision": 2,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "results": [
+                {
+                  "idempotencyKey": "z-1",
+                  "result": "counted",
+                  "countId": "25ed343a2a2d14b8a4a88a53f75172d24db775fe"
+                },
+                {
+                  "idempotencyKey": "z-2",
+                  "result": "counted",
+                  "countId": "b7a2e6d99e60f189481e9f9fc748e030ea14e3f1"
+                }
+              ],
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 5000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 5000,
+                  "lineValueCents": 3000,
+                  "bookedValueCents": 0,
+                  "revision": 2,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                },
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 5000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 0,
+                  "lineValueCents": 2500,
+                  "bookedValueCents": 0,
+                  "revision": 3,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_unknown_code",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-u",
+                "code": "GW-NEU-77",
+                "quantity": 1000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "results": [
+                {
+                  "idempotencyKey": "z-u",
+                  "result": "unknown_code",
+                  "countId": "2d12ec17d7015104f9662b5db6f5edf1baa6548b"
+                }
+              ],
+              "positions": [],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_partial_errors",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "f-1",
+                "articleId": "art_gibtsnicht",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "f-2",
+                "articleId": "art_kuchen",
+                "quantity": 0
+              },
+              {
+                "idempotencyKey": "f-3",
+                "articleId": "art_kuchen",
+                "quantity": 1000,
+                "expiresOn": "2027-02-30"
+              },
+              {
+                "idempotencyKey": "f-4",
+                "positionId": "999",
+                "quantity": 1000
+              },
+              {
+                "idempotencyKey": "f-5",
+                "articleId": "art_kuchen",
+                "quantity": 1000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "results": [
+                {
+                  "idempotencyKey": "f-1",
+                  "result": "error",
+                  "error": {
+                    "code": "article_not_found",
+                    "message": "Artikel nicht gefunden."
+                  }
+                },
+                {
+                  "idempotencyKey": "f-2",
+                  "result": "error",
+                  "error": {
+                    "code": "invalid_quantity",
+                    "message": "Die Menge muss eine ganze Zahl größer als 0 sein (in Tausendstel) und mit dem Faktor des Codes aufgehen."
+                  }
+                },
+                {
+                  "idempotencyKey": "f-3",
+                  "result": "error",
+                  "error": {
+                    "code": "invalid_expiry",
+                    "message": "Das Ablaufdatum ist kein gültiger Tag (YYYY-MM-DD)."
+                  }
+                },
+                {
+                  "idempotencyKey": "f-4",
+                  "result": "error",
+                  "error": {
+                    "code": "position_not_found",
+                    "message": "Position nicht gefunden."
+                  }
+                },
+                {
+                  "idempotencyKey": "f-5",
+                  "result": "counted",
+                  "countId": "9969b170a80c5e5166a9044821f1266483273eee"
+                }
+              ],
+              "positions": [
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 1000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 4000,
+                  "revision": 3,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_same_key",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 3000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              },
+              {
+                "idempotencyKey": "z-2",
+                "articleId": "art_kuchen",
+                "quantity": 5000
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "results": [
+                {
+                  "idempotencyKey": "z-1",
+                  "result": "repeated",
+                  "countId": "6e98558b817a9e3a3cba617ff1ddaebc312b3ee2"
+                },
+                {
+                  "idempotencyKey": "z-2",
+                  "result": "repeated",
+                  "countId": "f464254c9926aedb42ce7f1e98305808a0f44ba8"
+                }
+              ],
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 5000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 5000,
+                  "revision": 2,
+                  "changedMs": 1790409540000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                },
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 5000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 0,
+                  "revision": 3,
+                  "changedMs": 1790409540000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "key_conflict",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "cashregisterId": "KASSE1",
+            "counts": [
+              {
+                "idempotencyKey": "z-1",
+                "code": "4006381333931",
+                "quantity": 4000,
+                "batch": "CH-8",
+                "expiresOn": "2027-07-31"
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "results": [
+                {
+                  "idempotencyKey": "z-1",
+                  "result": "error",
+                  "error": {
+                    "code": "idempotency_conflict",
+                    "message": "Derselbe idempotencyKey wurde mit anderem Inhalt verwendet."
+                  }
+                }
+              ],
+              "positions": [],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "voidMyInboundDeliveryCount": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_kellner",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_kellner",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lager\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_kellner",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung für diesen Lagervorgang.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "reason": "x",
+            "idempotencyKey": "k"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: inboundDeliveryId, countId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "countId",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "delivery_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "gibtsnicht",
+            "countId": "lz_kellner",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Lieferung nicht gefunden.",
+            "data": {
+              "code": "inbound_delivery_not_found"
+            },
+            "code": "inbound_delivery_not_found"
+          }
+        },
+        {
+          "case": "count_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "gibtsnicht",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zählung nicht gefunden.",
+            "data": {
+              "code": "count_not_found"
+            },
+            "code": "count_not_found"
+          }
+        },
+        {
+          "case": "reason_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_kellner",
+            "reason": "",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "errors": [
+                {
+                  "field": "reason",
+                  "message": "Grund mit 1 bis 200 Zeichen."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "key_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_kellner",
+            "reason": "Doppelt gescannt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "idempotencyKey fehlt.",
+            "data": {
+              "code": "idempotency_key_required"
+            },
+            "code": "idempotency_key_required"
+          }
+        },
+        {
+          "case": "already_cancelled",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_storniert",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Zählung ist schon storniert.",
+            "data": {
+              "code": "count_already_voided"
+            },
+            "code": "count_already_voided"
+          }
+        },
+        {
+          "case": "closed",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_alt",
+            "countId": "lz_alt",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Lieferung ist abgeschlossen.",
+            "data": {
+              "code": "inbound_delivery_closed"
+            },
+            "code": "inbound_delivery_closed"
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_kellner",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "count": {
+                "countId": "lz_kellner",
+                "parts": [
+                  {
+                    "positionId": "001",
+                    "quantity": 2000,
+                    "bookedQuantity": 0
+                  }
+                ],
+                "articleId": "art_kaffee",
+                "code": "4006381333931",
+                "factor": 1000,
+                "quantity": 2000,
+                "batch": "CH-7",
+                "expiresOn": "2027-06-30",
+                "countedBy": {
+                  "type": "register_user",
+                  "id": "ru_kellner",
+                  "name": "Ben Kellner"
+                },
+                "operatorName": null,
+                "cashregisterId": "KASSE1",
+                "countedAt": "2026-09-26T07:55:00.000Z",
+                "closingNumber": null,
+                "voided": {
+                  "reason": "Doppelt gescannt",
+                  "voidedAt": "2026-09-26T08:00:00.000Z",
+                  "voidedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  }
+                },
+                "unknownCode": false
+              },
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 0,
+                  "bookedQuantity": 0,
+                  "openQuantity": 10000,
+                  "revision": 2,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_kellner",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "count": {
+                "countId": "lz_kellner",
+                "parts": [
+                  {
+                    "positionId": "001",
+                    "quantity": 2000,
+                    "bookedQuantity": 0
+                  }
+                ],
+                "articleId": "art_kaffee",
+                "code": "4006381333931",
+                "factor": 1000,
+                "quantity": 2000,
+                "batch": "CH-7",
+                "expiresOn": "2027-06-30",
+                "countedBy": {
+                  "type": "register_user",
+                  "id": "ru_kellner",
+                  "name": "Ben Kellner"
+                },
+                "operatorName": null,
+                "cashregisterId": "KASSE1",
+                "countedAt": "2026-09-26T07:55:00.000Z",
+                "closingNumber": null,
+                "voided": {
+                  "reason": "Doppelt gescannt",
+                  "voidedAt": "2026-09-26T08:00:00.000Z",
+                  "voidedBy": {
+                    "type": "register_user",
+                    "id": "ru_kellner",
+                    "name": "Ben Kellner"
+                  }
+                },
+                "unknownCode": false
+              },
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 0,
+                  "bookedQuantity": 0,
+                  "openQuantity": 10000,
+                  "revision": 2,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "success_same_key",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "countId": "lz_kellner",
+            "reason": "Doppelt gescannt",
+            "idempotencyKey": "s-lz-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "count": {
+                "countId": "lz_kellner",
+                "parts": [
+                  {
+                    "positionId": "001",
+                    "quantity": 2000,
+                    "bookedQuantity": 0
+                  }
+                ],
+                "articleId": "art_kaffee",
+                "code": "4006381333931",
+                "factor": 1000,
+                "quantity": 2000,
+                "batch": "CH-7",
+                "expiresOn": "2027-06-30",
+                "countedBy": {
+                  "type": "register_user",
+                  "id": "ru_kellner",
+                  "name": "Ben Kellner"
+                },
+                "operatorName": null,
+                "cashregisterId": "KASSE1",
+                "countedAt": "2026-09-26T07:55:00.000Z",
+                "closingNumber": null,
+                "voided": {
+                  "reason": "Doppelt gescannt",
+                  "voidedAt": "2026-09-26T07:59:00.000Z",
+                  "voidedBy": {
+                    "type": "register_user",
+                    "id": "ru_chef",
+                    "name": "Anna Chef"
+                  }
+                },
+                "unknownCode": false
+              },
+              "positions": [
+                {
+                  "positionId": "001",
+                  "articleId": "art_kaffee",
+                  "origin": "invoice",
+                  "line": 0,
+                  "text": "Kaffeebohnen 1 kg",
+                  "supplierArticleNumber": "GK-1042",
+                  "gtin": "4006381333931",
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 10000,
+                  "countedQuantity": 0,
+                  "bookedQuantity": 0,
+                  "openQuantity": 10000,
+                  "revision": 2,
+                  "changedMs": 1790409540000,
+                  "article": {
+                    "name": "Kaffee",
+                    "number": null,
+                    "ean": "4006381333931",
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [],
+                    "active": true
+                  }
+                }
+              ],
+              "serverMs": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "closeMyInboundDelivery": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "type": "partial",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "type": "partial",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lager\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "type": "partial",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung für diesen Lagervorgang.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: inboundDeliveryId, type",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "type",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "kind_invalid",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "type": "halb",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "errors": [
+                {
+                  "field": "type",
+                  "message": "Art partial oder complete."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "key_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "type": "partial"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "idempotencyKey fehlt.",
+            "data": {
+              "code": "idempotency_key_required"
+            },
+            "code": "idempotency_key_required"
+          }
+        },
+        {
+          "case": "delivery_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "gibtsnicht",
+            "type": "partial",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Lieferung nicht gefunden.",
+            "data": {
+              "code": "inbound_delivery_not_found"
+            },
+            "code": "inbound_delivery_not_found"
+          }
+        },
+        {
+          "case": "closed",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_alt",
+            "type": "partial",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Lieferung ist abgeschlossen.",
+            "data": {
+              "code": "inbound_delivery_closed"
+            },
+            "code": "inbound_delivery_closed"
+          }
+        },
+        {
+          "case": "without_invoice_completed",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_ohne",
+            "type": "complete",
+            "idempotencyKey": "a-2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ohne Rechnung lässt sich die Lieferung nur als Teil abschließen.",
+            "data": {
+              "code": "invoice_missing"
+            },
+            "code": "invoice_missing"
+          }
+        },
+        {
+          "case": "success_partial",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "type": "partial",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "lf_rechnung",
+                "status": "partial",
+                "source": {
+                  "type": "invoice",
+                  "ledgerId": "led_glanz"
+                },
+                "supplier": {
+                  "name": "Glanzwerk Kosmetik GmbH",
+                  "vatId": "DE123456788",
+                  "address": "Musterstraße 1, 80331 München"
+                },
+                "invoice": {
+                  "number": "R-2026-118",
+                  "date": "2026-12-01"
+                },
+                "locationId": "haupt",
+                "priceBasis": "net",
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [
+                  {
+                    "number": 1,
+                    "type": "partial",
+                    "startedAt": "2026-09-26T08:00:00.000Z",
+                    "completedAt": "2026-09-26T08:00:00.000Z",
+                    "by": {
+                      "type": "register_user",
+                      "id": "ru_chef",
+                      "name": "Anna Chef"
+                    },
+                    "source": "register",
+                    "operationIds": [
+                      "lieferung_lf_rechnung_1_1"
+                    ],
+                    "warnings": []
+                  }
+                ],
+                "openDeviations": 1,
+                "note": null,
+                "createdAt": "2026-09-26T07:00:00.000Z",
+                "createdBy": {
+                  "type": "owner",
+                  "id": "kw_betrieb1",
+                  "name": null
+                },
+                "updatedAt": "2026-09-26T08:00:00.000Z",
+                "cancellation": null
+              },
+              "operationIds": [
+                "lieferung_lf_rechnung_1_1"
+              ],
+              "warnings": []
+            }
+          }
+        },
+        {
+          "case": "success_completed_owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "type": "complete",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "lf_rechnung",
+                "status": "completed",
+                "source": {
+                  "type": "invoice",
+                  "ledgerId": "led_glanz"
+                },
+                "supplier": {
+                  "name": "Glanzwerk Kosmetik GmbH",
+                  "vatId": "DE123456788",
+                  "address": "Musterstraße 1, 80331 München"
+                },
+                "invoice": {
+                  "number": "R-2026-118",
+                  "date": "2026-12-01"
+                },
+                "locationId": "haupt",
+                "priceBasis": "net",
+                "goodsValueCents": null,
+                "landedCosts": [],
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [
+                  {
+                    "number": 1,
+                    "type": "complete",
+                    "startedAt": "2026-09-26T08:00:00.000Z",
+                    "completedAt": "2026-09-26T08:00:00.000Z",
+                    "by": {
+                      "type": "owner",
+                      "id": "kw_betrieb1",
+                      "name": null
+                    },
+                    "source": "panel",
+                    "operationIds": [
+                      "lieferung_lf_rechnung_1_1"
+                    ],
+                    "operations": [
+                      {
+                        "id": "lieferung_lf_rechnung_1_1",
+                        "valueCents": 600
+                      }
+                    ],
+                    "warnings": [],
+                    "missing": [
+                      {
+                        "positionId": "001",
+                        "quantity": 8000
+                      },
+                      {
+                        "positionId": "002",
+                        "quantity": 5000
+                      }
+                    ]
+                  }
+                ],
+                "openDeviations": 3,
+                "note": null,
+                "createdAt": "2026-09-26T07:00:00.000Z",
+                "createdBy": {
+                  "type": "owner",
+                  "id": "kw_betrieb1",
+                  "name": null
+                },
+                "updatedAt": "2026-09-26T08:00:00.000Z",
+                "cancellation": null
+              },
+              "operationIds": [
+                "lieferung_lf_rechnung_1_1"
+              ],
+              "warnings": []
+            }
+          }
+        },
+        {
+          "case": "success_same_key",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "inboundDeliveryId": "lf_rechnung",
+            "type": "partial",
+            "idempotencyKey": "a-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "inboundDelivery": {
+                "id": "lf_rechnung",
+                "status": "partial",
+                "source": {
+                  "type": "invoice",
+                  "ledgerId": "led_glanz"
+                },
+                "supplier": {
+                  "name": "Glanzwerk Kosmetik GmbH",
+                  "vatId": "DE123456788",
+                  "address": "Musterstraße 1, 80331 München"
+                },
+                "invoice": {
+                  "number": "R-2026-118",
+                  "date": "2026-12-01"
+                },
+                "locationId": "haupt",
+                "priceBasis": "net",
+                "landedCostsBooked": false,
+                "closing": null,
+                "closings": [
+                  {
+                    "number": 1,
+                    "type": "partial",
+                    "startedAt": "2026-09-26T07:59:00.000Z",
+                    "completedAt": "2026-09-26T07:59:00.000Z",
+                    "by": {
+                      "type": "register_user",
+                      "id": "ru_chef",
+                      "name": "Anna Chef"
+                    },
+                    "source": "register",
+                    "operationIds": [
+                      "lieferung_lf_rechnung_1_1"
+                    ],
+                    "warnings": []
+                  }
+                ],
+                "openDeviations": 1,
+                "note": null,
+                "createdAt": "2026-09-26T07:00:00.000Z",
+                "createdBy": {
+                  "type": "owner",
+                  "id": "kw_betrieb1",
+                  "name": null
+                },
+                "updatedAt": "2026-09-26T07:59:00.000Z",
+                "cancellation": null
+              },
+              "operationIds": [
+                "lieferung_lf_rechnung_1_1"
+              ],
+              "warnings": []
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "learnMyArticleCode": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lager\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung für diesen Lagervorgang.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "success_cashier_only_stock_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "code": {
+                "code": "GW-KARTON-12",
+                "factor": 12000,
+                "created": true
+              },
+              "positions": [
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 12000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 0,
+                  "revision": 3,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [
+                      {
+                        "code": "GW-KARTON-12",
+                        "factor": 12000
+                      }
+                    ],
+                    "active": true
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "articleId": "art_kuchen",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: code, articleId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "code",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "key_missing",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "idempotencyKey fehlt.",
+            "data": {
+              "code": "idempotency_key_required"
+            },
+            "code": "idempotency_key_required"
+          }
+        },
+        {
+          "case": "code_invalid",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "ab",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Code braucht 4 bis 40 druckbare Zeichen; eine GTIN eine richtige Prüfziffer.",
+            "data": {
+              "code": "invalid_code"
+            },
+            "code": "invalid_code"
+          }
+        },
+        {
+          "case": "gtin_check_digit",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "4006381333932",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Code braucht 4 bis 40 druckbare Zeichen; eine GTIN eine richtige Prüfziffer.",
+            "data": {
+              "code": "invalid_code"
+            },
+            "code": "invalid_code"
+          }
+        },
+        {
+          "case": "article_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_gibtsnicht",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Artikel nicht gefunden.",
+            "data": {
+              "code": "article_not_found"
+            },
+            "code": "article_not_found"
+          }
+        },
+        {
+          "case": "code_taken",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "4006381333931",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Code gehört schon zu einem Artikel.",
+            "data": {
+              "articleId": "art_kaffee",
+              "code": "code_taken"
+            },
+            "code": "code_taken"
+          }
+        },
+        {
+          "case": "factor_invalid",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 0,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Inhalt einer Packung muss größer als 0 sein.",
+            "data": {
+              "code": "invalid_quantity"
+            },
+            "code": "invalid_quantity"
+          }
+        },
+        {
+          "case": "success_delivery_completed",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_alt",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "code": {
+                "code": "GW-KARTON-12",
+                "factor": 12000,
+                "created": true
+              },
+              "positions": []
+            }
+          }
+        },
+        {
+          "case": "delivery_cancelled",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_storniert",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Lieferung ist abgeschlossen.",
+            "data": {
+              "code": "inbound_delivery_closed"
+            },
+            "code": "inbound_delivery_closed"
+          }
+        },
+        {
+          "case": "delivery_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "gibtsnicht",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Lieferung nicht gefunden.",
+            "data": {
+              "code": "inbound_delivery_not_found"
+            },
+            "code": "inbound_delivery_not_found"
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "code": {
+                "code": "GW-KARTON-12",
+                "factor": 12000,
+                "created": true
+              },
+              "positions": [
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 12000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 0,
+                  "revision": 3,
+                  "changedMs": 1790409600000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [
+                      {
+                        "code": "GW-KARTON-12",
+                        "factor": 12000
+                      }
+                    ],
+                    "active": true
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "success_without_delivery",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "code": "GW-KUCHEN-4",
+            "articleId": "art_kuchen",
+            "factor": 4000,
+            "idempotencyKey": "l-2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "code": {
+                "code": "GW-KUCHEN-4",
+                "factor": 4000,
+                "created": true
+              },
+              "positions": []
+            }
+          }
+        },
+        {
+          "case": "success_same_key",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "code": "GW-KARTON-12",
+            "articleId": "art_kuchen",
+            "factor": 12000,
+            "inboundDeliveryId": "lf_rechnung",
+            "idempotencyKey": "l-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "code": {
+                "code": "GW-KARTON-12",
+                "factor": 12000,
+                "created": true
+              },
+              "positions": [
+                {
+                  "positionId": "002",
+                  "articleId": "art_kuchen",
+                  "origin": "invoice",
+                  "line": 1,
+                  "text": "Kuchen tiefgekühlt",
+                  "supplierArticleNumber": "GK-2210",
+                  "gtin": null,
+                  "unitText": "Stk",
+                  "factor": 1000,
+                  "expectedQuantity": 5000,
+                  "countedQuantity": 12000,
+                  "bookedQuantity": 0,
+                  "openQuantity": 0,
+                  "revision": 3,
+                  "changedMs": 1790409540000,
+                  "article": {
+                    "name": "Kuchen",
+                    "number": null,
+                    "ean": null,
+                    "internalCode": null,
+                    "unit": "Stk",
+                    "variantGroupId": null,
+                    "variantGroupName": null,
+                    "variantAttributes": null,
+                    "externalIds": null,
+                    "additionalCodes": [
+                      {
+                        "code": "GW-KARTON-12",
+                        "factor": 12000
+                      }
+                    ],
+                    "active": true
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
           },
           "response": {
             "status": "error",

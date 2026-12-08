@@ -1,12 +1,13 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "b312e1d4ca6f6ee14d75ece21b803118598a651e0cb150c92e7c2ba4b0ae807a",
-    "inputsSha256": "c9851b1f45560d44ee72aceec169ef403a4b8395468053dd7656a347b049029f",
+    "sha256": "6ef7ac11c7dba56df13acbc75b363a9c6638356217defa209b94d68db5c7ff09",
+    "inputsSha256": "0a3c7a9c8960c5caec70d7eb77a41a7c2b70e11063fb1ae9adae72bb1ef46f2a",
     "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
     "inputs": [
       "functions-kasse/article-endpoints.js",
       "functions-kasse/articles-core.js",
+      "functions-kasse/code-lernen.js",
       "functions-kasse/gemeinsam/api-rand.js",
       "functions-kasse/gemeinsam/api-vokabular-v3.js",
       "functions-kasse/gemeinsam/webhook-versand.js",
@@ -23,6 +24,7 @@
       "functions-kasse/lager-api-ereignisse.js",
       "functions-kasse/lager-api-idempotenz.js",
       "functions-kasse/lager-api-inventur.js",
+      "functions-kasse/lager-api-lieferung.js",
       "functions-kasse/lager-api-reservierung.js",
       "functions-kasse/lager-api-varianten.js",
       "functions-kasse/lager-buchung.js",
@@ -34,6 +36,11 @@
       "functions-kasse/lager-trigger.js",
       "functions-kasse/lager-verkauf-core.js",
       "functions-kasse/lager-vorgaenge.js",
+      "functions-kasse/lieferung-abschluss.js",
+      "functions-kasse/lieferung-core.js",
+      "functions-kasse/lieferung-daten.js",
+      "functions-kasse/lieferung-endpoints.js",
+      "functions-kasse/lieferung-rechnung.js",
       "functions-kasse/test/unit/fixtures/v3-waechter.js",
       "functions-kasse/test/unit/v3-vertrag-export-lager.test.js",
       "functions-kasse/varianten-core.js",
@@ -41,7 +48,7 @@
     ]
   },
   "channel": "api",
-  "note": "Lager-API (Stufe 5a, Artikel schreiben, Buchen und Reservierung 5b, Variantengruppen 5c, Inventur Lager-Kern Stufe 3) unter /v3: Faelle in Ablaufreihenfolge (ein Konto, Standort haupt); Inventuren antworten mit stocktake (Kopf), item (Position) und count (Zaehlung): blind, solange counting (kein expected*/difference*), Soll, Differenz und notBooked ab review, Werte nur mit Schalter kosten, Wiederholung = gespeicherte erste Antwort (Zaehlen: Schluessel je Inventur), Pruefen und Abschliessen laufen im Hintergrund (review.complete, closing.parts/bookedParts), der Abschluss bucht Bewegungen type stocktake (stock.changed mit cause stocktake), getStocktakePdf liefert application/pdf, ueber 9 MB JSON download mit signiertem Link (15 Minuten; im Export mit kleiner Grenze, PDF als Platzhalter); Variantengruppen antworten mit variantGroup (Merkmale, Vorgaben, Varianten mit articleId und variantAttributes; Wiederholung = gespeicherte Antwort), jede Variante ist ein Artikel (addVariant antwortet wie createArticle, listArticles { variantGroupId } liest sie), Stilllegen der Gruppe legt alle Varianten still und meldet variant_group.updated; Reservierungen antworten mit reservation (wie getReservation; Wiederholung = gespeicherte Antwort), laufen ueber einen Auftrag zum Ablaufzeitpunkt ab (Verlaengern ersetzt ihn), werden ueber issueInvoice (items[].reservationId) beim Buchen der Rechnung eingeloest und melden reservation.expired/released/redeemed; Buchungen antworten mit operationId, movementIds, lotIds und warnings[] (Hinweise aus warningCodes.inventory, kein Fehler); Preise duerfen ohne Schalter kosten gesendet werden, Werte kommen nur mit ihm zurueck; Mindestbestand je Standort = minStockByLocation (Tausendstel, Schwelle fuer below_minimum, gemessen an available = onHand − reserved), minStock ist ein Altfeld ohne Wirkung darauf; dazu webhookEvents = zugestellte Konto-Webhooks (Huelle wie gesendet, ohne Probesendungen). Secrets als Platzhalter.",
+  "note": "Lager-API (Stufe 5a, Artikel schreiben, Buchen und Reservierung 5b, Variantengruppen 5c, Inventur Lager-Kern Stufe 3, Lieferungen) unter /v3: Faelle in Ablaufreihenfolge (ein Konto, Standort haupt); Inventuren antworten mit stocktake (Kopf), item (Position) und count (Zaehlung): blind, solange counting (kein expected*/difference*), Soll, Differenz und notBooked ab review, Werte nur mit Schalter kosten, Wiederholung = gespeicherte erste Antwort (Zaehlen: Schluessel je Inventur), Pruefen und Abschliessen laufen im Hintergrund (review.complete, closing.parts/bookedParts), der Abschluss bucht Bewegungen type stocktake (stock.changed mit cause stocktake), getStocktakePdf liefert application/pdf, ueber 9 MB JSON download mit signiertem Link (15 Minuten; im Export mit kleiner Grenze, PDF als Platzhalter); Variantengruppen antworten mit variantGroup (Merkmale, Vorgaben, Varianten mit articleId und variantAttributes; Wiederholung = gespeicherte Antwort), jede Variante ist ein Artikel (addVariant antwortet wie createArticle, listArticles { variantGroupId } liest sie), Stilllegen der Gruppe legt alle Varianten still und meldet variant_group.updated; Reservierungen antworten mit reservation (wie getReservation; Wiederholung = gespeicherte Antwort), laufen ueber einen Auftrag zum Ablaufzeitpunkt ab (Verlaengern ersetzt ihn), werden ueber issueInvoice (items[].reservationId) beim Buchen der Rechnung eingeloest und melden reservation.expired/released/redeemed; Buchungen antworten mit operationId, movementIds, lotIds und warnings[] (Hinweise aus warningCodes.inventory, kein Fehler); Preise duerfen ohne Schalter kosten gesendet werden, Werte kommen nur mit ihm zurueck; Mindestbestand je Standort = minStockByLocation (Tausendstel, Schwelle fuer below_minimum, gemessen an available = onHand − reserved), minStock ist ein Altfeld ohne Wirkung darauf; Lieferungen antworten mit inboundDelivery (Kopf), positions (Soll, gezaehlt, gebucht, offen) und counts (Zaehlung mit countedBy und operatorName = angegebener Bediener), Zaehlen im Stapel mit idempotencyKey je Zaehlung (results[].result counted, repeated, unknown_code oder error), unbekannte Codes in unknownCodes, Abschluss partial oder complete bucht Wareneingang (Bewegungen type goods_receipt) und antwortet mit operationIds und warnings (booking_failed), Werte (lineValueCents, goodsValueCents, landedCosts) nur mit Schalter kosten; dazu webhookEvents = zugestellte Konto-Webhooks (Huelle wie gesendet, ohne Probesendungen). Secrets als Platzhalter.",
   "cases": [
     {
       "channel": "api",
@@ -7384,6 +7391,1074 @@
           "code": "stocktake_not_found"
         },
         "code": "stocktake_not_found"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "list_inbound_deliveries",
+      "endpoint": "listInboundDeliveries",
+      "path": "/v3/listInboundDeliveries",
+      "params": {
+        "status": "open"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "inboundDeliveries": [
+            {
+              "id": "sonnfeld1",
+              "status": "open",
+              "source": {
+                "type": "invoice",
+                "ledgerId": "led-sonnfeld-1"
+              },
+              "supplier": {
+                "name": "Mühle Sonnfeld GmbH",
+                "vatId": "ATU12345675",
+                "address": "Feldweg 2, 5020 Salzburg"
+              },
+              "invoice": {
+                "number": "MS-2026-0412",
+                "date": "2026-10-05"
+              },
+              "locationId": "haupt",
+              "priceBasis": "net",
+              "landedCostsBooked": false,
+              "closing": null,
+              "closings": [],
+              "openDeviations": 0,
+              "note": null,
+              "createdAt": "2026-10-06T06:00:00.000Z",
+              "createdBy": {
+                "type": "owner",
+                "id": "kornblum",
+                "name": null
+              },
+              "updatedAt": "2026-10-06T06:00:00.000Z",
+              "cancellation": null,
+              "positionCount": 2,
+              "openQuantity": 70000
+            }
+          ],
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "get_inbound_delivery",
+      "endpoint": "getInboundDelivery",
+      "path": "/v3/getInboundDelivery",
+      "params": {
+        "inboundDeliveryId": "sonnfeld1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "inboundDelivery": {
+            "id": "sonnfeld1",
+            "status": "open",
+            "source": {
+              "type": "invoice",
+              "ledgerId": "led-sonnfeld-1"
+            },
+            "supplier": {
+              "name": "Mühle Sonnfeld GmbH",
+              "vatId": "ATU12345675",
+              "address": "Feldweg 2, 5020 Salzburg"
+            },
+            "invoice": {
+              "number": "MS-2026-0412",
+              "date": "2026-10-05"
+            },
+            "locationId": "haupt",
+            "priceBasis": "net",
+            "landedCostsBooked": false,
+            "closing": null,
+            "closings": [],
+            "openDeviations": 0,
+            "note": null,
+            "createdAt": "2026-10-06T06:00:00.000Z",
+            "createdBy": {
+              "type": "owner",
+              "id": "kornblum",
+              "name": null
+            },
+            "updatedAt": "2026-10-06T06:00:00.000Z",
+            "cancellation": null
+          },
+          "positions": [
+            {
+              "positionId": "001",
+              "articleId": "roggenbrot",
+              "origin": "invoice",
+              "line": 0,
+              "text": "Roggenbrot 1 kg",
+              "supplierArticleNumber": "MS-ROG-1",
+              "gtin": "9001234567896",
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 20000,
+              "countedQuantity": 0,
+              "bookedQuantity": 0,
+              "openQuantity": 20000,
+              "revision": 0,
+              "changedMs": 1791266400000,
+              "article": {
+                "name": "Roggenbrot 1 kg",
+                "number": "A-100",
+                "ean": "9001234567896",
+                "internalCode": null,
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [],
+                "active": true
+              }
+            },
+            {
+              "positionId": "002",
+              "articleId": "kipferl",
+              "origin": "invoice",
+              "line": 1,
+              "text": "Butterkipferl",
+              "supplierArticleNumber": "MS-KIP-1",
+              "gtin": null,
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 50000,
+              "countedQuantity": 0,
+              "bookedQuantity": 0,
+              "openQuantity": 50000,
+              "revision": 0,
+              "changedMs": 1791266400000,
+              "article": {
+                "name": "Butterkipferl",
+                "number": "A-200",
+                "ean": null,
+                "internalCode": "KB-200",
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [],
+                "active": true
+              }
+            }
+          ],
+          "unknownCodes": [],
+          "serverMs": 1791274002000
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_get_inbound_delivery_not_found",
+      "endpoint": "getInboundDelivery",
+      "path": "/v3/getInboundDelivery",
+      "params": {
+        "inboundDeliveryId": "gibt_es_nicht"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Lieferung nicht gefunden.",
+        "data": {
+          "code": "inbound_delivery_not_found"
+        },
+        "code": "inbound_delivery_not_found"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "record_inbound_delivery_counts",
+      "endpoint": "recordInboundDeliveryCounts",
+      "path": "/v3/recordInboundDeliveryCounts",
+      "params": {
+        "inboundDeliveryId": "sonnfeld1",
+        "operatorName": "Lena Lager",
+        "counts": [
+          {
+            "idempotencyKey": "shop-lf-scan-1",
+            "code": "9001234567896",
+            "quantity": 12000,
+            "batch": "R-41",
+            "expiresOn": "2026-10-12"
+          },
+          {
+            "idempotencyKey": "shop-lf-scan-2",
+            "articleId": "kipferl",
+            "quantity": 30000
+          },
+          {
+            "idempotencyKey": "shop-lf-scan-3",
+            "code": "MS-KARTON-10",
+            "quantity": 1000
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "results": [
+            {
+              "idempotencyKey": "shop-lf-scan-1",
+              "result": "counted",
+              "countId": "385db9a0d08fe330dafbf35437d11dae28f43e5b"
+            },
+            {
+              "idempotencyKey": "shop-lf-scan-2",
+              "result": "counted",
+              "countId": "b574ad070c75baac658fd7e2de9cdf95658f4b36"
+            },
+            {
+              "idempotencyKey": "shop-lf-scan-3",
+              "result": "unknown_code",
+              "countId": "7f8828b8c6752bd3efb42f1fa32055980adde420"
+            }
+          ],
+          "positions": [
+            {
+              "positionId": "001",
+              "articleId": "roggenbrot",
+              "origin": "invoice",
+              "line": 0,
+              "text": "Roggenbrot 1 kg",
+              "supplierArticleNumber": "MS-ROG-1",
+              "gtin": "9001234567896",
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 20000,
+              "countedQuantity": 12000,
+              "bookedQuantity": 0,
+              "openQuantity": 8000,
+              "revision": 1,
+              "changedMs": 1791274006000,
+              "article": {
+                "name": "Roggenbrot 1 kg",
+                "number": "A-100",
+                "ean": "9001234567896",
+                "internalCode": null,
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [],
+                "active": true
+              }
+            },
+            {
+              "positionId": "002",
+              "articleId": "kipferl",
+              "origin": "invoice",
+              "line": 1,
+              "text": "Butterkipferl",
+              "supplierArticleNumber": "MS-KIP-1",
+              "gtin": null,
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 50000,
+              "countedQuantity": 30000,
+              "bookedQuantity": 0,
+              "openQuantity": 20000,
+              "revision": 1,
+              "changedMs": 1791274006000,
+              "article": {
+                "name": "Butterkipferl",
+                "number": "A-200",
+                "ean": null,
+                "internalCode": "KB-200",
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [],
+                "active": true
+              }
+            }
+          ],
+          "serverMs": 1791274007000
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "record_inbound_delivery_counts_replayed",
+      "endpoint": "recordInboundDeliveryCounts",
+      "path": "/v3/recordInboundDeliveryCounts",
+      "params": {
+        "inboundDeliveryId": "sonnfeld1",
+        "operatorName": "Lena Lager",
+        "counts": [
+          {
+            "idempotencyKey": "shop-lf-scan-1",
+            "code": "9001234567896",
+            "quantity": 12000,
+            "batch": "R-41",
+            "expiresOn": "2026-10-12"
+          },
+          {
+            "idempotencyKey": "shop-lf-scan-2",
+            "articleId": "kipferl",
+            "quantity": 30000
+          },
+          {
+            "idempotencyKey": "shop-lf-scan-3",
+            "code": "MS-KARTON-10",
+            "quantity": 1000
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "results": [
+            {
+              "idempotencyKey": "shop-lf-scan-1",
+              "result": "repeated",
+              "countId": "385db9a0d08fe330dafbf35437d11dae28f43e5b"
+            },
+            {
+              "idempotencyKey": "shop-lf-scan-2",
+              "result": "repeated",
+              "countId": "b574ad070c75baac658fd7e2de9cdf95658f4b36"
+            },
+            {
+              "idempotencyKey": "shop-lf-scan-3",
+              "result": "repeated",
+              "countId": "7f8828b8c6752bd3efb42f1fa32055980adde420"
+            }
+          ],
+          "positions": [
+            {
+              "positionId": "001",
+              "articleId": "roggenbrot",
+              "origin": "invoice",
+              "line": 0,
+              "text": "Roggenbrot 1 kg",
+              "supplierArticleNumber": "MS-ROG-1",
+              "gtin": "9001234567896",
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 20000,
+              "countedQuantity": 12000,
+              "bookedQuantity": 0,
+              "openQuantity": 8000,
+              "revision": 1,
+              "changedMs": 1791274006000,
+              "article": {
+                "name": "Roggenbrot 1 kg",
+                "number": "A-100",
+                "ean": "9001234567896",
+                "internalCode": null,
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [],
+                "active": true
+              }
+            },
+            {
+              "positionId": "002",
+              "articleId": "kipferl",
+              "origin": "invoice",
+              "line": 1,
+              "text": "Butterkipferl",
+              "supplierArticleNumber": "MS-KIP-1",
+              "gtin": null,
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 50000,
+              "countedQuantity": 30000,
+              "bookedQuantity": 0,
+              "openQuantity": 20000,
+              "revision": 1,
+              "changedMs": 1791274006000,
+              "article": {
+                "name": "Butterkipferl",
+                "number": "A-200",
+                "ean": null,
+                "internalCode": "KB-200",
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [],
+                "active": true
+              }
+            }
+          ],
+          "serverMs": 1791274010000
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "void_inbound_delivery_count",
+      "endpoint": "voidInboundDeliveryCount",
+      "path": "/v3/voidInboundDeliveryCount",
+      "params": {
+        "idempotencyKey": "shop-lf-storno-1",
+        "inboundDeliveryId": "sonnfeld1",
+        "countId": "b574ad070c75baac658fd7e2de9cdf95658f4b36",
+        "reason": "Kiste doppelt gescannt"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "count": {
+            "countId": "b574ad070c75baac658fd7e2de9cdf95658f4b36",
+            "parts": [
+              {
+                "positionId": "002",
+                "quantity": 30000,
+                "bookedQuantity": 0
+              }
+            ],
+            "articleId": "kipferl",
+            "code": null,
+            "factor": 1000,
+            "quantity": 30000,
+            "batch": null,
+            "expiresOn": null,
+            "countedBy": {
+              "type": "api",
+              "id": "kornblum",
+              "name": null
+            },
+            "operatorName": "Lena Lager",
+            "cashregisterId": null,
+            "countedAt": "2026-10-06T08:06:46.000Z",
+            "closingNumber": null,
+            "voided": {
+              "reason": "Kiste doppelt gescannt",
+              "voidedAt": "2026-10-06T08:06:52.000Z",
+              "voidedBy": {
+                "type": "api",
+                "id": "kornblum",
+                "name": null
+              }
+            },
+            "unknownCode": false
+          },
+          "positions": [
+            {
+              "positionId": "002",
+              "articleId": "kipferl",
+              "origin": "invoice",
+              "line": 1,
+              "text": "Butterkipferl",
+              "supplierArticleNumber": "MS-KIP-1",
+              "gtin": null,
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 50000,
+              "countedQuantity": 0,
+              "bookedQuantity": 0,
+              "openQuantity": 50000,
+              "revision": 2,
+              "changedMs": 1791274012000,
+              "article": {
+                "name": "Butterkipferl",
+                "number": "A-200",
+                "ean": null,
+                "internalCode": "KB-200",
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [],
+                "active": true
+              }
+            }
+          ],
+          "serverMs": 1791274014000
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "learn_article_code",
+      "endpoint": "learnArticleCode",
+      "path": "/v3/learnArticleCode",
+      "params": {
+        "idempotencyKey": "shop-lf-code-1",
+        "code": "MS-KARTON-10",
+        "articleId": "roggenbrot",
+        "factor": 10000,
+        "inboundDeliveryId": "sonnfeld1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "code": {
+            "code": "MS-KARTON-10",
+            "factor": 10000,
+            "created": true
+          },
+          "positions": [
+            {
+              "positionId": "001",
+              "articleId": "roggenbrot",
+              "origin": "invoice",
+              "line": 0,
+              "text": "Roggenbrot 1 kg",
+              "supplierArticleNumber": "MS-ROG-1",
+              "gtin": "9001234567896",
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 20000,
+              "countedQuantity": 22000,
+              "bookedQuantity": 0,
+              "openQuantity": 0,
+              "revision": 2,
+              "changedMs": 1791274016000,
+              "article": {
+                "name": "Roggenbrot 1 kg",
+                "number": "A-100",
+                "ean": "9001234567896",
+                "internalCode": null,
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [
+                  {
+                    "code": "MS-KARTON-10",
+                    "factor": 10000
+                  }
+                ],
+                "active": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "list_inbound_delivery_counts",
+      "endpoint": "listInboundDeliveryCounts",
+      "path": "/v3/listInboundDeliveryCounts",
+      "params": {
+        "inboundDeliveryId": "sonnfeld1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "counts": [
+            {
+              "countId": "385db9a0d08fe330dafbf35437d11dae28f43e5b",
+              "parts": [
+                {
+                  "positionId": "001",
+                  "quantity": 12000,
+                  "bookedQuantity": 0
+                }
+              ],
+              "articleId": "roggenbrot",
+              "code": "9001234567896",
+              "factor": 1000,
+              "quantity": 12000,
+              "batch": "R-41",
+              "expiresOn": "2026-10-12",
+              "countedBy": {
+                "type": "api",
+                "id": "kornblum",
+                "name": null
+              },
+              "operatorName": "Lena Lager",
+              "cashregisterId": null,
+              "countedAt": "2026-10-06T08:06:46.000Z",
+              "closingNumber": null,
+              "voided": null,
+              "unknownCode": false
+            },
+            {
+              "countId": "b574ad070c75baac658fd7e2de9cdf95658f4b36",
+              "parts": [
+                {
+                  "positionId": "002",
+                  "quantity": 30000,
+                  "bookedQuantity": 0
+                }
+              ],
+              "articleId": "kipferl",
+              "code": null,
+              "factor": 1000,
+              "quantity": 30000,
+              "batch": null,
+              "expiresOn": null,
+              "countedBy": {
+                "type": "api",
+                "id": "kornblum",
+                "name": null
+              },
+              "operatorName": "Lena Lager",
+              "cashregisterId": null,
+              "countedAt": "2026-10-06T08:06:46.000Z",
+              "closingNumber": null,
+              "voided": {
+                "reason": "Kiste doppelt gescannt",
+                "voidedAt": "2026-10-06T08:06:52.000Z",
+                "voidedBy": {
+                  "type": "api",
+                  "id": "kornblum",
+                  "name": null
+                }
+              },
+              "unknownCode": false
+            },
+            {
+              "countId": "7f8828b8c6752bd3efb42f1fa32055980adde420",
+              "parts": [
+                {
+                  "positionId": "001",
+                  "quantity": 10000,
+                  "bookedQuantity": 0
+                }
+              ],
+              "articleId": "roggenbrot",
+              "code": "MS-KARTON-10",
+              "factor": 10000,
+              "quantity": 10000,
+              "batch": null,
+              "expiresOn": null,
+              "countedBy": {
+                "type": "api",
+                "id": "kornblum",
+                "name": null
+              },
+              "operatorName": "Lena Lager",
+              "cashregisterId": null,
+              "countedAt": "2026-10-06T08:06:46.000Z",
+              "closingNumber": null,
+              "voided": null,
+              "unknownCode": false
+            }
+          ],
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_learn_article_code_taken",
+      "endpoint": "learnArticleCode",
+      "path": "/v3/learnArticleCode",
+      "params": {
+        "idempotencyKey": "shop-lf-code-2",
+        "code": "KB-200",
+        "articleId": "roggenbrot"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Der Code gehört schon zu einem Artikel.",
+        "data": {
+          "code": "code_taken",
+          "articleId": "kipferl"
+        },
+        "code": "code_taken"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "close_inbound_delivery_partial",
+      "endpoint": "closeInboundDelivery",
+      "path": "/v3/closeInboundDelivery",
+      "params": {
+        "idempotencyKey": "shop-lf-schluss-1",
+        "inboundDeliveryId": "sonnfeld1",
+        "type": "partial",
+        "operatorName": "Lena Lager"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "inboundDelivery": {
+            "id": "sonnfeld1",
+            "status": "partial",
+            "source": {
+              "type": "invoice",
+              "ledgerId": "led-sonnfeld-1"
+            },
+            "supplier": {
+              "name": "Mühle Sonnfeld GmbH",
+              "vatId": "ATU12345675",
+              "address": "Feldweg 2, 5020 Salzburg"
+            },
+            "invoice": {
+              "number": "MS-2026-0412",
+              "date": "2026-10-05"
+            },
+            "locationId": "haupt",
+            "priceBasis": "net",
+            "landedCostsBooked": false,
+            "closing": null,
+            "closings": [
+              {
+                "number": 1,
+                "type": "partial",
+                "startedAt": "2026-10-06T08:07:02.000Z",
+                "completedAt": "2026-10-06T08:07:05.000Z",
+                "by": {
+                  "type": "api",
+                  "id": "kornblum",
+                  "name": null
+                },
+                "source": "api",
+                "operationIds": [
+                  "lieferung_sonnfeld1_1_1"
+                ],
+                "warnings": []
+              }
+            ],
+            "openDeviations": 1,
+            "note": null,
+            "createdAt": "2026-10-06T06:00:00.000Z",
+            "createdBy": {
+              "type": "owner",
+              "id": "kornblum",
+              "name": null
+            },
+            "updatedAt": "2026-10-06T08:07:05.000Z",
+            "cancellation": null
+          },
+          "operationIds": [
+            "lieferung_sonnfeld1_1_1"
+          ],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_record_inbound_delivery_counts_validation",
+      "endpoint": "recordInboundDeliveryCounts",
+      "path": "/v3/recordInboundDeliveryCounts",
+      "params": {
+        "inboundDeliveryId": "sonnfeld1",
+        "counts": [
+          {
+            "idempotencyKey": "shop-lf-scan-4",
+            "articleId": "kipferl",
+            "menge": 1000
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Bitte Eingaben prüfen.",
+        "data": {
+          "code": "validation",
+          "errors": [
+            {
+              "field": "counts[0].menge",
+              "message": "Unbekanntes Feld."
+            }
+          ]
+        },
+        "code": "validation"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "get_inbound_delivery_with_costs",
+      "endpoint": "getInboundDelivery",
+      "path": "/v3/getInboundDelivery",
+      "params": {
+        "inboundDeliveryId": "sonnfeld1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "inboundDelivery": {
+            "id": "sonnfeld1",
+            "status": "partial",
+            "source": {
+              "type": "invoice",
+              "ledgerId": "led-sonnfeld-1"
+            },
+            "supplier": {
+              "name": "Mühle Sonnfeld GmbH",
+              "vatId": "ATU12345675",
+              "address": "Feldweg 2, 5020 Salzburg"
+            },
+            "invoice": {
+              "number": "MS-2026-0412",
+              "date": "2026-10-05"
+            },
+            "locationId": "haupt",
+            "priceBasis": "net",
+            "goodsValueCents": 4600,
+            "landedCosts": [
+              {
+                "type": "freight",
+                "line": 2,
+                "amountCents": 500,
+                "text": "Zustellung"
+              }
+            ],
+            "landedCostsBooked": false,
+            "closing": null,
+            "closings": [
+              {
+                "number": 1,
+                "type": "partial",
+                "startedAt": "2026-10-06T08:07:02.000Z",
+                "completedAt": "2026-10-06T08:07:05.000Z",
+                "by": {
+                  "type": "api",
+                  "id": "kornblum",
+                  "name": null
+                },
+                "source": "api",
+                "operationIds": [
+                  "lieferung_sonnfeld1_1_1"
+                ],
+                "operations": [
+                  {
+                    "id": "lieferung_sonnfeld1_1_1",
+                    "valueCents": 2400
+                  }
+                ],
+                "warnings": []
+              }
+            ],
+            "openDeviations": 1,
+            "note": null,
+            "createdAt": "2026-10-06T06:00:00.000Z",
+            "createdBy": {
+              "type": "owner",
+              "id": "kornblum",
+              "name": null
+            },
+            "updatedAt": "2026-10-06T08:07:05.000Z",
+            "cancellation": null
+          },
+          "positions": [
+            {
+              "positionId": "001",
+              "articleId": "roggenbrot",
+              "origin": "invoice",
+              "line": 0,
+              "text": "Roggenbrot 1 kg",
+              "supplierArticleNumber": "MS-ROG-1",
+              "gtin": "9001234567896",
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 20000,
+              "countedQuantity": 22000,
+              "bookedQuantity": 20000,
+              "openQuantity": 0,
+              "lineValueCents": 2400,
+              "bookedValueCents": 2400,
+              "revision": 3,
+              "changedMs": 1791274025000,
+              "article": {
+                "name": "Roggenbrot 1 kg",
+                "number": "A-100",
+                "ean": "9001234567896",
+                "internalCode": null,
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [
+                  {
+                    "code": "MS-KARTON-10",
+                    "factor": 10000
+                  }
+                ],
+                "active": true
+              }
+            },
+            {
+              "positionId": "002",
+              "articleId": "kipferl",
+              "origin": "invoice",
+              "line": 1,
+              "text": "Butterkipferl",
+              "supplierArticleNumber": "MS-KIP-1",
+              "gtin": null,
+              "unitText": "Stk",
+              "factor": 1000,
+              "expectedQuantity": 50000,
+              "countedQuantity": 0,
+              "bookedQuantity": 0,
+              "openQuantity": 50000,
+              "lineValueCents": 2200,
+              "bookedValueCents": 0,
+              "revision": 2,
+              "changedMs": 1791274012000,
+              "article": {
+                "name": "Butterkipferl",
+                "number": "A-200",
+                "ean": null,
+                "internalCode": "KB-200",
+                "unit": "Stk",
+                "variantGroupId": null,
+                "variantGroupName": null,
+                "variantAttributes": null,
+                "externalIds": null,
+                "additionalCodes": [],
+                "active": true
+              }
+            }
+          ],
+          "unknownCodes": [],
+          "serverMs": 1791274028000
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "start_inbound_delivery",
+      "endpoint": "startInboundDelivery",
+      "path": "/v3/startInboundDelivery",
+      "params": {
+        "idempotencyKey": "shop-lf-start-1",
+        "locationId": "lieferwagen",
+        "note": "Abholung beim Großhandel"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "inboundDelivery": {
+            "id": "auto82",
+            "status": "open",
+            "source": {
+              "type": "without_invoice",
+              "ledgerId": null
+            },
+            "supplier": null,
+            "invoice": null,
+            "locationId": "lieferwagen",
+            "priceBasis": null,
+            "landedCostsBooked": false,
+            "closing": null,
+            "closings": [],
+            "openDeviations": 0,
+            "note": "Abholung beim Großhandel",
+            "createdAt": "2026-10-06T08:07:10.000Z",
+            "createdBy": {
+              "type": "api",
+              "id": "kornblum",
+              "name": null
+            },
+            "updatedAt": "2026-10-06T08:07:10.000Z",
+            "cancellation": null
+          }
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_close_inbound_delivery_invoice_missing",
+      "endpoint": "closeInboundDelivery",
+      "path": "/v3/closeInboundDelivery",
+      "params": {
+        "idempotencyKey": "shop-lf-schluss-2",
+        "inboundDeliveryId": "auto82",
+        "type": "complete"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Ohne Rechnung lässt sich die Lieferung nur als Teil abschließen.",
+        "data": {
+          "code": "invoice_missing"
+        },
+        "code": "invoice_missing"
       }
     }
   ],

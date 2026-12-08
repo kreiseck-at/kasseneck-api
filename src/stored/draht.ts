@@ -344,5 +344,10 @@ export function _storedArticleToWire(id: string, doc: unknown, functionName = 'f
     const referenz = regel(regel(schema.data.articles as SchemaEintrag).unter!.reference as SchemaEintrag).unter!;
     raus.reference = nurBekannte(raus.reference, new Set(Object.keys(referenz)), { mode: katalog('articles[].reference.mode') });
   }
+  // Gelernte Codes (Lieferungen): je Eintrag nur code und factor (ohne undefined, wie am Draht), was kein Objekt ist, faellt weg.
+  if (Array.isArray(raus.additionalCodes)) {
+    const felder = new Set(['code', 'factor']);
+    raus.additionalCodes = raus.additionalCodes.filter(istObjekt).map((z) => nurBekannte(z, felder));
+  }
   return raus;
 }

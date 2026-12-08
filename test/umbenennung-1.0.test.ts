@@ -51,6 +51,10 @@ const NACH_1_0 = {
   messages: ['network.outcome_unknown', 'server.connection_disturbed', 'server.response_unreadable', 'codetable.question', 'codetable.instruction', 'codetable.question_hint', 'codetable.instruction_none', 'cancellation.input_rejected',
     'stocktake.none_open', 'stocktake.scan_or_search', 'stocktake.counted', 'stocktake.blind_hint', 'stocktake.recount_hint', 'stocktake.unknown_code',
     'stocktake.quantity_invalid', 'stocktake.serials_capture', 'stocktake.serials_mismatch', 'stocktake.reason_missing', 'stocktake.outcome_unknown',
+    // Wareneingang (Lieferungen, 1.47.0)
+    'delivery.none_open', 'delivery.scan_or_search', 'delivery.counted', 'delivery.not_expected', 'delivery.unknown_code', 'delivery.count_failed',
+    'delivery.outcome_unknown', 'delivery.reason_missing', 'delivery.without_invoice_hint', 'delivery.close_complete_confirm', 'delivery.closed_partial',
+    'delivery.closed_complete', 'delivery.booking_failed', 'delivery.code_learned',
     // Schicht und Kassenstand (1.9.0)
     'shift.required', 'shift.required_other', 'shift.recount', 'shift.comment_required', 'shift.closed', 'shift.long_open', 'shift.already_open',
     'shift.already_closed', 'shift.recount_exhausted', 'shift.outcome_unknown', 'cash_movement.exceeds_balance', 'cash_movement.note_required', 'cash_movement.booked',
@@ -137,6 +141,11 @@ const NACH_1_0 = {
     'stocktake.title', 'stocktake.quantity', 'stocktake.defective', 'stocktake.count_zero', 'stocktake.next', 'stocktake.void', 'stocktake.reason',
     'stocktake.progress', 'stocktake.serial_numbers', 'stocktake.recount', 'stocktake.resend', 'stocktake.my_counts', 'stocktake.sent',
     'stocktake.unconfirmed', 'stocktake.voided',
+    // Wareneingang (Lieferungen, 1.47.0)
+    'delivery.title', 'delivery.list_title', 'delivery.start_without_invoice', 'delivery.expected', 'delivery.counted', 'delivery.open',
+    'delivery.not_expected', 'delivery.unknown_codes', 'delivery.batch', 'delivery.expires_on', 'delivery.close_partial', 'delivery.close_complete',
+    'delivery.assign_code', 'delivery.void', 'delivery.resend', 'delivery.last_scans', 'delivery.unconfirmed', 'delivery.status_open',
+    'delivery.status_partial', 'delivery.status_completed', 'delivery.status_cancelled',
     // Schicht und Kassenstand (1.9.0)
     'shift.open_title', 'shift.take_over', 'shift.count', 'shift.by_denomination', 'shift.close_title', 'shift.cash_title',
     'shift.x_report', 'shift.pay_out_tips', 'drawer.reason_title', 'drawer.reason_change', 'drawer.reason_check',

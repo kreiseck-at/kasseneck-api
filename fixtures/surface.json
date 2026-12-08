@@ -1,5 +1,5 @@
 {
-  "version": "1.46.0",
+  "version": "1.47.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -106,6 +106,14 @@
       "closeStocktake",
       "cancelStocktake",
       "getStocktakePdf",
+      "listInboundDeliveries",
+      "getInboundDelivery",
+      "listInboundDeliveryCounts",
+      "startInboundDelivery",
+      "recordInboundDeliveryCounts",
+      "voidInboundDeliveryCount",
+      "closeInboundDelivery",
+      "learnArticleCode",
       "orderSignatureCard",
       "getSignatureCardOrder",
       "registerTerminalDevice",
@@ -159,6 +167,14 @@
       "listMyStocktakeCounts",
       "recordMyStocktakeCount",
       "voidMyStocktakeCount",
+      "listMyInboundDeliveries",
+      "getMyInboundDelivery",
+      "listMyInboundDeliveryCounts",
+      "startMyInboundDelivery",
+      "recordMyInboundDeliveryCounts",
+      "voidMyInboundDeliveryCount",
+      "closeMyInboundDelivery",
+      "learnMyArticleCode",
       "checkVoucher",
       "reprintVoucherLabel",
       "getMyDrawerState",
@@ -299,6 +315,14 @@
       "closeStocktake",
       "cancelStocktake",
       "getStocktakePdf",
+      "listInboundDeliveries",
+      "getInboundDelivery",
+      "listInboundDeliveryCounts",
+      "startInboundDelivery",
+      "recordInboundDeliveryCounts",
+      "voidInboundDeliveryCount",
+      "closeInboundDelivery",
+      "learnArticleCode",
       "orderSignatureCard",
       "getSignatureCardOrder",
       "listReceipts",
@@ -388,7 +412,15 @@
       "resolveCardReaderPayment",
       "refundCardReaderPayment",
       "getCardReaderRefund",
-      "getCardSdkToken"
+      "getCardSdkToken",
+      "listMyInboundDeliveries",
+      "getMyInboundDelivery",
+      "listMyInboundDeliveryCounts",
+      "startMyInboundDelivery",
+      "recordMyInboundDeliveryCounts",
+      "voidMyInboundDeliveryCount",
+      "closeMyInboundDelivery",
+      "learnMyArticleCode"
     ]
   },
   "unknownOutcomeCalls": [
@@ -399,6 +431,8 @@
     "cancelReceipt",
     "cancelStocktake",
     "changeStockCondition",
+    "closeInboundDelivery",
+    "closeMyInboundDelivery",
     "closeMyShift",
     "closeStocktake",
     "createArticle",
@@ -424,6 +458,8 @@
     "hobexPayApi",
     "hobexRefundApi",
     "issueInvoice",
+    "learnArticleCode",
+    "learnMyArticleCode",
     "learnMyLeergutCode",
     "logMyDrawerOpenings",
     "logReceiptOutputs",
@@ -432,8 +468,10 @@
     "pairCardReader",
     "pairRegisterDevice",
     "receiveGoods",
+    "recordInboundDeliveryCounts",
     "recordInvoicePayment",
     "recordMyCashMovement",
+    "recordMyInboundDeliveryCounts",
     "recordMyShiftCount",
     "recordMyStocktakeCount",
     "recordStockLoss",
@@ -463,6 +501,8 @@
     "setMyKasseSettings",
     "setMyRegisterDeviceSettings",
     "startCardReaderPayment",
+    "startInboundDelivery",
+    "startMyInboundDelivery",
     "stripeCaptureIntent",
     "transferStock",
     "unpairRegisterDevice",
@@ -472,6 +512,8 @@
     "updatePartnerWebhook",
     "updateVariantGroup",
     "updateWebhook",
+    "voidInboundDeliveryCount",
+    "voidMyInboundDeliveryCount",
     "voidMyStocktakeCount",
     "voidStocktakeCount",
     "withdrawInvoiceItem"
@@ -897,6 +939,16 @@
       "invalid_rate",
       "price_required"
     ],
+    "inboundDeliveryCloseTypes": [
+      "partial",
+      "complete"
+    ],
+    "inboundDeliveryStatuses": [
+      "open",
+      "partial",
+      "completed",
+      "cancelled"
+    ],
     "manualMovementTypes": [
       "change_in",
       "cash_drop",
@@ -1005,7 +1057,9 @@
       "cashregister_not_found",
       "cashregister_token_invalid",
       "cashregister_token_missing",
+      "code_taken",
       "comment_required",
+      "count_already_booked",
       "count_already_voided",
       "count_not_found",
       "deposit_follows_item",
@@ -1022,8 +1076,12 @@
       "filler_role_required",
       "idempotency_conflict",
       "idempotency_key_required",
+      "inbound_delivery_closed",
+      "inbound_delivery_closing",
+      "inbound_delivery_not_found",
       "internal_translation_error",
       "invalid_amount",
+      "invalid_code",
       "invalid_cursor",
       "invalid_denominations",
       "invalid_deposit",
@@ -1033,6 +1091,7 @@
       "invalid_movement_type",
       "invalid_quantity",
       "invalid_serial",
+      "invoice_missing",
       "live_not_enabled",
       "location_inactive",
       "location_not_found",
@@ -1047,6 +1106,7 @@
       "not_permitted",
       "note_required",
       "password_change_required",
+      "position_not_found",
       "print_job_not_found",
       "print_layout_failed",
       "printer_not_found",
@@ -1057,6 +1117,7 @@
       "response_translation_failed",
       "second_factor_required",
       "serial_already_counted",
+      "serial_articles_not_supported",
       "serial_not_allowed",
       "serial_required",
       "server_error",
@@ -1074,6 +1135,7 @@
       "terms_acceptance_required",
       "tip_payout_exceeds_claim",
       "too_many_card_readers",
+      "too_many_codes",
       "too_many_counts",
       "too_many_deposit_types",
       "transfer_same_drawer",
@@ -1651,6 +1713,16 @@
     ]
   },
   "inventory": {
+    "inboundDeliveryCloseTypes": [
+      "partial",
+      "complete"
+    ],
+    "inboundDeliveryStatuses": [
+      "open",
+      "partial",
+      "completed",
+      "cancelled"
+    ],
     "inventoryEndpoints": [
       "getArticle",
       "listArticles",
@@ -1695,7 +1767,15 @@
       "recountStocktake",
       "closeStocktake",
       "cancelStocktake",
-      "getStocktakePdf"
+      "getStocktakePdf",
+      "listInboundDeliveries",
+      "getInboundDelivery",
+      "listInboundDeliveryCounts",
+      "startInboundDelivery",
+      "recordInboundDeliveryCounts",
+      "voidInboundDeliveryCount",
+      "closeInboundDelivery",
+      "learnArticleCode"
     ],
     "inventoryErrorCodes": [
       "validation",
@@ -1779,7 +1859,25 @@
       "count_already_voided",
       "serial_already_counted",
       "too_many_counts",
-      "stocktake_not_closed"
+      "stocktake_not_closed",
+      "inbound_delivery_not_found",
+      "inbound_delivery_closed",
+      "inbound_delivery_closing",
+      "inbound_delivery_has_bookings",
+      "invoice_has_no_lines",
+      "invoice_already_linked",
+      "invoice_missing",
+      "position_not_found",
+      "count_already_booked",
+      "deviation_not_found",
+      "deviation_already_resolved",
+      "price_required",
+      "invalid_code",
+      "too_many_codes",
+      "serial_articles_not_supported",
+      "invalid_expiry",
+      "invoice_not_found",
+      "code_not_found"
     ],
     "inventoryRequestErrorCodes": [
       "account_not_found",
@@ -1820,7 +1918,8 @@
       "defect_capped",
       "uncounted_items",
       "not_booked",
-      "recount_uncounted"
+      "recount_uncounted",
+      "booking_failed"
     ],
     "inventoryWebhookEnvelopeFields": [
       "id",

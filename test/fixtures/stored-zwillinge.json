@@ -113,7 +113,7 @@
     {
       "datei": "functions/gemeinsam/api-vokabular-v3.js",
       "marke": "function artikelNachAussen(",
-      "sha256": "5ff09db2a83f25c7ee447e31a616b332812b40b0a778b881186135cf71fbd291"
+      "sha256": "882da11ac255bfd7f0a40cf3abfcd3faf1593b2b1f96fdbec75eaebb67801ccc"
     },
     {
       "datei": "functions/gemeinsam/api-vokabular-v3.js",
@@ -138,7 +138,7 @@
   ],
   "zwilling": {
     "src/stored/bon-layout.ts": "a032c4c58d794fab0cf97cfe0be74ead3842ec6201d4318bbd554e8360561bbe",
-    "src/stored/draht.ts": "048b77f495f176622df48a8fd3c27cb014dc2036665bac519c72e2d94ecad9ef",
+    "src/stored/draht.ts": "62f167be17c45b436c77b5583fc950bfc4492ff58e31f24689d372642e95bf15",
     "src/stored/einstellungen.ts": "dd73073dbb94987d1410fc2659997fed12336a718841d7a5c5fb218ae771b6ef",
     "src/stored/index.ts": "949e6ad7d35fbd49c5276598ca0c9ef6edefacc3e58e899b5d8598ebf5bca20c"
   }

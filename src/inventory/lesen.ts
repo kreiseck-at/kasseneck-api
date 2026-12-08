@@ -16,6 +16,19 @@ import { KasseneckValidationError } from '../client/errors.js';
 import { LOCATION_TYPES, type LocationType } from './vertrag.js';
 import type {
   Article,
+  ArticleAdditionalCode,
+  ArticleCodeLearnResult,
+  InboundDelivery,
+  InboundDeliveryArticle,
+  InboundDeliveryCloseResult,
+  InboundDeliveryClosing,
+  InboundDeliveryCount,
+  InboundDeliveryCountOutcome,
+  InboundDeliveryCountResult,
+  InboundDeliveryDetail,
+  InboundDeliveryPosition,
+  InboundDeliveryVoidResult,
+  InboundDeliveryWarning,
   GoodsReceiptPreviewLine,
   InventoryShortfall,
   InventoryWarning,
@@ -785,6 +798,275 @@ export function protokollLink(name: string, w: unknown): StocktakePdfDownload {
     sha256: kennung(ort, 'sha256', d.sha256),
     fileName: textOderNull(d.fileName),
     contentType: textOderNull(d.contentType),
+  };
+}
+
+// ---- Lieferungen (seit 1.47.0) ---------------------------------------------------
+
+/** Eine Liste, die fehlen darf (dann leer); etwas anderes als eine Liste ist kaputt. */
+function listeOderLeer<T>(ort: Ort, feld: string, w: unknown, lesen: (ort: Ort, e: unknown) => T): T[] {
+  if (w === undefined || w === null) return [];
+  if (!Array.isArray(w)) throw antwortfehler(ort.name, `Antwort ist unbrauchbar (data.${ort.pfad}.${feld} ist keine Liste)`);
+  return w.map((e, i) => lesen({ name: ort.name, pfad: `${ort.pfad}.${feld}[${i}]` }, e));
+}
+
+/**
+ * Ein Hinweis am Abschluss einer Lieferung (`booking_failed`): Code Pflicht,
+ * Position, Artikel, Vorgang und Grund je nach Hinweis. Anders als bei der
+ * Inventur ohne Zahl der Positionen.
+ */
+function lieferungWarnung(ort: Ort, w: unknown): InboundDeliveryWarning {
+  const h = eintrag(ort, w);
+  if (typeof h.code !== 'string' || h.code === '') throw antwortfehler(ort.name, `Hinweis ohne Code (data.${ort.pfad}.code)`);
+  return {
+    code: h.code,
+    positionId: textOderNull(h.positionId),
+    articleId: textOderNull(h.articleId),
+    operationId: textOderNull(h.operationId),
+    reason: textOderNull(h.reason),
+  };
+}
+
+/** Hinweise eines Abschlusses; fehlt die Liste, gibt es keine. */
+export function lieferungWarnungen(ort: Ort, w: unknown): InboundDeliveryWarning[] {
+  if (w === undefined || w === null) return [];
+  if (!Array.isArray(w)) throw antwortfehler(ort.name, `Antwort ist unbrauchbar (data.${ort.pfad} ist keine Liste)`);
+  return w.map((h, i) => lieferungWarnung({ name: ort.name, pfad: `${ort.pfad}[${i}]` }, h));
+}
+
+/** Ein Abschluss (laufend am Kopf oder fertig in `closings[]`). Werte und Fehlmengen nur, wenn der Server sie sendet. */
+function lieferungAbschluss(ort: Ort, w: unknown): InboundDeliveryClosing {
+  const a = eintrag(ort, w);
+  const raus: InboundDeliveryClosing = {
+    number: ganzzahl(ort, 'number', a.number),
+    type: textOderNull(a.type),
+    parts: ganzzahlOderNull(ort, 'parts', a.parts),
+    startedAt: text(a.startedAt),
+    completedAt: text(a.completedAt),
+    by: akteur(ort, 'by', a.by),
+    source: textOderNull(a.source),
+    operationIds: kennungsliste(ort, 'operationIds', a.operationIds),
+    warnings: lieferungWarnungen(unter(ort, 'warnings'), a.warnings),
+    resolutionId: textOderNull(a.resolutionId),
+  };
+  if (hat(a, 'operations')) {
+    raus.operations = listeOderLeer(ort, 'operations', a.operations, (vOrt, e) => {
+      const v = eintrag(vOrt, e);
+      return { id: kennung(vOrt, 'id', v.id), valueCents: ganzzahlOderNull(vOrt, 'valueCents', v.valueCents) };
+    });
+  }
+  if (hat(a, 'missing')) {
+    raus.missing = listeOderLeer(ort, 'missing', a.missing, (fOrt, e) => {
+      const f = eintrag(fOrt, e);
+      return { positionId: kennung(fOrt, 'positionId', f.positionId), quantity: ganzzahl(fOrt, 'quantity', f.quantity) };
+    });
+  }
+  return raus;
+}
+
+/**
+ * Kopf einer Lieferung. Werte (`goodsValueCents`, `landedCosts`) und die
+ * Zahlen der Listen (`positionCount`, `openQuantity`) stehen im Modell nur,
+ * wenn der Server sie sendet.
+ */
+export function lieferung(ort: Ort, w: unknown): InboundDelivery {
+  const k = eintrag(ort, w);
+  const quelle = objektOderNull(ort, 'source', k.source);
+  const lieferant = objektOderNull(ort, 'supplier', k.supplier);
+  const beleg = objektOderNull(ort, 'invoice', k.invoice);
+  const abschluss = objektOderNull(ort, 'closing', k.closing);
+  const storno = objektOderNull(ort, 'cancellation', k.cancellation);
+  const raus: InboundDelivery = {
+    id: kennung(ort, 'id', k.id),
+    status: textOderNull(k.status),
+    source: quelle ? { type: textOderNull(quelle.type), ledgerId: textOderNull(quelle.ledgerId) } : null,
+    supplier: lieferant ? { name: text(lieferant.name), vatId: textOderNull(lieferant.vatId), address: text(lieferant.address) } : null,
+    invoice: beleg ? { number: text(beleg.number), date: textOderNull(beleg.date) } : null,
+    locationId: textOderNull(k.locationId),
+    priceBasis: textOderNull(k.priceBasis),
+    landedCostsBooked: k.landedCostsBooked === true,
+    closing: abschluss ? lieferungAbschluss(unter(ort, 'closing'), abschluss) : null,
+    closings: listeOderLeer(ort, 'closings', k.closings, lieferungAbschluss),
+    openDeviations: ganzzahl(ort, 'openDeviations', k.openDeviations),
+    note: text(k.note),
+    createdAt: text(k.createdAt),
+    createdBy: akteur(ort, 'createdBy', k.createdBy),
+    updatedAt: text(k.updatedAt),
+    cancellation: storno
+      ? { reason: text(storno.reason), cancelledAt: text(storno.cancelledAt), cancelledBy: akteur(unter(ort, 'cancellation'), 'cancelledBy', storno.cancelledBy) }
+      : null,
+  };
+  if (hat(k, 'goodsValueCents')) raus.goodsValueCents = ganzzahlOderNull(ort, 'goodsValueCents', k.goodsValueCents);
+  if (hat(k, 'landedCosts')) {
+    raus.landedCosts = listeOderLeer(ort, 'landedCosts', k.landedCosts, (nOrt, e) => {
+      const n = eintrag(nOrt, e);
+      return {
+        type: textOderNull(n.type),
+        line: ganzzahlOderNull(nOrt, 'line', n.line),
+        amountCents: ganzzahl(nOrt, 'amountCents', n.amountCents),
+        text: text(n.text),
+      };
+    });
+  }
+  if (hat(k, 'positionCount')) raus.positionCount = ganzzahl(ort, 'positionCount', k.positionCount);
+  if (hat(k, 'openQuantity')) raus.openQuantity = ganzzahl(ort, 'openQuantity', k.openQuantity);
+  return raus;
+}
+
+function zusatzCode(ort: Ort, w: unknown): ArticleAdditionalCode {
+  const z = eintrag(ort, w);
+  return { code: kennung(ort, 'code', z.code), factor: ganzzahl(ort, 'factor', z.factor) };
+}
+
+/** Der Artikel an einer Position (`ort` ist die Position); fehlt er, `null`. */
+function lieferungArtikel(ort: Ort, w: unknown): InboundDeliveryArticle | null {
+  const a = objektOderNull(ort, 'article', w);
+  if (!a) return null;
+  const aOrt = unter(ort, 'article');
+  return {
+    name: text(a.name),
+    number: textOderNull(a.number),
+    ean: textOderNull(a.ean),
+    internalCode: textOderNull(a.internalCode),
+    unit: textOderNull(a.unit),
+    variantGroupId: textOderNull(a.variantGroupId),
+    variantGroupName: text(a.variantGroupName),
+    variantAttributes: textAbbildung(a.variantAttributes) ?? null,
+    externalIds: textAbbildung(a.externalIds) ?? null,
+    additionalCodes: listeOderLeer(aOrt, 'additionalCodes', a.additionalCodes, zusatzCode),
+    active: a.active !== false,
+  };
+}
+
+/** Eine Position: Mengen, Faktor, Stand und Zeit muessen Ganzzahlen sein; Werte nur mit Kosten-Recht. */
+export function lieferungPosition(ort: Ort, w: unknown): InboundDeliveryPosition {
+  const p = eintrag(ort, w);
+  const raus: InboundDeliveryPosition = {
+    positionId: kennung(ort, 'positionId', p.positionId),
+    articleId: textOderNull(p.articleId),
+    origin: textOderNull(p.origin),
+    line: ganzzahlOderNull(ort, 'line', p.line),
+    text: text(p.text),
+    supplierArticleNumber: textOderNull(p.supplierArticleNumber),
+    gtin: textOderNull(p.gtin),
+    unitText: text(p.unitText),
+    factor: ganzzahl(ort, 'factor', p.factor),
+    expectedQuantity: ganzzahl(ort, 'expectedQuantity', p.expectedQuantity),
+    countedQuantity: ganzzahl(ort, 'countedQuantity', p.countedQuantity),
+    bookedQuantity: ganzzahl(ort, 'bookedQuantity', p.bookedQuantity),
+    openQuantity: ganzzahl(ort, 'openQuantity', p.openQuantity),
+    revision: ganzzahl(ort, 'revision', p.revision),
+    changedMs: ganzzahl(ort, 'changedMs', p.changedMs),
+    article: lieferungArtikel(ort, p.article),
+  };
+  for (const feld of ['lineValueCents', 'bookedValueCents'] as const) {
+    if (hat(p, feld)) raus[feld] = ganzzahlOderNull(ort, feld, p[feld]);
+  }
+  return raus;
+}
+
+/** Eine Zaehlung der Lieferung: Kennung, Faktor und Menge muessen da sein; ein unbekannter Code hat keinen Artikel. */
+export function lieferungZaehlung(ort: Ort, w: unknown): InboundDeliveryCount {
+  const z = eintrag(ort, w);
+  const storno = objektOderNull(ort, 'voided', z.voided);
+  return {
+    countId: kennung(ort, 'countId', z.countId),
+    parts: listeOderLeer(ort, 'parts', z.parts, (tOrt, e) => {
+      const t = eintrag(tOrt, e);
+      return {
+        positionId: kennung(tOrt, 'positionId', t.positionId),
+        quantity: ganzzahl(tOrt, 'quantity', t.quantity),
+        bookedQuantity: ganzzahl(tOrt, 'bookedQuantity', t.bookedQuantity),
+      };
+    }),
+    articleId: textOderNull(z.articleId),
+    code: textOderNull(z.code),
+    factor: ganzzahl(ort, 'factor', z.factor),
+    quantity: ganzzahl(ort, 'quantity', z.quantity),
+    batch: textOderNull(z.batch),
+    expiresOn: textOderNull(z.expiresOn),
+    countedBy: akteur(ort, 'countedBy', z.countedBy),
+    operatorName: textOderNull(z.operatorName),
+    cashregisterId: textOderNull(z.cashregisterId),
+    countedAt: text(z.countedAt),
+    closingNumber: ganzzahlOderNull(ort, 'closingNumber', z.closingNumber),
+    voided: storno
+      ? { reason: text(storno.reason), voidedAt: text(storno.voidedAt), voidedBy: akteur(unter(ort, 'voided'), 'voidedBy', storno.voidedBy) }
+      : null,
+    unknownCode: z.unknownCode === true,
+  };
+}
+
+/** Ergebnis einer Zaehlung im Stapel: Schluessel und Ergebnis Pflicht; ein Fehler traegt seinen Code. */
+function zaehlErgebnis(ort: Ort, w: unknown): InboundDeliveryCountOutcome {
+  const e = eintrag(ort, w);
+  if (typeof e.idempotencyKey !== 'string') throw antwortfehler(ort.name, `Antwort ist unbrauchbar (data.${ort.pfad}.idempotencyKey fehlt)`);
+  const ergebnis = kennung(ort, 'result', e.result);
+  const f = objektOderNull(ort, 'error', e.error);
+  if (ergebnis === 'error' && !f) throw antwortfehler(ort.name, `Antwort ist unbrauchbar (data.${ort.pfad}.error fehlt bei result: error)`);
+  return {
+    idempotencyKey: e.idempotencyKey,
+    result: ergebnis,
+    countId: textOderNull(e.countId),
+    error: f ? { code: kennung(unter(ort, 'error'), 'code', f.code), message: text(f.message) } : null,
+  };
+}
+
+/** Die Serverzeit einer Antwort: zugesagt, eine Ganzzahl (die App sendet sie als `changedSince` zurueck). */
+function serverzeit(name: string, d: Roh | null): number {
+  const w = d?.serverMs;
+  if (typeof w !== 'number' || !Number.isSafeInteger(w)) throw antwortfehler(name, 'Antwort enthaelt keine ganze Zahl (data.serverMs)');
+  return w;
+}
+
+/** Antwort von `getInboundDelivery`: Kopf, Positionen, offene Codes, Serverzeit. */
+export function lieferungEinzeln(name: string, daten: unknown): InboundDeliveryDetail {
+  const d = objekt(daten);
+  return {
+    inboundDelivery: lieferung({ name, pfad: 'inboundDelivery' }, d?.inboundDelivery),
+    positions: liste(name, daten, 'positions', lieferungPosition),
+    unknownCodes: liste(name, daten, 'unknownCodes', lieferungZaehlung),
+    serverMs: serverzeit(name, d),
+  };
+}
+
+/** Antwort eines Zaehl-Stapels: je Zaehlung ein Ergebnis (auch Fehler, die nicht werfen), die beruehrten Positionen, Serverzeit. */
+export function lieferungGezaehlt(name: string, daten: unknown): InboundDeliveryCountResult {
+  return {
+    results: liste(name, daten, 'results', zaehlErgebnis),
+    positions: liste(name, daten, 'positions', lieferungPosition),
+    serverMs: serverzeit(name, objekt(daten)),
+  };
+}
+
+/** Antwort eines Stornos: die Zaehlung und die beruehrten Positionen. */
+export function lieferungStorniert(name: string, daten: unknown): InboundDeliveryVoidResult {
+  const d = objekt(daten);
+  return {
+    count: lieferungZaehlung({ name, pfad: 'count' }, d?.count),
+    positions: liste(name, daten, 'positions', lieferungPosition),
+    serverMs: serverzeit(name, d),
+  };
+}
+
+/** Antwort eines Abschlusses: Kopf, Vorgaenge, Hinweise (leer, wenn es keine gibt). */
+export function lieferungAbgeschlossen(name: string, daten: unknown): InboundDeliveryCloseResult {
+  const d = objekt(daten);
+  return {
+    inboundDelivery: lieferung({ name, pfad: 'inboundDelivery' }, d?.inboundDelivery),
+    operationIds: kennungsliste({ name, pfad: '' }, 'operationIds', d?.operationIds),
+    warnings: lieferungWarnungen({ name, pfad: 'warnings' }, d?.warnings),
+  };
+}
+
+/** Antwort von `learnArticleCode`: der Code und die Positionen, die das Umhaengen beruehrt hat. */
+export function codeGelernt(name: string, daten: unknown): ArticleCodeLearnResult {
+  const d = objekt(daten);
+  const ort = { name, pfad: 'code' };
+  const c = eintrag(ort, d?.code);
+  return {
+    code: { code: kennung(ort, 'code', c.code), factor: ganzzahl(ort, 'factor', c.factor), created: wahrheitswert(ort, 'created', c.created) },
+    positions: liste(name, daten, 'positions', lieferungPosition),
   };
 }
 

@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "4e093369e7ed1904f7437719351bd4253e4cfb113de853db302f9503b0727b75",
-    "inputsSha256": "0d581481f24978d4c9b83c40ee7aef586af693d168f5947a63427c355f6ff83e",
+    "sha256": "9ed350fdd0cfe17209fc4dbe9924773015b538d84933a01c96058dcfccee1d5c",
+    "inputsSha256": "44263ca277fba777fad5abb76d0af4473323df9392d270306eb92b80e6787386",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -139,6 +139,14 @@
       "closeStocktake",
       "cancelStocktake",
       "getStocktakePdf",
+      "listInboundDeliveries",
+      "getInboundDelivery",
+      "listInboundDeliveryCounts",
+      "startInboundDelivery",
+      "recordInboundDeliveryCounts",
+      "voidInboundDeliveryCount",
+      "closeInboundDelivery",
+      "learnArticleCode",
       "orderSignatureCard",
       "getSignatureCardOrder",
       "listReceipts",
@@ -265,6 +273,14 @@
       "closeStocktake",
       "cancelStocktake",
       "getStocktakePdf",
+      "listInboundDeliveries",
+      "getInboundDelivery",
+      "listInboundDeliveryCounts",
+      "startInboundDelivery",
+      "recordInboundDeliveryCounts",
+      "voidInboundDeliveryCount",
+      "closeInboundDelivery",
+      "learnArticleCode",
       "orderSignatureCard",
       "getSignatureCardOrder",
       "listReceipts",
@@ -354,7 +370,15 @@
       "resolveCardReaderPayment",
       "refundCardReaderPayment",
       "getCardReaderRefund",
-      "getCardSdkToken"
+      "getCardSdkToken",
+      "listMyInboundDeliveries",
+      "getMyInboundDelivery",
+      "listMyInboundDeliveryCounts",
+      "startMyInboundDelivery",
+      "recordMyInboundDeliveryCounts",
+      "voidMyInboundDeliveryCount",
+      "closeMyInboundDelivery",
+      "learnMyArticleCode"
     ],
     "registerInternal": [
       "pairRegisterDevice",
@@ -414,7 +438,15 @@
       "resolveCardReaderPayment",
       "refundCardReaderPayment",
       "getCardReaderRefund",
-      "getCardSdkToken"
+      "getCardSdkToken",
+      "listMyInboundDeliveries",
+      "getMyInboundDelivery",
+      "listMyInboundDeliveryCounts",
+      "startMyInboundDelivery",
+      "recordMyInboundDeliveryCounts",
+      "voidMyInboundDeliveryCount",
+      "closeMyInboundDelivery",
+      "learnMyArticleCode"
     ],
     "withSchema": [
       "activateCashregister",
@@ -428,6 +460,8 @@
       "checkPartnerCustomerEmail",
       "checkVoucher",
       "claimTerminal",
+      "closeInboundDelivery",
+      "closeMyInboundDelivery",
       "closeMyShift",
       "closeStocktake",
       "correctMyVoucher",
@@ -475,6 +509,7 @@
       "getDepExportFile",
       "getEwpReport",
       "getFirstReceiptDate",
+      "getInboundDelivery",
       "getInvoice",
       "getInvoiceItem",
       "getInvoicePdf",
@@ -483,6 +518,7 @@
       "getKasseSettings",
       "getMyDrawerState",
       "getMyEwpMeldung",
+      "getMyInboundDelivery",
       "getMyOpenVouchers",
       "getMyPfand",
       "getMyPfandBericht",
@@ -511,17 +547,23 @@
       "hobexPayApi",
       "hobexRefundApi",
       "issueInvoice",
+      "learnArticleCode",
+      "learnMyArticleCode",
       "learnMyLeergutCode",
       "listArticles",
       "listBrands",
       "listCustomerCashregisters",
       "listDepositTypes",
+      "listInboundDeliveries",
+      "listInboundDeliveryCounts",
       "listInvoiceItems",
       "listInvoices",
       "listLocations",
       "listMyArticleGroups",
       "listMyArticles",
       "listMyCashregisters",
+      "listMyInboundDeliveries",
+      "listMyInboundDeliveryCounts",
       "listMyLeergutCodes",
       "listMyPrinters",
       "listMyReceipts",
@@ -559,8 +601,10 @@
       "pairCardReader",
       "pairRegisterDevice",
       "receiveGoods",
+      "recordInboundDeliveryCounts",
       "recordInvoicePayment",
       "recordMyCashMovement",
+      "recordMyInboundDeliveryCounts",
       "recordMyShiftCount",
       "recordMyStocktakeCount",
       "recordStockLoss",
@@ -613,6 +657,8 @@
       "setPfandAdmin",
       "startCardAccountConnection",
       "startCardReaderPayment",
+      "startInboundDelivery",
+      "startMyInboundDelivery",
       "stripeCaptureIntent",
       "transferStock",
       "unblockMyVoucher",
@@ -624,6 +670,8 @@
       "updatePartnerWebhook",
       "updateVariantGroup",
       "updateWebhook",
+      "voidInboundDeliveryCount",
+      "voidMyInboundDeliveryCount",
       "voidMyStocktakeCount",
       "voidStocktakeCount",
       "withdrawInvoiceItem"
@@ -1486,10 +1534,12 @@
       "cashregister_token_missing",
       "clarification_rounds_exhausted",
       "clarification_unavailable",
+      "code_not_found",
       "code_taken",
       "comment_required",
       "contracts_pending",
       "copy_not_stored",
+      "count_already_booked",
       "count_already_voided",
       "count_not_found",
       "credit_exceeds_invoice",
@@ -1506,6 +1556,8 @@
       "deposit_type_in_use",
       "deposit_type_not_found",
       "deposit_type_not_issued",
+      "deviation_already_resolved",
+      "deviation_not_found",
       "device_bound_elsewhere",
       "device_not_found",
       "device_not_paired",
@@ -1542,6 +1594,10 @@
       "group_year_end_only",
       "idempotency_conflict",
       "idempotency_key_required",
+      "inbound_delivery_closed",
+      "inbound_delivery_closing",
+      "inbound_delivery_has_bookings",
+      "inbound_delivery_not_found",
       "incomplete",
       "insufficient_available",
       "internal_translation_error",
@@ -1553,6 +1609,7 @@
       "invalid_business_profile",
       "invalid_category_allocation",
       "invalid_clarification",
+      "invalid_code",
       "invalid_condition",
       "invalid_connect_report",
       "invalid_connection",
@@ -1568,6 +1625,7 @@
       "invalid_distribution",
       "invalid_document",
       "invalid_e1a_group",
+      "invalid_expiry",
       "invalid_file",
       "invalid_format",
       "invalid_invoice_payment",
@@ -1611,8 +1669,11 @@
       "invalid_webhook_url",
       "invalid_year",
       "inventory_api_not_enabled",
+      "invoice_already_linked",
       "invoice_ambiguous",
       "invoice_api_not_enabled",
+      "invoice_has_no_lines",
+      "invoice_missing",
       "invoice_not_found",
       "invoice_number_taken",
       "invoice_payment_mixed",
@@ -1697,7 +1758,9 @@
       "payroll_already_booked",
       "period_in_future",
       "period_not_closed",
+      "position_not_found",
       "power_of_attorney_missing",
+      "price_required",
       "pricing_selection_open",
       "print_job_not_found",
       "print_layout_failed",
@@ -1740,6 +1803,7 @@
       "send_failed",
       "serial_already_counted",
       "serial_already_exists",
+      "serial_articles_not_supported",
       "serial_not_allowed",
       "serial_not_in_stock",
       "serial_required",
@@ -1810,6 +1874,7 @@
       "too_many_attempts",
       "too_many_card_readers",
       "too_many_changes",
+      "too_many_codes",
       "too_many_counts",
       "too_many_deposit_types",
       "too_many_documents",
@@ -2113,7 +2178,9 @@
       "cashregister_incomplete",
       "cashregister_not_assigned",
       "cashregister_not_found",
+      "code_taken",
       "comment_required",
+      "count_already_booked",
       "count_already_voided",
       "count_not_found",
       "deposit_follows_item",
@@ -2142,8 +2209,12 @@
       "filler_role_required",
       "idempotency_conflict",
       "idempotency_key_required",
+      "inbound_delivery_closed",
+      "inbound_delivery_closing",
+      "inbound_delivery_not_found",
       "invalid_address",
       "invalid_amount",
+      "invalid_code",
       "invalid_connect_report",
       "invalid_cursor",
       "invalid_denominations",
@@ -2164,6 +2235,7 @@
       "invalid_serial",
       "invalid_terminal_address",
       "invalid_tip_refund_source",
+      "invoice_missing",
       "invoice_payment_mixed",
       "invoice_payment_not_cancellable",
       "invoice_payment_server_only",
@@ -2210,6 +2282,7 @@
       "payments_not_allowed",
       "payments_required",
       "payments_sum_mismatch",
+      "position_not_found",
       "print_job_not_found",
       "print_layout_failed",
       "printer_not_found",
@@ -2227,6 +2300,7 @@
       "register_user_only",
       "send_failed",
       "serial_already_counted",
+      "serial_articles_not_supported",
       "serial_not_allowed",
       "serial_required",
       "server_error",
@@ -2252,6 +2326,7 @@
       "too_many_attempts",
       "too_many_card_readers",
       "too_many_changes",
+      "too_many_codes",
       "too_many_counts",
       "too_many_deposit_types",
       "too_many_exports",
@@ -2525,7 +2600,25 @@
       "count_already_voided",
       "serial_already_counted",
       "too_many_counts",
-      "stocktake_not_closed"
+      "stocktake_not_closed",
+      "inbound_delivery_not_found",
+      "inbound_delivery_closed",
+      "inbound_delivery_closing",
+      "inbound_delivery_has_bookings",
+      "invoice_has_no_lines",
+      "invoice_already_linked",
+      "invoice_missing",
+      "position_not_found",
+      "count_already_booked",
+      "deviation_not_found",
+      "deviation_already_resolved",
+      "price_required",
+      "invalid_code",
+      "too_many_codes",
+      "serial_articles_not_supported",
+      "invalid_expiry",
+      "invoice_not_found",
+      "code_not_found"
     ],
     "shift": [
       "validation",
@@ -2664,6 +2757,7 @@
       "cashregister_not_assigned",
       "cashregister_not_found",
       "cashregister_token_missing",
+      "code_taken",
       "comment_required",
       "count_already_voided",
       "count_not_found",
@@ -2677,7 +2771,11 @@
       "drawer_not_found",
       "idempotency_conflict",
       "idempotency_key_required",
+      "inbound_delivery_closed",
+      "inbound_delivery_closing",
+      "inbound_delivery_not_found",
       "invalid_amount",
+      "invalid_code",
       "invalid_connect_report",
       "invalid_cursor",
       "invalid_denominations",
@@ -2687,6 +2785,7 @@
       "invalid_quantity",
       "invalid_terminal_address",
       "invalid_tip_refund_source",
+      "invoice_missing",
       "licenses_exhausted",
       "live_not_enabled",
       "location_inactive",
@@ -2710,6 +2809,7 @@
       "pairing_code_unknown",
       "pairing_code_used",
       "payment_method_not_supported",
+      "position_not_found",
       "print_job_not_found",
       "print_layout_failed",
       "printer_not_found",
@@ -2734,6 +2834,7 @@
       "tip_refund_conflict",
       "too_many_attempts",
       "too_many_changes",
+      "too_many_counts",
       "training_receipt",
       "transfer_same_drawer",
       "unauthorized",
@@ -3616,6 +3717,102 @@
         "module_inactive",
         "not_permitted",
         "server_error"
+      ],
+      "listMyInboundDeliveries": [
+        "cashregister_not_assigned",
+        "invalid_cursor",
+        "module_inactive",
+        "not_permitted",
+        "server_error",
+        "validation"
+      ],
+      "getMyInboundDelivery": [
+        "cashregister_not_assigned",
+        "inbound_delivery_not_found",
+        "module_inactive",
+        "not_permitted",
+        "server_error",
+        "validation"
+      ],
+      "listMyInboundDeliveryCounts": [
+        "cashregister_not_assigned",
+        "inbound_delivery_not_found",
+        "invalid_cursor",
+        "module_inactive",
+        "not_permitted",
+        "position_not_found",
+        "server_error"
+      ],
+      "startMyInboundDelivery": [
+        "cashregister_not_assigned",
+        "idempotency_conflict",
+        "idempotency_key_required",
+        "location_inactive",
+        "location_not_found",
+        "module_inactive",
+        "not_permitted",
+        "server_error",
+        "validation"
+      ],
+      "recordMyInboundDeliveryCounts": [
+        "cashregister_not_assigned",
+        "idempotency_key_required",
+        "inbound_delivery_closed",
+        "inbound_delivery_closing",
+        "inbound_delivery_not_found",
+        "module_inactive",
+        "not_permitted",
+        "server_error",
+        "too_many_counts",
+        "validation"
+      ],
+      "voidMyInboundDeliveryCount": [
+        "cashregister_not_assigned",
+        "count_already_booked",
+        "count_already_voided",
+        "count_not_found",
+        "idempotency_conflict",
+        "idempotency_key_required",
+        "inbound_delivery_closed",
+        "inbound_delivery_closing",
+        "inbound_delivery_not_found",
+        "module_inactive",
+        "not_permitted",
+        "server_error",
+        "validation"
+      ],
+      "closeMyInboundDelivery": [
+        "cashregister_not_assigned",
+        "idempotency_conflict",
+        "idempotency_key_required",
+        "inbound_delivery_closed",
+        "inbound_delivery_closing",
+        "inbound_delivery_not_found",
+        "invoice_missing",
+        "location_inactive",
+        "location_not_found",
+        "module_inactive",
+        "not_permitted",
+        "server_error",
+        "validation"
+      ],
+      "learnMyArticleCode": [
+        "article_not_found",
+        "cashregister_not_assigned",
+        "code_taken",
+        "idempotency_conflict",
+        "idempotency_key_required",
+        "inbound_delivery_closed",
+        "inbound_delivery_closing",
+        "inbound_delivery_not_found",
+        "invalid_code",
+        "invalid_quantity",
+        "module_inactive",
+        "not_permitted",
+        "serial_articles_not_supported",
+        "server_error",
+        "too_many_codes",
+        "validation"
       ]
     }
   },
@@ -3634,7 +3831,8 @@
       "defect_capped",
       "uncounted_items",
       "not_booked",
-      "recount_uncounted"
+      "recount_uncounted",
+      "booking_failed"
     ]
   },
   "schemas": {
@@ -3987,6 +4185,38 @@
       }
     },
     "claimTerminal": {},
+    "closeInboundDelivery": {
+      "paramWerte": {
+        "type": {
+          "teil": "partial",
+          "erledigt": "complete"
+        }
+      },
+      "ergaenze": {
+        "$function": "lieferungAbschliessenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
+    "closeMyInboundDelivery": {
+      "params": {
+        "inboundDeliveryId": "lieferungId",
+        "type": "art"
+      },
+      "paramWerte": {
+        "type": {
+          "teil": "partial",
+          "erledigt": "complete"
+        }
+      },
+      "ergaenze": {
+        "$function": "lieferungAbschliessenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
     "closeMyShift": {
       "params": {
         "shiftId": "schichtId",
@@ -5356,6 +5586,14 @@
       }
     },
     "getFirstReceiptDate": {},
+    "getInboundDelivery": {
+      "ergaenze": {
+        "$function": "lieferungEinzelnNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
     "getInvoice": {
       "werte": {
         "invoice.docType": {
@@ -5815,6 +6053,18 @@
           "inland": "domestic",
           "ausland": "foreign"
         }
+      }
+    },
+    "getMyInboundDelivery": {
+      "params": {
+        "inboundDeliveryId": "lieferungId",
+        "changedSince": "geaendertSeit"
+      },
+      "ergaenze": {
+        "$function": "lieferungEinzelnNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
       }
     },
     "getMyOpenVouchers": {
@@ -6668,6 +6918,26 @@
         ]
       }
     },
+    "learnArticleCode": {
+      "ergaenze": {
+        "$function": "codeLernenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
+    "learnMyArticleCode": {
+      "params": {
+        "factor": "faktor",
+        "inboundDeliveryId": "lieferungId"
+      },
+      "ergaenze": {
+        "$function": "codeLernenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
     "learnMyLeergutCode": {
       "params": {
         "depositTypeId": "pfandartId"
@@ -6879,6 +7149,30 @@
         "$function": "anonymous"
       }
     },
+    "listInboundDeliveries": {
+      "paramWerte": {
+        "status": {
+          "offen": "open",
+          "teilweise": "partial",
+          "erledigt": "completed",
+          "storniert": "cancelled"
+        }
+      },
+      "ergaenze": {
+        "$function": "lieferungenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
+    "listInboundDeliveryCounts": {
+      "ergaenze": {
+        "$function": "lieferungZaehlungenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
     "listInvoiceItems": {},
     "listInvoices": {
       "paramWerte": {
@@ -6976,6 +7270,13 @@
                 "quantity": "menge",
                 "ownFilling": "eigen"
               }
+            ],
+            "additionalCodes": [
+              {
+                "__": "zusatzCodes",
+                "code": "code",
+                "factor": "faktor"
+              }
             ]
           }
         ]
@@ -7045,6 +7346,38 @@
             "code": "server_error"
           }
         ]
+      }
+    },
+    "listMyInboundDeliveries": {
+      "params": {
+        "locationId": "standortId",
+        "cursor": "nach"
+      },
+      "paramWerte": {
+        "status": {
+          "offen": "open",
+          "teilweise": "partial",
+          "erledigt": "completed",
+          "storniert": "cancelled"
+        }
+      },
+      "ergaenze": {
+        "$function": "lieferungenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
+    "listMyInboundDeliveryCounts": {
+      "params": {
+        "inboundDeliveryId": "lieferungId",
+        "cursor": "nach"
+      },
+      "ergaenze": {
+        "$function": "lieferungZaehlungenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
       }
     },
     "listMyLeergutCodes": {
@@ -8297,6 +8630,14 @@
         ]
       }
     },
+    "recordInboundDeliveryCounts": {
+      "ergaenze": {
+        "$function": "lieferungZaehlenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
     "recordInvoicePayment": {
       "werte": {
         "invoice.docType": {
@@ -8353,6 +8694,25 @@
         "nachrichtWoerter": {
           "ladeId": "drawerId"
         }
+      }
+    },
+    "recordMyInboundDeliveryCounts": {
+      "params": {
+        "inboundDeliveryId": "lieferungId",
+        "counts": [
+          {
+            "__": "zaehlungen",
+            "quantity": "menge",
+            "batch": "charge",
+            "expiresOn": "ablaufAm"
+          }
+        ]
+      },
+      "ergaenze": {
+        "$function": "lieferungZaehlenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
       }
     },
     "recordMyShiftCount": {
@@ -10037,6 +10397,26 @@
     },
     "startCardAccountConnection": {},
     "startCardReaderPayment": {},
+    "startInboundDelivery": {
+      "ergaenze": {
+        "$function": "lieferungAbschliessenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
+    "startMyInboundDelivery": {
+      "params": {
+        "locationId": "standortId",
+        "note": "notiz"
+      },
+      "ergaenze": {
+        "$function": "lieferungAbschliessenNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
     "stripeCaptureIntent": {},
     "transferStock": {
       "data": {
@@ -10179,6 +10559,27 @@
         "webhook.lastDelivery.status": {
           "$catalog": "ZUSTELLUNG"
         }
+      }
+    },
+    "voidInboundDeliveryCount": {
+      "ergaenze": {
+        "$function": "lieferungStornoNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
+      }
+    },
+    "voidMyInboundDeliveryCount": {
+      "params": {
+        "inboundDeliveryId": "lieferungId",
+        "countId": "zaehlungId",
+        "reason": "grund"
+      },
+      "ergaenze": {
+        "$function": "lieferungStornoNachAussen"
+      },
+      "fehler": {
+        "nachrichtWoerter": {}
       }
     },
     "voidMyStocktakeCount": {
@@ -11007,7 +11408,8 @@
       "reference",
       "addOns",
       "externalVoucher",
-      "deposits"
+      "deposits",
+      "additionalCodes"
     ],
     "inner": [
       "id",
@@ -11039,7 +11441,8 @@
       "referenz",
       "zusaetze",
       "fremdgutschein",
-      "pfand"
+      "pfand",
+      "zusatzCodes"
     ]
   },
   "articleGroupFields": [

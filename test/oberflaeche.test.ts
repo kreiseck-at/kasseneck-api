@@ -161,24 +161,24 @@ const vokabular = JSON.parse(
 ) as { endpoints: Record<string, string[]>; names: Record<string, string> };
 const aussenName = new Map(Object.entries(vokabular.names).map(([aussen, innen]) => [innen, aussen]));
 
-test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 124, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities)', () => {
+test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 132, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities, seit 1.47.0 mit den acht Lieferungs-Aufrufen)', () => {
   const erwartet = vokabular.endpoints['public']!.map((innen) => aussenName.get(innen) ?? innen);
   assert.deepEqual([...PUBLIC_CALLS], erwartet);
-  assert.equal(PUBLIC_CALLS.length, 124);
+  assert.equal(PUBLIC_CALLS.length, 132);
   // Unter /v3 geroutet ist genau die oeffentliche Liste.
   assert.deepEqual([...vokabular.endpoints['v3Routed']!].sort(), [...vokabular.endpoints['public']!].sort());
 });
 
-test('v3: POS_CALLS ist deckungsgleich mit endpoints.register (69, seit 1.45.0 mit getCardSdkToken)', () => {
+test('v3: POS_CALLS ist deckungsgleich mit endpoints.register (77, seit 1.45.0 mit getCardSdkToken, seit 1.47.0 mit den acht Lieferungs-Aufrufen)', () => {
   assert.deepEqual([...POS_CALLS], vokabular.endpoints['register']);
-  assert.equal(POS_CALLS.length, 69);
+  assert.equal(POS_CALLS.length, 77);
 });
 
-test('v3: nur ueber den Kassenweg gehen genau die 58 Namen aus endpoints.registerInternal', () => {
+test('v3: nur ueber den Kassenweg gehen genau die 66 Namen aus endpoints.registerInternal', () => {
   const alle = new Set<string>([...PUBLIC_CALLS, ...POS_CALLS, ...vokabular.endpoints['registerInternal']!]);
   const nurKasse = [...alle].filter((name) => isPosOnlyCall(name)).sort();
   assert.deepEqual(nurKasse, [...vokabular.endpoints['registerInternal']!].sort());
-  assert.equal(nurKasse.length, 58);
+  assert.equal(nurKasse.length, 66);
   // Die Terminal-Adresse melden (1.39.0) gibt es nur am Kassenweg.
   assert.ok(isPosOnlyCall('reportMyTerminalAddress'));
   assert.ok(isPosOnlyCall('reportMyRegisterClient'));
@@ -191,6 +191,11 @@ test('v3: nur ueber den Kassenweg gehen genau die 58 Namen aus endpoints.registe
     assert.ok(isPosOnlyCall(name), name);
   }
   assert.equal(isPosOnlyCall('recordStocktakeCount'), false);
+  // Lieferungen (1.47.0): die My-Aufrufe nur am Kassenweg, die der Lager-API nur oeffentlich.
+  for (const name of ['listMyInboundDeliveries', 'getMyInboundDelivery', 'listMyInboundDeliveryCounts', 'startMyInboundDelivery', 'recordMyInboundDeliveryCounts', 'voidMyInboundDeliveryCount', 'closeMyInboundDelivery', 'learnMyArticleCode']) {
+    assert.ok(isPosOnlyCall(name), name);
+  }
+  assert.equal(isPosOnlyCall('recordInboundDeliveryCounts'), false);
   // Schicht, Kassenstand und Lade-Protokoll (1.9.0) gibt es nur am Kassenweg.
   for (const name of ['getMyDrawerState', 'openMyShift', 'recordMyCashMovement', 'logMyDrawerOpenings', 'getMyShiftReport', 'closeMyShift']) {
     assert.ok(isPosOnlyCall(name), name);

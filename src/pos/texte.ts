@@ -632,6 +632,28 @@ const MELDUNGEN_ROH = {
   'stocktake.reason_missing': { text: 'Bitte einen Grund für das Stornieren eingeben.' },
   'stocktake.outcome_unknown': { text: 'Unklar, ob die Zählung angekommen ist. „Erneut senden“ schickt dieselbe Zählung – sie zählt auch dann nur einmal.' },
 
+  // --- Wareneingang (Lieferungen) -------------------------------------------
+  // Gezählt wird gegen die erwartete Lieferung, im Stapel und nur online; bei
+  // unklarem Ausgang schickt „Erneut senden“ dieselben Zählungen mit denselben
+  // Schlüsseln. `{quantity}` ist die Menge samt Einheit („12 Stk“), `{reason}`
+  // der Satz des Servers zur einzelnen Zählung (Fehler je Zählung werfen nie).
+  // Fachfehler der Aufrufe (`inbound_delivery_closed`, `invoice_missing` …)
+  // tragen menschliche Sätze des Servers und gehen unverändert durch.
+  'delivery.none_open': { text: 'Gerade ist keine Lieferung offen. Lieferungen aus Rechnungen legt der Inhaber im Panel an.' },
+  'delivery.scan_or_search': { text: 'Ware scannen oder Artikel suchen.' },
+  'delivery.counted': { text: '{name}: {quantity} erfasst.', placeholders: ['name', 'quantity'] },
+  'delivery.not_expected': { text: '{name} steht nicht auf der Rechnung – erfasst und als Abweichung vermerkt.', placeholders: ['name'] },
+  'delivery.unknown_code': { text: 'Zu „{code}“ gibt es keinen Artikel – erfasst und vermerkt. Bitte den Code einem Artikel zuordnen.', placeholders: ['code'] },
+  'delivery.count_failed': { text: '{name}: nicht erfasst. {reason}', placeholders: ['name', 'reason'] },
+  'delivery.outcome_unknown': { text: 'Unklar, ob die Zählungen angekommen sind. „Erneut senden“ schickt dieselben Zählungen – sie zählen auch dann nur einmal.' },
+  'delivery.reason_missing': { text: 'Bitte einen Grund eingeben, warum die Zählung storniert wird.' },
+  'delivery.without_invoice_hint': { text: 'Ohne Rechnung wird nichts gebucht: die Zählungen bleiben festgehalten, bis der Inhaber die Rechnung verknüpft.' },
+  'delivery.close_complete_confirm': { text: 'Lieferung als erledigt abschließen? Was fehlt, wird als fehlend vermerkt; danach lässt sich nichts mehr zählen.' },
+  'delivery.closed_partial': { text: 'Teil gebucht. Die Lieferung bleibt offen, weiterzählen geht.' },
+  'delivery.closed_complete': { text: 'Lieferung erledigt und gebucht.' },
+  'delivery.booking_failed': { text: 'Ein Teil wurde nicht gebucht und bleibt offen. Den Grund sieht der Inhaber im Panel.' },
+  'delivery.code_learned': { text: '„{code}“ gehört jetzt zu {name}.', placeholders: ['code', 'name'] },
+
   // --- Schicht und Kassenstand ---------------------------------------------
   // Soll und Differenz nennt kein Satz: ohne Recht `cashView` wird blind
   // gezaehlt. `{number}` ist die Schicht-Nummer, `{since}` die Startzeit
@@ -1350,6 +1372,33 @@ const BESCHRIFTUNGEN_ROH = {
   'stocktake.sent': { text: 'gesendet' },
   'stocktake.unconfirmed': { text: 'unbestätigt' },
   'stocktake.voided': { text: 'storniert' },
+
+  // --- Wareneingang (Lieferungen) ----------------------------------------------
+  // Liste, Zählbildschirm und Abschluss. „Soll“ ist die Menge laut Rechnung
+  // (anders als bei der Inventur nicht blind); „unbestätigt“ steht an
+  // Zählungen mit unklarem Ausgang. Je Stand der Lieferung eine Beschriftung
+  // (`status_<INBOUND_DELIVERY_STATUSES>`).
+  'delivery.title': { text: 'Wareneingang' },
+  'delivery.list_title': { text: 'Lieferungen' },
+  'delivery.start_without_invoice': { text: 'Ohne Rechnung starten' },
+  'delivery.expected': { text: 'Soll' },
+  'delivery.counted': { text: 'Gezählt' },
+  'delivery.open': { text: 'Offen' },
+  'delivery.not_expected': { text: 'Nicht erwartet' },
+  'delivery.unknown_codes': { text: 'Unbekannte Codes' },
+  'delivery.batch': { text: 'Charge' },
+  'delivery.expires_on': { text: 'Ablaufdatum' },
+  'delivery.close_partial': { text: 'Teil abschließen' },
+  'delivery.close_complete': { text: 'Erledigt abschließen' },
+  'delivery.assign_code': { text: 'Code zuordnen' },
+  'delivery.void': { text: 'Stornieren' },
+  'delivery.resend': { text: 'Erneut senden' },
+  'delivery.last_scans': { text: 'Letzte Scans' },
+  'delivery.unconfirmed': { text: 'unbestätigt' },
+  'delivery.status_open': { text: 'offen' },
+  'delivery.status_partial': { text: 'teilweise geliefert' },
+  'delivery.status_completed': { text: 'erledigt' },
+  'delivery.status_cancelled': { text: 'storniert' },
 
   // --- Schicht und Kassenstand ---------------------------------------------
   'shift.open_title': { text: 'Schicht öffnen' },
