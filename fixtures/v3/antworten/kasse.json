@@ -4,7 +4,7 @@
     "default": {
       "sha256": "b3ed9b5e54fb6a0c27c2e9b494c8676926b80b4527236f0f4f71403c455fa477",
       "head": [],
-      "inputsSha256": "c12c24fe19755afff535fbdcda7e08c58d573dbb541e0ab78230c8120796a58b",
+      "inputsSha256": "011d7b3b92bb440fc823ee17544ae5c00a7518ab1ac12745c58129d3c003d9a1",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "be9dc0b49e29b26ec62195f59aab6f49d5bf3a68d3cddb8de1d0eb3e9d2917d5",
+      "sha256": "f58d29d2cf489560e726bbcd9dca0a40a48823b9bfef2cf3d303324839ee4de8",
       "head": [
         "channel",
         "note"
       ],
-      "inputsSha256": "e9a1586ed727712c1a78d772ed411ec20cc46ec9277ce221ecf938e9c8cb8b98",
+      "inputsSha256": "9f0afbe9837dc28157630846290ec865c7906398210b5955f023af6cb7f1c985",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -4481,6 +4481,71 @@
               "code": "method_not_allowed"
             },
             "code": "method_not_allowed"
+          }
+        },
+        {
+          "case": "resume_success",
+          "method": "POST",
+          "caller": "register_user_session_expired",
+          "params": {
+            "resume": true
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "expiresAt": 1790409690000,
+              "resumed": true
+            }
+          }
+        },
+        {
+          "case": "resume_in_use",
+          "method": "POST",
+          "caller": "register_user_session_expired",
+          "params": {
+            "resume": true
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Kasse wird gerade auf „Tablet vorne“ verwendet. Übernehmen darf nur ein Kassen-Chef.",
+            "data": {
+              "deviceLabel": "Tablet vorne",
+              "takeoverAllowed": false,
+              "code": "cashregister_in_use"
+            },
+            "code": "cashregister_in_use"
+          }
+        },
+        {
+          "case": "resume_too_old",
+          "method": "POST",
+          "caller": "register_user_session_expired",
+          "params": {
+            "resume": true
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
           }
         }
       ]
@@ -35503,7 +35568,7 @@
           },
           "response": {
             "status": "error",
-            "message": "Ungültige Daten: ereignisse",
+            "message": "Ungültige Daten: 1 bis 200 Ereignisse.",
             "data": {
               "errors": [
                 {
@@ -35536,7 +35601,7 @@
           },
           "response": {
             "status": "error",
-            "message": "Ungültige Daten: ereignisse",
+            "message": "Ungültige Daten: 1 bis 200 Ereignisse.",
             "data": {
               "errors": [
                 {
@@ -35575,7 +35640,7 @@
           },
           "response": {
             "status": "error",
-            "message": "Ungültige Daten: plattform",
+            "message": "Ungültige Daten: android, ios oder web.",
             "data": {
               "errors": [
                 {
