@@ -194,6 +194,8 @@ export const ALL_CALLS = [
   'reportMyTerminalAddress',
   // Laufende Fassung der Kasse still melden (./register, Ausweis des Geraets); nur ueber den Kassenweg.
   'reportMyRegisterClient',
+  // Verbindungsprotokoll der Kasse (./register, Kassen-Sitzung); nur ueber den Kassenweg.
+  'reportRegisterConnectionLog',
   // Kartenterminal am Handy: Geraet, Zugang, TID und Code (nur /v3).
   'registerTerminalDevice',
   'getTerminalAccess',
@@ -482,6 +484,8 @@ export const POS_CALLS = [
   'voidMyInboundDeliveryCount',
   'closeMyInboundDelivery',
   'learnMyArticleCode',
+  // Verbindungsprotokoll der Kasse: nur ueber den Kassenweg, Kassen-Sitzung.
+  'reportRegisterConnectionLog',
 ] as const;
 
 export type PublicCall = typeof PUBLIC_CALLS[number];
@@ -748,6 +752,8 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   reportMyTerminalAddress: 'repeatable',
   // Dieselbe Kennung noch einmal gemeldet schreibt nichts (`written: false`).
   reportMyRegisterClient: 'repeatable',
+  // Verbindungsprotokoll: bucht nichts und verfaellt nach 30 Tagen; eine Wiederholung zeigt Ereignisse hoechstens doppelt.
+  reportRegisterConnectionLog: 'repeatable',
   reportTerminalLogin: 'repeatable',
   reportTerminalReady: 'repeatable',
   // Kartenterminal: die feste Bindung noch einmal loesen aendert nichts am Server.

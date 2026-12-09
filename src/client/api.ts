@@ -81,6 +81,7 @@ import {
 } from './receipts.js';
 import { listMyCashregisters } from './cashregisters.js';
 import { renewRegisterSession, endRegisterSession } from '../register/session.js';
+import { reportRegisterConnectionLog, type ConnectionLogReport, type ConnectionLogResult } from '../register/verbindung.js';
 
 /**
  * Schlichte Factory ueber den Endpunkt-Funktionen: bindet einen Transport
@@ -191,8 +192,10 @@ export interface KasseneckApi {
   hobexPay(options: HobexPayOptions): Promise<HobexReceipt>;
   /** Hobex-Cloud-Zahlung erstatten (ohne Rueckgabewert, siehe payments/hobex.ts). */
   hobexRefund(options: HobexRefundOptions): Promise<void>;
-  /** Kassen-Sitzung verlaengern; liefert den neuen Ablauf (nur Kassen-Benutzer). */
-  renewRegisterSession(): Promise<number>;
+  /** Kassen-Sitzung verlaengern; liefert den neuen Ablauf (nur Kassen-Benutzer). `resume`: abgelaufene Sitzung fortsetzen (nur /api/v3). */
+  renewRegisterSession(options?: { resume?: boolean }): Promise<number>;
+  /** Verbindungsprotokoll der Kasse senden (nur Kassen-Benutzer, nur /api/v3). */
+  reportRegisterConnectionLog(report: ConnectionLogReport): Promise<ConnectionLogResult>;
   /** Kassen-Sitzung beenden und den Lizenzplatz freigeben (nur Kassen-Benutzer). */
   endRegisterSession(): Promise<void>;
 }
@@ -254,7 +257,8 @@ export function createKasseneckApi(options: TransportOptions): KasseneckApi {
     stripeCaptureIntent: (stripeSessionId) => stripeCaptureIntent(rufen, stripeSessionId),
     hobexPay: (o) => hobexPay(rufen, o),
     hobexRefund: (o) => hobexRefund(rufen, o),
-    renewRegisterSession: () => renewRegisterSession(rufen),
+    renewRegisterSession: (o) => renewRegisterSession(rufen, o),
+    reportRegisterConnectionLog: (report) => reportRegisterConnectionLog(rufen, report),
     endRegisterSession: () => endRegisterSession(rufen),
   };
 }

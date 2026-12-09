@@ -4,7 +4,7 @@
     "default": {
       "sha256": "e5ed8eb2bdb2b8cba51102c6e00f73fe20bcaa0d8c355ed93901508fa7abc97e",
       "head": [],
-      "inputsSha256": "f3ff11d8e27c472bf9383772252d81972aa32448746c592f66f02f8426a20f78",
+      "inputsSha256": "011d7b3b92bb440fc823ee17544ae5c00a7518ab1ac12745c58129d3c003d9a1",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "63baffd4b83af024e539613ea5ab4aa43bf228cc6b52cdf3af59002b6b42a087",
+      "sha256": "b897df55bea34b28349b1f8a5992a9bd72943fdc16e03e2406e70e3c92f33bd7",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "7aed67dddabf56006299b5bfa8b600ad2d8a9304b2939d0d1898a5b2259b51fb",
+      "inputsSha256": "9f0afbe9837dc28157630846290ec865c7906398210b5955f023af6cb7f1c985",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -2270,6 +2270,42 @@
               "id": "sess_chef",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_pin",
+              "expiresAt": 1790409690000
+            }
+          }
+        },
+        "resume_success": {
+          "users/kw_betrieb1/cashregisters/KASSE1/sessions/sess_alt": {
+            "userId": "ru_alt",
+            "deviceId": "dev_frei",
+            "startedAt": 1790408999000,
+            "expiresAt": 1790409690000,
+            "takenOverBy": null
+          },
+          "users/kw_betrieb1/register_users/ru_alt": {
+            "name": "Dora Alt",
+            "perms": {
+              "sell": true,
+              "cancel": true,
+              "cancelScope": "own",
+              "articles": false,
+              "layout": false,
+              "reports": false,
+              "takeover": false,
+              "drawer": false,
+              "discount": true,
+              "tipAssign": false,
+              "receiptsScope": "own"
+            },
+            "registers": [
+              "KASSE1"
+            ],
+            "pinHash": "<geheim>",
+            "pinSalt": "<geheim>",
+            "currentSession": {
+              "id": "sess_alt",
+              "cashregisterId": "KASSE1",
+              "deviceId": "dev_frei",
               "expiresAt": 1790409690000
             }
           }
@@ -12398,6 +12434,48 @@
             "zeitMs": 1790409600000,
             "loeschenAb": 1793001600000,
             "geschriebenAt": 1790409600000
+          }
+        }
+      }
+    },
+    "reportRegisterConnectionLog": {
+      "codebase": "kasse",
+      "cases": {
+        "success_cashier": {
+          "users/kw_betrieb1/register_devices/dev_auswahl/verbindungsprotokoll/auto1": {
+            "empfangenAm": 1790409600000,
+            "loeschenAb": "2026-10-26T08:00:00.000Z",
+            "benutzerId": "ru_kellner",
+            "fassung": "1.0.28",
+            "plattform": "android",
+            "systemFassung": "14",
+            "modell": "Tab A9",
+            "ereignisse": [
+              {
+                "um": 1790409540000,
+                "art": "aufruf_gescheitert",
+                "endpunkt": "renewRegisterSession",
+                "klasse": "keine_verbindung",
+                "dauerMs": 10000
+              },
+              {
+                "um": 1790409599000,
+                "art": "sitzung_fortgesetzt",
+                "nachMs": 95000
+              },
+              {
+                "um": 1790409540000,
+                "art": "aufruf_gescheitert",
+                "endpunkt": "renewRegisterSession",
+                "klasse": "http_503",
+                "dauerMs": 10000
+              }
+            ],
+            "verworfen": 1
+          },
+          "users/kw_betrieb1/register_devices/dev_auswahl/verbindungszaehler/2026-09-26": {
+            "berichte": 1,
+            "loeschenAb": "2026-10-26T08:00:00.000Z"
           }
         }
       }

@@ -134,7 +134,9 @@ const NACH_1_0 = {
     'solo.cancelling', 'solo.clarify_charged', 'solo.unclear_short',
     'solo.waiting_for_reader', 'solo.card_reverse_running', 'solo.card_reversed', 'solo.external_reverse', 'solo.refund_cards',
     'solo.cards_not_checked', 'solo.outcome_unknown_cards', 'solo.unpair_card_charged', 'solo.unpair_open_cards',
-    'solo.unpair_unclear_cards'],
+    'solo.unpair_unclear_cards',
+    // Kasse bei schlechtem Netz (1.48.0): Hinweiszeile, solange die Kasse weiter versucht
+    'network.offline_retrying'],
   labels: ['register.device_unnamed', 'login.locked_seconds', 'split.remaining_with_rounding', 'codetable.title', 'codetable.reference', 'codetable.replacement_note', 'codetable.missing', 'codetable.print_again', 'codetable.not_checked', 'codetable.check', 'codetable.current', 'codetable.instruction_title', 'codetable.preview_title', 'codetable.apply', 'codetable.other_row',
     'stock.all_articles', 'stock.location', 'stock.default_location', 'stock.resolved', 'stock.where_to', 'stock.available',
     'stock.return_restock', 'stock.return_defective', 'stock.return_disposed',
@@ -264,7 +266,9 @@ const NACH_1_0 = {
     'sumup.reader_change',
     // SumUp Solo (Cloud-API)
     'solo.section_title', 'solo.connect', 'solo.disconnect', 'solo.pair', 'solo.code_label', 'solo.name_label', 'solo.rename', 'solo.remove', 'solo.assign', 'solo.assigned', 'solo.use_bluetooth', 'solo.status_paired', 'solo.status_pairing', 'solo.status_expired', 'solo.online', 'solo.offline_label', 'solo.battery', 'solo.choose_title', 'solo.remember', 'solo.other_reader', 'solo.refund_to_card', 'solo.refund_cash', 'solo.real_payment',
-    'solo.amount_on_reader', 'solo.payment_label', 'solo.loading', 'solo.reversed_on_card'],
+    'solo.amount_on_reader', 'solo.payment_label', 'solo.loading', 'solo.reversed_on_card',
+    // Bildschirm wach halten (1.48.0)
+    'settings.keep_screen_on', 'settings.keep_screen_on_always', 'settings.keep_screen_on_signed_in', 'settings.keep_screen_on_never'],
   // Faelle mit `code` oder `outcome` (seit Version 2 der Datei): die Verfeinerungen.
   caseVersion: 2,
   // Dateischluessel von pos-texts.json: die Verfeinerungen neben errorRules,

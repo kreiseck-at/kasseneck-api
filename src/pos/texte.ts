@@ -46,6 +46,8 @@ const MELDUNGEN_ROH = {
   'network.timeout': { text: 'Der Server antwortet nicht. Bitte die Internetverbindung prüfen und erneut versuchen.' },
   // Frist oder Netzfehler auf einem Aufruf mit Wirkung (ERROR_OUTCOME_RULES):
   // der Vorgang kann trotzdem gebucht sein, darum nie „erneut versuchen“.
+  // Hinweiszeile, solange die Kasse ohne Verbindung im Hintergrund weiter versucht (Sitzung bleibt bestehen).
+  'network.offline_retrying': { text: 'Keine Verbindung – die Kasse versucht es weiter.' },
   'network.outcome_unknown': { text: 'Der Server hat nicht geantwortet, der Vorgang kann trotzdem gebucht sein. Bitte vor einem neuen Versuch prüfen, ob der letzte Vorgang schon gebucht ist.' },
   'server.unexpected': { text: 'Der Server hat unerwartet geantwortet (HTTP {status}). Bitte den Support verständigen.', placeholders: ['status'] },
   // Rand-Codes, die ein Kassier nicht deuten kann (siehe ERROR_CODE_RULES): der
@@ -1822,6 +1824,11 @@ const BESCHRIFTUNGEN_ROH = {
   'settings.cart_width_narrow': { text: 'Schmal' },
   'settings.cart_width_medium': { text: 'Mittel' },
   'settings.cart_width_wide': { text: 'Breit' },
+  // Bildschirm wach halten (Geraete-Einstellung `keepScreenOn`) und ihre Werte.
+  'settings.keep_screen_on': { text: 'Bildschirm wach' },
+  'settings.keep_screen_on_always': { text: 'Immer' },
+  'settings.keep_screen_on_signed_in': { text: 'Wenn angemeldet' },
+  'settings.keep_screen_on_never': { text: 'Nie' },
   // Z-Bon der Schicht: Zwischenzaehlung, Zaehlung vor der Auszahlung, Teile der Differenz.
   'shift_receipt.opening_not_counted': { text: 'Anfang übernommen, nicht gezählt' },
   'shift_receipt.interim_count': { text: 'Zwischenzählung' },

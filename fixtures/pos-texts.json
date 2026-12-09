@@ -1,11 +1,14 @@
 {
-  "version": "1.47.0",
+  "version": "1.48.0",
   "messages": {
     "network.no_connection": {
       "text": "Keine Verbindung zum Server. Bitte die Internetverbindung prüfen und erneut versuchen."
     },
     "network.timeout": {
       "text": "Der Server antwortet nicht. Bitte die Internetverbindung prüfen und erneut versuchen."
+    },
+    "network.offline_retrying": {
+      "text": "Keine Verbindung – die Kasse versucht es weiter."
     },
     "network.outcome_unknown": {
       "text": "Der Server hat nicht geantwortet, der Vorgang kann trotzdem gebucht sein. Bitte vor einem neuen Versuch prüfen, ob der letzte Vorgang schon gebucht ist."
@@ -4153,6 +4156,18 @@
     },
     "settings.cart_width_wide": {
       "text": "Breit"
+    },
+    "settings.keep_screen_on": {
+      "text": "Bildschirm wach"
+    },
+    "settings.keep_screen_on_always": {
+      "text": "Immer"
+    },
+    "settings.keep_screen_on_signed_in": {
+      "text": "Wenn angemeldet"
+    },
+    "settings.keep_screen_on_never": {
+      "text": "Nie"
     },
     "shift_receipt.opening_not_counted": {
       "text": "Anfang übernommen, nicht gezählt"
