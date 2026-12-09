@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { renewRegisterSession, reportRegisterConnectionLog, connectionErrorClass, type ConnectionLogReport } from '../src/register/index.js';
+import { readFileSync } from 'node:fs';
+import { renewRegisterSession, renewRegisterSessionResult, reportRegisterConnectionLog, connectionErrorClass, type ConnectionLogReport } from '../src/register/index.js';
 import { KEEP_SCREEN_ON, posKeepScreenOn, POS_DEVICE_OPTIONAL_CHOICES } from '../src/pos/index.js';
 import { LABELS, MESSAGES } from '../src/pos/texte.js';
 import { createTransport, POS_BASE_URL, type FetchLike, type HttpRequestInit, type HttpResponseLike } from '../src/client/transport.js';
@@ -49,6 +50,27 @@ test('renew mit resume schickt params.resume true, ohne lässt es weg', async ()
   const falsch = kasse(erfolg({ expiresAt: 1_776_000_090_000 }));
   await renewRegisterSession(falsch.rufen, { resume: false });
   assert.deepEqual(params(falsch.aufrufe[0]!), { cashregisterId: 'kasse-1' });
+});
+
+// Die Erfolgsantworten der Verlaengerung aus dem Vertrags-Export (fixtures/v3/antworten/kasse.json).
+interface Fall { case: string; response: { status: string; data?: unknown } }
+const VERTRAG = JSON.parse(readFileSync(new URL('../../fixtures/v3/antworten/kasse.json', import.meta.url), 'utf8')) as {
+  endpoints: Record<string, { cases: Fall[] }>;
+};
+const erfolgAus = (fall: string) => VERTRAG.endpoints['renewRegisterSession']!.cases.find((c) => c.case === fall)!.response.data;
+
+test('renewRegisterSessionResult liest expiresAt und resumed aus dem Vertrag; renewRegisterSession bleibt bei der Zahl', async () => {
+  const fortgesetzt = erfolgAus('resume_success') as { expiresAt: number };
+  const mit = kasse(erfolg(fortgesetzt));
+  assert.deepEqual(await renewRegisterSessionResult(mit.rufen, { resume: true }), { expiresAt: fortgesetzt.expiresAt, resumed: true });
+  assert.deepEqual(params(mit.aufrufe[0]!), { resume: true, cashregisterId: 'kasse-1' });
+
+  const einfach = erfolgAus('success') as { expiresAt: number };
+  assert.deepEqual(await renewRegisterSessionResult(kasse(erfolg(einfach)).rufen), { expiresAt: einfach.expiresAt, resumed: false });
+  // Ein unerwarteter Wert macht aus der Verlaengerung keinen Fehler: nur true zaehlt als fortgesetzt.
+  assert.deepEqual(await renewRegisterSessionResult(kasse(erfolg({ ...einfach, resumed: 'ja' })).rufen), { expiresAt: einfach.expiresAt, resumed: false });
+  assert.equal(await renewRegisterSession(kasse(erfolg(fortgesetzt)).rufen, { resume: true }), fortgesetzt.expiresAt);
+  await assert.rejects(renewRegisterSessionResult(kasse(erfolg({ resumed: true })).rufen, { resume: true }), /Ablaufzeitpunkt/);
 });
 
 test('reportRegisterConnectionLog schickt events und liest accepted/dropped', async () => {

@@ -17,6 +17,7 @@
  * | [registerUserLogin] | **keine** — dieser Aufruf erzeugt sie |
  * | [registerPinLogin] | **keine** — wie registerUserLogin, nur ohne Benutzerauswahl (Geraete-Modus `pin`) |
  * | [renewRegisterSession] | Kassen-Benutzer (`registerUserAuth`) |
+ * | [renewRegisterSessionResult] | Kassen-Benutzer (`registerUserAuth`); wie renewRegisterSession, dazu `resumed` |
  * | [endRegisterSession] | Kassen-Benutzer (`registerUserAuth`) |
  *
  * Die ersten drei nehmen deshalb **keinen Transport** entgegen, sondern nur
@@ -98,7 +99,8 @@ export {
   registerPinLogin,
 } from './pairing.js';
 
-export { renewRegisterSession, endRegisterSession } from './session.js';
+export { renewRegisterSession, renewRegisterSessionResult, endRegisterSession } from './session.js';
+export type { RegisterSessionRenewal } from './session.js';
 
 export {
   reportRegisterConnectionLog,
