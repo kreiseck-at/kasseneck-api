@@ -4,7 +4,7 @@
     "default": {
       "sha256": "e5ed8eb2bdb2b8cba51102c6e00f73fe20bcaa0d8c355ed93901508fa7abc97e",
       "head": [],
-      "inputsSha256": "f3ff11d8e27c472bf9383772252d81972aa32448746c592f66f02f8426a20f78",
+      "inputsSha256": "c12c24fe19755afff535fbdcda7e08c58d573dbb541e0ab78230c8120796a58b",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "63baffd4b83af024e539613ea5ab4aa43bf228cc6b52cdf3af59002b6b42a087",
+      "sha256": "647c10c3851a47c0496f89d604532c5c7873640c9424ccf19f1b44c98d6634eb",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "7aed67dddabf56006299b5bfa8b600ad2d8a9304b2939d0d1898a5b2259b51fb",
+      "inputsSha256": "e9a1586ed727712c1a78d772ed411ec20cc46ec9277ce221ecf938e9c8cb8b98",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -12398,6 +12398,43 @@
             "zeitMs": 1790409600000,
             "loeschenAb": 1793001600000,
             "geschriebenAt": 1790409600000
+          }
+        }
+      }
+    },
+    "reportRegisterConnectionLog": {
+      "codebase": "kasse",
+      "cases": {
+        "success_cashier": {
+          "users/kw_betrieb1/register_devices/dev_auswahl/verbindungsprotokoll/auto1": {
+            "empfangenAm": 1790409600000,
+            "loeschenAb": "2026-10-26T08:00:00.000Z",
+            "benutzerId": "ru_kellner",
+            "fassung": "1.0.28",
+            "plattform": "android",
+            "systemFassung": "14",
+            "modell": "Tab A9",
+            "ereignisse": [
+              {
+                "um": 1790409540000,
+                "art": "aufruf_gescheitert",
+                "endpunkt": "renewRegisterSession",
+                "klasse": "keine_verbindung",
+                "dauerMs": 10000
+              },
+              {
+                "um": 1790409599000,
+                "art": "sitzung_fortgesetzt",
+                "nachMs": 95000
+              },
+              {
+                "um": 1790409540000,
+                "art": "aufruf_gescheitert",
+                "endpunkt": "renewRegisterSession",
+                "klasse": "http_503",
+                "dauerMs": 10000
+              }
+            ]
           }
         }
       }

@@ -4,6 +4,17 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.48.0 - 2026-12-09
+
+The register on a bad network (backend spec 2026-12-08-kasse-sitzung-netz). Reason: a register with a weak connection lost its session after 90 seconds without contact and threw the staff out, although nobody else had taken the seat; there was also no record of what the connection looked like on site. Additive; `/api` stays byte-identical, every existing golden and text is unchanged.
+
+- **Resume a session:** `renewRegisterSession(transport, { resume: true })` (and `api.renewRegisterSession({ resume: true })`) sends `resume: true`. Under `/api/v3` the server then continues a session that only expired, as long as nobody took it over, the seat is free and the last renewal is at most 12 hours old; the answer carries `resumed: true`. Otherwise the usual codes: `session_expired`, `session_ended`, or `cashregister_in_use` with `deviceLabel` and `takeoverAllowed` as at login. Without the option nothing is sent and the call behaves as before.
+- **Connection log:** `reportRegisterConnectionLog(transport, report)` (cash-register path only, register session) sends a `ConnectionLogReport` (`appVersion`, `platform`, `osVersion`, `model`, 1 to 200 `events`) and returns `{ accepted, dropped }`. Types `ConnectionLogEvent`, `ConnectionLogKind`, `ConnectionErrorClass`, `ConnectionLogResult`. The server drops invalid events one by one and stores the rest per device for 30 days; content is technical only (no customer data, no amounts, no IP). The call is `repeatable`: a retry after a lost answer shows events at most twice and books nothing.
+- **`connectionErrorClass(error)`** gives the log's `errorClass` from an error of this package, reading only kind and code: `timeout`, `dns` (`ENOTFOUND`, `EAI_AGAIN`), `tls` (certificate and TLS codes), `no_connection`, `http_<status>`, `token` (the token or session provider threw), `edge` (a code of the server's edge or `route_missing`), otherwise `other`.
+- **Keep the screen on:** device setting `keepScreenOn` with `KEEP_SCREEN_ON = ['always', 'signed_in', 'never']`, optional like `cartWidth` (`POS_DEVICE_OPTIONAL_CHOICES`); `posKeepScreenOn(device)` gives `signed_in` when it is missing or unknown. Reason: the owner wants the register awake while someone is signed in, switchable per device.
+- **Texts:** message `network.offline_retrying` ("Keine Verbindung – die Kasse versucht es weiter.") for the hint line while the register keeps trying, labels `settings.keep_screen_on` and its three values.
+- **Contract:** the vendored `/v3` export is refreshed from the backend branch `feature/kasse-sitzung-netz` (new `inputsSha256`; byte-identical to the backend's `functions/vertrag/v3`). `POS_CALLS` 77 → 78, register-only calls 66 → 67.
+
 ## 1.47.0 - 2026-12-08
 
 Inbound deliveries: receiving goods against the expected delivery of a purchase invoice, at the register and through the inventory API (backend spec 2026-12-07-lager-einkauf-design, keck#1149). Reason: goods used to be booked by hand from the invoice without anyone checking what actually arrived; now the delivery is counted against the invoice lines, deviations are recorded, and closing books the counted goods through the stock ledger. Additive; every existing call, golden and text behaves as before.

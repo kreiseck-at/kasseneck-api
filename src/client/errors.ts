@@ -583,6 +583,41 @@ export function isKasseneckValidationError(error: unknown): error is KasseneckVa
   return error instanceof KasseneckValidationError;
 }
 
+/** Ursachen-Codes, an denen ein Namensaufloesungsfehler zu erkennen ist. */
+const DNS_CODES: ReadonlySet<string> = new Set(['ENOTFOUND', 'EAI_AGAIN']);
+/** Ursachen-Codes von TLS und Zertifikat (Node, undici); Codes mit `CERT` oder `TLS`/`SSL` im Namen zaehlen ebenso. */
+const TLS_CODES: ReadonlySet<string> = new Set(['EPROTO', 'UNABLE_TO_VERIFY_LEAF_SIGNATURE', 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY']);
+/** Codes des Rands (`errorCodes.edge` ohne `validation`) und `route_missing` (HTML statt Backend): die Anfrage blieb vor dem Handler. */
+const RAND_CODES: ReadonlySet<string> = new Set(['not_found', 'internal_translation_error', 'dialect_mismatch', 'response_translation_failed', 'route_missing']);
+
+/**
+ * Klasse eines gescheiterten Aufrufs fuer das Verbindungsprotokoll der Kasse
+ * (`reportRegisterConnectionLog`, Feld `errorClass`). Liest nur Art und Code
+ * des Fehlers, nie Meldungstexte; ein Geheimnis kann darum nicht in die Klasse
+ * geraten.
+ *
+ * - `KasseneckNetworkError`: Zeitlimit → `timeout`; Ursache `ENOTFOUND`/
+ *   `EAI_AGAIN` → `dns`; TLS- und Zertifikatscodes → `tls`; sonst
+ *   `no_connection`.
+ * - `KasseneckHttpError` → `http_<Status>` (Antwort ohne verwertbare Huelle).
+ * - `KasseneckAuthError` → `token` (der Token- oder Sitzungsgeber warf).
+ * - `KasseneckApiError` mit einem Code des Rands → `edge`.
+ * - alles andere → `other` (auch fachliche Abweisungen wie `session_expired`).
+ */
+export function connectionErrorClass(error: unknown): 'timeout' | 'no_connection' | 'dns' | 'tls' | 'token' | 'edge' | 'other' | `http_${number}` {
+  if (error instanceof KasseneckNetworkError) {
+    if (error.timedOut) return 'timeout';
+    const code = error.causeCode ?? '';
+    if (DNS_CODES.has(code)) return 'dns';
+    if (TLS_CODES.has(code) || /CERT|TLS|SSL/.test(code)) return 'tls';
+    return 'no_connection';
+  }
+  if (error instanceof KasseneckHttpError) return `http_${error.statusCode}`;
+  if (error instanceof KasseneckAuthError) return 'token';
+  if (error instanceof KasseneckApiError && error.code !== undefined && RAND_CODES.has(error.code)) return 'edge';
+  return 'other';
+}
+
 /**
  * Liest die Erfolgsantwort eines Aufrufs **mit Wirkung** (signierend oder
  * geldbewegend). Scheitert das Lesen (fehlender Beleg, fehlender Bezug,

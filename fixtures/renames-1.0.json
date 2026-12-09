@@ -1278,6 +1278,11 @@
         "immer": "always",
         "nie": "never"
       },
+      "*.keepScreenOn": {
+        "immer": "always",
+        "angemeldet": "signed_in",
+        "nie": "never"
+      },
       "*.layout": {
         "rechts": "right",
         "links": "left",
@@ -1390,6 +1395,11 @@
       "enums.drawerAutoOpen[]": {
         "bar": "cash",
         "immer": "always",
+        "nie": "never"
+      },
+      "enums.keepScreenOn[]": {
+        "immer": "always",
+        "angemeldet": "signed_in",
         "nie": "never"
       },
       "enums.layout[]": {

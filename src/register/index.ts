@@ -101,6 +101,16 @@ export {
 export { renewRegisterSession, endRegisterSession } from './session.js';
 
 export {
+  reportRegisterConnectionLog,
+  type ConnectionLogReport,
+  type ConnectionLogEvent,
+  type ConnectionLogKind,
+  type ConnectionErrorClass,
+  type ConnectionLogResult,
+} from './verbindung.js';
+export { connectionErrorClass } from '../client/errors.js';
+
+export {
   REGISTER_ERROR_CODES,
   type RegisterErrorCode,
   isRegisterErrorCode,

@@ -73,6 +73,12 @@ export interface PosDiscountPreset {
 /** Breite der rechten Spalte (Korb) an diesem Geraet (`device.cartWidth`); in der schmalen Ansicht ohne Wirkung. */
 export const CART_WIDTH = ['narrow', 'medium', 'wide'] as const;
 export type PosCartWidth = typeof CART_WIDTH[number];
+/**
+ * Bildschirm wach halten an diesem Geraet (`device.keepScreenOn`): `always` solange die Kasse im Vordergrund ist (auch
+ * auf dem Anmeldebildschirm), `signed_in` solange jemand angemeldet ist, `never` = das Geraet entscheidet.
+ */
+export const KEEP_SCREEN_ON = ['always', 'signed_in', 'never'] as const;
+export type KeepScreenOn = typeof KEEP_SCREEN_ON[number];
 export const CHECKOUT_MODE = ['page', 'panel'] as const;
 export type PosCheckoutMode = typeof CHECKOUT_MODE[number];
 /**
@@ -380,6 +386,8 @@ export interface PosDeviceSettings {
   drawerId?: string | null;
   /** Breite der rechten Spalte; optional, fehlt sie, gilt `narrow`. Lesen ueber [posCartWidth]. */
   cartWidth?: PosOpen<PosCartWidth>;
+  /** Bildschirm wach halten; optional, fehlt sie, gilt `signed_in`. Lesen ueber [posKeepScreenOn]. */
+  keepScreenOn?: PosOpen<KeepScreenOn>;
   /**
    * Hinweis an den Druckknoepfen, wenn der Drucker auf die Statusabfrage nicht antwortet. Optional: der Server sendet
    * das Feld nur, wenn es gespeichert ist; fehlt es, gilt an. Lesen ueber [posPrinterHint]. Siehe [POS_DEVICE_OPTIONAL_SWITCHES].
@@ -534,8 +542,8 @@ export function _vorlagenLesen(wert: unknown): PosDiscountPreset[] | null {
   return raus;
 }
 
-/** Optionale Geraete-Einstellungen mit Wertemenge (Backend `GERAET_OPTIONAL`, Katalog `KASSE_GERAET_WERTE.cartWidth`). */
-export const POS_DEVICE_OPTIONAL_CHOICES = Object.freeze(['cartWidth'] as const);
+/** Optionale Geraete-Einstellungen mit Wertemenge (Backend `GERAET_OPTIONAL`, Kataloge `KASSE_GERAET_WERTE.cartWidth` und `.keepScreenOn`). */
+export const POS_DEVICE_OPTIONAL_CHOICES = Object.freeze(['cartWidth', 'keepScreenOn'] as const);
 
 /** Hat der Wert die Form eines optionalen Wahlfeldes? Texte, die der Server neu einfuehren koennte, bleiben (kein Altwert 0.x). */
 export function _optionalerWahlwert(feld: string, wert: unknown): boolean {
@@ -565,6 +573,15 @@ export function posTipStart(business: Readonly<Partial<PosBusinessSettings>> | n
 export function posCartWidth(device: Readonly<Partial<PosDeviceSettings>> | null | undefined): PosOpen<PosCartWidth> {
   const w = device?.cartWidth;
   return typeof w === 'string' && w !== '' ? w : 'narrow';
+}
+
+/**
+ * Wirksame Einstellung „Bildschirm wach“; ohne Angabe `signed_in`. Ein Wert, den dieses Paket nicht kennt (neuer
+ * Serverwert), gilt ebenfalls als `signed_in`: die Kasse muss ihn umsetzen koennen.
+ */
+export function posKeepScreenOn(device: Readonly<Partial<PosDeviceSettings>> | null | undefined): KeepScreenOn {
+  const w = device?.keepScreenOn;
+  return (KEEP_SCREEN_ON as readonly string[]).includes(w as string) ? (w as KeepScreenOn) : 'signed_in';
 }
 
 /** Hinweis „Drucker antwortet nicht“ an den Druckknoepfen an? Fehlt die Einstellung, gilt ja. */
@@ -648,7 +665,7 @@ export const POS_BUSINESS_VALUES: Readonly<Partial<Record<keyof PosBusinessSetti
 export const POS_DEVICE_VALUES: Readonly<Partial<Record<keyof PosDeviceSettings, readonly (string | number)[]>>> = Object.freeze({
   layout: LAYOUT, categoryPosition: CATEGORY_POSITION, tileHeight: TILE_HEIGHT, printerType: PRINTER_TYPE,
   paperSize: PAPER_SIZE, codePage: CODE_PAGE, cut: CUT, qrMode: QR_MODE, drawerAutoOpen: DRAWER_AUTO_OPEN,
-  terminalVia: TERMINAL_VIA, terminalType: TERMINAL_TYPE, cartWidth: CART_WIDTH,
+  terminalVia: TERMINAL_VIA, terminalType: TERMINAL_TYPE, cartWidth: CART_WIDTH, keepScreenOn: KEEP_SCREEN_ON,
 });
 
 /** Eigene Eigenschaft, nie eine geerbte (`toString`, `constructor`, `__proto__`). */
@@ -684,6 +701,7 @@ const ALTWERTE_0X: Readonly<Record<string, readonly (string | number)[]>> = Obje
   tipKeptMode: ['fragen', 'immer', 'nie'],
   tipCardKeptMode: ['fragen', 'immer', 'nie'],
   cartWidth: ['schmal', 'mittel', 'breit'],
+  keepScreenOn: ['immer', 'angemeldet', 'nie'],
 });
 
 /** Tasten-Aktionen der inneren Form (0.x). */

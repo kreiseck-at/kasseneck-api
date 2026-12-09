@@ -1,5 +1,5 @@
 {
-  "version": "1.47.0",
+  "version": "1.48.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -192,6 +192,7 @@
       "getMyTipBalance",
       "reportMyTerminalAddress",
       "reportMyRegisterClient",
+      "reportRegisterConnectionLog",
       "getCardReaderSetup",
       "startCardAccountConnection",
       "disconnectCardAccount",
@@ -420,7 +421,8 @@
       "recordMyInboundDeliveryCounts",
       "voidMyInboundDeliveryCount",
       "closeMyInboundDelivery",
-      "learnMyArticleCode"
+      "learnMyArticleCode",
+      "reportRegisterConnectionLog"
     ]
   },
   "unknownOutcomeCalls": [
@@ -949,6 +951,11 @@
       "completed",
       "cancelled"
     ],
+    "keepScreenOn": [
+      "always",
+      "signed_in",
+      "never"
+    ],
     "manualMovementTypes": [
       "change_in",
       "cash_drop",
@@ -1016,7 +1023,8 @@
       "discountPresets"
     ],
     "posDeviceOptionalChoices": [
-      "cartWidth"
+      "cartWidth",
+      "keepScreenOn"
     ],
     "posDeviceOptionalFields": [
       "drawerId"

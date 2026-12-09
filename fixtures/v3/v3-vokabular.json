@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "9ed350fdd0cfe17209fc4dbe9924773015b538d84933a01c96058dcfccee1d5c",
-    "inputsSha256": "44263ca277fba777fad5abb76d0af4473323df9392d270306eb92b80e6787386",
+    "sha256": "4e8f8c859d93ec31483a0dc460713490a15c9a3aecd85ef3da85829247b63622",
+    "inputsSha256": "c521473fe5e09baa0f618be1434890f86152d48b393bd874d4de048a5bf06421",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -378,7 +378,8 @@
       "recordMyInboundDeliveryCounts",
       "voidMyInboundDeliveryCount",
       "closeMyInboundDelivery",
-      "learnMyArticleCode"
+      "learnMyArticleCode",
+      "reportRegisterConnectionLog"
     ],
     "registerInternal": [
       "pairRegisterDevice",
@@ -446,7 +447,8 @@
       "recordMyInboundDeliveryCounts",
       "voidMyInboundDeliveryCount",
       "closeMyInboundDelivery",
-      "learnMyArticleCode"
+      "learnMyArticleCode",
+      "reportRegisterConnectionLog"
     ],
     "withSchema": [
       "activateCashregister",
@@ -622,6 +624,7 @@
       "reportCustomerVertrag",
       "reportMyRegisterClient",
       "reportMyTerminalAddress",
+      "reportRegisterConnectionLog",
       "reportTerminalLogin",
       "reportTerminalReady",
       "reprintMyVoucherLabel",
@@ -1178,6 +1181,11 @@
     "KASSE_GERAET_WERTE.drawerAutoOpen": {
       "bar": "cash",
       "immer": "always",
+      "nie": "never"
+    },
+    "KASSE_GERAET_WERTE.keepScreenOn": {
+      "immer": "always",
+      "angemeldet": "signed_in",
       "nie": "never"
     },
     "KASSE_GERAET_WERTE.layout": {
@@ -2175,6 +2183,7 @@
       "card_sdk_token_limit",
       "card_sdk_token_unavailable",
       "cash_movement_exceeds_balance",
+      "cashregister_in_use",
       "cashregister_incomplete",
       "cashregister_not_assigned",
       "cashregister_not_found",
@@ -2305,6 +2314,7 @@
       "serial_required",
       "server_error",
       "session_ended",
+      "session_expired",
       "shift_already_open",
       "shift_closed",
       "shift_mode_off",
@@ -3070,8 +3080,10 @@
         "validation"
       ],
       "renewRegisterSession": [
+        "cashregister_in_use",
         "register_user_only",
-        "session_ended"
+        "session_ended",
+        "session_expired"
       ],
       "endRegisterSession": [
         "register_user_only"
@@ -3812,6 +3824,12 @@
         "serial_articles_not_supported",
         "server_error",
         "too_many_codes",
+        "validation"
+      ],
+      "reportRegisterConnectionLog": [
+        "register_user_only",
+        "server_error",
+        "session_ended",
         "validation"
       ]
     }
@@ -5748,7 +5766,8 @@
           "terminalType": "terminalArt",
           "shortcutHints": "tastenMarken",
           "printerHint": "druckerHinweis",
-          "cartWidth": "korbBreite"
+          "cartWidth": "korbBreite",
+          "keepScreenOn": "bildschirmWach"
         },
         "vouchers": {
           "__": "gutscheine",
@@ -5932,6 +5951,9 @@
         },
         "device.cartWidth": {
           "$catalog": "KASSE_GERAET_WERTE.cartWidth"
+        },
+        "device.keepScreenOn": {
+          "$catalog": "KASSE_GERAET_WERTE.keepScreenOn"
         },
         "vouchers.valueVoucherType": {
           "mehrzweck": "multi_purpose",
@@ -8006,7 +8028,8 @@
             "terminalType": "terminalArt",
             "shortcutHints": "tastenMarken",
             "printerHint": "druckerHinweis",
-            "cartWidth": "korbBreite"
+            "cartWidth": "korbBreite",
+            "keepScreenOn": "bildschirmWach"
           },
           "cardTerminal": {
             "__": "kartenterminal",
@@ -8113,6 +8136,9 @@
         },
         "settings.device.cartWidth": {
           "$catalog": "KASSE_GERAET_WERTE.cartWidth"
+        },
+        "settings.device.keepScreenOn": {
+          "$catalog": "KASSE_GERAET_WERTE.keepScreenOn"
         },
         "cashregister.deposit.returns": {
           "$catalog": "PFAND_RUECKNAHME"
@@ -8867,7 +8893,14 @@
     },
     "removeCardReader": {},
     "renameCardReader": {},
-    "renewRegisterSession": {},
+    "renewRegisterSession": {
+      "params": {
+        "resume": "fortsetzen"
+      },
+      "data": {
+        "resumed": "fortgesetzt"
+      }
+    },
     "reportConnectState": {},
     "reportCustomerVertrag": {
       "params": {
@@ -8904,6 +8937,62 @@
     },
     "reportMyRegisterClient": {},
     "reportMyTerminalAddress": {},
+    "reportRegisterConnectionLog": {
+      "params": {
+        "appVersion": "fassung",
+        "platform": "plattform",
+        "osVersion": "systemFassung",
+        "model": "modell",
+        "events": [
+          {
+            "__": "ereignisse",
+            "at": "um",
+            "kind": "art",
+            "endpoint": "endpunkt",
+            "errorClass": "klasse",
+            "durationMs": "dauerMs",
+            "retryOkAfterMs": "wiederOkNachMs",
+            "total": "gesamt",
+            "failed": "gescheitert",
+            "maxMs": "hoechstMs",
+            "afterMs": "nachMs"
+          }
+        ]
+      },
+      "paramWerte": {
+        "events[].kind": {
+          "aufruf_gescheitert": "call_failed",
+          "aufrufe": "calls",
+          "vordergrund": "foreground",
+          "hintergrund": "background",
+          "netz_weg": "offline",
+          "netz_da": "online",
+          "sitzung_fortgesetzt": "session_resumed",
+          "sitzung_beendet": "session_ended"
+        },
+        "events[].errorClass": {
+          "timeout": "timeout",
+          "keine_verbindung": "no_connection",
+          "dns": "dns",
+          "tls": "tls",
+          "token": "token",
+          "rand": "edge",
+          "andere": "other"
+        }
+      },
+      "ergaenze": {
+        "$function": "verbindungsberichtNachAussen"
+      },
+      "fehler": {
+        "felder": {
+          "ereignisse": "events",
+          "fassung": "appVersion",
+          "plattform": "platform",
+          "systemFassung": "osVersion",
+          "modell": "model"
+        }
+      }
+    },
     "reportTerminalLogin": {},
     "reportTerminalReady": {},
     "reprintMyVoucherLabel": {
@@ -10135,7 +10224,8 @@
           "terminalType": "terminalArt",
           "shortcutHints": "tastenMarken",
           "printerHint": "druckerHinweis",
-          "cartWidth": "korbBreite"
+          "cartWidth": "korbBreite",
+          "keepScreenOn": "bildschirmWach"
         }
       },
       "paramWerte": {
@@ -10159,6 +10249,9 @@
         },
         "device.cartWidth": {
           "$catalog": "KASSE_GERAET_WERTE.cartWidth"
+        },
+        "device.keepScreenOn": {
+          "$catalog": "KASSE_GERAET_WERTE.keepScreenOn"
         }
       },
       "data": {
@@ -10214,7 +10307,8 @@
           "terminalType": "terminalArt",
           "shortcutHints": "tastenMarken",
           "printerHint": "druckerHinweis",
-          "cartWidth": "korbBreite"
+          "cartWidth": "korbBreite",
+          "keepScreenOn": "bildschirmWach"
         }
       },
       "werte": {
@@ -10238,6 +10332,9 @@
         },
         "device.cartWidth": {
           "$catalog": "KASSE_GERAET_WERTE.cartWidth"
+        },
+        "device.keepScreenOn": {
+          "$catalog": "KASSE_GERAET_WERTE.keepScreenOn"
         }
       }
     },

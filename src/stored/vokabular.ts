@@ -2,7 +2,7 @@
 // Nicht von Hand aendern: test/stored.test.ts vergleicht mit dem Vertrag.
 
 /** Fingerabdruck des Vertrags-Exports, aus dem diese Datei stammt (`_quelle.sha256`). */
-export const VOKABULAR_QUELLE = "9ed350fdd0cfe17209fc4dbe9924773015b538d84933a01c96058dcfccee1d5c";
+export const VOKABULAR_QUELLE = "4e8f8c859d93ec31483a0dc460713490a15c9a3aecd85ef3da85829247b63622";
 
 /** Schema-Notation des Vertrags: Blatt 'aussen': 'innen', Objekt { __: 'innen', ... }, Liste [ { __: 'innen', ... } ]. */
 export type SchemaEintrag = string | SchemaObjekt | readonly [SchemaObjekt];
@@ -275,7 +275,8 @@ export const SCHEMAS: Readonly<Record<'getReceipt' | 'getKasseSettings' | 'listM
         "terminalType": "terminalArt",
         "shortcutHints": "tastenMarken",
         "printerHint": "druckerHinweis",
-        "cartWidth": "korbBreite"
+        "cartWidth": "korbBreite",
+        "keepScreenOn": "bildschirmWach"
       },
       "vouchers": {
         "__": "gutscheine",
@@ -459,6 +460,9 @@ export const SCHEMAS: Readonly<Record<'getReceipt' | 'getKasseSettings' | 'listM
       },
       "device.cartWidth": {
         "$catalog": "KASSE_GERAET_WERTE.cartWidth"
+      },
+      "device.keepScreenOn": {
+        "$catalog": "KASSE_GERAET_WERTE.keepScreenOn"
       },
       "vouchers.valueVoucherType": {
         "mehrzweck": "multi_purpose",
@@ -853,6 +857,11 @@ export const KATALOGE: Readonly<Record<string, Readonly<Record<string, string>>>
   "KASSE_GERAET_WERTE.drawerAutoOpen": {
     "bar": "cash",
     "immer": "always",
+    "nie": "never"
+  },
+  "KASSE_GERAET_WERTE.keepScreenOn": {
+    "immer": "always",
+    "angemeldet": "signed_in",
     "nie": "never"
   },
   "KASSE_GERAET_WERTE.layout": {

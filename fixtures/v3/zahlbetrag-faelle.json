@@ -2,7 +2,7 @@
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
     "sha256": "6b57e49fd9296cdbdd2fbe9fee95ad64b75967a7b4ccbdbfd825cf1ba0f23987",
-    "inputsSha256": "44263ca277fba777fad5abb76d0af4473323df9392d270306eb92b80e6787386",
+    "inputsSha256": "c521473fe5e09baa0f618be1434890f86152d48b393bd874d4de048a5bf06421",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
