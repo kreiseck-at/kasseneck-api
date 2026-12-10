@@ -24,6 +24,7 @@ import {
   type InvoicePage,
   type InvoicePayment,
   type InvoicePreview,
+  type DeliveryAddress,
   type InvoiceRateTotals,
   type InvoiceRecipient,
   type InvoiceSetupStatus,
@@ -239,10 +240,10 @@ function schluessel<T>() {
 }
 
 const FELDER = {
-  invoice: schluessel<Invoice>()(['id', 'number', 'docType', 'status', 'invoiceDate', 'dueDate', 'customerId', 'totals',
+  invoice: schluessel<Invoice>()(['id', 'number', 'docType', 'status', 'invoiceDate', 'dueDate', 'customerId', 'deliveryAddress', 'totals',
     'einvoice', 'statusUrl', 'statusPassword', 'metadata', 'language', 'brand', 'paidCents', 'openCents', 'vatIdProof',
     'vatIdRisk']),
-  detail: schluessel<InvoiceDetail>()(['id', 'number', 'docType', 'status', 'invoiceDate', 'dueDate', 'customerId', 'totals',
+  detail: schluessel<InvoiceDetail>()(['id', 'number', 'docType', 'status', 'invoiceDate', 'dueDate', 'customerId', 'deliveryAddress', 'totals',
     'einvoice', 'statusUrl', 'statusPassword', 'metadata', 'language', 'brand', 'paidCents', 'openCents', 'vatIdProof',
     'vatIdRisk', 'items', 'customer',
     'taxScheme', 'reverseChargeReason', 'taxCountry', 'priceMode', 'serviceStart', 'serviceEnd', 'paymentTermDays',
@@ -252,6 +253,7 @@ const FELDER = {
   rate: schluessel<InvoiceRateTotals>()(['rate', 'netCents', 'vatCents', 'grossCents']),
   einvoice: schluessel<EInvoiceStatus>()(['level', 'formats', 'missing']),
   brand: schluessel<NonNullable<Invoice['brand']>>()(['id', 'name']),
+  deliveryAddress: schluessel<DeliveryAddress>()(['name', 'street', 'houseNumber', 'zip', 'city', 'country']),
   vatIdProof: schluessel<InvoiceVatIdProof>()(['checkedOn', 'source', 'level', 'code', 'afterSupplyDate', 'supplyDateProof']),
   supplyDateProof: schluessel<InvoiceSupplyDateProof>()(['checkedOn', 'source', 'level']),
   vatIdRisk: schluessel<InvoiceVatIdRisk>()(['acceptedOn']),
@@ -262,7 +264,7 @@ const FELDER = {
   detailPayment: schluessel<InvoiceDetailPayment>()(['id', 'amountCents', 'date', 'method', 'reference']),
   related: schluessel<NonNullable<InvoiceDetail['related']>>()(['invoiceId', 'number']),
   creditNoteRef: schluessel<InvoiceDetail['creditNotes'][number]>()(['id', 'number', 'grossCents']),
-  preview: schluessel<InvoicePreview>()(['docType', 'invoiceDate', 'dueDate', 'customerId', 'taxScheme', 'taxSchemeReason',
+  preview: schluessel<InvoicePreview>()(['docType', 'invoiceDate', 'dueDate', 'customerId', 'deliveryAddress', 'taxScheme', 'taxSchemeReason',
     'reverseChargeReason', 'taxCountry', 'priceMode', 'totals', 'language', 'brand', 'einvoice']),
   notice: schluessel<InvoiceNotice>()(['code', 'message', 'reservationId']),
   payment: schluessel<InvoicePayment>()(['id', 'amountCents', 'paidAt', 'method', 'reference']),
@@ -298,6 +300,7 @@ function rechnungssicht(r: Json, pfad: string, detail: boolean): void {
   for (const [i, s] of (r.totals.byRate as Json[]).entries()) feldmenge(s, 'rate', `${pfad}.totals.byRate[${i}]`);
   feldmenge(r.einvoice, 'einvoice', `${pfad}.einvoice`);
   feldmenge(r.brand, 'brand', `${pfad}.brand`);
+  feldmenge(r.deliveryAddress, 'deliveryAddress', `${pfad}.deliveryAddress`);
   feldmenge(r.vatIdProof, 'vatIdProof', `${pfad}.vatIdProof`);
   feldmenge(r.vatIdProof?.supplyDateProof ?? null, 'supplyDateProof', `${pfad}.vatIdProof.supplyDateProof`);
   feldmenge(r.vatIdRisk, 'vatIdRisk', `${pfad}.vatIdRisk`);
@@ -328,6 +331,7 @@ test('Feldmengen: jede Sicht der Vertragsfaelle traegt genau die Felder ihres Ty
           feldmenge(d.preview.totals, 'totals', `${p}.preview.totals`);
           feldmenge(d.preview.einvoice, 'einvoice', `${p}.preview.einvoice`);
           feldmenge(d.preview.brand, 'brand', `${p}.preview.brand`);
+          feldmenge(d.preview.deliveryAddress, 'deliveryAddress', `${p}.preview.deliveryAddress`);
         } else {
           feldmenge(d, 'issue', p);
           rechnungssicht(d.invoice, `${p}.invoice`, false);
@@ -356,8 +360,8 @@ test('Feldmengen: jede Sicht der Vertragsfaelle traegt genau die Felder ihres Ty
       default: assert.fail(`${p}: Endpunkt ${fall.endpoint} ohne Feldpruefung`);
     }
   }
-  // Was der Export nicht belegt, belegen die beiden Tests darunter.
-  assert.deepEqual(Object.keys(FELDER).filter((s) => !geprueft.has(s)).sort(), ['detailPayment', 'related', 'supplyDateProof']);
+  // Was der Export nicht belegt, belegen die Tests darunter.
+  assert.deepEqual(Object.keys(FELDER).filter((s) => !geprueft.has(s)).sort(), ['deliveryAddress', 'detailPayment', 'related', 'supplyDateProof']);
 });
 
 /*
@@ -393,6 +397,28 @@ test('getInvoice: gebuchte Zahlungen mit id und reference, fehlende Angaben als 
   const monat = (z: InvoiceDetailPayment): string | null => (z.date === null ? null : z.date.slice(0, 7));
   assert.deepEqual(detail.payments.map(monat), ['2026-09', null]);
   assert.deepEqual(detail.related, { invoiceId: 'auto0', number: null });
+});
+
+/*
+ * Eine gesetzte Lieferadresse kommt in keinem Exportfall vor (alle `null`). Ihre
+ * Form stammt aus dem Backend (invoice-api-core.js, `lieferadresseSicht`, keck#1164):
+ * alle Unterfelder, fehlende als `null`, das Land immer gesetzt.
+ */
+const RECHNUNG_MIT_LIEFERADRESSE: Json = {
+  ...(FAELLE.find((f) => f.name === 'get_invoice')!.response.data.invoice as Json),
+  deliveryAddress: { name: 'Baustelle Hafen', street: 'Hafenstrasse', houseNumber: null, zip: '4020', city: 'Linz', country: 'AT' },
+};
+
+test('getInvoice: Lieferadresse mit allen Unterfeldern, fehlende als null', async () => {
+  rechnungssicht(RECHNUNG_MIT_LIEFERADRESSE, 'getInvoice(Lieferadresse)', true);
+  const fall: Fall = {
+    name: 'get_invoice_delivery_address', endpoint: 'getInvoice', path: '/v3/getInvoice', params: { invoiceId: 'auto1' }, httpStatus: 200,
+    headers: { 'Kasseneck-Api-Version': 'v3' },
+    response: { status: 'success', message: '', data: { invoice: RECHNUNG_MIT_LIEFERADRESSE } },
+  };
+  const detail = (await fallAusfuehren(fall)).ergebnis as InvoiceDetail;
+  assert.equal(detail.deliveryAddress?.city, 'Linz');
+  assert.equal(detail.deliveryAddress?.houseNumber, null);
 });
 
 // --- Fehlerhelfer: dieselbe Form wie Kasse, Anmeldung, Belege und Partner -------

@@ -4,6 +4,16 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.49.0 - 2026-12-10
+
+Delivery addresses on customers and invoices (backend spec 2026-12-10-lieferadresse-design, keck#1164). Reason: goods often go to a building site or branch rather than to the billing address, and the invoice has to say where; until now that only fitted into a free-text note. Additive and only under `/v3`; every existing call, golden and text behaves as before.
+
+- **Invoice:** `issueInvoice` takes `deliveryAddress` (`DeliveryAddressInput`: `name`, `street`, `houseNumber`, `zip`, `city`, `country`). Without it the server uses the customer's default; `null` means none. An address equal to the billing address is dropped by the server. `Invoice`, `InvoiceDetail` and `InvoicePreview` carry `deliveryAddress` (`DeliveryAddress`, missing subfields as `null`, or `null` without one); a credit note carries the one of its invoice.
+- **Customer:** `createCustomer` and `updateCustomer` take `deliveryAddresses` (`CustomerDeliveryAddressInput[]`, at most 50, each with an optional `id` and `isDefault`, at most one default). The list replaces the stored one; `null` or `[]` clears it, leaving it out keeps it. `Customer.deliveryAddresses` is always a list (`CustomerDeliveryAddress` with `id` and `isDefault`). Reason for the whole list instead of add/remove calls: the server keeps one list per customer, and the customer area edits it the same way.
+- **Contract:** `DELIVERY_ADDRESS_FIELD` and `DELIVERY_ADDRESSES_FIELD` equal the backend fields field by field; `Field` gains `nullable` for objects and lists, and the JSON schema writes those as `type: ['object', 'null']` and `['array', 'null']`, because `null` is a value of its own there, not "missing". New error code `invalid_delivery_address` (with `errors` per subfield), appended at the end of `INVOICE_ERROR_CODES`.
+- **Contract export:** the vendored `/v3` export is refreshed from the backend after keck#1164 (new `inputsSha256`; byte-identical to the backend's `functions/vertrag/v3`). Invoice answers there carry `deliveryAddress: null`; the filled form is pinned by its own case.
+- **Twin watch:** the recorded hash of the backend's `functions-kasse/kasse-settings-core.js` is renewed (changed by keck#1155, keep the screen on); the comparison against the backend (`stored-backend`) was green before.
+
 ## 1.48.0 - 2026-12-09
 
 The register on a bad network (backend spec 2026-12-08-kasse-sitzung-netz). Reason: a register with a weak connection lost its session after 90 seconds without contact and threw the staff out, although nobody else had taken the seat; there was also no record of what the connection looked like on site. Additive; `/api` stays byte-identical, every existing golden and text is unchanged.

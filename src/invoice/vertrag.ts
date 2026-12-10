@@ -101,6 +101,8 @@ export const INVOICE_ERROR_CODES = [
   'foreign_vat_kind_not_supported',
   'mixed_tax_scheme',
   'customer_address_required',
+  // Lieferadresse am Kunden und an der Rechnung (`deliveryAddress`), `errors` je Unterfeld (seit 1.49.0).
+  'invalid_delivery_address',
 ] as const;
 export type InvoiceErrorCode = (typeof INVOICE_ERROR_CODES)[number];
 
@@ -460,6 +462,11 @@ export type Field =
   | {
     type: 'object'; required: boolean; fields: Readonly<Record<string, Field>>;
     /**
+     * `null` ist ein eigener Wert, nicht „fehlt“ (Lieferadresse: keine bzw.
+     * loeschen). Im JSON Schema wird daraus `type: ['object', 'null']`.
+     */
+    nullable?: boolean;
+    /**
      * Feldgruppen, von denen GENAU EINE gesetzt sein muss (§ 9.1). Jede Gruppe
      * ist eine Liste von Feldnamen; im JSON Schema wird daraus
      * `oneOf: [{ required: [...] }, ...]`.
@@ -471,7 +478,11 @@ export type Field =
      */
     exactlyOne?: readonly (readonly string[])[];
   }
-  | { type: 'list'; required: boolean; min: number; max: number; item: Field }
+  | {
+    type: 'list'; required: boolean; min: number; max: number; item: Field;
+    /** Wie beim Objekt: `null` ist ein eigener Wert (Lieferadressen: Liste leeren). */
+    nullable?: boolean;
+  }
   | { type: 'map'; required: boolean; maxKeys: number; keyPattern: string; valueMax: number };
 
 const text = (max: number, required = false, extra: { min?: number; format?: FieldFormat } = {}): Field =>
@@ -482,6 +493,56 @@ const idPflicht: Field = { type: 'string', required: true, min: 1, max: 128 };
 const datum = (required = false): Field => ({ type: 'string', required, min: 10, max: 10, format: 'date' });
 const limit: Field = { type: 'integer', required: false, min: 1, max: 100 };
 const cursor: Field = { type: 'string', required: false, min: 1, max: 500 };
+
+/**
+ * Lieferadresse (seit 1.49.0, nur unter `/v3`), gleich `LIEFERADRESSE_FELDER`
+ * im Backend. Pflicht sind Strasse, PLZ, Ort und Land; ob die PLZ zum Land
+ * passt, prueft der Server (`invalid_delivery_address` mit `errors` je
+ * Unterfeld).
+ */
+const DELIVERY_ADDRESS_FIELDS: Readonly<Record<string, Field>> = Object.freeze({
+  name: text(200),
+  street: text(200, true),
+  houseNumber: text(20),
+  zip: text(10, true),
+  city: text(100, true),
+  country: text(2, true, { min: 2, format: 'country' }),
+});
+
+/**
+ * Lieferadresse an der Rechnung (`issueInvoice.deliveryAddress`). Ohne Angabe
+ * nimmt der Server den Standard des Kunden, `null` heisst keine. Eine Adresse
+ * gleich der Rechnungsanschrift verwirft er.
+ */
+export const DELIVERY_ADDRESS_FIELD: Field = Object.freeze({
+  type: 'object',
+  required: false,
+  nullable: true,
+  fields: DELIVERY_ADDRESS_FIELDS,
+});
+
+/**
+ * Lieferadressen am Kunden (`customer.deliveryAddresses`): die ganze Liste,
+ * hoechstens 50 Eintraege, je Eintrag die Unterfelder, dazu `id` (fehlt sie,
+ * vergibt der Server eine) und `isDefault` (hoechstens einer, der Standard).
+ * Ersetzt die gespeicherte Liste; `null` oder `[]` leert sie.
+ */
+export const DELIVERY_ADDRESSES_FIELD: Field = Object.freeze({
+  type: 'list',
+  required: false,
+  nullable: true,
+  min: 0,
+  max: 50,
+  item: Object.freeze<Field>({
+    type: 'object',
+    required: true,
+    fields: Object.freeze<Record<string, Field>>({
+      id: { type: 'string', required: false, min: 1, max: 40, pattern: '^[A-Za-z0-9_-]{1,40}$' },
+      ...DELIVERY_ADDRESS_FIELDS,
+      isDefault: { type: 'boolean', required: false },
+    }),
+  }),
+});
 
 /** Kunde, wie das Fremdsystem ihn schickt. `vatId` ist die UID-Nummer. */
 export const CUSTOMER_FIELDS: Readonly<Record<string, Field>> = Object.freeze({
@@ -502,6 +563,8 @@ export const CUSTOMER_FIELDS: Readonly<Record<string, Field>> = Object.freeze({
   externalId: { type: 'string', required: false, min: 1, max: 120 },
   /** Sprache der Rechnungen an diesen Kunden; fehlt = `de`. */
   language: { type: 'enum', required: false, values: INVOICE_LANGUAGES },
+  /** Gespeicherte Lieferadressen (seit 1.49.0), siehe `DELIVERY_ADDRESSES_FIELD`. */
+  deliveryAddresses: DELIVERY_ADDRESSES_FIELD,
 });
 
 /** Beim Aendern ist jedes Kundenfeld optional. */
@@ -668,6 +731,8 @@ export const INVOICE_REQUESTS: Readonly<Record<InvoiceEndpoint, Readonly<Record<
     serviceEnd: datum(),
     paymentTermDays: { type: 'integer', required: false, min: 0, max: 365 },
     orderReference: text(200),
+    /** Seit 1.49.0: ohne Angabe der Standard des Kunden, `null` keine. */
+    deliveryAddress: DELIVERY_ADDRESS_FIELD,
     intro: text(2000),
     note: text(2000),
     paymentReference: text(140),

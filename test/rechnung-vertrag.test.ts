@@ -20,6 +20,8 @@ import {
   CREDIT_NOTE_ITEM_FIELDS,
   INVOICE_ITEM_FIELDS,
   DEPOSIT_ITEM_FIELD,
+  DELIVERY_ADDRESS_FIELD,
+  DELIVERY_ADDRESSES_FIELD,
   RETURN_DISPOSITIONS,
   ITEM_PRICE_EXACTLY_ONE,
   INVOICE_REQUESTS,
@@ -85,6 +87,63 @@ test('DEPOSIT_ITEM_FIELD gleicht dem Backend-Feld (DEPOSIT_FELD in invoice-api-c
   // Die Pfandzeile haengt an der Reihenfolge des Backends: hinter den bisherigen Positionsfeldern.
   assert.equal(Object.keys(INVOICE_ITEM_FIELDS).at(-1), 'deposit');
   assert.equal(Object.keys(CREDIT_NOTE_ITEM_FIELDS).at(-1), 'deposit');
+});
+
+test('Lieferadresse gleicht dem Backend (lieferadresseFeld und lieferadressenFeld in invoice-api-core.js, Feld fuer Feld)', () => {
+  // Literal aus dem Backend (typ -> type, pflicht -> required, nullbar -> nullable, muster -> pattern, eintrag -> item).
+  const adresse = {
+    name: { type: 'string', required: false, max: 200 },
+    street: { type: 'string', required: true, min: 1, max: 200 },
+    houseNumber: { type: 'string', required: false, max: 20 },
+    zip: { type: 'string', required: true, min: 1, max: 10 },
+    city: { type: 'string', required: true, min: 1, max: 100 },
+    country: { type: 'string', required: true, min: 2, max: 2, format: 'country' },
+  };
+  assert.deepEqual(DELIVERY_ADDRESS_FIELD, { type: 'object', required: false, nullable: true, fields: adresse });
+  assert.deepEqual(DELIVERY_ADDRESSES_FIELD, {
+    type: 'list', required: false, nullable: true, min: 0, max: 50,
+    item: {
+      type: 'object', required: true,
+      fields: { id: { type: 'string', required: false, min: 1, max: 40, pattern: '^[A-Za-z0-9_-]{1,40}$' }, ...adresse, isDefault: { type: 'boolean', required: false } },
+    },
+  });
+  // An der Rechnung eine, hinter orderReference wie im Backend; am Kunden die Liste, beim Aendern ebenso optional.
+  assert.equal(INVOICE_REQUESTS.issueInvoice['deliveryAddress'], DELIVERY_ADDRESS_FIELD);
+  const namen = Object.keys(INVOICE_REQUESTS.issueInvoice);
+  assert.equal(namen[namen.indexOf('orderReference') + 1], 'deliveryAddress');
+  assert.equal(CUSTOMER_FIELDS['deliveryAddresses'], DELIVERY_ADDRESSES_FIELD);
+  const patch = INVOICE_REQUESTS.updateCustomer['customer'];
+  assert.ok(patch && patch.type === 'object');
+  assert.deepEqual(patch.fields['deliveryAddresses'], DELIVERY_ADDRESSES_FIELD);
+  // Die Gutschrift erbt die Lieferadresse ihrer Rechnung: dort ist sie kein Feld.
+  assert.equal('deliveryAddress' in INVOICE_REQUESTS.createCreditNote, false);
+});
+
+test('Schema: Lieferadresse wie das Backend (alsSchema), null ist ein eigener Wert', () => {
+  const s = JSON.parse(readFileSync(schemaDatei, 'utf8'));
+  // Ausgabe von alsSchema('issueInvoice') bzw. alsSchema('createCustomer') im Backend nach keck#1164.
+  const adresse = {
+    name: { type: 'string', maxLength: 200 },
+    street: { type: 'string', minLength: 1, maxLength: 200 },
+    houseNumber: { type: 'string', maxLength: 20 },
+    zip: { type: 'string', minLength: 1, maxLength: 10 },
+    city: { type: 'string', minLength: 1, maxLength: 100 },
+    country: { type: 'string', minLength: 2, maxLength: 2, format: 'country' },
+  };
+  assert.deepEqual(s.endpoints.issueInvoice.request.properties.deliveryAddress, {
+    type: ['object', 'null'], properties: adresse, required: ['street', 'zip', 'city', 'country'], additionalProperties: false,
+  });
+  const liste = {
+    type: ['array', 'null'], minItems: 0, maxItems: 50,
+    items: {
+      type: 'object',
+      properties: { id: { type: 'string', minLength: 1, maxLength: 40, pattern: '^[A-Za-z0-9_-]{1,40}$' }, ...adresse, isDefault: { type: 'boolean' } },
+      required: ['street', 'zip', 'city', 'country'],
+      additionalProperties: false,
+    },
+  };
+  assert.deepEqual(s.endpoints.createCustomer.request.properties.customer.properties.deliveryAddresses, liste);
+  assert.deepEqual(s.endpoints.updateCustomer.request.properties.customer.properties.deliveryAddresses, liste);
 });
 
 test('Vertrag: Lagerfelder wie im Backend (Kennung 1-128, Rueckgabe-Katalog), alle optional', () => {
@@ -173,7 +232,7 @@ const schemaDatei = new URL('../../fixtures/invoice-api.schema.json', import.met
 const beispielOrdner = new URL('../../fixtures/invoice-api-examples/', import.meta.url);
 
 interface SchemaKnoten {
-  type?: string;
+  type?: string | string[];
   properties?: Record<string, SchemaKnoten>;
   required?: string[];
   additionalProperties?: boolean | SchemaKnoten;
@@ -183,13 +242,18 @@ interface SchemaKnoten {
 }
 
 /** Jede Objektebene mit festen Feldern muss unbekannte Felder abweisen. */
+/** Typ eines Knotens; ein nullbarer traegt ihn als Liste (`['object', 'null']`). */
+function ist(knoten: SchemaKnoten, typ: string): boolean {
+  return Array.isArray(knoten.type) ? knoten.type.includes(typ) : knoten.type === typ;
+}
+
 function offeneObjekte(knoten: SchemaKnoten, pfad: string): string[] {
   const raus: string[] = [];
-  if (knoten.type === 'object' && knoten.properties) {
+  if (ist(knoten, 'object') && knoten.properties) {
     if (knoten.additionalProperties !== false) raus.push(pfad || '(Wurzel)');
     for (const [name, kind] of Object.entries(knoten.properties)) raus.push(...offeneObjekte(kind, pfad ? `${pfad}.${name}` : name));
   }
-  if (knoten.type === 'array' && knoten.items) raus.push(...offeneObjekte(knoten.items, `${pfad}[]`));
+  if (ist(knoten, 'array') && knoten.items) raus.push(...offeneObjekte(knoten.items, `${pfad}[]`));
   return raus;
 }
 
@@ -214,8 +278,8 @@ test('Schema: Feldpfade stimmen mit vertrag.ts ueberein (Erzeuger nicht vergesse
   const s = JSON.parse(readFileSync(schemaDatei, 'utf8'));
   const ausSchema = (knoten: SchemaKnoten, vorsilbe = ''): string[] => Object.entries(knoten.properties ?? {}).flatMap(([name, kind]) => {
     const pfad = vorsilbe + name;
-    if (kind.type === 'object' && kind.properties) return [pfad, ...ausSchema(kind, pfad + '.')];
-    if (kind.type === 'array' && kind.items?.type === 'object') return [pfad, ...ausSchema(kind.items, pfad + '[].')];
+    if (ist(kind, 'object') && kind.properties) return [pfad, ...ausSchema(kind, pfad + '.')];
+    if (ist(kind, 'array') && kind.items && ist(kind.items, 'object')) return [pfad, ...ausSchema(kind.items, pfad + '[].')];
     return [pfad];
   });
   for (const aufruf of INVOICE_ENDPOINTS) {
@@ -269,28 +333,30 @@ test('Vertrag: neue Codes am Ende, bestehende Reihenfolge unveraendert', () => {
   // Angehaengt wird hinten: ein Fremdsystem, das die Liste als Reihenfolge
   // gespeichert hat, behaelt seine Zuordnung. Die sechs vor 0.23.0 stehen an
   // derselben Stelle wie zuvor, die beiden neuen (0.23.0) hinten dran.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-27, -21), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-28, -22), [
     'tax_scheme_mismatch', 'vat_rate_not_in_country', 'reverse_charge_reason_required',
     'reverse_charge_threshold', 'mixed_supply_not_allowed', 'oss_not_enabled',
   ]);
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-21, -19), ['einvoice_unavailable', 'amount_too_large']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-22, -20), ['einvoice_unavailable', 'amount_too_large']);
   // UID-Pruefung (0.x: 0.33.0, hier 1.5.0) vor der Reservierung, wie im Backend.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-19, -17), ['vat_id_invalid', 'vat_id_check_pending']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-20, -18), ['vat_id_invalid', 'vat_id_check_pending']);
   // 1.5.0: Reservierung an der Rechnungsposition, hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-17, -14), ['reservation_not_found', 'reservation_mismatch', 'reservation_not_active']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-18, -15), ['reservation_not_found', 'reservation_mismatch', 'reservation_not_active']);
   // 1.15.0: Rechnungsnummer schon vergeben (Vertrag des Servers), vor den Pfandcodes.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-14, -13), ['invoice_number_taken']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-15, -14), ['invoice_number_taken']);
   // 1.36.0: Pfand an Positionen (Backend Kasse-Pfand Teil 4), hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-13, -8), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-14, -9), [
     'deposit_not_enabled', 'deposit_type_not_found', 'deposit_set_by_server', 'invalid_deposit_quantity', 'invalid_deposit',
   ]);
   // 1.38.0: Kassenbeleg der Barzahlung noch nicht fertig (Rechnungs-PDF), vor den USt-Ausland-Codes.
-  assert.equal(INVOICE_ERROR_CODES.at(-8), 'cash_receipt_pending');
+  assert.equal(INVOICE_ERROR_CODES.at(-9), 'cash_receipt_pending');
   // 1.45.0: USt anderer Laender je Position (Backend USt-Ausland Stufe 1a), hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-7), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-8, -1), [
     'vat_country_not_supported', 'vat_country_not_registered', 'vat_rate_date_not_covered',
     'vat_exemption_unknown', 'foreign_vat_kind_not_supported', 'mixed_tax_scheme', 'customer_address_required',
   ]);
+  // 1.49.0: Lieferadresse an Kunde und Rechnung (Backend keck#1164), hinten angehaengt.
+  assert.equal(INVOICE_ERROR_CODES.at(-1), 'invalid_delivery_address');
   assert.equal(INVOICE_ERROR_CODES[0], 'validation');
 });
 
