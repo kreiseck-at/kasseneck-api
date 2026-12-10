@@ -30,6 +30,51 @@ import type { DepositKind } from '../pos/pfand.js';
 
 // ---- Kunden -----------------------------------------------------------------
 
+/**
+ * Lieferadresse, wie das Fremdsystem sie schickt (seit 1.49.0, nur `/v3`).
+ * Ob die PLZ zum Land passt, prueft der Server: `invalid_delivery_address`
+ * mit `errors` je Unterfeld.
+ */
+export interface DeliveryAddressInput {
+  /** Empfaenger an der Lieferadresse, z. B. eine Baustelle oder Filiale. */
+  name?: string;
+  street: string;
+  houseNumber?: string;
+  zip: string;
+  city: string;
+  /** ISO-3166-Alpha-2, z. B. `AT`. */
+  country: string;
+}
+
+/** Eintrag der Lieferadressen am Kunden (`deliveryAddresses`). */
+export interface CustomerDeliveryAddressInput extends DeliveryAddressInput {
+  /** Kennung des Eintrags; fehlt sie, vergibt der Server eine. */
+  id?: string;
+  /** Der Standard fuer neue Rechnungen ohne `deliveryAddress`; hoechstens einer. */
+  isDefault?: boolean;
+}
+
+/**
+ * Lieferadresse in Antworten: alle Unterfelder, fehlende als `null`. Das Land
+ * fehlt nie (ohne Angabe `AT`).
+ */
+export interface DeliveryAddress {
+  name: string | null;
+  street: string | null;
+  houseNumber: string | null;
+  zip: string | null;
+  city: string | null;
+  country: string;
+}
+
+/** Gespeicherte Lieferadresse des Kunden. */
+export interface CustomerDeliveryAddress extends DeliveryAddress {
+  /** Kennung des Eintrags; `null` nur bei Altbestand ohne Kennung. */
+  id: string | null;
+  /** Der Standard des Kunden; hoechstens ein Eintrag. */
+  isDefault: boolean;
+}
+
 export interface CustomerInput {
   type: CustomerType;
   name: string;
@@ -53,6 +98,11 @@ export interface CustomerInput {
   externalId?: string;
   /** Sprache der Rechnungen an diesen Kunden; fehlt = `de`. Behoerden immer `de`. */
   language?: InvoiceLanguage;
+  /**
+   * Seit 1.49.0: die ganze Liste der Lieferadressen (hoechstens 50). Ersetzt
+   * die gespeicherte; `null` oder `[]` leert sie, ohne Angabe bleibt sie.
+   */
+  deliveryAddresses?: CustomerDeliveryAddressInput[] | null;
 }
 
 export interface Customer {
@@ -73,6 +123,8 @@ export interface Customer {
   note: string | null;
   externalId: string | null;
   language: InvoiceLanguage;
+  /** Gespeicherte Lieferadressen, immer eine Liste (seit 1.49.0). */
+  deliveryAddresses: CustomerDeliveryAddress[];
   createdAt: string | null;
   updatedAt: string | null;
 }
@@ -177,6 +229,11 @@ export interface IssueInvoiceRequest {
   serviceEnd?: string;
   paymentTermDays?: number;
   orderReference?: string;
+  /**
+   * Seit 1.49.0: Lieferadresse dieser Rechnung. Ohne Angabe der Standard des
+   * Kunden, `null` keine. Gleich der Rechnungsanschrift verwirft der Server sie.
+   */
+  deliveryAddress?: DeliveryAddressInput | null;
   intro?: string;
   note?: string;
   /** Verwendungszweck fuer die Ueberweisung; leer = Rechnungsnummer. */
@@ -312,6 +369,8 @@ export interface Invoice {
   invoiceDate: string;
   dueDate: string | null;
   customerId: string | null;
+  /** Beim Ausstellen eingefroren (seit 1.49.0); eine Gutschrift traegt die ihrer Rechnung. */
+  deliveryAddress: DeliveryAddress | null;
   totals: InvoiceTotals;
   einvoice: EInvoiceStatus | null;
   statusUrl: string | null;
@@ -497,6 +556,8 @@ export interface InvoicePreview {
   invoiceDate: string;
   dueDate: string | null;
   customerId: string | null;
+  /** Die Lieferadresse, die die Rechnung truege (seit 1.49.0). */
+  deliveryAddress: DeliveryAddress | null;
   /** Der abgeleitete Steuerfall. */
   taxScheme: TaxScheme;
   /** Warum dieser Fall gilt (z. B. `customer_country_eu_with_vat_id`). */

@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "c4c2fc57a33fae3dec2677a87c124449ad62ef8af6b584f2bbdd12b7c1d42bb2",
-    "inputsSha256": "c521473fe5e09baa0f618be1434890f86152d48b393bd874d4de048a5bf06421",
+    "sha256": "8597cf1e69a2f3eb37e98ad396b72e9f318455cb5461f2a189c75b41cb9402a3",
+    "inputsSha256": "22b23cff1efda75a2c5f90c9a8adaa6ac916f80ad83bd473807bf7e077e99c4b",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -215,6 +215,7 @@
         "paidAt": null,
         "paymentMethod": null
       },
+      "blattFassung": 2,
       "created_at": "2026-09-26T08:00:00.000Z",
       "updated_at": "2026-09-26T08:00:00.000Z",
       "creditedCents": {
@@ -371,6 +372,7 @@
         "paidAt": null,
         "paymentMethod": null
       },
+      "blattFassung": 2,
       "created_at": "2026-09-26T08:00:00.000Z",
       "updated_at": "2026-09-26T08:00:00.000Z"
     },
@@ -497,6 +499,7 @@
         "paidAt": null,
         "paymentMethod": null
       },
+      "blattFassung": 2,
       "created_at": "2026-09-26T08:00:00.000Z",
       "updated_at": "2026-09-26T08:00:00.000Z",
       "writtenOff": true,
@@ -625,6 +628,7 @@
         "paidAt": null,
         "paymentMethod": null
       },
+      "blattFassung": 2,
       "created_at": "2026-09-26T08:00:00.000Z",
       "updated_at": "2026-09-26T08:00:00.000Z",
       "creditedCents": {
@@ -757,6 +761,7 @@
         "paidAt": null,
         "paymentMethod": null
       },
+      "blattFassung": 2,
       "uidNachweis": {
         "pruefungId": "p_eu_heute",
         "quelle": "vies",
@@ -912,6 +917,7 @@
         "paidAt": null,
         "paymentMethod": null
       },
+      "blattFassung": 2,
       "uidRisiko": {
         "bestaetigtVon": "test_welt1",
         "bestaetigtAm": 1790409600000,
@@ -1045,6 +1051,7 @@
         "paidAt": null,
         "paymentMethod": null
       },
+      "blattFassung": 2,
       "created_at": "2026-09-26T08:00:00.000Z",
       "updated_at": "2026-09-26T08:00:00.000Z"
     }

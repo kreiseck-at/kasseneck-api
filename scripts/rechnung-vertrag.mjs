@@ -41,10 +41,14 @@ function schema(feld) {
       return { type: 'boolean' };
     case 'enum':
       return { enum: [...feld.values] };
-    case 'object':
-      return objekt(feld.fields, feld.exactlyOne);
+    case 'object': {
+      const s = objekt(feld.fields, feld.exactlyOne);
+      // `null` ist ein eigener Wert (Lieferadresse: keine bzw. loeschen), nicht „fehlt“.
+      if (feld.nullable) s.type = ['object', 'null'];
+      return s;
+    }
     case 'list':
-      return { type: 'array', minItems: feld.min, maxItems: feld.max, items: schema(feld.item) };
+      return { type: feld.nullable ? ['array', 'null'] : 'array', minItems: feld.min, maxItems: feld.max, items: schema(feld.item) };
     case 'map':
       return {
         type: 'object',

@@ -1,5 +1,5 @@
 {
-  "version": "1.48.0",
+  "version": "1.49.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -1557,7 +1557,8 @@
       "vat_exemption_unknown",
       "foreign_vat_kind_not_supported",
       "mixed_tax_scheme",
-      "customer_address_required"
+      "customer_address_required",
+      "invalid_delivery_address"
     ],
     "invoiceLanguages": [
       "de",

@@ -52,6 +52,7 @@ const AUSNAHMEN_WERT: Array<{ datei: string; pfad: RegExp; grund: string }> = [
   { datei: 'invoice-calc-random.json', pfad: /^cases\[\]\.name$/, grund: 'Name eines Pruffalls fuer Menschen (etwa "steuerfrei" als Pflichtklasse)' },
   { datei: 'inspection-info-cases.json', pfad: /^cases\[\]\.rows\[\]\.value\[\]$/, grund: 'Kasseninfo fuer den Pruefer: Wert einer Zeile am Bildschirm ("ausgefallen"); die Texte bleiben deutsch' },
   { datei: 'receipt-outputs-cases.json', pfad: /^requests\[\]\.name$/, grund: 'Name eines Prueffalls fuer Menschen; "null" meint dort JSON null (key_null, result_null ...), nicht die Zahl' },
+  { datei: 'invoice-api.schema.json', pfad: /\.type\[\]$/, grund: 'JSON-Schema-Typ "null" eines nullbaren Felds (deliveryAddress, deliveryAddresses seit 1.49.0), kein deutsches Wort' },
   { datei: 'receipt-outputs-cases.json', pfad: /^requests\[\]\.(entries|expected\.sent\.entries)\[\]\.key$/, grund: 'Idempotenzschluessel aus dem Vertragsfall logReceiptOutputs/mixed des Backends, byte-gleich uebernommen (zeit-0001, druck-0009 ...); die eigenen Faelle der Datei tragen englische Schluessel' },
 ];
 
