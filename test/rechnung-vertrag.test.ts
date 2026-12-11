@@ -22,6 +22,7 @@ import {
   DEPOSIT_ITEM_FIELD,
   DELIVERY_ADDRESS_FIELD,
   DELIVERY_ADDRESSES_FIELD,
+  RECIPIENT_ADDITION_FIELD,
   RETURN_DISPOSITIONS,
   ITEM_PRICE_EXACTLY_ONE,
   INVOICE_REQUESTS,
@@ -87,6 +88,32 @@ test('DEPOSIT_ITEM_FIELD gleicht dem Backend-Feld (DEPOSIT_FELD in invoice-api-c
   // Die Pfandzeile haengt an der Reihenfolge des Backends: hinter den bisherigen Positionsfeldern.
   assert.equal(Object.keys(INVOICE_ITEM_FIELDS).at(-1), 'deposit');
   assert.equal(Object.keys(CREDIT_NOTE_ITEM_FIELDS).at(-1), 'deposit');
+});
+
+test('Empfaenger-Zusatz gleicht dem Backend (department und attention in KUNDE_FELDER, invoice-api-core.js), null ist ein eigener Wert', () => {
+  // Literal aus dem Backend (typ -> type, pflicht -> required, nullbar -> nullable).
+  const feld = { type: 'string', required: false, max: 100, nullable: true };
+  assert.deepEqual(RECIPIENT_ADDITION_FIELD, feld);
+  assert.equal(CUSTOMER_FIELDS['department'], RECIPIENT_ADDITION_FIELD);
+  assert.equal(CUSTOMER_FIELDS['attention'], RECIPIENT_ADDITION_FIELD);
+  // Hinter den Lieferadressen wie im Backend; beim Aendern ebenso optional.
+  assert.deepEqual(Object.keys(CUSTOMER_FIELDS).slice(-3), ['deliveryAddresses', 'department', 'attention']);
+  const patch = INVOICE_REQUESTS.updateCustomer['customer'];
+  assert.ok(patch && patch.type === 'object');
+  assert.deepEqual(patch.fields['department'], feld);
+  assert.deepEqual(patch.fields['attention'], feld);
+  // Die Rechnung nimmt den Zusatz vom Kunden: kein Feld der Anfrage.
+  assert.equal('department' in INVOICE_REQUESTS.issueInvoice, false);
+  assert.equal('attention' in INVOICE_REQUESTS.issueInvoice, false);
+  // Neuer Code hinten angehaengt.
+  assert.equal(INVOICE_ERROR_CODES.at(-1), 'invalid_recipient');
+  // Schema wie alsSchema im Backend: null loescht, darum ['string', 'null'].
+  const s = JSON.parse(readFileSync(schemaDatei, 'utf8'));
+  for (const aufruf of ['createCustomer', 'updateCustomer']) {
+    for (const name of ['department', 'attention']) {
+      assert.deepEqual(s.endpoints[aufruf].request.properties.customer.properties[name], { type: ['string', 'null'], maxLength: 100 });
+    }
+  }
 });
 
 test('Lieferadresse gleicht dem Backend (lieferadresseFeld und lieferadressenFeld in invoice-api-core.js, Feld fuer Feld)', () => {
@@ -333,30 +360,32 @@ test('Vertrag: neue Codes am Ende, bestehende Reihenfolge unveraendert', () => {
   // Angehaengt wird hinten: ein Fremdsystem, das die Liste als Reihenfolge
   // gespeichert hat, behaelt seine Zuordnung. Die sechs vor 0.23.0 stehen an
   // derselben Stelle wie zuvor, die beiden neuen (0.23.0) hinten dran.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-28, -22), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-29, -23), [
     'tax_scheme_mismatch', 'vat_rate_not_in_country', 'reverse_charge_reason_required',
     'reverse_charge_threshold', 'mixed_supply_not_allowed', 'oss_not_enabled',
   ]);
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-22, -20), ['einvoice_unavailable', 'amount_too_large']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-23, -21), ['einvoice_unavailable', 'amount_too_large']);
   // UID-Pruefung (0.x: 0.33.0, hier 1.5.0) vor der Reservierung, wie im Backend.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-20, -18), ['vat_id_invalid', 'vat_id_check_pending']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-21, -19), ['vat_id_invalid', 'vat_id_check_pending']);
   // 1.5.0: Reservierung an der Rechnungsposition, hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-18, -15), ['reservation_not_found', 'reservation_mismatch', 'reservation_not_active']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-19, -16), ['reservation_not_found', 'reservation_mismatch', 'reservation_not_active']);
   // 1.15.0: Rechnungsnummer schon vergeben (Vertrag des Servers), vor den Pfandcodes.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-15, -14), ['invoice_number_taken']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-16, -15), ['invoice_number_taken']);
   // 1.36.0: Pfand an Positionen (Backend Kasse-Pfand Teil 4), hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-14, -9), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-15, -10), [
     'deposit_not_enabled', 'deposit_type_not_found', 'deposit_set_by_server', 'invalid_deposit_quantity', 'invalid_deposit',
   ]);
   // 1.38.0: Kassenbeleg der Barzahlung noch nicht fertig (Rechnungs-PDF), vor den USt-Ausland-Codes.
-  assert.equal(INVOICE_ERROR_CODES.at(-9), 'cash_receipt_pending');
+  assert.equal(INVOICE_ERROR_CODES.at(-10), 'cash_receipt_pending');
   // 1.45.0: USt anderer Laender je Position (Backend USt-Ausland Stufe 1a), hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-8, -1), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-9, -2), [
     'vat_country_not_supported', 'vat_country_not_registered', 'vat_rate_date_not_covered',
     'vat_exemption_unknown', 'foreign_vat_kind_not_supported', 'mixed_tax_scheme', 'customer_address_required',
   ]);
   // 1.49.0: Lieferadresse an Kunde und Rechnung (Backend keck#1164), hinten angehaengt.
-  assert.equal(INVOICE_ERROR_CODES.at(-1), 'invalid_delivery_address');
+  assert.equal(INVOICE_ERROR_CODES.at(-2), 'invalid_delivery_address');
+  // 1.50.0: Abteilung und z. H. am Kunden (Backend-Spec 2026-12-11-rechnung-sprache-empfaenger), hinten angehaengt.
+  assert.equal(INVOICE_ERROR_CODES.at(-1), 'invalid_recipient');
   assert.equal(INVOICE_ERROR_CODES[0], 'validation');
 });
 

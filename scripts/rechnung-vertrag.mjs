@@ -20,7 +20,8 @@ import * as rechnung from '../dist/esm/invoice/index.js';
 function schema(feld) {
   switch (feld.type) {
     case 'string': {
-      const s = { type: 'string' };
+      // `null` ist ein eigener Wert (Abteilung, z. H.: loeschen), nicht „fehlt“.
+      const s = { type: feld.nullable ? ['string', 'null'] : 'string' };
       if (feld.min !== undefined) s.minLength = feld.min;
       s.maxLength = feld.max;
       if (feld.format) s.format = feld.format;

@@ -103,6 +103,8 @@ export const INVOICE_ERROR_CODES = [
   'customer_address_required',
   // Lieferadresse am Kunden und an der Rechnung (`deliveryAddress`), `errors` je Unterfeld (seit 1.49.0).
   'invalid_delivery_address',
+  // Abteilung oder z. H. am Kunden falsch (`department`, `attention`), `errors` je Feld (seit 1.50.0).
+  'invalid_recipient',
 ] as const;
 export type InvoiceErrorCode = (typeof INVOICE_ERROR_CODES)[number];
 
@@ -454,7 +456,11 @@ export type InvoiceSetupRequirement = (typeof INVOICE_SETUP_REQUIREMENTS)[number
 export type FieldFormat = 'email' | 'phone' | 'vatId' | 'country' | 'date' | 'shortCode';
 
 export type Field =
-  | { type: 'string'; required: boolean; min?: number; max: number; format?: FieldFormat; pattern?: string }
+  | {
+    type: 'string'; required: boolean; min?: number; max: number; format?: FieldFormat; pattern?: string;
+    /** `null` ist ein eigener Wert (Abteilung, z. H.: loeschen). Im JSON Schema `type: ['string', 'null']`. */
+    nullable?: boolean;
+  }
   | { type: 'integer'; required: boolean; min: number; max: number }
   | { type: 'number'; required: boolean; min: number; max: number; decimals: number; exclusiveMin?: boolean }
   | { type: 'boolean'; required: boolean }
@@ -544,6 +550,9 @@ export const DELIVERY_ADDRESSES_FIELD: Field = Object.freeze({
   }),
 });
 
+/** Abteilung bzw. z. H. am Kunden (seit 1.50.0), gleich den Backend-Feldern `department` und `attention`. */
+export const RECIPIENT_ADDITION_FIELD: Field = Object.freeze({ type: 'string', required: false, max: 100, nullable: true });
+
 /** Kunde, wie das Fremdsystem ihn schickt. `vatId` ist die UID-Nummer. */
 export const CUSTOMER_FIELDS: Readonly<Record<string, Field>> = Object.freeze({
   type: { type: 'enum', required: true, values: CUSTOMER_TYPES },
@@ -565,6 +574,14 @@ export const CUSTOMER_FIELDS: Readonly<Record<string, Field>> = Object.freeze({
   language: { type: 'enum', required: false, values: INVOICE_LANGUAGES },
   /** Gespeicherte Lieferadressen (seit 1.49.0), siehe `DELIVERY_ADDRESSES_FIELD`. */
   deliveryAddresses: DELIVERY_ADDRESSES_FIELD,
+  /**
+   * Empfaenger-Zusatz (seit 1.50.0, nur `/v3`): Abteilung und Ansprechperson,
+   * unter dem Namen gedruckt (`z. H. …` bzw. `Attn. …`; ein mitgeschicktes
+   * „z. H.“ oder „Attn.“ entfaellt). `null` oder leer loescht beim Aendern;
+   * Steuerzeichen oder mehr als 100 Zeichen: `invalid_recipient`.
+   */
+  department: RECIPIENT_ADDITION_FIELD,
+  attention: RECIPIENT_ADDITION_FIELD,
 });
 
 /** Beim Aendern ist jedes Kundenfeld optional. */

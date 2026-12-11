@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "bfe8c0020c6cec788e3f7b8ee6acd93274d112e109f13a18d5e6484e5009d8b4",
-    "inputsSha256": "22b23cff1efda75a2c5f90c9a8adaa6ac916f80ad83bd473807bf7e077e99c4b",
+    "sha256": "a662cb7602c438ab5d5e535f73f5fdb3ba2f1f087694f409319e9685220e2c65",
+    "inputsSha256": "2dd9db6abca99d36a2d3866c8034cefda25b6bb352d7e9086c91945c318d2ecf",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -1659,6 +1659,7 @@
       "invalid_quantity",
       "invalid_range",
       "invalid_reason",
+      "invalid_recipient",
       "invalid_return_disposition",
       "invalid_room",
       "invalid_selection",
@@ -2487,7 +2488,8 @@
       "foreign_vat_kind_not_supported",
       "mixed_tax_scheme",
       "customer_address_required",
-      "invalid_delivery_address"
+      "invalid_delivery_address",
+      "invalid_recipient"
     ],
     "partner": [
       "validation",

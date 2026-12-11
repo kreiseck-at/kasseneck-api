@@ -4,6 +4,15 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.50.0 - 2026-12-11
+
+Department and attention line on customers (backend spec 2026-12-11-rechnung-sprache-empfaenger). Reason: invoices to larger companies often have to name a department or a person ("z. H." / "Attn."), and until now that only fitted into the name or a free-text note, where it ended up in the wrong place on the sheet and in the e-invoice. Additive and only under `/v3`; every existing call, golden and text behaves as before.
+
+- **Customer:** `createCustomer` and `updateCustomer` take `department` and `attention` (each text up to 100 characters; a leading "z. H." or "Attn." in `attention` is dropped by the server). `null` or an empty text clears the field when updating. `Customer` always carries both (`null` without one).
+- **Invoice:** every new invoice takes both from the customer, including the SEPA run and the billing basket; a credit note carries those of its invoice. `InvoiceRecipient` (the `customer` of `InvoiceDetail`) always carries `department` and `attention`, frozen at issue. The sheet prints them under the name, `attention` as "z. H. …" or "Attn. …" in the language of the invoice.
+- **Contract:** `RECIPIENT_ADDITION_FIELD` equals the backend field; `Field` gains `nullable` for text, and the JSON schema writes those as `type: ['string', 'null']`, because `null` clears the field rather than meaning "missing". New error code `invalid_recipient` (with `errors` per field), appended at the end of `INVOICE_ERROR_CODES`.
+- **Contract export:** the vendored `/v3` export is refreshed from the backend (byte-identical to the backend's `functions/vertrag/v3`); the stored vocabulary follows its new hash.
+
 ## 1.49.0 - 2026-12-10
 
 Delivery addresses on customers and invoices (backend spec 2026-12-10-lieferadresse-design, keck#1164). Reason: goods often go to a building site or branch rather than to the billing address, and the invoice has to say where; until now that only fitted into a free-text note. Additive and only under `/v3`; every existing call, golden and text behaves as before.
