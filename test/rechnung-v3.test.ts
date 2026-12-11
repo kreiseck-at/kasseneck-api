@@ -260,7 +260,7 @@ const FELDER = {
   item: schluessel<InvoiceItem>()(['description', 'subtitle', 'quantity', 'unit', 'kind', 'unitPriceCents', 'unitPriceMicros',
     'vatRate', 'discountPct', 'deposit']),
   recipient: schluessel<InvoiceRecipient>()(['name', 'type', 'street', 'houseNumber', 'zip', 'city', 'country', 'vatId',
-    'shortCode', 'email', 'isAuthority']),
+    'shortCode', 'email', 'isAuthority', 'department', 'attention']),
   detailPayment: schluessel<InvoiceDetailPayment>()(['id', 'amountCents', 'date', 'method', 'reference']),
   related: schluessel<NonNullable<InvoiceDetail['related']>>()(['invoiceId', 'number']),
   creditNoteRef: schluessel<InvoiceDetail['creditNotes'][number]>()(['id', 'number', 'grossCents']),

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Kasseneck Rechnungs-API",
   "version": 2,
-  "package": "1.49.0",
+  "package": "1.50.0",
   "endpoints": {
     "createCustomer": {
       "request": {
@@ -143,6 +143,20 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "department": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100
+              },
+              "attention": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100
               }
             },
             "required": [
@@ -332,6 +346,20 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "department": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100
+              },
+              "attention": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100
               }
             },
             "additionalProperties": false
@@ -1245,7 +1273,8 @@
     "foreign_vat_kind_not_supported",
     "mixed_tax_scheme",
     "customer_address_required",
-    "invalid_delivery_address"
+    "invalid_delivery_address",
+    "invalid_recipient"
   ],
   "creditNoteReasons": [
     "cancellation",

@@ -103,6 +103,16 @@ export interface CustomerInput {
    * die gespeicherte; `null` oder `[]` leert sie, ohne Angabe bleibt sie.
    */
   deliveryAddresses?: CustomerDeliveryAddressInput[] | null;
+  /**
+   * Seit 1.50.0: Abteilung, unter dem Namen gedruckt (hoechstens 100 Zeichen).
+   * `null` oder leer loescht beim Aendern.
+   */
+  department?: string | null;
+  /**
+   * Seit 1.50.0: Ansprechperson, gedruckt als „z. H. …“ bzw. „Attn. …“
+   * (hoechstens 100 Zeichen; ein mitgeschicktes „z. H.“ oder „Attn.“ entfaellt).
+   */
+  attention?: string | null;
 }
 
 export interface Customer {
@@ -125,6 +135,10 @@ export interface Customer {
   language: InvoiceLanguage;
   /** Gespeicherte Lieferadressen, immer eine Liste (seit 1.49.0). */
   deliveryAddresses: CustomerDeliveryAddress[];
+  /** Abteilung (seit 1.50.0); ohne `null`. */
+  department: string | null;
+  /** Ansprechperson ohne „z. H.“ (seit 1.50.0); ohne `null`. */
+  attention: string | null;
   createdAt: string | null;
   updatedAt: string | null;
 }
@@ -440,6 +454,10 @@ export interface InvoiceRecipient {
   shortCode: string | null;
   email: string | null;
   isAuthority: boolean;
+  /** Abteilung, beim Ausstellen eingefroren (seit 1.50.0); ohne `null`. */
+  department: string | null;
+  /** Ansprechperson ohne „z. H.“, beim Ausstellen eingefroren (seit 1.50.0); ohne `null`. */
+  attention: string | null;
 }
 
 /** Eine gespeicherte Position — wie gesendet, fehlende Angaben mit ihrem Standardwert. */
