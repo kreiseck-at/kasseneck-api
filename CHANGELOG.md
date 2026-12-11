@@ -6,10 +6,10 @@ nur der Grund überlebt den nächsten Umbau.
 
 ## 1.51.0 - noch nicht veröffentlicht
 
-Texts for printers on the PC (backend spec 2026-12-11-connect-usb-drucker, Kasseneck Connect 1.6.0). Reason: cheap USB receipt printers are common in small shops; Connect 1.6.0 prints them through the Windows print queue (`kind: "system"`), and the browser POS needs the words for the list, the address row and three new errors. Browser only (`only: ['web']`); the app and every existing text are unchanged.
+Texts for printers on the computer (backend spec 2026-12-11-connect-usb-drucker, Kasseneck Connect 1.6.0). Reason: cheap USB receipt printers are common in small shops; Connect 1.6.0 prints them through the print queue of Windows or macOS (`kind: "system"`), and the browser POS needs the words for the list, the address row, the status line and the errors. Browser only (`only: ['web']`); the app and every existing text are unchanged.
 
-- **Messages:** `connect.raw_unsupported` (the Windows driver takes no receipt data, new Connect error `raw_unsupported`), `connect.system_printer_offline` and `connect.system_printer_gone`, each the same sentence Connect itself sends.
-- **Labels:** `devices.system_printers` ("Drucker am PC"), `devices.system_printer` and `devices.system_printer_usb` (addition in the list of found printers, "am PC" / "am PC · USB"), `devices.system_printers_more` and `devices.system_printers_hint` (the collapsed group of printers that do not look like receipt printers), `devices.system_printers_none` (empty list) and `devices.system_queue` (the row instead of the address). `printer.usb_via_connect` goes under the old print path when it is USB.
+- **Messages:** `connect.raw_unsupported` (the Windows driver takes no receipt data, new Connect error `raw_unsupported`), `connect.system_printer_offline` with `connect.system_printer_offline_mac`, and `connect.system_printer_gone`, each the same sentence Connect itself sends.
+- **Labels:** `devices.system_printer` and `devices.system_printer_usb` (addition in the list of found printers, "am PC" / "am PC · USB"), `devices.system_printers_more` and `devices.system_printers_hint` (the collapsed group of printers that do not look like receipt printers), `devices.system_printers_none` (empty list) and `devices.system_queue` (the row instead of the address); on a Mac the `_mac` variants ("am Mac", "Weitere Drucker am Mac", "… unter „Drucker & Scanner“ hinzugefügt?"). `devices.system_printers_update` asks to update Connect when it is older than 1.6.0 on Windows or macOS. `printer.usb_via_connect` goes under the old print path when it is USB.
 
 ## 1.50.0 - 2026-12-11
 

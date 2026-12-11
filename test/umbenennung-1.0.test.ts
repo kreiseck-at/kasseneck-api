@@ -138,7 +138,7 @@ const NACH_1_0 = {
     // Kasse bei schlechtem Netz (1.48.0): Hinweiszeile, solange die Kasse weiter versucht
     'network.offline_retrying',
     // Drucker am PC (1.51.0, Connect 1.6.0): dieselben Saetze wie in Connect
-    'connect.raw_unsupported', 'connect.system_printer_offline', 'connect.system_printer_gone'],
+    'connect.raw_unsupported', 'connect.system_printer_offline', 'connect.system_printer_offline_mac', 'connect.system_printer_gone'],
   labels: ['register.device_unnamed', 'login.locked_seconds', 'split.remaining_with_rounding', 'codetable.title', 'codetable.reference', 'codetable.replacement_note', 'codetable.missing', 'codetable.print_again', 'codetable.not_checked', 'codetable.check', 'codetable.current', 'codetable.instruction_title', 'codetable.preview_title', 'codetable.apply', 'codetable.other_row',
     'stock.all_articles', 'stock.location', 'stock.default_location', 'stock.resolved', 'stock.where_to', 'stock.available',
     'stock.return_restock', 'stock.return_defective', 'stock.return_disposed',
@@ -272,8 +272,10 @@ const NACH_1_0 = {
     // Bildschirm wach halten (1.48.0)
     'settings.keep_screen_on', 'settings.keep_screen_on_always', 'settings.keep_screen_on_signed_in', 'settings.keep_screen_on_never',
     // Drucker am PC (1.51.0, Connect 1.6.0)
-    'devices.system_printers', 'devices.system_printer', 'devices.system_printer_usb', 'devices.system_printers_more', 'devices.system_printers_hint',
-    'devices.system_printers_none', 'devices.system_queue', 'printer.usb_via_connect'],
+    'devices.system_printer', 'devices.system_printer_mac', 'devices.system_printer_usb', 'devices.system_printer_usb_mac',
+    'devices.system_printers_more', 'devices.system_printers_more_mac', 'devices.system_printers_hint',
+    'devices.system_printers_none', 'devices.system_printers_none_mac', 'devices.system_printers_update', 'devices.system_queue',
+    'printer.usb_via_connect'],
   // Faelle mit `code` oder `outcome` (seit Version 2 der Datei): die Verfeinerungen.
   caseVersion: 2,
   // Dateischluessel von pos-texts.json: die Verfeinerungen neben errorRules,

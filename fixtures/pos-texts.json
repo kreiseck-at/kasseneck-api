@@ -1364,6 +1364,12 @@
         "web"
       ]
     },
+    "connect.system_printer_offline_mac": {
+      "text": "Der Drucker ist am Mac offline oder angehalten. USB-Kabel und Strom prüfen, dann in den Systemeinstellungen unter „Drucker & Scanner“ die Warteschlange fortsetzen.",
+      "only": [
+        "web"
+      ]
+    },
     "connect.system_printer_gone": {
       "text": "Diesen Drucker gibt es in Windows nicht mehr – bitte neu wählen.",
       "only": [
@@ -4806,14 +4812,14 @@
     "devices.no": {
       "text": "nein"
     },
-    "devices.system_printers": {
-      "text": "Drucker am PC",
+    "devices.system_printer": {
+      "text": "am PC",
       "only": [
         "web"
       ]
     },
-    "devices.system_printer": {
-      "text": "am PC",
+    "devices.system_printer_mac": {
+      "text": "am Mac",
       "only": [
         "web"
       ]
@@ -4824,8 +4830,20 @@
         "web"
       ]
     },
+    "devices.system_printer_usb_mac": {
+      "text": "am Mac · USB",
+      "only": [
+        "web"
+      ]
+    },
     "devices.system_printers_more": {
       "text": "Weitere Drucker am PC",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_printers_more_mac": {
+      "text": "Weitere Drucker am Mac",
       "only": [
         "web"
       ]
@@ -4838,6 +4856,18 @@
     },
     "devices.system_printers_none": {
       "text": "Kein Drucker am PC gefunden. Ist der Drucker eingeschaltet und sein Windows-Treiber installiert?",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_printers_none_mac": {
+      "text": "Kein Drucker am Mac gefunden. Ist der Drucker eingeschaltet und unter „Drucker & Scanner“ hinzugefügt?",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_printers_update": {
+      "text": "USB-Drucker am Computer gehen ab Kasseneck Connect 1.6.0 – bitte Connect aktualisieren.",
       "only": [
         "web"
       ]
@@ -4906,7 +4936,7 @@
       "text": "Bisheriger Druckweg"
     },
     "printer.usb_via_connect": {
-      "text": "USB-Drucker am Windows-PC gehen jetzt über Kasseneck Connect.",
+      "text": "USB-Drucker am Computer gehen jetzt über Kasseneck Connect.",
       "only": [
         "web"
       ]
