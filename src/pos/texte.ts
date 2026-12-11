@@ -563,6 +563,10 @@ const MELDUNGEN_ROH = {
   'connect.printer_not_responding': { text: 'Der Drucker antwortet nicht – Strom, Netzwerk und IP prüfen.', only: ['web'] },
   'connect.not_paired': { text: 'Diese Kasse ist mit Kasseneck Connect nicht gekoppelt – in den Einstellungen „Koppeln“ drücken.', only: ['web'] },
   'connect.printer_unknown': { text: 'Diesen Drucker kennt Kasseneck Connect nicht (mehr) – bitte neu suchen.', only: ['web'] },
+  // Drucker am PC (Connect 1.6.0, kind system, nur Windows): dieselben Saetze wie in Connect selbst.
+  'connect.raw_unsupported': { text: 'Der Windows-Treiber dieses Druckers nimmt keine Bon-Daten an. Bitte den Treiber des Herstellers installieren oder „Generic / Text Only“ wählen.', only: ['web'] },
+  'connect.system_printer_offline': { text: 'Der Drucker ist in Windows offline oder angehalten. USB-Kabel und Strom prüfen, dann die Windows-Druckerwarteschlange fortsetzen.', only: ['web'] },
+  'connect.system_printer_gone': { text: 'Diesen Drucker gibt es in Windows nicht mehr – bitte neu wählen.', only: ['web'] },
   'connect.origin_not_allowed': { text: 'Kasseneck Connect nimmt von dieser Adresse nichts an (Ursprung nicht freigegeben).', only: ['web'] },
   'connect.not_installed': { text: 'Kasseneck Connect nicht gefunden – bitte installieren.', only: ['web'] },
   // Chrome fragt ab 142 vor dem Zugriff einer https-Seite auf 127.0.0.1 nach („Lokales Netzwerk“).
@@ -2031,6 +2035,14 @@ const BESCHRIFTUNGEN_ROH = {
   'devices.searching': { text: 'Sucht …' },
   'devices.yes': { text: 'ja' },
   'devices.no': { text: 'nein' },
+  // Drucker am PC (Connect 1.6.0): Gruppe und Zusatz in der Fundliste, Zeile statt der Adresse.
+  'devices.system_printers': { text: 'Drucker am PC', only: ['web'] },
+  'devices.system_printer': { text: 'am PC', only: ['web'] },
+  'devices.system_printer_usb': { text: 'am PC · USB', only: ['web'] },
+  'devices.system_printers_more': { text: 'Weitere Drucker am PC', only: ['web'] },
+  'devices.system_printers_hint': { text: 'Nur Bondrucker wählen – ein Bürodrucker druckt sonst Zeichensalat.', only: ['web'] },
+  'devices.system_printers_none': { text: 'Kein Drucker am PC gefunden. Ist der Drucker eingeschaltet und sein Windows-Treiber installiert?', only: ['web'] },
+  'devices.system_queue': { text: 'Warteschlange', only: ['web'] },
   'terminal.change_in_panel': { text: 'Im Panel ändern' },
   'connect.pair': { text: 'Koppeln', only: ['web'] },
   'connect.unpair': { text: 'Entkoppeln', only: ['web'] },
@@ -2048,6 +2060,8 @@ const BESCHRIFTUNGEN_ROH = {
   'printer.bluetooth_title': { text: 'Bluetooth-Drucker' },
   'printer.print_qr': { text: 'QR-Code drucken' },
   'printer.old_way_title': { text: 'Bisheriger Druckweg' },
+  // Unter dem bisherigen Druckweg, wenn er USB ist (Connect 1.6.0).
+  'printer.usb_via_connect': { text: 'USB-Drucker am Windows-PC gehen jetzt über Kasseneck Connect.', only: ['web'] },
   'printer.cut_title': { text: 'Papier abschneiden' },
   'printer.bon_texts_title': { text: 'Bon-Texte' },
   'printer.test_page_print': { text: 'Testseite drucken' },

@@ -4,6 +4,13 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.51.0 - noch nicht veröffentlicht
+
+Texts for printers on the PC (backend spec 2026-12-11-connect-usb-drucker, Kasseneck Connect 1.6.0). Reason: cheap USB receipt printers are common in small shops; Connect 1.6.0 prints them through the Windows print queue (`kind: "system"`), and the browser POS needs the words for the list, the address row and three new errors. Browser only (`only: ['web']`); the app and every existing text are unchanged.
+
+- **Messages:** `connect.raw_unsupported` (the Windows driver takes no receipt data, new Connect error `raw_unsupported`), `connect.system_printer_offline` and `connect.system_printer_gone`, each the same sentence Connect itself sends.
+- **Labels:** `devices.system_printers` ("Drucker am PC"), `devices.system_printer` and `devices.system_printer_usb` (addition in the list of found printers, "am PC" / "am PC · USB"), `devices.system_printers_more` and `devices.system_printers_hint` (the collapsed group of printers that do not look like receipt printers), `devices.system_printers_none` (empty list) and `devices.system_queue` (the row instead of the address). `printer.usb_via_connect` goes under the old print path when it is USB.
+
 ## 1.50.0 - 2026-12-11
 
 Department and attention line on customers (backend spec 2026-12-11-rechnung-sprache-empfaenger). Reason: invoices to larger companies often have to name a department or a person ("z. H." / "Attn."), and until now that only fitted into the name or a free-text note, where it ended up in the wrong place on the sheet and in the e-invoice. Additive and only under `/v3`; every existing call, golden and text behaves as before.

@@ -1,5 +1,5 @@
 {
-  "version": "1.50.0",
+  "version": "1.51.0",
   "messages": {
     "network.no_connection": {
       "text": "Keine Verbindung zum Server. Bitte die Internetverbindung prüfen und erneut versuchen."
@@ -1348,6 +1348,24 @@
     },
     "connect.printer_unknown": {
       "text": "Diesen Drucker kennt Kasseneck Connect nicht (mehr) – bitte neu suchen.",
+      "only": [
+        "web"
+      ]
+    },
+    "connect.raw_unsupported": {
+      "text": "Der Windows-Treiber dieses Druckers nimmt keine Bon-Daten an. Bitte den Treiber des Herstellers installieren oder „Generic / Text Only“ wählen.",
+      "only": [
+        "web"
+      ]
+    },
+    "connect.system_printer_offline": {
+      "text": "Der Drucker ist in Windows offline oder angehalten. USB-Kabel und Strom prüfen, dann die Windows-Druckerwarteschlange fortsetzen.",
+      "only": [
+        "web"
+      ]
+    },
+    "connect.system_printer_gone": {
+      "text": "Diesen Drucker gibt es in Windows nicht mehr – bitte neu wählen.",
       "only": [
         "web"
       ]
@@ -4788,6 +4806,48 @@
     "devices.no": {
       "text": "nein"
     },
+    "devices.system_printers": {
+      "text": "Drucker am PC",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_printer": {
+      "text": "am PC",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_printer_usb": {
+      "text": "am PC · USB",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_printers_more": {
+      "text": "Weitere Drucker am PC",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_printers_hint": {
+      "text": "Nur Bondrucker wählen – ein Bürodrucker druckt sonst Zeichensalat.",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_printers_none": {
+      "text": "Kein Drucker am PC gefunden. Ist der Drucker eingeschaltet und sein Windows-Treiber installiert?",
+      "only": [
+        "web"
+      ]
+    },
+    "devices.system_queue": {
+      "text": "Warteschlange",
+      "only": [
+        "web"
+      ]
+    },
     "terminal.change_in_panel": {
       "text": "Im Panel ändern"
     },
@@ -4844,6 +4904,12 @@
     },
     "printer.old_way_title": {
       "text": "Bisheriger Druckweg"
+    },
+    "printer.usb_via_connect": {
+      "text": "USB-Drucker am Windows-PC gehen jetzt über Kasseneck Connect.",
+      "only": [
+        "web"
+      ]
     },
     "printer.cut_title": {
       "text": "Papier abschneiden"
