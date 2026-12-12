@@ -2,7 +2,7 @@
 // Nicht von Hand aendern: test/stored.test.ts vergleicht mit dem Vertrag.
 
 /** Fingerabdruck des Vertrags-Exports, aus dem diese Datei stammt (`_quelle.sha256`). */
-export const VOKABULAR_QUELLE = "e26c613b07ac9b5d75110f0e9c6422ebc30890781ff366b7512c85942e97664e";
+export const VOKABULAR_QUELLE = "a878bc282c8839ac5c5654164720e7094b5e1d5c38281c5d02d161e6959c5a72";
 
 /** Schema-Notation des Vertrags: Blatt 'aussen': 'innen', Objekt { __: 'innen', ... }, Liste [ { __: 'innen', ... } ]. */
 export type SchemaEintrag = string | SchemaObjekt | readonly [SchemaObjekt];
@@ -221,7 +221,8 @@ export const SCHEMAS: Readonly<Record<'getReceipt' | 'getKasseSettings' | 'listM
             "amountCents": "betragCents"
           }
         ],
-        "customDiscountAllowed": "rabattFrei"
+        "customDiscountAllowed": "rabattFrei",
+        "printerSuggestionOff": "druckerVorschlagAus"
       },
       "device": {
         "__": "geraet",
@@ -276,7 +277,10 @@ export const SCHEMAS: Readonly<Record<'getReceipt' | 'getKasseSettings' | 'listM
         "shortcutHints": "tastenMarken",
         "printerHint": "druckerHinweis",
         "cartWidth": "korbBreite",
-        "keepScreenOn": "bildschirmWach"
+        "keepScreenOn": "bildschirmWach",
+        "printerModel": "druckerModell",
+        "printerSerial": "druckerSerie",
+        "printerIdentitySource": "druckerKennungQuelle"
       },
       "vouchers": {
         "__": "gutscheine",

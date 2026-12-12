@@ -79,6 +79,12 @@ export type PosCartWidth = typeof CART_WIDTH[number];
  */
 export const KEEP_SCREEN_ON = ['always', 'signed_in', 'never'] as const;
 export type KeepScreenOn = typeof KEEP_SCREEN_ON[number];
+/**
+ * Woher die Kennung des Druckers an diesem Geraet stammt (`device.printerIdentitySource`): `escpos` = Statusabfrage
+ * am Drucker, `mdns` = Ankuendigung im Netz. Ohne Katalog: innen und aussen dieselben Werte.
+ */
+export const PRINTER_IDENTITY_SOURCE = ['escpos', 'mdns'] as const;
+export type PrinterIdentitySource = typeof PRINTER_IDENTITY_SOURCE[number];
 export const CHECKOUT_MODE = ['page', 'panel'] as const;
 export type PosCheckoutMode = typeof CHECKOUT_MODE[number];
 /**
@@ -281,6 +287,12 @@ export interface PosBusinessSettings {
    */
   customDiscountAllowed?: boolean;
   /**
+   * Gefundene Drucker nicht vorschlagen: `true` = die Kasse schlaegt nie einen Drucker vor, `false` = sie schlaegt vor.
+   * Optional: der Server sendet das Feld nur, wenn es gespeichert ist; fehlt es, gilt `false`. Lesen ueber
+   * [posPrinterSuggestionOff]. Siehe [POS_BUSINESS_OPTIONAL_FIELDS].
+   */
+  printerSuggestionOff?: boolean;
+  /**
    * Angebotene Trinkgeld-Arten (nichtleere Teilmenge von [TIP_KINDS], Reihenfolge wie
    * gespeichert). Optional: der Server sendet das Feld nur, wenn es gespeichert ist; fehlt es,
    * gelten alle drei. Lesen ueber [posTipKinds]. `tipMode` folgt den Arten (der Server leitet ihn ab).
@@ -393,6 +405,19 @@ export interface PosDeviceSettings {
    * das Feld nur, wenn es gespeichert ist; fehlt es, gilt an. Lesen ueber [posPrinterHint]. Siehe [POS_DEVICE_OPTIONAL_SWITCHES].
    */
   printerHint?: boolean;
+  /**
+   * Modell, das der Drucker ueber sich verraet (druckbarer ASCII-Text, hoechstens 64 Zeichen, '' = keines). Optional:
+   * der Server sendet das Feld nur, wenn es gespeichert ist. Gehoert zur Adresse des Druckers und kommt immer vom
+   * selben Geraet wie sie. Siehe [POS_DEVICE_OPTIONAL_TEXTS].
+   */
+  printerModel?: string;
+  /**
+   * Seriennummer, die der Drucker ueber sich verraet (Form wie [printerModel]). Daran erkennt der Server den Drucker
+   * wieder, wenn die Kasse eine neue Adresse meldet (`reportMyPrinterAddress`).
+   */
+  printerSerial?: string;
+  /** Woher Modell und Seriennummer stammen ([PRINTER_IDENTITY_SOURCE]); optional wie [printerModel]. */
+  printerIdentitySource?: PosOpen<PrinterIdentitySource>;
   terminalIp: string; terminalPort: number; terminalVia: PosOpen<PosTerminalVia>;
   /** Art des Terminals ('none' = Kartenzahlung ohne Terminal-Anbindung gesperrt, sofern payCard an). */
   terminalType: PosOpen<PosTerminalType>;
@@ -487,12 +512,30 @@ export const POS_DEVICE_OPTIONAL_SWITCHES = Object.freeze(['printerHint'] as con
 const OPTIONALE_GERAETE_SCHALTER: ReadonlySet<string> = new Set(POS_DEVICE_OPTIONAL_SWITCHES);
 
 /**
+ * Optionale Geraete-Texte: was der Drucker ueber sich verraet (Backend `GERAET_OPTIONAL.druckerModell`/`.druckerSerie`,
+ * Pruefer `kennungstext`). Ohne Standardwert, der Server sendet sie nur, wenn sie gespeichert sind, auch als ''.
+ * [mergePosSettings] uebernimmt sie nur in der Form [_druckerKennungstext]; der Schreibweg nimmt nur diese Form
+ * (kein `null`: '' setzt die Kennung zurueck).
+ */
+export const POS_DEVICE_OPTIONAL_TEXTS = Object.freeze(['printerModel', 'printerSerial'] as const);
+
+/** Druckbares ASCII (Leerzeichen bis Tilde), 0 bis 64 Zeichen. */
+const DRUCKER_KENNUNGSTEXT = /^[\x20-\x7E]{0,64}$/;
+
+/** Hat der Wert die Form einer Drucker-Kennung (Modell, Seriennummer)? */
+export function _druckerKennungstext(wert: unknown): boolean {
+  return typeof wert === 'string' && DRUCKER_KENNUNGSTEXT.test(wert);
+}
+
+const OPTIONALE_GERAETE_TEXTE: ReadonlySet<string> = new Set(POS_DEVICE_OPTIONAL_TEXTS);
+
+/**
  * Optionale Betriebs-Einstellungen (Schalter): ohne Standardwert, der Server
  * sendet sie nur, wenn sie gespeichert sind (Backend `BETRIEB_OPTIONAL`).
  * [mergePosSettings] uebernimmt sie nur als Wahrheitswert; der Schreibweg
  * nimmt nur `true`/`false`.
  */
-export const POS_BUSINESS_OPTIONAL_FIELDS = Object.freeze(['tipKeptByDefault', 'customDiscountAllowed', 'tipCardKeptByDefault', 'tipSelfPayout'] as const);
+export const POS_BUSINESS_OPTIONAL_FIELDS = Object.freeze(['tipKeptByDefault', 'customDiscountAllowed', 'tipCardKeptByDefault', 'tipSelfPayout', 'printerSuggestionOff'] as const);
 
 const OPTIONALE_SCHALTER: ReadonlySet<string> = new Set(POS_BUSINESS_OPTIONAL_FIELDS);
 
@@ -542,8 +585,11 @@ export function _vorlagenLesen(wert: unknown): PosDiscountPreset[] | null {
   return raus;
 }
 
-/** Optionale Geraete-Einstellungen mit Wertemenge (Backend `GERAET_OPTIONAL`, Kataloge `KASSE_GERAET_WERTE.cartWidth` und `.keepScreenOn`). */
-export const POS_DEVICE_OPTIONAL_CHOICES = Object.freeze(['cartWidth', 'keepScreenOn'] as const);
+/**
+ * Optionale Geraete-Einstellungen mit Wertemenge (Backend `GERAET_OPTIONAL`, Kataloge `KASSE_GERAET_WERTE.cartWidth` und
+ * `.keepScreenOn`; `printerIdentitySource` ohne Katalog, Werte [PRINTER_IDENTITY_SOURCE]).
+ */
+export const POS_DEVICE_OPTIONAL_CHOICES = Object.freeze(['cartWidth', 'keepScreenOn', 'printerIdentitySource'] as const);
 
 /** Hat der Wert die Form eines optionalen Wahlfeldes? Texte, die der Server neu einfuehren koennte, bleiben (kein Altwert 0.x). */
 export function _optionalerWahlwert(feld: string, wert: unknown): boolean {
@@ -587,6 +633,11 @@ export function posKeepScreenOn(device: Readonly<Partial<PosDeviceSettings>> | n
 /** Hinweis „Drucker antwortet nicht“ an den Druckknoepfen an? Fehlt die Einstellung, gilt ja. */
 export function posPrinterHint(device: Readonly<Partial<PosDeviceSettings>> | null | undefined): boolean {
   return device?.printerHint !== false;
+}
+
+/** Schlaegt die Kasse gefundene Drucker nie vor? Fehlt die Einstellung, gilt nein (sie schlaegt vor). */
+export function posPrinterSuggestionOff(business: Readonly<Partial<PosBusinessSettings>> | null | undefined): boolean {
+  return !!business && business.printerSuggestionOff === true;
 }
 
 /** Bar-Trinkgeld „gleich behalten“ vorbelegt? Fehlt die Einstellung, gilt aus. */
@@ -666,6 +717,7 @@ export const POS_DEVICE_VALUES: Readonly<Partial<Record<keyof PosDeviceSettings,
   layout: LAYOUT, categoryPosition: CATEGORY_POSITION, tileHeight: TILE_HEIGHT, printerType: PRINTER_TYPE,
   paperSize: PAPER_SIZE, codePage: CODE_PAGE, cut: CUT, qrMode: QR_MODE, drawerAutoOpen: DRAWER_AUTO_OPEN,
   terminalVia: TERMINAL_VIA, terminalType: TERMINAL_TYPE, cartWidth: CART_WIDTH, keepScreenOn: KEEP_SCREEN_ON,
+  printerIdentitySource: PRINTER_IDENTITY_SOURCE,
 });
 
 /** Eigene Eigenschaft, nie eine geerbte (`toString`, `constructor`, `__proto__`). */
@@ -725,7 +777,8 @@ export const _ALTFORM_0X = Object.freeze({ werte: ALTWERTE_0X, aktionen: [...ALT
  * Schluessel, die der Standard nicht fuehrt, bleiben draussen, ausser einer
  * optionalen Geraete-Einstellung ([POS_DEVICE_OPTIONAL_FIELDS]) mit gueltiger
  * Kennung und einem optionalen Betriebs-Schalter
- * ([POS_BUSINESS_OPTIONAL_FIELDS]) oder Geraete-Schalter ([POS_DEVICE_OPTIONAL_SWITCHES]) als Wahrheitswert.
+ * ([POS_BUSINESS_OPTIONAL_FIELDS]) oder Geraete-Schalter ([POS_DEVICE_OPTIONAL_SWITCHES]) als Wahrheitswert und einem
+ * optionalen Geraete-Text ([POS_DEVICE_OPTIONAL_TEXTS]) in der Form einer Drucker-Kennung.
  *
  * **Immer** (unabhaengig davon, welches Standard-Objekt uebergeben wird, auch
  * eine Kopie oder das einer zweiten Paketkopie) faellt ein Wert der inneren
@@ -746,6 +799,7 @@ export function mergePosSettings<T extends object>(standard: Readonly<T>, stored
         if (OPTIONALE_SCHALTER.has(key) && typeof wert === 'boolean') out[key] = wert;
         if (OPTIONALE_BETRIEBS_KENNUNGEN.has(key) && _optionaleBetriebsKennung(wert, false)) out[key] = wert;
         if (OPTIONALE_GERAETE_SCHALTER.has(key) && typeof wert === 'boolean') out[key] = wert;
+        if (OPTIONALE_GERAETE_TEXTE.has(key) && _druckerKennungstext(wert)) out[key] = wert;
         if (OPTIONALE_WAHL.has(key) && _optionalerWahlwert(key, wert)) out[key] = Array.isArray(wert) ? [...wert] : wert;
         if (key === 'discountPresets') {
           const liste = _vorlagenLesen(wert);

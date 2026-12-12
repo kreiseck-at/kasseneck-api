@@ -4,7 +4,7 @@
     "default": {
       "sha256": "e5ed8eb2bdb2b8cba51102c6e00f73fe20bcaa0d8c355ed93901508fa7abc97e",
       "head": [],
-      "inputsSha256": "dfe1b89ec01d699cc4ce42bae861cd1f07cb9dd7cc9f2f2fb77328c8ac619a17",
+      "inputsSha256": "f871e912b4af1568ea4085e929735ea963127d3b2d052a79cdd46a106af33b57",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "b897df55bea34b28349b1f8a5992a9bd72943fdc16e03e2406e70e3c92f33bd7",
+      "sha256": "394d86145c6bbc08059092c596c9b5335674c7c188f0e3bf2417ffc59b700542",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "344601ba249f7253125ee56b8f4c0fa85964ceb8d41a2f3bfe57e4172ac84702",
+      "inputsSha256": "ddc3f89f798226ce79b372ec4fadca32e123c4d6a53e31db93cbff59d8d5827f",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -4306,7 +4306,8 @@
               "layout": "rechts",
               "papier": "mm80",
               "druckerAn": true
-            }
+            },
+            "druckerGeaendertAm": 1790409600000
           }
         },
         "success_owner": {
@@ -12476,6 +12477,113 @@
           "users/kw_betrieb1/register_devices/dev_auswahl/verbindungszaehler/2026-09-26": {
             "berichte": 1,
             "loeschenAb": "2026-10-26T08:00:00.000Z"
+          }
+        }
+      }
+    },
+    "reportMyPrinterAddress": {
+      "codebase": "kasse",
+      "cases": {
+        "success_changed": {
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "geraet",
+            "aktion": "geaendert",
+            "quelle": "kasse",
+            "von": {
+              "uid": null,
+              "rolle": "system",
+              "name": null
+            },
+            "geraetId": "dev_auswahl",
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "druckerIp",
+                "alt": "192.168.1.51",
+                "neu": "192.168.1.60"
+              }
+            ],
+            "geraet": {
+              "id": "dev_auswahl",
+              "name": "Tablet hinten"
+            },
+            "kasse": {
+              "id": "KASSE1",
+              "name": "Theke 1"
+            }
+          },
+          "users/kw_betrieb1/kassen_protokoll/auto2": {
+            "zeit": 1790409600000,
+            "bereich": "geraet",
+            "aktion": "geaendert",
+            "quelle": "kasse",
+            "von": {
+              "uid": null,
+              "rolle": "system",
+              "name": null
+            },
+            "geraetId": "dev_pin",
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "druckerIp",
+                "alt": "192.168.1.50",
+                "neu": "192.168.1.60"
+              }
+            ],
+            "geraet": {
+              "id": "dev_pin",
+              "name": "Tablet vorne"
+            },
+            "kasse": {
+              "id": "KASSE1",
+              "name": "Theke 1"
+            }
+          },
+          "users/kw_betrieb1/register_devices/dev_auswahl": {
+            "secretHash": "<geheim>",
+            "label": "Tablet hinten",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "loginMode": "auswahl",
+            "createdAt": 1790323200000,
+            "lastSeenAt": 1790406000000,
+            "lastUserId": null,
+            "kasse": {
+              "druckerAn": true,
+              "druckerArt": "netz",
+              "druckerIp": "192.168.1.60",
+              "druckerPort": 9100,
+              "druckerSerie": "X5ZT000123"
+            },
+            "druckerGeaendertAm": 1790409600000
+          },
+          "users/kw_betrieb1/register_devices/dev_pin": {
+            "secretHash": "<geheim>",
+            "label": "Tablet vorne",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "loginMode": "pin",
+            "createdAt": 1790323200000,
+            "lastSeenAt": 1790406000000,
+            "lastUserId": null,
+            "failedAttempts": 0,
+            "lockedUntil": 0,
+            "kasse": {
+              "layout": "links",
+              "papier": "mm58",
+              "druckerAn": true,
+              "druckerArt": "netz",
+              "druckerIp": "192.168.1.60",
+              "druckerPort": 9100,
+              "druckerSerie": "X5ZT000123"
+            },
+            "druckerGeaendertAm": 1790409600000,
+            "druckerAdresse": {
+              "tag": "2026-09-26",
+              "anzahl": 1
+            }
           }
         }
       }

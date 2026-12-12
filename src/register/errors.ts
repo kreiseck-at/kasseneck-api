@@ -12,8 +12,10 @@ import { feldfehlerVon } from '../client/fehlercodes.js';
  * `pairedDevices`, `licenses`. Die `message` bleibt ein deutscher Menschentext
  * zum Anzeigen, sie ist kein Vertrag.
  *
- * Die Liste ist aus dem Vertrags-Export abgeleitet (Fehlerfaelle der acht
- * Anmelde-Endpunkte in `fixtures/v3/antworten/kasse.json` und die
+ * Die Liste ist aus dem Vertrags-Export abgeleitet (Fehlerfaelle der
+ * Anmelde- und Melde-Endpunkte dieses Unterpfads, darunter
+ * `reportMyTerminalAddress` und `reportMyPrinterAddress`, in
+ * `fixtures/v3/antworten/kasse.json` und die
  * Handler-Codes aus `v3-vokabular.json`); ein Test haelt sie deckungsgleich.
  * Dazu kommen die Codes, die der Rand auf jedem Kassen-Endpunkt erzeugen kann:
  * die Anmelde- und Pruefcodes (`errorCodes.auth` ohne die sieben des
@@ -42,6 +44,7 @@ export const REGISTER_ERROR_CODES = Object.freeze([
   'device_takeover_required',
   'dialect_mismatch',
   'internal_translation_error',
+  'invalid_printer_address',
   'invalid_terminal_address',
   'licenses_exhausted',
   'live_not_enabled',
@@ -58,6 +61,7 @@ export const REGISTER_ERROR_CODES = Object.freeze([
   'pairing_code_used',
   'pairing_failed',
   'password_change_required',
+  'printer_serial_mismatch',
   'register_user_no_business',
   'register_user_not_allowed',
   'register_user_not_found',

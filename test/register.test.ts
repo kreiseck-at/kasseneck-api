@@ -12,6 +12,7 @@ import {
   renewRegisterSession,
   endRegisterSession,
   listRegisterSessionsForDevice,
+  reportMyPrinterAddress,
 } from '../src/register/index.js';
 import {
   createTransport,
@@ -884,7 +885,7 @@ test('die Fassade traegt die drei anmeldungsfreien Aufrufe NICHT', () => {
 
 // --- Kein anmeldungsfreier Transport nach draussen ---------------------
 
-test('der Unterpfad ./register exportiert genau die zwoelf Aufrufe, die Fehlerhelfer, die Fehlerklasse des Protokolls und die Rechte-Liste, und keine Anmeldung', () => {
+test('der Unterpfad ./register exportiert genau die dreizehn Aufrufe, die Fehlerhelfer, die Fehlerklasse des Protokolls, die Rechte-Liste und die Uebernahme-Werte, und keine Anmeldung', () => {
   // Die anmeldungsfreien Aufrufe bauen ihren Transport selbst, mit einer
   // Anmeldung ohne Zugangsdaten. Waere die exportiert, koennte damit jeder
   // Aufruf des Pakets ohne Anmeldung gebaut werden — auch createReceipt. Diese
@@ -892,6 +893,7 @@ test('der Unterpfad ./register exportiert genau die zwoelf Aufrufe, die Fehlerhe
   assert.deepEqual(
     Object.keys(registerModul).sort(),
     [
+      'PAIRING_INHERITED',
       'REGISTER_ERROR_CODES',
       'REGISTER_PERMS',
       'connectionErrorClass',
@@ -908,15 +910,16 @@ test('der Unterpfad ./register exportiert genau die zwoelf Aufrufe, die Fehlerhe
       'registerUserLogin',
       'renewRegisterSession',
       'renewRegisterSessionResult',
+      'reportMyPrinterAddress',
       'reportMyRegisterClient',
       'reportMyTerminalAddress',
       'reportRegisterConnectionLog',
       'unpairRegisterDevice',
     ],
   );
-  // Alles ausser den beiden Listen ist eine Funktion (Aufruf oder Fehlerhelfer); die Listen sind reine Daten.
+  // Alles ausser den drei Listen ist eine Funktion (Aufruf oder Fehlerhelfer); die Listen sind reine Daten.
   for (const [name, wert] of Object.entries(registerModul)) {
-    if (name === 'REGISTER_PERMS' || name === 'REGISTER_ERROR_CODES') {
+    if (name === 'REGISTER_PERMS' || name === 'REGISTER_ERROR_CODES' || name === 'PAIRING_INHERITED') {
       assert.ok(Array.isArray(wert) && wert.every((eintrag) => typeof eintrag === 'string'));
       continue;
     }
@@ -1018,6 +1021,23 @@ test('listRegisterUsersForDevice: kein Geheimnis in irgendeinem Fehler', async (
         ownerUid: OWNER_UID,
         deviceId: GERAET_ID,
         deviceSecret: GERAETE_GEHEIMNIS,
+        fetch: holen,
+      }),
+      (fehler: unknown) => keineGeheimnisse(fehler, `Weg ${name}: `),
+    );
+  }
+});
+
+test('reportMyPrinterAddress: kein Geheimnis in irgendeinem Fehler', async () => {
+  for (const [name, holen] of fehlerwege(GERAETE_GEHEIMNIS)) {
+    await assert.rejects(
+      reportMyPrinterAddress({
+        ownerUid: OWNER_UID,
+        deviceId: GERAET_ID,
+        deviceSecret: GERAETE_GEHEIMNIS,
+        serial: 'X5ZT000123',
+        host: '192.168.1.60',
+        port: 9100,
         fetch: holen,
       }),
       (fehler: unknown) => keineGeheimnisse(fehler, `Weg ${name}: `),

@@ -302,7 +302,7 @@ const register = registerUserAuth({
 
 ### Calls without any authentication
 
-Eight calls run **without any identity**, because they are how an identity comes
+Nine calls run **without any identity**, because they are how an identity comes
 into being or how a device manages itself. They live in `…/register` and take
 **no authentication**, only the connection settings (`posBaseUrl`, timeout,
 `fetch`); they always go to the register path:
@@ -311,7 +311,7 @@ into being or how a device manages itself. They live in `…/register` and take
 |---|---|
 | `pairRegisterDevice` | the pairing code from the panel |
 | `listRegisterUsersForDevice`, `listRegisterSessionsForDevice` | the device credentials from pairing |
-| `reportMyTerminalAddress` | the device credentials from pairing (no session; register path only) |
+| `reportMyTerminalAddress`, `reportMyPrinterAddress` | the device credentials from pairing (no session; register path only) |
 | `reportMyRegisterClient` | the device credentials from pairing (no session; register path only) |
 | `unpairRegisterDevice` | the device credentials; locks the device in the backend |
 | `registerUserLogin` | device credentials, user and PIN |
@@ -327,6 +327,38 @@ const session = await registerUserLogin({ ...paired, userId: 'ru-1', pin: '1234'
 `paired` carries `companyName`, `cashregisterLabel` and `testEnvironment`. A
 device record stored under 0.x (device id and secret) keeps working: the calls
 only send the device credentials, no new pairing is needed.
+
+**Re-pairing keeps the printer.** Pass `installationId`, a UUID v4 the register
+creates once per installation and keeps across unpairing (not a secret; the
+server checks its form and ignores one that is not a UUID v4). On the register
+path `/api/v3` the result then says in `inherited` what the server took over
+from an earlier device of the same register: `'printer'` (the printer of a
+device of the same kind), `'all'` (the same installation came back and got its
+device settings again, without card terminal and card provider) or `null`
+(nothing). `PAIRING_INHERITED` lists the values; a missing or unreadable value
+reads as `null` and never fails the pairing.
+
+**A printer with a new address.** When the register finds its network printer
+again under a new address (same serial number), it reports it quietly; the
+server moves IP and port at this device and at every other active device of the
+same register with the same printer, and never writes the serial itself:
+
+```ts
+import { reportMyPrinterAddress, isRegisterError } from '@kreiseck/kasseneck-api/register';
+
+try {
+  const { changed, devices } = await reportMyPrinterAddress({ ...paired, serial: 'X5ZT000123', host: '192.168.1.60', port: 9100 });
+  // devices counts this device too: 2 = this one and one more moved, 0 = nothing changed.
+} catch (error) {
+  if (!isRegisterError(error, 'printer_serial_mismatch')) throw error; // a different printer answers there
+}
+```
+
+The other codes are `invalid_printer_address` (not an address in the own
+network), `too_many_changes` (at most 20 changes per device and Vienna day) and
+`device_not_paired`. Sending the same address again answers `changed: false`.
+`reportMyTerminalAddress` does the same for the card terminal (`tid` instead of
+`serial`, answer `{ changed }`).
 
 Sign-in errors carry a code from `REGISTER_ERROR_CODES`. Decide with
 `isRegisterError(error, code)`; seconds to wait, the name of the device that
@@ -352,8 +384,8 @@ resulting ID token together with `session.sessionId` feeds `registerUserAuth`.
 `registerUserAuth` and are also available on `createKasseneckApi`.
 
 The package deliberately exports **no** "empty" authentication: it would be a
-loophole for building every other call without authentication. The six calls
-build their transport internally.
+loophole for building every other call without authentication. The calls in
+the table build their transport internally.
 
 ### Which mode works for which endpoint
 
@@ -1050,6 +1082,17 @@ values outside a field's list, a `vatRates` map without any rate switched on,
 unknown shortcut actions and a key bound twice (`posShortcutConflict`).
 Per-device settings go through `setMyRegisterDeviceSettings(transport, deviceId,
 changes)`.
+
+Optional settings have no default and come only when stored; read them through
+their helper. Among them is what the printer tells about itself:
+`printerModel` and `printerSerial` (printable ASCII, up to 64 characters, `''`
+resets; `POS_DEVICE_OPTIONAL_TEXTS`) and `printerIdentitySource`
+(`PRINTER_IDENTITY_SOURCE`: `'escpos'` from the printer's status query,
+`'mdns'` from its announcement in the network). Store them with the printer's
+address, both from the same device, so `reportMyPrinterAddress` can recognise
+the printer later. The business setting `printerSuggestionOff` stops the
+register from suggesting printers it found; `posPrinterSuggestionOff(business)`
+is `false` when it is missing.
 
 A state you stored yourself (for example settings cached in `localStorage`)
 goes through `sanitizePosSettings` or `mergePosSettings` first: both drop the

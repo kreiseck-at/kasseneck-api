@@ -1,6 +1,7 @@
 import {
   POS_BUSINESS_DEFAULTS, POS_BUSINESS_VALUES, POS_DEVICE_DEFAULTS, POS_DEVICE_OPTIONAL_FIELDS, POS_DEVICE_OPTIONAL_SWITCHES, POS_DEVICE_VALUES, POS_SHORTCUT_DEFAULTS,
   POS_SHORTCUT_SHARED_PAIRS, POS_BUSINESS_OPTIONAL_FIELDS, POS_BUSINESS_OPTIONAL_CHOICES, POS_BUSINESS_OPTIONAL_LISTS, POS_DEVICE_OPTIONAL_CHOICES, _optionalerWert,
+  POS_DEVICE_OPTIONAL_TEXTS, _druckerKennungstext,
 } from '../pos/settings.js';
 import { hat, innereNamen, istObjekt, regel, type Objekt } from './draht.js';
 import { katalogVon } from './draht.js';
@@ -79,12 +80,15 @@ const PRUEFER: Readonly<Record<Teil, Readonly<Record<string, Pruefer>>>> = {
  * Optionale Geraete-Einstellungen (Zwilling von `GERAET_OPTIONAL` und
  * `mischeGeraet` in kasse-settings-core): sie gehen nur hinaus, wenn sie als
  * gueltiger Text gespeichert sind; sonst fehlen sie still, ohne Eintrag in
- * `weggelassen` (der Server meldet sie dann auch nicht).
+ * `weggelassen` (der Server meldet sie dann auch nicht). Modell und
+ * Seriennummer des Druckers pruefen wie `kennungstext` (druckbares ASCII,
+ * hoechstens 64 Zeichen, auch '').
  */
 const GERAET_OPTIONAL: Readonly<Record<string, Pruefer>> = Object.fromEntries(
   [
     ...POS_DEVICE_OPTIONAL_FIELDS.map((feld) => [feld, (v: unknown) => _optionalerWert(v, false)] as const),
     ...POS_DEVICE_OPTIONAL_SWITCHES.map((feld) => [feld, (v: unknown) => typeof v === 'boolean'] as const),
+    ...POS_DEVICE_OPTIONAL_TEXTS.map((feld) => [feld, _druckerKennungstext] as const),
   ],
 );
 
@@ -100,7 +104,8 @@ const BETRIEB_OPTIONAL: Readonly<Record<string, Pruefer>> = Object.fromEntries(
 /**
  * Optionale Wahlfelder (Zwilling von `BETRIEB_OPTIONAL.tgArten/tgStart` und `GERAET_OPTIONAL.korbBreite`):
  * gespeichert in der inneren Form (`['prozent', 'aufrunden']`, `'schmal'`), nur gueltige Werte gehen
- * hinaus, uebersetzt durch den Katalog. `tipKinds` ist eine nichtleere Teilmenge ohne Dubletten
+ * hinaus, uebersetzt durch den Katalog. Ein Feld ohne Katalog (`druckerKennungQuelle`) traegt innen und aussen
+ * dieselben Werte; gueltig ist dann nur ein Wert seiner Wertemenge. `tipKinds` ist eine nichtleere Teilmenge ohne Dubletten
  * (`tgArtenListe`). Ob der Start unter den Arten liegt, rechnet der Leser ([posTipStart]).
  */
 const WAHLFELDER: Readonly<Record<Teil, readonly string[]>> = { business: POS_BUSINESS_OPTIONAL_CHOICES, device: POS_DEVICE_OPTIONAL_CHOICES };
@@ -224,7 +229,12 @@ function teilNachAussen(teil: Teil, gespeichert: unknown, weg: string[]): Objekt
     }
     if (hat(WAHLFELDER, teil) && WAHLFELDER[teil].includes(aussen)) {
       const katalog = katalogFuer(teil, aussen);
-      const einzeln = (e: unknown): string | undefined => (typeof e === 'string' && katalog !== null && hat(katalog, e) ? katalog[e] : undefined);
+      const menge = AUFZAEHLUNGEN[teil][aussen] ?? [];
+      const einzeln = (e: unknown): string | undefined => {
+        if (typeof e !== 'string') return undefined;
+        if (katalog === null) return menge.includes(e) ? e : undefined;
+        return hat(katalog, e) ? katalog[e] : undefined;
+      };
       if (aussen === 'tipKinds') {
         const arten = Array.isArray(w) && w.length > 0 && w.length <= (katalog ? Object.keys(katalog).length : 0) && new Set(w).size === w.length
           ? w.map(einzeln) : null;
@@ -308,6 +318,6 @@ export const _PRUEFER_FELDER = Object.freeze({
   device: [...new Set([...Object.keys(PRUEFER.device), ...Object.keys(POS_DEVICE_VALUES), ...Object.keys(GERAET_OPTIONAL), 'shortcuts'])],
   standard: {
     business: [...Object.keys(POS_BUSINESS_DEFAULTS), ...POS_BUSINESS_OPTIONAL_FIELDS, ...POS_BUSINESS_OPTIONAL_CHOICES, ...POS_BUSINESS_OPTIONAL_LISTS],
-    device: [...Object.keys(POS_DEVICE_DEFAULTS), ...POS_DEVICE_OPTIONAL_FIELDS, ...POS_DEVICE_OPTIONAL_SWITCHES, ...POS_DEVICE_OPTIONAL_CHOICES],
+    device: [...Object.keys(POS_DEVICE_DEFAULTS), ...POS_DEVICE_OPTIONAL_FIELDS, ...POS_DEVICE_OPTIONAL_SWITCHES, ...POS_DEVICE_OPTIONAL_CHOICES, ...POS_DEVICE_OPTIONAL_TEXTS],
   },
 });

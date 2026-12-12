@@ -35,9 +35,9 @@ const VERBRAUCHER = `import { createKasseneckApi, apiKeyAuth, VatRate, KeckPayme
 import { buildReceiptLayout, formatCents } from '@kreiseck/kasseneck-api/receipt';
 import { createEscPosDocument, escPosText } from '@kreiseck/kasseneck-api/printing';
 import type { HobexPayOptions } from '@kreiseck/kasseneck-api/payments';
-import { pairRegisterDevice, isRegisterError, registerErrorDetails, type PairedRegisterDevice } from '@kreiseck/kasseneck-api/register';
+import { pairRegisterDevice, isRegisterError, registerErrorDetails, reportMyPrinterAddress, PAIRING_INHERITED, type PairedRegisterDevice, type ReportedPrinterAddress } from '@kreiseck/kasseneck-api/register';
 import { ReceiptLayoutView } from '@kreiseck/kasseneck-api/react';
-import { listMyPrinters, setMyPosSettings, POS_SHORTCUT_ACTIONS, recordMyStocktakeCount, parseQuantityMilli, labelText, type PosSettings, type PosArticle, type StocktakeCountResult } from '@kreiseck/kasseneck-api/pos';
+import { listMyPrinters, setMyPosSettings, setMyRegisterDeviceSettings, posPrinterSuggestionOff, PRINTER_IDENTITY_SOURCE, POS_DEVICE_OPTIONAL_TEXTS, POS_SHORTCUT_ACTIONS, recordMyStocktakeCount, parseQuantityMilli, labelText, type PosSettings, type PosArticle, type StocktakeCountResult } from '@kreiseck/kasseneck-api/pos';
 import { createPartnerApi, verifyWebhookSignature, KasseneckSecret, reportCustomerContract, partnerErrorAdvice, type Business } from '@kreiseck/kasseneck-api/partner';
 import { createInvoiceApi, INVOICE_ERROR_CODES, type IssueInvoiceItemInput, type IssueInvoiceRequest, type Invoice, type InvoiceVatIdProof } from '@kreiseck/kasseneck-api/invoice';
 import { calculateInvoice } from '@kreiseck/kasseneck-api/invoice/calc';
@@ -66,6 +66,14 @@ export const schreiben = escPosText;
 export type Zahlung = HobexPayOptions;
 export const koppeln = pairRegisterDevice;
 export type Geraet = PairedRegisterDevice;
+// Drucker findet sich (1.52.0): Installation beim Koppeln, Uebernahme lesen, neue Druckeradresse melden.
+export const gekoppelt = pairRegisterDevice({ code: 'EXMPXV29', installationId: '3f6c2a9e-8b1d-4c7a-9e2f-5a0b1c2d3e4f' });
+declare const gekoppeltesGeraet: PairedRegisterDevice;
+export const uebernommen: string | null = gekoppeltesGeraet.inherited;
+export const uebernahmeWerte: readonly string[] = PAIRING_INHERITED;
+export const druckerGemeldet: Promise<ReportedPrinterAddress> = reportMyPrinterAddress({
+  ownerUid: 'kw_betrieb1', deviceId: 'dev_pin', deviceSecret: 'geheim', serial: 'X5ZT000123', host: '192.168.1.60', port: 9100,
+});
 export const ansicht = ReceiptLayoutView;
 // Die Endpunkt-Funktionen nehmen paketintern einen verengten Transport entgegen;
 // von aussen bleibt ein KasseneckTransport ohne Umdeutung uebergebbar.
@@ -73,6 +81,12 @@ declare const rufen: KasseneckTransport;
 export const drucker = listMyPrinters(rufen);
 export const betrieb = setMyPosSettings(rufen, { theme: 'night', vatRates: { '20': true } });
 export const aktionen: readonly string[] = POS_SHORTCUT_ACTIONS;
+export const druckerKennung = setMyRegisterDeviceSettings(rufen, 'dev_pin', { printerModel: 'TM-T20III', printerSerial: 'X5ZT000123', printerIdentitySource: 'escpos' });
+export const vorschlagAus: boolean = posPrinterSuggestionOff({ printerSuggestionOff: true });
+export const kennungsQuellen: readonly string[] = PRINTER_IDENTITY_SOURCE;
+export const kennungsTexte: readonly string[] = POS_DEVICE_OPTIONAL_TEXTS;
+// @ts-expect-error die Seriennummer ist Pflicht
+export const ohneSerie = reportMyPrinterAddress({ ownerUid: 'kw_betrieb1', deviceId: 'dev_pin', deviceSecret: 'geheim', host: '192.168.1.60', port: 9100 });
 export type Einstellungen = PosSettings;
 // Ein Artikel-Literal, wie Verbraucher es vor 1.2.0/1.3.0 bauten: ohne
 // stockLocationIds, number, ean, internalCode, stockTracked (alle optional).

@@ -195,6 +195,7 @@
       "reportMyTerminalAddress",
       "reportMyRegisterClient",
       "reportRegisterConnectionLog",
+      "reportMyPrinterAddress",
       "getCardReaderSetup",
       "startCardAccountConnection",
       "disconnectCardAccount",
@@ -426,7 +427,8 @@
       "voidMyInboundDeliveryCount",
       "closeMyInboundDelivery",
       "learnMyArticleCode",
-      "reportRegisterConnectionLog"
+      "reportRegisterConnectionLog",
+      "reportMyPrinterAddress"
     ]
   },
   "unknownOutcomeCalls": [
@@ -724,6 +726,7 @@
     "device_takeover_required",
     "dialect_mismatch",
     "internal_translation_error",
+    "invalid_printer_address",
     "invalid_terminal_address",
     "licenses_exhausted",
     "live_not_enabled",
@@ -740,6 +743,7 @@
     "pairing_code_used",
     "pairing_failed",
     "password_change_required",
+    "printer_serial_mismatch",
     "register_user_no_business",
     "register_user_not_allowed",
     "register_user_not_found",
@@ -1018,7 +1022,8 @@
       "tipKeptByDefault",
       "customDiscountAllowed",
       "tipCardKeptByDefault",
-      "tipSelfPayout"
+      "tipSelfPayout",
+      "printerSuggestionOff"
     ],
     "posBusinessOptionalIds": [
       "sumupMerchantCode"
@@ -1028,13 +1033,18 @@
     ],
     "posDeviceOptionalChoices": [
       "cartWidth",
-      "keepScreenOn"
+      "keepScreenOn",
+      "printerIdentitySource"
     ],
     "posDeviceOptionalFields": [
       "drawerId"
     ],
     "posDeviceOptionalSwitches": [
       "printerHint"
+    ],
+    "posDeviceOptionalTexts": [
+      "printerModel",
+      "printerSerial"
     ],
     "posErrorCodes": [
       "account_not_found",
@@ -1156,6 +1166,10 @@
       "user_verification_failed",
       "validation",
       "route_missing"
+    ],
+    "printerIdentitySource": [
+      "escpos",
+      "mdns"
     ],
     "printJobSources": [
       "pos",

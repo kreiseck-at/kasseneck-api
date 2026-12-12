@@ -199,6 +199,8 @@ export const ALL_CALLS = [
   'reportMyRegisterClient',
   // Verbindungsprotokoll der Kasse (./register, Kassen-Sitzung); nur ueber den Kassenweg.
   'reportRegisterConnectionLog',
+  // Neue Adresse des Netzwerk-Druckers still melden (./register, Ausweis des Geraets); nur ueber den Kassenweg.
+  'reportMyPrinterAddress',
   // Kartenterminal am Handy: Geraet, Zugang, TID und Code (nur /v3).
   'registerTerminalDevice',
   'getTerminalAccess',
@@ -492,6 +494,8 @@ export const POS_CALLS = [
   'learnMyArticleCode',
   // Verbindungsprotokoll der Kasse: nur ueber den Kassenweg, Kassen-Sitzung.
   'reportRegisterConnectionLog',
+  // Neue Adresse des Netzwerk-Druckers melden: nur ueber den Kassenweg, Ausweis des Geraets (keine Sitzung).
+  'reportMyPrinterAddress',
 ] as const;
 
 export type PublicCall = typeof PUBLIC_CALLS[number];
@@ -759,6 +763,8 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   // Kartenterminal: Anmeldung und Einrichtung melden schreiben denselben Stand noch einmal.
   // Dieselbe Adresse noch einmal gemeldet aendert nichts (`changed: false`); der Tageszaehler zaehlt nur echte Aenderungen.
   reportMyTerminalAddress: 'repeatable',
+  // Drucker ebenso: dieselbe Adresse noch einmal aendert nichts (`changed: false`, `devices: 0`).
+  reportMyPrinterAddress: 'repeatable',
   // Dieselbe Kennung noch einmal gemeldet schreibt nichts (`written: false`).
   reportMyRegisterClient: 'repeatable',
   // Verbindungsprotokoll: bucht nichts und verfaellt nach 30 Tagen; eine Wiederholung zeigt Ereignisse hoechstens doppelt.

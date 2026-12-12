@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "e26c613b07ac9b5d75110f0e9c6422ebc30890781ff366b7512c85942e97664e",
-    "inputsSha256": "ec902d9774cbd6096c50c4c73d299a3f51c3b4a284404fbb3b46261e42a0996f",
+    "sha256": "a878bc282c8839ac5c5654164720e7094b5e1d5c38281c5d02d161e6959c5a72",
+    "inputsSha256": "933d8a0ace870180e4085a6e5487b9273c027ebb6af158880823867ac7eff7a5",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -383,7 +383,8 @@
       "voidMyInboundDeliveryCount",
       "closeMyInboundDelivery",
       "learnMyArticleCode",
-      "reportRegisterConnectionLog"
+      "reportRegisterConnectionLog",
+      "reportMyPrinterAddress"
     ],
     "registerInternal": [
       "pairRegisterDevice",
@@ -452,7 +453,8 @@
       "voidMyInboundDeliveryCount",
       "closeMyInboundDelivery",
       "learnMyArticleCode",
-      "reportRegisterConnectionLog"
+      "reportRegisterConnectionLog",
+      "reportMyPrinterAddress"
     ],
     "withSchema": [
       "activateCashregister",
@@ -628,6 +630,7 @@
       "renewRegisterSession",
       "reportConnectState",
       "reportCustomerVertrag",
+      "reportMyPrinterAddress",
       "reportMyRegisterClient",
       "reportMyTerminalAddress",
       "reportRegisterConnectionLog",
@@ -1706,6 +1709,7 @@
       "invalid_period",
       "invalid_position",
       "invalid_price",
+      "invalid_printer_address",
       "invalid_quantity",
       "invalid_range",
       "invalid_reason",
@@ -1825,6 +1829,7 @@
       "print_job_not_found",
       "print_layout_failed",
       "printer_not_found",
+      "printer_serial_mismatch",
       "purchase_price_required",
       "quantity_exceeds_remaining",
       "range_too_long",
@@ -2036,6 +2041,8 @@
       "tid_passt_nicht": "terminal_id_mismatch",
       "terminal_adresse_ungueltig": "invalid_terminal_address",
       "zu_viele_aenderungen": "too_many_changes",
+      "drucker_serie_passt_nicht": "printer_serial_mismatch",
+      "drucker_adresse_ungueltig": "invalid_printer_address",
       "keine_berechtigung": "not_permitted",
       "nur_eigene_belege": "own_receipts_only",
       "kasse_unvollstaendig": "cashregister_incomplete",
@@ -2295,6 +2302,7 @@
       "invalid_movement_type",
       "invalid_output_kind",
       "invalid_period",
+      "invalid_printer_address",
       "invalid_quantity",
       "invalid_return_disposition",
       "invalid_serial",
@@ -2351,6 +2359,7 @@
       "print_job_not_found",
       "print_layout_failed",
       "printer_not_found",
+      "printer_serial_mismatch",
       "quantity_exceeds_remaining",
       "receipt_not_found",
       "receipt_type_not_cancellable",
@@ -2857,6 +2866,7 @@
       "invalid_deposit",
       "invalid_items",
       "invalid_movement_type",
+      "invalid_printer_address",
       "invalid_quantity",
       "invalid_terminal_address",
       "invalid_tip_refund_source",
@@ -2888,6 +2898,7 @@
       "print_job_not_found",
       "print_layout_failed",
       "printer_not_found",
+      "printer_serial_mismatch",
       "quantity_exceeds_remaining",
       "receipt_not_found",
       "receipt_type_not_cancellable",
@@ -2953,6 +2964,8 @@
       "terminal_id_mismatch",
       "invalid_terminal_address",
       "too_many_changes",
+      "printer_serial_mismatch",
+      "invalid_printer_address",
       "not_permitted",
       "own_receipts_only",
       "cashregister_incomplete",
@@ -3896,6 +3909,15 @@
         "server_error",
         "session_ended",
         "validation"
+      ],
+      "reportMyPrinterAddress": [
+        "device_not_paired",
+        "invalid_printer_address",
+        "method_not_allowed",
+        "printer_serial_mismatch",
+        "server_error",
+        "too_many_changes",
+        "validation"
       ]
     }
   },
@@ -4516,6 +4538,8 @@
             "tid_passt_nicht": "terminal_id_mismatch",
             "terminal_adresse_ungueltig": "invalid_terminal_address",
             "zu_viele_aenderungen": "too_many_changes",
+            "drucker_serie_passt_nicht": "printer_serial_mismatch",
+            "drucker_adresse_ungueltig": "invalid_printer_address",
             "keine_berechtigung": "not_permitted",
             "nur_eigene_belege": "own_receipts_only",
             "kasse_unvollstaendig": "cashregister_incomplete",
@@ -5345,6 +5369,8 @@
           "tid_passt_nicht": "terminal_id_mismatch",
           "terminal_adresse_ungueltig": "invalid_terminal_address",
           "zu_viele_aenderungen": "too_many_changes",
+          "drucker_serie_passt_nicht": "printer_serial_mismatch",
+          "drucker_adresse_ungueltig": "invalid_printer_address",
           "keine_berechtigung": "not_permitted",
           "nur_eigene_belege": "own_receipts_only",
           "kasse_unvollstaendig": "cashregister_incomplete",
@@ -5489,6 +5515,8 @@
           "tid_passt_nicht": "terminal_id_mismatch",
           "terminal_adresse_ungueltig": "invalid_terminal_address",
           "zu_viele_aenderungen": "too_many_changes",
+          "drucker_serie_passt_nicht": "printer_serial_mismatch",
+          "drucker_adresse_ungueltig": "invalid_printer_address",
           "keine_berechtigung": "not_permitted",
           "nur_eigene_belege": "own_receipts_only",
           "kasse_unvollstaendig": "cashregister_incomplete",
@@ -5781,7 +5809,8 @@
               "amountCents": "betragCents"
             }
           ],
-          "customDiscountAllowed": "rabattFrei"
+          "customDiscountAllowed": "rabattFrei",
+          "printerSuggestionOff": "druckerVorschlagAus"
         },
         "device": {
           "__": "geraet",
@@ -5836,7 +5865,10 @@
           "shortcutHints": "tastenMarken",
           "printerHint": "druckerHinweis",
           "cartWidth": "korbBreite",
-          "keepScreenOn": "bildschirmWach"
+          "keepScreenOn": "bildschirmWach",
+          "printerModel": "druckerModell",
+          "printerSerial": "druckerSerie",
+          "printerIdentitySource": "druckerKennungQuelle"
         },
         "vouchers": {
           "__": "gutscheine",
@@ -7283,6 +7315,8 @@
           "tid_passt_nicht": "terminal_id_mismatch",
           "terminal_adresse_ungueltig": "invalid_terminal_address",
           "zu_viele_aenderungen": "too_many_changes",
+          "drucker_serie_passt_nicht": "printer_serial_mismatch",
+          "drucker_adresse_ungueltig": "invalid_printer_address",
           "keine_berechtigung": "not_permitted",
           "nur_eigene_belege": "own_receipts_only",
           "kasse_unvollstaendig": "cashregister_incomplete",
@@ -8232,7 +8266,8 @@
                 "amountCents": "betragCents"
               }
             ],
-            "customDiscountAllowed": "rabattFrei"
+            "customDiscountAllowed": "rabattFrei",
+            "printerSuggestionOff": "druckerVorschlagAus"
           },
           "device": {
             "__": "geraet",
@@ -8287,7 +8322,10 @@
             "shortcutHints": "tastenMarken",
             "printerHint": "druckerHinweis",
             "cartWidth": "korbBreite",
-            "keepScreenOn": "bildschirmWach"
+            "keepScreenOn": "bildschirmWach",
+            "printerModel": "druckerModell",
+            "printerSerial": "druckerSerie",
+            "printerIdentitySource": "druckerKennungQuelle"
           },
           "cardTerminal": {
             "__": "kartenterminal",
@@ -9018,7 +9056,14 @@
       "data": {
         "companyName": "betrieb",
         "cashregisterLabel": "kasse",
-        "testEnvironment": "testUmgebung"
+        "testEnvironment": "testUmgebung",
+        "inherited": "uebernommen"
+      },
+      "werte": {
+        "inherited": {
+          "drucker": "printer",
+          "alles": "all"
+        }
       }
     },
     "receiveGoods": {
@@ -9375,6 +9420,7 @@
         }
       }
     },
+    "reportMyPrinterAddress": {},
     "reportMyRegisterClient": {},
     "reportMyTerminalAddress": {},
     "reportRegisterConnectionLog": {
@@ -9647,6 +9693,8 @@
           "tid_passt_nicht": "terminal_id_mismatch",
           "terminal_adresse_ungueltig": "invalid_terminal_address",
           "zu_viele_aenderungen": "too_many_changes",
+          "drucker_serie_passt_nicht": "printer_serial_mismatch",
+          "drucker_adresse_ungueltig": "invalid_printer_address",
           "keine_berechtigung": "not_permitted",
           "nur_eigene_belege": "own_receipts_only",
           "kasse_unvollstaendig": "cashregister_incomplete",
@@ -10371,7 +10419,8 @@
               "amountCents": "betragCents"
             }
           ],
-          "customDiscountAllowed": "rabattFrei"
+          "customDiscountAllowed": "rabattFrei",
+          "printerSuggestionOff": "druckerVorschlagAus"
         }
       },
       "paramWerte": {
@@ -10489,7 +10538,8 @@
               "amountCents": "betragCents"
             }
           ],
-          "customDiscountAllowed": "rabattFrei"
+          "customDiscountAllowed": "rabattFrei",
+          "printerSuggestionOff": "druckerVorschlagAus"
         },
         "cardTerminal": {
           "__": "kartenterminal",
@@ -10666,7 +10716,10 @@
           "shortcutHints": "tastenMarken",
           "printerHint": "druckerHinweis",
           "cartWidth": "korbBreite",
-          "keepScreenOn": "bildschirmWach"
+          "keepScreenOn": "bildschirmWach",
+          "printerModel": "druckerModell",
+          "printerSerial": "druckerSerie",
+          "printerIdentitySource": "druckerKennungQuelle"
         }
       },
       "paramWerte": {
@@ -10749,7 +10802,10 @@
           "shortcutHints": "tastenMarken",
           "printerHint": "druckerHinweis",
           "cartWidth": "korbBreite",
-          "keepScreenOn": "bildschirmWach"
+          "keepScreenOn": "bildschirmWach",
+          "printerModel": "druckerModell",
+          "printerSerial": "druckerSerie",
+          "printerIdentitySource": "druckerKennungQuelle"
         }
       },
       "werte": {
@@ -11210,6 +11266,8 @@
           "tid_passt_nicht": "terminal_id_mismatch",
           "terminal_adresse_ungueltig": "invalid_terminal_address",
           "zu_viele_aenderungen": "too_many_changes",
+          "drucker_serie_passt_nicht": "printer_serial_mismatch",
+          "drucker_adresse_ungueltig": "invalid_printer_address",
           "keine_berechtigung": "not_permitted",
           "nur_eigene_belege": "own_receipts_only",
           "kasse_unvollstaendig": "cashregister_incomplete",
@@ -11358,6 +11416,8 @@
           "tid_passt_nicht": "terminal_id_mismatch",
           "terminal_adresse_ungueltig": "invalid_terminal_address",
           "zu_viele_aenderungen": "too_many_changes",
+          "drucker_serie_passt_nicht": "printer_serial_mismatch",
+          "drucker_adresse_ungueltig": "invalid_printer_address",
           "keine_berechtigung": "not_permitted",
           "nur_eigene_belege": "own_receipts_only",
           "kasse_unvollstaendig": "cashregister_incomplete",
@@ -11745,6 +11805,8 @@
           "tid_passt_nicht": "terminal_id_mismatch",
           "terminal_adresse_ungueltig": "invalid_terminal_address",
           "zu_viele_aenderungen": "too_many_changes",
+          "drucker_serie_passt_nicht": "printer_serial_mismatch",
+          "drucker_adresse_ungueltig": "invalid_printer_address",
           "keine_berechtigung": "not_permitted",
           "nur_eigene_belege": "own_receipts_only",
           "kasse_unvollstaendig": "cashregister_incomplete",
