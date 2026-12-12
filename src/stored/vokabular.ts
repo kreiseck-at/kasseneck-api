@@ -2,7 +2,7 @@
 // Nicht von Hand aendern: test/stored.test.ts vergleicht mit dem Vertrag.
 
 /** Fingerabdruck des Vertrags-Exports, aus dem diese Datei stammt (`_quelle.sha256`). */
-export const VOKABULAR_QUELLE = "945189b20087ddb9dab30f4520bd3d09bd8176d60da5e1ab9b9e3a103c7b837f";
+export const VOKABULAR_QUELLE = "780fcea815cd5bf0767ce96779e105501068f9523dd2454668b1ba9d6cfc45cc";
 
 /** Schema-Notation des Vertrags: Blatt 'aussen': 'innen', Objekt { __: 'innen', ... }, Liste [ { __: 'innen', ... } ]. */
 export type SchemaEintrag = string | SchemaObjekt | readonly [SchemaObjekt];

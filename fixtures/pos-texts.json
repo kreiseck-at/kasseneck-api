@@ -1,5 +1,5 @@
 {
-  "version": "1.53.0",
+  "version": "1.54.0",
   "messages": {
     "network.no_connection": {
       "text": "Keine Verbindung zum Server. Bitte die Internetverbindung prüfen und erneut versuchen."
@@ -1279,6 +1279,21 @@
     },
     "print.wizard_cancelled": {
       "text": "Nichts gespeichert."
+    },
+    "print.check_number_question": {
+      "text": "Welche Zahl steht auf dem Bon?"
+    },
+    "print.check_number_wrong": {
+      "text": "Die Zahl passt nicht."
+    },
+    "print.printer_connected": {
+      "text": "Drucker verbunden."
+    },
+    "print.printer_inherited": {
+      "text": "Drucker vom vorigen Gerät übernommen."
+    },
+    "print.printer_new_address": {
+      "text": "Drucker gefunden · neue Adresse?"
     },
     "codetable.question": {
       "text": "In welcher Zeile steht kein falsches Zeichen?"
@@ -5009,6 +5024,30 @@
       "only": [
         "web"
       ]
+    },
+    "devices.connect_printer": {
+      "text": "Verbinden"
+    },
+    "devices.suggestion_off": {
+      "text": "Nicht mehr fragen"
+    },
+    "devices.manual_setup": {
+      "text": "Von Hand einrichten"
+    },
+    "devices.no_receipt_came": {
+      "text": "Kein Bon gekommen"
+    },
+    "devices.printer_found_at": {
+      "text": "Drucker gefunden · {address}",
+      "placeholders": [
+        "address"
+      ]
+    },
+    "settings.printer_suggestion": {
+      "text": "Drucker vorschlagen"
+    },
+    "printer.check_title": {
+      "text": "Kasseneck – Drucker verbinden"
     },
     "terminal.change_in_panel": {
       "text": "Im Panel ändern"

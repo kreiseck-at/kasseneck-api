@@ -1,7 +1,7 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "945189b20087ddb9dab30f4520bd3d09bd8176d60da5e1ab9b9e3a103c7b837f",
+    "sha256": "780fcea815cd5bf0767ce96779e105501068f9523dd2454668b1ba9d6cfc45cc",
     "inputsSha256": "0e5f0e897bdbae99ab23568d873d3db664b6a4af355baf21a4f57bc02082d1c5",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
@@ -3971,22 +3971,26 @@
       ],
       "searchMyCustomers": [
         "customers_disabled",
+        "not_permitted",
         "server_error"
       ],
       "saveMyCustomer": [
         "customer_not_found",
         "customers_disabled",
+        "not_permitted",
         "server_error",
         "validation"
       ],
       "listMyCustomerNotes": [
         "customer_not_found",
         "customers_disabled",
+        "not_permitted",
         "server_error"
       ],
       "addMyCustomerNote": [
         "customer_not_found",
         "customers_disabled",
+        "not_permitted",
         "server_error",
         "validation"
       ],
@@ -3999,6 +4003,7 @@
       ],
       "lookupMyCustomerVatId": [
         "customers_disabled",
+        "not_permitted",
         "server_error",
         "validation",
         "vat_lookup_limit"
