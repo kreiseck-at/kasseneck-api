@@ -4,7 +4,7 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.52.0 - noch nicht veröffentlicht
+## 1.52.0 - 2026-12-12
 
 Writing off stock with a recipient, its VAT and a monthly report, through the inventory API (backend spec 2026-12-11-ware-ausbuchen-design, stage 1). Reason: shops take goods out of stock without a sale (used in the business, broken, missing, taken privately, given away, handed to staff); some of these are taxable withdrawals, and until now the API could book the loss but not say who received the goods, who booked it, what tax it causes or what a month adds up to. Kasseneck now computes the VAT and the gift limit itself; a connected app only books, shows and shares the report. Additive and only under `/v3` (`./inventory`); every existing call, golden and text behaves as before.
 
