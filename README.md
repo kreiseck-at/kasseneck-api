@@ -2524,8 +2524,9 @@ Kasseneck computes the VAT of a withdrawal and the gift limit itself (backend
 spec 2026-12-11-ware-ausbuchen-design). Reasons are `STOCK_LOSS_REASONS`:
 `breakage`, `shrinkage`, `theft`, `expired`, `withdrawal` (with
 `withdrawalType`: `private`, `staff`, `gift`, `sample`), `disposal`, `other`
-and, new, `internal_use` (used in the business). A connected app books, shows the preview and shares the
-monthly report; it never sends a value of its own.
+and, new, `internal_use` (used in the business). A connected app books,
+shows the preview and shares the monthly report; it never sends a value of
+its own.
 
 Example: Bäckerei Kornblum gives its regular customer Mirela Weinzierl two
 Kipferl; Livia Lindmayr books it from the shop's own app.

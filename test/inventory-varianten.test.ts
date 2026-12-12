@@ -107,10 +107,10 @@ test('Varianten: Lesen, Liste und Iterator; listVariantGroups nimmt active, upda
     antwort(fall('get_variant_group').response),
     antwort(fall('list_variant_groups').response),
     erfolg({ variantGroups: [SCHUERZE], nextCursor: 'c1' }),
-    erfolg({ variantGroups: [{ ...SCHUERZE, id: 'auto103' }], nextCursor: null }),
+    erfolg({ variantGroups: [{ ...SCHUERZE, id: 'auto104' }], nextCursor: null }),
   );
-  const g: VariantGroup = await lager.getVariantGroup('auto65');
-  assert.deepEqual(params(anfragen[0]), { variantGroupId: 'auto65' });
+  const g: VariantGroup = await lager.getVariantGroup('auto66');
+  assert.deepEqual(params(anfragen[0]), { variantGroupId: 'auto66' });
   assert.deepEqual(g, SCHUERZE);
   const seite = await lager.listVariantGroups();
   assert.deepEqual(params(anfragen[1]), {});
@@ -118,7 +118,7 @@ test('Varianten: Lesen, Liste und Iterator; listVariantGroups nimmt active, upda
   assert.deepEqual(seite.variantGroups.map((x) => x.active), [true, false]);
   const ids: string[] = [];
   for await (const x of lager.iterateVariantGroups({ active: true, updatedSince: new Date('2026-10-06T08:00:00Z'), limit: 1 })) ids.push(x.id);
-  assert.deepEqual(ids, ['auto65', 'auto103']);
+  assert.deepEqual(ids, ['auto66', 'auto104']);
   assert.deepEqual(params(anfragen[2]), { active: true, updatedSince: '2026-10-06T08:00:00.000Z', limit: 1 });
   assert.deepEqual(params(anfragen[3]), { active: true, updatedSince: '2026-10-06T08:00:00.000Z', limit: 1, cursor: 'c1' });
   for (const falsch of [0, 201, 1.5]) await assert.rejects(lager.listVariantGroups({ limit: falsch }), anfragefehler, String(falsch));
@@ -130,12 +130,12 @@ test('Varianten: Lesen, Liste und Iterator; listVariantGroups nimmt active, upda
 test('Varianten: listArticles({ variantGroupId }) liest die Varianten als Artikel; variantAttributes nach Schluessel sortiert', async () => {
   const c = fall('list_articles_by_variant_group');
   const { lager, anfragen } = client(antwort(c.response));
-  const { articles, nextCursor } = await lager.listArticles({ variantGroupId: 'auto65', limit: 3 });
+  const { articles, nextCursor } = await lager.listArticles({ variantGroupId: 'auto66', limit: 3 });
   assert.deepEqual(params(anfragen[0]), c.params);
   assert.deepEqual(articles, c.response.data.articles);
   assert.equal(nextCursor, c.response.data.nextCursor);
   for (const a of articles) {
-    assert.equal(a.variantGroupId, 'auto65');
+    assert.equal(a.variantGroupId, 'auto66');
     const schluessel = Object.keys(a.variantAttributes!);
     assert.deepEqual(schluessel, [...schluessel].sort(), `${a.id}: Schluessel sortiert`);
   }
@@ -145,7 +145,7 @@ test('Varianten: listArticles({ variantGroupId }) liest die Varianten als Artike
 });
 
 test('Varianten: jedes Feld der Gruppen-Schemata kommt im gelesenen Modell an', async () => {
-  const g = await client(antwort(fall('get_variant_group').response)).lager.getVariantGroup('auto65');
+  const g = await client(antwort(fall('get_variant_group').response)).lager.getVariantGroup('auto66');
   for (const name of ['createVariantGroup', 'updateVariantGroup', 'getVariantGroup'] as const) {
     const s = VOKABULAR.schemas[name].data.variantGroup;
     for (const k of Object.keys(s).filter((x) => x !== '__')) assert.ok(k in g, `${name}: VariantGroup.${k}`);
@@ -186,7 +186,7 @@ test('idempotencyKey: eine Wiederholung sendet dieselbe Anfrage noch einmal und 
   const b = await lager.addVariant(erst.params as never);
   assert.deepEqual(params(anfragen[0]), params(anfragen[1]));
   assert.deepEqual(a, b);
-  assert.equal(a.variantGroupId, 'auto73');
+  assert.equal(a.variantGroupId, 'auto74');
   assert.deepEqual(a.variantAttributes, { farbe: 'grün' });
 });
 
@@ -208,17 +208,17 @@ test('Anfrage: was ohne Netz sicher falsch ist, geht nie hinaus', async () => {
     ['defaults als Liste', (l) => l.createVariantGroup({ ...gruppe, defaults: [2490] } as never)],
     ['addVariant ohne variantGroupId', (l) => l.addVariant({ idempotencyKey: 'k', variantAttributes: { farbe: 'rot' } } as never)],
     ['addVariant mit leerer variantGroupId', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: ' ', variantAttributes: { farbe: 'rot' } })],
-    ['addVariant ohne variantAttributes', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: 'auto73' } as never)],
-    ['addVariant mit variantAttributes null', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: 'auto73', variantAttributes: null } as never)],
-    ['addVariant purchasePriceMicros als Text', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: 'auto73', variantAttributes: { farbe: 'rot' }, purchasePriceMicros: '1200000' } as never)],
-    ['addVariant minStock 1500.5', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: 'auto73', variantAttributes: { farbe: 'rot' }, minStock: 1500.5 })],
-    ['updateVariantGroup ohne Feld', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto65' })],
+    ['addVariant ohne variantAttributes', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: 'auto74' } as never)],
+    ['addVariant mit variantAttributes null', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: 'auto74', variantAttributes: null } as never)],
+    ['addVariant purchasePriceMicros als Text', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: 'auto74', variantAttributes: { farbe: 'rot' }, purchasePriceMicros: '1200000' } as never)],
+    ['addVariant minStock 1500.5', (l) => l.addVariant({ idempotencyKey: 'k', variantGroupId: 'auto74', variantAttributes: { farbe: 'rot' }, minStock: 1500.5 })],
+    ['updateVariantGroup ohne Feld', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto66' })],
     ['updateVariantGroup ohne variantGroupId', (l) => l.updateVariantGroup({ idempotencyKey: 'k', name: 'Schürze' } as never)],
-    ['updateVariantGroup active true', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto65', active: true } as never)],
-    ['updateVariantGroup active als Text', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto65', active: 'false' } as never)],
-    ['updateVariantGroup active false mit Name', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto65', active: false, name: 'Schürze alt' })],
-    ['updateVariantGroup addAttributeValues als Liste', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto65', addAttributeValues: ['XL'] } as never)],
-    ['updateVariantGroup defaults.unitPriceCents 2590.5', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto65', defaults: { unitPriceCents: 2590.5 } })],
+    ['updateVariantGroup active true', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto66', active: true } as never)],
+    ['updateVariantGroup active als Text', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto66', active: 'false' } as never)],
+    ['updateVariantGroup active false mit Name', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto66', active: false, name: 'Schürze alt' })],
+    ['updateVariantGroup addAttributeValues als Liste', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto66', addAttributeValues: ['XL'] } as never)],
+    ['updateVariantGroup defaults.unitPriceCents 2590.5', (l) => l.updateVariantGroup({ idempotencyKey: 'k', variantGroupId: 'auto66', defaults: { unitPriceCents: 2590.5 } })],
     ['Anfrage kein Objekt', (l) => l.createVariantGroup('Schürze' as never)],
     ['Anfrage null', (l) => l.addVariant(null as never)],
   ];
@@ -252,7 +252,7 @@ test('Anfrage: die Grenzen der Gruppe prueft der Server; vier Merkmale, 31 Werte
   const anfragen3: Array<Promise<unknown>> = [
     lager.createVariantGroup({ idempotencyKey: 'k1', name: 'Servietten', attributes: merkmale, createMatrix: true }),
     lager.createVariantGroup({ idempotencyKey: 'k2', name: 'Servietten', attributes: [{ key: 'reihe', label: 'Reihe', values: werte(31) }] }),
-    lager.updateVariantGroup({ idempotencyKey: 'k3', variantGroupId: 'auto65', addAttributeValues: { groesse: werte(40) } }),
+    lager.updateVariantGroup({ idempotencyKey: 'k3', variantGroupId: 'auto66', addAttributeValues: { groesse: werte(40) } }),
   ];
   for (const p of anfragen3) assert.ok(isInventoryError(await p.then(() => undefined, (x: unknown) => x), 'validation'));
   assert.equal(anfragen.length, 3, 'keine Grenze vor dem Senden');
@@ -262,15 +262,15 @@ test('Anfrage: die Grenzen der Gruppe prueft der Server; vier Merkmale, 31 Werte
 test('Anfrage: null heisst „nicht angegeben“ bzw. „leeren“ und geht unveraendert hinaus; createMatrix true mit variants null geht', async () => {
   const g = erfolg({ variantGroup: SCHUERZE });
   const { lager, anfragen } = client(g, g, g, erfolg({ article: daten('add_variant').article }));
-  await lager.updateVariantGroup({ idempotencyKey: 'shop-gruppe-3001-v', variantGroupId: 'auto65', defaults: { unitPriceCents: null, stockTracked: true } });
-  assert.deepEqual(params(anfragen[0]), { idempotencyKey: 'shop-gruppe-3001-v', variantGroupId: 'auto65', defaults: { unitPriceCents: null, stockTracked: true } });
-  await lager.updateVariantGroup({ idempotencyKey: 'shop-gruppe-3001-w', variantGroupId: 'auto65', defaults: null });
-  assert.deepEqual(params(anfragen[1]), { idempotencyKey: 'shop-gruppe-3001-w', variantGroupId: 'auto65', defaults: null });
+  await lager.updateVariantGroup({ idempotencyKey: 'shop-gruppe-3001-v', variantGroupId: 'auto66', defaults: { unitPriceCents: null, stockTracked: true } });
+  assert.deepEqual(params(anfragen[0]), { idempotencyKey: 'shop-gruppe-3001-v', variantGroupId: 'auto66', defaults: { unitPriceCents: null, stockTracked: true } });
+  await lager.updateVariantGroup({ idempotencyKey: 'shop-gruppe-3001-w', variantGroupId: 'auto66', defaults: null });
+  assert.deepEqual(params(anfragen[1]), { idempotencyKey: 'shop-gruppe-3001-w', variantGroupId: 'auto66', defaults: null });
   const matrix = { ...(MATRIX.params as Json), variants: null };
   await lager.createVariantGroup(matrix as never);
   assert.deepEqual(params(anfragen[2]), matrix);
-  await lager.addVariant({ idempotencyKey: 'shop-variante-1', variantGroupId: 'auto73', variantAttributes: { farbe: 'grün' }, name: null, ean: null, unitPriceCents: null, description: undefined });
-  assert.deepEqual(params(anfragen[3]), { idempotencyKey: 'shop-variante-1', variantGroupId: 'auto73', variantAttributes: { farbe: 'grün' }, name: null, ean: null, unitPriceCents: null });
+  await lager.addVariant({ idempotencyKey: 'shop-variante-1', variantGroupId: 'auto74', variantAttributes: { farbe: 'grün' }, name: null, ean: null, unitPriceCents: null, description: undefined });
+  assert.deepEqual(params(anfragen[3]), { idempotencyKey: 'shop-variante-1', variantGroupId: 'auto74', variantAttributes: { farbe: 'grün' }, name: null, ean: null, unitPriceCents: null });
 });
 
 test('Anfrage: das Objekt des Aufrufers bleibt unveraendert', async () => {
@@ -303,9 +303,9 @@ test('Antwort: Bruchzahl im Vorgabepreis, fehlende Listen, Variante ohne Kennung
   ];
   for (const kaputt of kaputte) {
     const { lager } = client(erfolg({ variantGroup: { ...SCHUERZE, ...kaputt } }));
-    await assert.rejects(lager.getVariantGroup('auto65'), antwortfehler, JSON.stringify(kaputt));
+    await assert.rejects(lager.getVariantGroup('auto66'), antwortfehler, JSON.stringify(kaputt));
   }
-  await assert.rejects(client(erfolg({})).lager.getVariantGroup('auto65'), antwortfehler);
+  await assert.rejects(client(erfolg({})).lager.getVariantGroup('auto66'), antwortfehler);
   await assert.rejects(client(erfolg({ variantGroups: {} })).lager.listVariantGroups(), antwortfehler);
 });
 
@@ -314,8 +314,8 @@ test('Antwort: fehlende Vorgaben sind {}, nur gesendete Vorgaben stehen im Model
     erfolg({ variantGroup: { ...SCHUERZE, defaults: undefined } }),
     erfolg({ variantGroup: { ...SCHUERZE, defaults: { unitPriceCents: 2490, unit: null, groupId: 'textil' } } }),
   );
-  assert.deepEqual((await lager.getVariantGroup('auto65')).defaults, {});
-  assert.deepEqual((await lager.getVariantGroup('auto65')).defaults, { unitPriceCents: 2490, groupId: 'textil' });
+  assert.deepEqual((await lager.getVariantGroup('auto66')).defaults, {});
+  assert.deepEqual((await lager.getVariantGroup('auto66')).defaults, { unitPriceCents: 2490, groupId: 'textil' });
 });
 
 // ---- Fehler ------------------------------------------------------------------
@@ -324,7 +324,7 @@ test('Fehler: variant_already_exists nennt Feld und bestehende Variante, invalid
   const vorhanden = fall('error_add_variant_exists');
   const e = await client(antwort(vorhanden.response)).lager.addVariant(vorhanden.params as never).catch((x: unknown) => x);
   assert.ok(isInventoryError(e, 'variant_already_exists'));
-  assert.equal((e as KasseneckApiError).details['articleId'], 'auto74');
+  assert.equal((e as KasseneckApiError).details['articleId'], 'auto75');
   assert.equal((e as KasseneckApiError).details['field'], 'variantAttributes');
   const ungueltig = fall('error_add_variant_invalid_attributes');
   const e2 = await client(antwort(ungueltig.response)).lager.addVariant(ungueltig.params as never).catch((x: unknown) => x);
@@ -373,7 +373,7 @@ test('parseInventoryWebhookEvent: variant_group.created|updated tragen die Grupp
 });
 
 test('Ereignisse: zwei Zustellungen derselben Gruppe ordnet updatedAt, nicht die Ankunft', () => {
-  const ereignisse = (LAGER.webhookEvents as Json[]).filter((e) => e.event.startsWith('variant_group.') && e.body.data.id === 'auto73');
+  const ereignisse = (LAGER.webhookEvents as Json[]).filter((e) => e.event.startsWith('variant_group.') && e.body.data.id === 'auto74');
   const gelesen = ereignisse.map((x) => parseInventoryWebhookEvent(JSON.stringify(x.body))!);
   // Spaet zugestellt zuerst: der Empfaenger behaelt den Stand mit dem neuesten updatedAt.
   const stand = new Map<string, VariantGroup>();
@@ -382,6 +382,6 @@ test('Ereignisse: zwei Zustellungen derselben Gruppe ordnet updatedAt, nicht die
     const alt = stand.get(e.data.id);
     if (!alt || (e.data.updatedAt ?? '') > (alt.updatedAt ?? '')) stand.set(e.data.id, e.data);
   }
-  assert.equal(stand.get('auto73')!.active, false);
-  assert.equal(stand.get('auto73')!.updatedAt, '2026-10-06T08:03:02.000Z');
+  assert.equal(stand.get('auto74')!.active, false);
+  assert.equal(stand.get('auto74')!.updatedAt, '2026-10-06T08:03:04.000Z');
 });

@@ -129,16 +129,26 @@ test('recordStockLoss: Hinweise recipient_missing, exceeded_stock (mit missingQu
     message: 'Ohne Empfänger gebucht: bitte nachtragen, wem die Ware gegeben wurde.',
   }]);
   assert.equal('missingQuantity' in ohne.warnings[0]!, false, 'nur exceeded_stock nennt eine Fehlmenge');
-  const minus = await client(erfolg({
-    operationId: 'op2', movementIds: ['op2_0'], lotIds: [],
-    warnings: [
-      { code: 'exceeded_stock', articleId: 'roggenbrot', locationId: 'haupt', missingQuantity: 2000, message: 'Mehr als im System ausgebucht.' },
-      { code: 'recipient_link_conflict', message: 'Der Kassenbenutzer ist schon mit einer anderen Kennung verknuepft.' },
-    ],
-  })).lager.recordStockLoss({ idempotencyKey: 'k', reason: 'withdrawal', withdrawalType: 'staff', allowNegativeStock: true, items: [{ articleId: 'roggenbrot', quantity: 6000 }] });
-  assert.equal(minus.warnings[0]!.missingQuantity, 2000);
-  assert.deepEqual(minus.warnings[1], { code: 'recipient_link_conflict', articleId: null, locationId: null, message: 'Der Kassenbenutzer ist schon mit einer anderen Kennung verknuepft.' });
+  // Der echte Fall: 6 Stueck bei 4 vorhandenen, mit allowNegativeStock gebucht.
+  const c = fall('record_stock_loss_allow_negative_stock');
+  const minus = await client(antwort(c.response)).lager.recordStockLoss(c.params as never);
+  assert.deepEqual(minus.warnings, [
+    { code: 'insufficient_stock', articleId: 'roggenbrot', locationId: 'haupt', message: 'Roggenbrot 1 kg: Bestand am Standort ist negativ.' },
+    { code: 'below_minimum', articleId: 'roggenbrot', locationId: 'haupt', message: 'Roggenbrot 1 kg: unter dem Mindestbestand.' },
+    { code: 'exceeded_stock', articleId: 'roggenbrot', locationId: 'haupt', missingQuantity: 2000, message: 'Roggenbrot 1 kg: mehr ausgebucht, als im System lag.' },
+  ]);
+  assert.equal('missingQuantity' in minus.warnings[0]!, false);
   for (const w of minus.warnings) assert.ok(isInventoryWarningCode(w.code), w.code);
+  // recipient_link_conflict hat keinen Fall im Vertrag: ohne Artikel und Standort (null).
+  const konflikt = await client(erfolg({
+    operationId: 'op2', movementIds: ['op2_0'], lotIds: [],
+    warnings: [{ code: 'recipient_link_conflict', message: 'Der Kassenbenutzer ist schon mit einer anderen Kennung verknuepft.' }],
+  })).lager.recordStockLoss({
+    idempotencyKey: 'k', reason: 'withdrawal', withdrawalType: 'staff', items: [{ articleId: 'roggenbrot', quantity: 1000 }],
+    recipient: { kind: 'staff', registerUserId: 'kb1', externalSystem: 'shop', externalId: 'p-8' },
+  });
+  assert.deepEqual(konflikt.warnings, [{ code: 'recipient_link_conflict', articleId: null, locationId: null, message: 'Der Kassenbenutzer ist schon mit einer anderen Kennung verknuepft.' }]);
+  assert.ok(isInventoryWarningCode('recipient_link_conflict'));
   // Eine Fehlmenge, die keine Ganzzahl ist, ist eine kaputte Antwort, nie still 0.
   const kaputt = client(erfolg({ operationId: 'op3', warnings: [{ code: 'exceeded_stock', articleId: 'a', locationId: 'haupt', missingQuantity: 1.5, message: '' }] }));
   await assert.rejects(kaputt.lager.recordStockLoss({ idempotencyKey: 'k', reason: 'theft', items: [{ articleId: 'a', quantity: 1000 }] }), antwortfehler);
@@ -294,8 +304,15 @@ test('listStockMovements: Grund, Entnahme-Art, Notiz, Empfaenger, gebucht von, u
   const [personal, geschenk] = movements;
   assert.deepEqual(personal!.recipient, { kind: 'staff', registerUserId: 'kb1', customerId: null, externalSystem: 'shop', externalId: 'p-7', name: 'Livia Lindmayr' });
   assert.equal(personal!.performedBy, null);
-  assert.equal(personal!.withdrawalValueCents, 130);
+  // Ueberzogen gebucht (allowNegativeStock): 6 Stueck, davon 2 ueber den Bestand.
+  assert.equal(personal!.quantityDelta, -6000);
+  assert.equal(personal!.exceededStock, true);
+  assert.equal(personal!.missingQuantity, 2000);
+  assert.equal(personal!.stockAfter!.sellable, -2000);
+  assert.equal(personal!.withdrawalValueCents, 782);
   assert.equal(personal!.withdrawalValueSource, 'purchase_price');
+  assert.equal(geschenk!.exceededStock, false);
+  assert.equal(geschenk!.missingQuantity, 0);
   assert.deepEqual(geschenk!.performedBy, { externalSystem: 'shop', externalId: 'm-3', name: 'Livia Lindmayr', registerUserId: 'kb1' });
   assert.equal(geschenk!.reason, 'withdrawal');
   assert.equal(geschenk!.withdrawalType, 'gift');
@@ -416,16 +433,25 @@ test('getStockLossReport: sendet nur den Monat; der Bericht kommt typisiert, jed
   assert.deepEqual(params(anfragen[0]), { month: '2026-10' });
   traegt(r, c.response.data.report, 'report');
   assert.equal(r.provisional, true);
-  assert.deepEqual(r.notices, ['provisional', 'gifts_income_tax', 'staff_allowance']);
+  assert.deepEqual(r.notices, ['provisional', 'exceeded_stock', 'gifts_income_tax', 'staff_allowance']);
   // Kennzahl 001 (Eigenverbrauch) hat keinen Satz und keine eigene Steuer.
-  assert.deepEqual(r.vatReturn.lines[0], { box: '001', vatRateBp: null, taxBaseCents: 213, taxCents: null });
-  assert.deepEqual(r.vatReturn.lines[1], { box: '029', vatRateBp: 1000, taxBaseCents: 213, taxCents: 21 });
+  assert.deepEqual(r.vatReturn.lines[0], { box: '001', vatRateBp: null, taxBaseCents: 83, taxCents: null });
+  assert.deepEqual(r.vatReturn.lines[1], { box: '029', vatRateBp: 1000, taxBaseCents: 83, taxCents: 8 });
   const bruch = r.items[0]!;
   assert.equal(bruch.withdrawalValueCents, null);
   assert.equal(bruch.recipient, null);
   assert.deepEqual(bruch.performedBy, { kind: 'owner', name: null, registerUserId: null, externalSystem: null, externalId: null });
   assert.deepEqual(r.items[3]!.recipient, { kind: 'customer', name: 'Mirela Weinzierl', recipientKey: 'customer:k1' });
-  assert.equal(r.staff.people[1]!.recipientKey, null, 'Personal ohne Zuordnung');
+  // Ueber /v3 gebucht: der mitgeschickte Kassenbenutzer steht bei gebucht von.
+  assert.deepEqual(r.items[3]!.performedBy, { kind: 'api', name: 'Livia Lindmayr', registerUserId: 'kb1', externalSystem: 'shop', externalId: 'm-3' });
+  // Die ueberzogene, danach stornierte Entnahme: Fehlmenge und Storno als Kennzeichen, Steuer 0.
+  const storniert = r.items[4]!;
+  assert.equal(storniert.exceededStock, true);
+  assert.equal(storniert.missingQuantity, 2000);
+  assert.equal(storniert.reversed, true);
+  assert.equal(storniert.taxCents, 0);
+  assert.equal(r.staff.people.length, 1);
+  assert.equal(r.staff.people[0]!.recipientKey, null, 'Personal ohne Zuordnung');
   assert.equal(r.gifts.recipients[0]!.overLimit, false);
   assert.equal(r.stockValue.reductionCents, 3653);
   assert.equal(r.checksum.length, 64);
