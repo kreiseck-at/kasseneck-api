@@ -1222,6 +1222,43 @@ the error codes (`inbound_delivery_closed`, `inbound_delivery_closing`,
 `invoice_missing`, `count_already_booked`, `code_taken` …) are in
 `POS_ERROR_CODES`, and their sentences come from the server.
 
+**Customers at the register.** Six calls on the register path, only with the
+business setting `customers` (`posCustomersEnabled(settings.business)`,
+otherwise `customers_disabled`). They work on the same customers as the
+customer area: search, create and edit, short dated notes, look up a company by
+its VAT id.
+
+```ts
+import {
+  searchMyCustomers, saveMyCustomer, addMyCustomerNote, lookupMyCustomerVatId,
+  receiptCustomerLines, receiptCustomerHint, RECEIPT_CUSTOMER_HINT_MESSAGES, messageText,
+} from '@kreiseck/kasseneck-api/pos';
+
+const recent = await searchMyCustomers(transport);                       // last used first
+const found = await searchMyCustomers(transport, { query: 'hollerer' }); // name, phone or VAT id, prefixes
+const firm = await lookupMyCustomerVatId(transport, { vatId: 'ATU12345675' });
+// firm.status: 'valid' | 'invalid' | 'no_answer'; firm.address only if it could be split safely, else firm.addressText
+const customer = await saveMyCustomer(transport, {
+  idempotencyKey: formKey,                                               // one per opened form, kept on retry
+  customer: { type: 'company', name: 'Max Hollerer GmbH', vatId: 'ATU12345675', street: 'Lindengasse', houseNumber: '7', zip: '8010', city: 'Graz' },
+});
+await addMyCustomerNote(transport, { customerId: customer.id, text: 'Invoice to accounting', idempotencyKey: noteKey });
+
+const print = customer.printOnReceipt;                                   // remembered choice, else company yes, private person no
+receiptCustomerLines(customer, { print, amountCents: 42500 });           // the lines the server will print
+const hint = receiptCustomerHint({ customer, print, amountCents: 42500 }); // null | 'ask_customer' | 'address_missing' | 'vat_id_missing'
+if (hint) show(messageText(RECEIPT_CUSTOMER_HINT_MESSAGES[hint]));       // a hint, never a block
+await sellReceipt(transport, { items, payments, customerId: customer.id, printCustomer: print });
+```
+
+The server reads the customer, freezes what is printed on the receipt
+(`receipt.customer`, later edits never change a receipt) and writes the lines
+(`receipt.customerDetails`): a company with address and VAT id, a private
+person with the name only, and with the address above 400 € (§ 11 UStG).
+`customerId` and `customerDetails` exclude each other. After
+`outcome: 'unknown'` save again with the **same** `idempotencyKey`: the customer
+or the note exists once. The texts are in the catalogue as `customer.*`.
+
 `stockViewOf(perms)` (also exported from the package root) tells whether a
 register user may see locations and quantities: a missing `stockView` counts
 as granted, only an explicit `false` blocks it, and the other stock

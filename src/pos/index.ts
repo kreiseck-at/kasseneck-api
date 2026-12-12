@@ -140,6 +140,16 @@ export type {
 } from '../inventory/typen.js';
 export type { StocktakeStatus } from '../inventory/vertrag.js';
 
+// Kunden an der Kasse (1.53.0): suchen, speichern, Notizen, UID nachschlagen; dazu die Zeilen am Beleg und der Hinweis.
+export {
+  CUSTOMER_TYPES, CUSTOMER_VAT_LOOKUP_STATUSES, CUSTOMER_NOTE_MAX, RECEIPT_CUSTOMER_HINT_MESSAGES,
+  type CustomerType, type PosCustomer, type PosCustomerInput, type CustomerLastNote, type CustomerNote, type CustomerAddress,
+  type CustomerVatLookup, type CustomerVatLookupStatus, type SearchMyCustomersOptions, type SaveMyCustomerOptions, type AddMyCustomerNoteOptions,
+  type ReceiptCustomerOptions, type ReceiptCustomerHint,
+  searchMyCustomers, saveMyCustomer, listMyCustomerNotes, addMyCustomerNote, deleteMyCustomerNote, lookupMyCustomerVatId,
+  receiptCustomerLines, receiptCustomerHint, posCustomersEnabled,
+} from './kunden.js';
+
 // Wareneingang an der Kasse (Lieferungen, 1.47.0); die Modelle sind dieselben wie in ./inventory.
 export {
   type ListMyInboundDeliveriesOptions, type GetMyInboundDeliveryOptions, type ListMyInboundDeliveryCountsOptions,

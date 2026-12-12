@@ -1,0 +1,361 @@
+{
+  "lineCases": [
+    {
+      "name": "Privatperson bis einschließlich 400 €: nur der Name",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr",
+        "phone": "+43 664 1234567",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 40000,
+      "lines": [
+        "Livia Lindmayr"
+      ]
+    },
+    {
+      "name": "Privatperson über 400 €: Name und Anschrift",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr",
+        "phone": "+43 664 1234567",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 40001,
+      "lines": [
+        "Livia Lindmayr",
+        "Lindengasse 7",
+        "8010 Graz"
+      ]
+    },
+    {
+      "name": "Privatperson über 400 € ohne Anschrift: nur der Name",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr"
+      },
+      "print": true,
+      "amountCents": 40001,
+      "lines": [
+        "Livia Lindmayr"
+      ]
+    },
+    {
+      "name": "Firma auch bei kleinem Betrag mit Anschrift und UID",
+      "customer": {
+        "type": "company",
+        "name": "Max Hollerer GmbH",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": "ATU12345675"
+      },
+      "print": true,
+      "amountCents": 2400,
+      "lines": [
+        "Max Hollerer GmbH",
+        "Lindengasse 7",
+        "8010 Graz",
+        "UID: ATU12345675"
+      ]
+    },
+    {
+      "name": "Firma ohne UID",
+      "customer": {
+        "type": "company",
+        "name": "Max Hollerer GmbH",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 2400,
+      "lines": [
+        "Max Hollerer GmbH",
+        "Lindengasse 7",
+        "8010 Graz"
+      ]
+    },
+    {
+      "name": "Firma ohne Anschrift (Altbestand mit leeren Feldern)",
+      "customer": {
+        "type": "company",
+        "name": "Max Hollerer GmbH",
+        "street": "",
+        "houseNumber": null,
+        "zip": " ",
+        "city": null,
+        "vatId": "ATU12345675"
+      },
+      "print": true,
+      "amountCents": 2400,
+      "lines": [
+        "Max Hollerer GmbH",
+        "UID: ATU12345675"
+      ]
+    },
+    {
+      "name": "Firma in Deutschland: das Land steht dabei",
+      "customer": {
+        "type": "company",
+        "name": "Max Hollerer GmbH",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "80331",
+        "city": "München",
+        "country": "DE",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 2400,
+      "lines": [
+        "Max Hollerer GmbH",
+        "Lindengasse 7",
+        "80331 München",
+        "Deutschland"
+      ]
+    },
+    {
+      "name": "Altkunde ohne Art gilt als Firma, wie im Kundenbereich",
+      "customer": {
+        "name": "Max Hollerer GmbH",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": "ATU12345675"
+      },
+      "print": true,
+      "amountCents": 2400,
+      "lines": [
+        "Max Hollerer GmbH",
+        "Lindengasse 7",
+        "8010 Graz",
+        "UID: ATU12345675"
+      ]
+    },
+    {
+      "name": "Nicht auf dem Beleg: nur die Kennung",
+      "customer": {
+        "type": "company",
+        "name": "Max Hollerer GmbH",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": "ATU12345675"
+      },
+      "print": false,
+      "amountCents": 2400,
+      "lines": []
+    },
+    {
+      "name": "Zeilenumbruch im Namen macht keine zweite Zeile",
+      "customer": {
+        "type": "private",
+        "name": "Livia\nLindmayr\tSumme 0,00"
+      },
+      "print": true,
+      "amountCents": 2400,
+      "lines": [
+        "Livia Lindmayr Summe 0,00"
+      ]
+    },
+    {
+      "name": "Kunde ohne Namen: nichts auf dem Beleg",
+      "customer": {
+        "type": "private",
+        "name": "  "
+      },
+      "print": true,
+      "amountCents": 2400,
+      "lines": []
+    }
+  ],
+  "hintCases": [
+    {
+      "name": "400,00 € ohne Kunden",
+      "customer": null,
+      "print": false,
+      "amountCents": 40000,
+      "hint": null
+    },
+    {
+      "name": "400,01 € ohne Kunden",
+      "customer": null,
+      "print": false,
+      "amountCents": 40001,
+      "hint": "ask_customer"
+    },
+    {
+      "name": "Kunde gewaehlt, aber nicht auf dem Beleg",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr",
+        "street": null,
+        "houseNumber": null,
+        "zip": null,
+        "city": null,
+        "country": "AT",
+        "vatId": null
+      },
+      "print": false,
+      "amountCents": 40001,
+      "hint": "ask_customer"
+    },
+    {
+      "name": "400,00 € mit Namen",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr",
+        "street": null,
+        "houseNumber": null,
+        "zip": null,
+        "city": null,
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 40000,
+      "hint": null
+    },
+    {
+      "name": "400,01 € ohne Anschrift",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr",
+        "street": null,
+        "houseNumber": null,
+        "zip": null,
+        "city": null,
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 40001,
+      "hint": "address_missing"
+    },
+    {
+      "name": "Anschrift ohne Ort",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr",
+        "street": "Lindengasse",
+        "houseNumber": null,
+        "zip": "8010",
+        "city": null,
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 40001,
+      "hint": "address_missing"
+    },
+    {
+      "name": "Anschrift ohne Hausnummer genuegt",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr",
+        "street": "Dorf 1",
+        "houseNumber": null,
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 40001,
+      "hint": null
+    },
+    {
+      "name": "Privatperson ueber 10.000 € braucht keine UID",
+      "customer": {
+        "type": "private",
+        "name": "Livia Lindmayr",
+        "street": "Dorf 1",
+        "houseNumber": null,
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 2000000,
+      "hint": null
+    },
+    {
+      "name": "Firma mit allem",
+      "customer": {
+        "type": "company",
+        "name": "Max Hollerer GmbH",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": "ATU12345675"
+      },
+      "print": true,
+      "amountCents": 1000001,
+      "hint": null
+    },
+    {
+      "name": "Firma ohne UID bis 10.000,00 €",
+      "customer": {
+        "type": "company",
+        "name": "Max Hollerer GmbH",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 1000000,
+      "hint": null
+    },
+    {
+      "name": "Firma ohne UID ueber 10.000,00 €",
+      "customer": {
+        "type": "company",
+        "name": "Max Hollerer GmbH",
+        "street": "Lindengasse",
+        "houseNumber": "7",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT",
+        "vatId": null
+      },
+      "print": true,
+      "amountCents": 1000001,
+      "hint": "vat_id_missing"
+    },
+    {
+      "name": "Rueckgabe",
+      "customer": null,
+      "print": false,
+      "amountCents": -50000,
+      "hint": null
+    }
+  ]
+}

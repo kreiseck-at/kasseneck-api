@@ -77,6 +77,10 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * und `get_receipt_with_trade_name` je in `belege` und `kasse-belege` (Vertrag vom Backend mit vendortem Paket 0.43.0).
  * Alle vorhandenen Digests blieben (reine Ergaenzung).
  *
+ * Kunden an der Kasse (12.12.2026, 1.53.0, Backend-Spec 2026-12-12-kasse-kunden): neu aufgenommen die Server-Layouts
+ * `sale_with_customer` und `sale_with_customer_not_printed` je in `belege` und `kasse-belege`. Alle vorhandenen Digests
+ * blieben (reine Ergaenzung).
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen

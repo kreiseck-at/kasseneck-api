@@ -103,6 +103,14 @@ import type { SheetLogoSize } from '../receipt/blatt.js';
 export interface ReceiptCommonOptions {
   /** Kundendaten fuer den Belegkopf; gehen als `\n`-verbundene Zeichenkette raus. */
   customerDetails?: string[];
+  /**
+   * Gewaehlter Kunde (`searchMyCustomers`, `searchCustomers`): der Server liest ihn, friert ihn am Beleg ein
+   * (`receipt.customer`) und druckt, was die Rechnung braucht. Nur bei `standard` und `training`, nie zusammen mit
+   * [customerDetails]. Gibt es ihn nicht mehr: `customer_not_found`, keine Belegnummer verbraucht.
+   */
+  customerId?: string;
+  /** Steht der Kunde auf dem Beleg? Ohne Angabe die am Kunden gemerkte Wahl. Nur zusammen mit [customerId]. */
+  printCustomer?: boolean;
   /** Rechtshinweise (z. B. Reverse Charge); gehen als `\n`-verbundene Zeichenkette raus. */
   legalMessage?: string[];
   /** Freier Bezeichner des Aufrufers (Projekt, Auftrag, Schicht). */
@@ -559,6 +567,17 @@ export function createReceiptParams(options: CreateReceiptOptions): Record<strin
   }
   if (options.customerDetails != null) {
     params['customerDetails'] = options.customerDetails.join('\n');
+  }
+  if (options.customerId !== undefined) {
+    if (!umsatz) throw eingabefehler(`customerId ist nur bei receiptType standard oder training moeglich, nicht bei "${typ.value}".`);
+    if (typeof options.customerId !== 'string' || options.customerId.trim() === '') throw eingabefehler('customerId muss eine Kennung sein (oder weglassen).');
+    if (options.customerDetails != null) throw eingabefehler('customerId und customerDetails schliessen einander aus.');
+    params['customerId'] = options.customerId;
+  }
+  if (options.printCustomer !== undefined) {
+    if (options.customerId === undefined) throw eingabefehler('printCustomer gehoert nur zu customerId.');
+    if (typeof options.printCustomer !== 'boolean') throw eingabefehler('printCustomer muss ein Wahrheitswert sein (oder weglassen).');
+    params['printCustomer'] = options.printCustomer;
   }
   if (options.legalMessage != null) {
     params['legalMessage'] = options.legalMessage.join('\n');

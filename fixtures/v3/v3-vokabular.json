@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "a878bc282c8839ac5c5654164720e7094b5e1d5c38281c5d02d161e6959c5a72",
-    "inputsSha256": "933d8a0ace870180e4085a6e5487b9273c027ebb6af158880823867ac7eff7a5",
+    "sha256": "945189b20087ddb9dab30f4520bd3d09bd8176d60da5e1ab9b9e3a103c7b837f",
+    "inputsSha256": "0e5f0e897bdbae99ab23568d873d3db664b6a4af355baf21a4f57bc02082d1c5",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -384,7 +384,13 @@
       "closeMyInboundDelivery",
       "learnMyArticleCode",
       "reportRegisterConnectionLog",
-      "reportMyPrinterAddress"
+      "reportMyPrinterAddress",
+      "searchMyCustomers",
+      "saveMyCustomer",
+      "listMyCustomerNotes",
+      "addMyCustomerNote",
+      "deleteMyCustomerNote",
+      "lookupMyCustomerVatId"
     ],
     "registerInternal": [
       "pairRegisterDevice",
@@ -454,10 +460,17 @@
       "closeMyInboundDelivery",
       "learnMyArticleCode",
       "reportRegisterConnectionLog",
-      "reportMyPrinterAddress"
+      "reportMyPrinterAddress",
+      "searchMyCustomers",
+      "saveMyCustomer",
+      "listMyCustomerNotes",
+      "addMyCustomerNote",
+      "deleteMyCustomerNote",
+      "lookupMyCustomerVatId"
     ],
     "withSchema": [
       "activateCashregister",
+      "addMyCustomerNote",
       "addVariant",
       "blockMyVoucher",
       "cancelCardReaderPayment",
@@ -491,6 +504,7 @@
       "createVariantGroup",
       "createWebhook",
       "deactivateArticle",
+      "deleteMyCustomerNote",
       "deleteMyPfandart",
       "deleteMyVoucherLabelTemplate",
       "deleteMyVoucherType",
@@ -571,6 +585,7 @@
       "listMyArticleGroups",
       "listMyArticles",
       "listMyCashregisters",
+      "listMyCustomerNotes",
       "listMyInboundDeliveries",
       "listMyInboundDeliveryCounts",
       "listMyLeergutCodes",
@@ -606,6 +621,7 @@
       "logMyDrawerOpenings",
       "logReceiptOutputs",
       "lookupArticleByCode",
+      "lookupMyCustomerVatId",
       "openMyShift",
       "orderSignatureCard",
       "pairCardReader",
@@ -647,10 +663,12 @@
       "revokeDepHandoverLink",
       "rotatePartnerWebhookSecret",
       "rotateWebhookSecret",
+      "saveMyCustomer",
       "saveMyPfandart",
       "saveMyVoucherLabelTemplate",
       "saveMyVoucherType",
       "searchCustomers",
+      "searchMyCustomers",
       "sendPartnerCustomerFonLink",
       "sendPartnerWebhookTest",
       "sendReceiptEmail",
@@ -1605,9 +1623,12 @@
       "credit_exceeds_invoice",
       "customer_address_required",
       "customer_conflict",
+      "customer_details_conflict",
       "customer_exists",
       "customer_limit",
+      "customer_not_allowed",
       "customer_not_found",
+      "customers_disabled",
       "deposit_follows_item",
       "deposit_not_enabled",
       "deposit_outdated",
@@ -1786,6 +1807,7 @@
       "not_found",
       "not_payable",
       "not_permitted",
+      "note_not_found",
       "note_required",
       "note_too_long",
       "operation_not_found",
@@ -1974,6 +1996,7 @@
       "vat_exemption_unknown",
       "vat_id_check_pending",
       "vat_id_invalid",
+      "vat_lookup_limit",
       "vat_rate_date_not_covered",
       "vat_rate_not_in_country",
       "vehicle_in_use",
@@ -2024,6 +2047,8 @@
       "vollmacht_fehlt": "power_of_attorney_missing",
       "ablage_fehlgeschlagen": "copy_not_stored",
       "kunde_nicht_gefunden": "customer_not_found",
+      "kunde_und_zeilen": "customer_details_conflict",
+      "kunde_nicht_erlaubt": "customer_not_allowed",
       "unvollstaendig": "incomplete",
       "fon_fehler": "finanzonline_error",
       "beleg_nicht_gefunden": "receipt_not_found",
@@ -2255,6 +2280,10 @@
       "count_already_booked",
       "count_already_voided",
       "count_not_found",
+      "customer_details_conflict",
+      "customer_not_allowed",
+      "customer_not_found",
+      "customers_disabled",
       "deposit_follows_item",
       "deposit_not_enabled",
       "deposit_return_not_offered",
@@ -2333,6 +2362,7 @@
       "not_a_person_login",
       "not_found",
       "not_permitted",
+      "note_not_found",
       "note_required",
       "note_too_long",
       "output_time_out_of_range",
@@ -2413,6 +2443,7 @@
       "unknown_reason",
       "user_disabled",
       "validation",
+      "vat_lookup_limit",
       "voucher_already_used",
       "voucher_amount_mismatch",
       "voucher_balance_changed",
@@ -2495,6 +2526,11 @@
       "manual_receipt_date_in_future",
       "manual_receipt_range_not_allowed",
       "manual_receipt_duplicate"
+    ],
+    "receiptCustomer": [
+      "customer_not_found",
+      "customer_details_conflict",
+      "customer_not_allowed"
     ],
     "receiptEmail": [
       "invalid_address",
@@ -2813,6 +2849,15 @@
       "module_inactive",
       "server_error"
     ],
+    "registerCustomer": [
+      "customers_disabled",
+      "server_error",
+      "customer_not_found",
+      "validation",
+      "note_not_found",
+      "not_permitted",
+      "vat_lookup_limit"
+    ],
     "registerCases": [
       "after_count_not_permitted",
       "already_cancelled",
@@ -2947,6 +2992,8 @@
       "power_of_attorney_missing",
       "copy_not_stored",
       "customer_not_found",
+      "customer_details_conflict",
+      "customer_not_allowed",
       "incomplete",
       "finanzonline_error",
       "receipt_not_found",
@@ -3177,6 +3224,9 @@
       ],
       "getReceipt": [],
       "createReceipt": [
+        "customer_details_conflict",
+        "customer_not_allowed",
+        "customer_not_found",
         "deposit_not_enabled",
         "deposit_return_not_offered",
         "deposit_set_by_server",
@@ -3918,6 +3968,40 @@
         "server_error",
         "too_many_changes",
         "validation"
+      ],
+      "searchMyCustomers": [
+        "customers_disabled",
+        "server_error"
+      ],
+      "saveMyCustomer": [
+        "customer_not_found",
+        "customers_disabled",
+        "server_error",
+        "validation"
+      ],
+      "listMyCustomerNotes": [
+        "customer_not_found",
+        "customers_disabled",
+        "server_error"
+      ],
+      "addMyCustomerNote": [
+        "customer_not_found",
+        "customers_disabled",
+        "server_error",
+        "validation"
+      ],
+      "deleteMyCustomerNote": [
+        "customer_not_found",
+        "customers_disabled",
+        "not_permitted",
+        "note_not_found",
+        "server_error"
+      ],
+      "lookupMyCustomerVatId": [
+        "customers_disabled",
+        "server_error",
+        "validation",
+        "vat_lookup_limit"
       ]
     }
   },
@@ -3954,6 +4038,16 @@
           "module": {
             "$catalog": "MODUL"
           }
+        }
+      }
+    },
+    "addMyCustomerNote": {
+      "data": {
+        "note": {
+          "__": "note",
+          "date": "tag",
+          "author": "name",
+          "deletable": "darfLoeschen"
         }
       }
     },
@@ -4142,7 +4236,11 @@
               "paidOn": "zahlungVom",
               "taxNote": "steuerhinweis"
             }
-          ]
+          ],
+          "customer": {
+            "__": "customer",
+            "vatId": "uid"
+          }
         },
         "issuedVouchers": [
           {
@@ -4521,6 +4619,8 @@
             "vollmacht_fehlt": "power_of_attorney_missing",
             "ablage_fehlgeschlagen": "copy_not_stored",
             "kunde_nicht_gefunden": "customer_not_found",
+            "kunde_und_zeilen": "customer_details_conflict",
+            "kunde_nicht_erlaubt": "customer_not_allowed",
             "unvollstaendig": "incomplete",
             "fon_fehler": "finanzonline_error",
             "beleg_nicht_gefunden": "receipt_not_found",
@@ -4899,7 +4999,11 @@
               "paidOn": "zahlungVom",
               "taxNote": "steuerhinweis"
             }
-          ]
+          ],
+          "customer": {
+            "__": "customer",
+            "vatId": "uid"
+          }
         },
         "taxNumber": "taxnr",
         "vatId": "uid",
@@ -5228,6 +5332,14 @@
         }
       }
     },
+    "deleteMyCustomerNote": {
+      "data": {
+        "lastNote": {
+          "__": "letzteNotiz",
+          "date": "tag"
+        }
+      }
+    },
     "deleteMyPfandart": {},
     "deleteMyVoucherLabelTemplate": {},
     "deleteMyVoucherType": {},
@@ -5352,6 +5464,8 @@
           "vollmacht_fehlt": "power_of_attorney_missing",
           "ablage_fehlgeschlagen": "copy_not_stored",
           "kunde_nicht_gefunden": "customer_not_found",
+          "kunde_und_zeilen": "customer_details_conflict",
+          "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
           "beleg_nicht_gefunden": "receipt_not_found",
@@ -5498,6 +5612,8 @@
           "vollmacht_fehlt": "power_of_attorney_missing",
           "ablage_fehlgeschlagen": "copy_not_stored",
           "kunde_nicht_gefunden": "customer_not_found",
+          "kunde_und_zeilen": "customer_details_conflict",
+          "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
           "beleg_nicht_gefunden": "receipt_not_found",
@@ -5810,7 +5926,8 @@
             }
           ],
           "customDiscountAllowed": "rabattFrei",
-          "printerSuggestionOff": "druckerVorschlagAus"
+          "printerSuggestionOff": "druckerVorschlagAus",
+          "customers": "kunden"
         },
         "device": {
           "__": "geraet",
@@ -6712,7 +6829,11 @@
               "paidOn": "zahlungVom",
               "taxNote": "steuerhinweis"
             }
-          ]
+          ],
+          "customer": {
+            "__": "customer",
+            "vatId": "uid"
+          }
         },
         "taxNumber": "taxnr",
         "vatId": "uid",
@@ -6861,7 +6982,11 @@
                 "paidOn": "zahlungVom",
                 "taxNote": "steuerhinweis"
               }
-            ]
+            ],
+            "customer": {
+              "__": "customer",
+              "vatId": "uid"
+            }
           }
         ],
         "metadata": {
@@ -7298,6 +7423,8 @@
           "vollmacht_fehlt": "power_of_attorney_missing",
           "ablage_fehlgeschlagen": "copy_not_stored",
           "kunde_nicht_gefunden": "customer_not_found",
+          "kunde_und_zeilen": "customer_details_conflict",
+          "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
           "beleg_nicht_gefunden": "receipt_not_found",
@@ -7658,6 +7785,18 @@
           {
             "text": "Server error.",
             "code": "server_error"
+          }
+        ]
+      }
+    },
+    "listMyCustomerNotes": {
+      "data": {
+        "notes": [
+          {
+            "__": "notes",
+            "date": "tag",
+            "author": "name",
+            "deletable": "darfLoeschen"
           }
         ]
       }
@@ -8130,6 +8269,10 @@
                 "taxNote": "steuerhinweis"
               }
             ],
+            "customer": {
+              "__": "customer",
+              "vatId": "uid"
+            },
             "cancellationStatus": "stornoStand",
             "testSignature": "testSignatur"
           }
@@ -8267,7 +8410,8 @@
               }
             ],
             "customDiscountAllowed": "rabattFrei",
-            "printerSuggestionOff": "druckerVorschlagAus"
+            "printerSuggestionOff": "druckerVorschlagAus",
+            "customers": "kunden"
           },
           "device": {
             "__": "geraet",
@@ -9019,6 +9163,19 @@
         }
       }
     },
+    "lookupMyCustomerVatId": {
+      "params": {
+        "vatId": "uid"
+      },
+      "data": {
+        "vatId": "uid"
+      },
+      "fehler": {
+        "felder": {
+          "uid": "vatId"
+        }
+      }
+    },
     "openMyShift": {
       "params": {
         "drawerId": "ladeId",
@@ -9676,6 +9833,8 @@
           "vollmacht_fehlt": "power_of_attorney_missing",
           "ablage_fehlgeschlagen": "copy_not_stored",
           "kunde_nicht_gefunden": "customer_not_found",
+          "kunde_und_zeilen": "customer_details_conflict",
+          "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
           "beleg_nicht_gefunden": "receipt_not_found",
@@ -9864,6 +10023,32 @@
       "werte": {
         "webhook.lastDelivery.status": {
           "$catalog": "ZUSTELLUNG"
+        }
+      }
+    },
+    "saveMyCustomer": {
+      "params": {
+        "customer": {
+          "__": "customer",
+          "vatId": "uid",
+          "printOnReceipt": "amBeleg"
+        }
+      },
+      "data": {
+        "customer": {
+          "__": "customer",
+          "vatId": "uid",
+          "printOnReceipt": "amBeleg",
+          "lastNote": {
+            "__": "letzteNotiz",
+            "date": "tag"
+          }
+        }
+      },
+      "fehler": {
+        "felder": {
+          "uid": "vatId",
+          "amBeleg": "printOnReceipt"
         }
       }
     },
@@ -10067,6 +10252,21 @@
       }
     },
     "searchCustomers": {},
+    "searchMyCustomers": {
+      "data": {
+        "customers": [
+          {
+            "__": "customers",
+            "vatId": "uid",
+            "printOnReceipt": "amBeleg",
+            "lastNote": {
+              "__": "letzteNotiz",
+              "date": "tag"
+            }
+          }
+        ]
+      }
+    },
     "sendPartnerCustomerFonLink": {},
     "sendPartnerWebhookTest": {
       "werte": {
@@ -10420,7 +10620,8 @@
             }
           ],
           "customDiscountAllowed": "rabattFrei",
-          "printerSuggestionOff": "druckerVorschlagAus"
+          "printerSuggestionOff": "druckerVorschlagAus",
+          "customers": "kunden"
         }
       },
       "paramWerte": {
@@ -10539,7 +10740,8 @@
             }
           ],
           "customDiscountAllowed": "rabattFrei",
-          "printerSuggestionOff": "druckerVorschlagAus"
+          "printerSuggestionOff": "druckerVorschlagAus",
+          "customers": "kunden"
         },
         "cardTerminal": {
           "__": "kartenterminal",
@@ -11249,6 +11451,8 @@
           "vollmacht_fehlt": "power_of_attorney_missing",
           "ablage_fehlgeschlagen": "copy_not_stored",
           "kunde_nicht_gefunden": "customer_not_found",
+          "kunde_und_zeilen": "customer_details_conflict",
+          "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
           "beleg_nicht_gefunden": "receipt_not_found",
@@ -11399,6 +11603,8 @@
           "vollmacht_fehlt": "power_of_attorney_missing",
           "ablage_fehlgeschlagen": "copy_not_stored",
           "kunde_nicht_gefunden": "customer_not_found",
+          "kunde_und_zeilen": "customer_details_conflict",
+          "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
           "beleg_nicht_gefunden": "receipt_not_found",
@@ -11598,6 +11804,10 @@
               "taxNote": "steuerhinweis"
             }
           ],
+          "customer": {
+            "__": "customer",
+            "vatId": "uid"
+          },
           "cancellationStatus": "stornoStand",
           "testSignature": "testSignatur"
         }
@@ -11676,6 +11886,10 @@
               "taxNote": "steuerhinweis"
             }
           ],
+          "customer": {
+            "__": "customer",
+            "vatId": "uid"
+          },
           "cancellationStatus": "stornoStand",
           "testSignature": "testSignatur"
         }
@@ -11788,6 +12002,8 @@
           "vollmacht_fehlt": "power_of_attorney_missing",
           "ablage_fehlgeschlagen": "copy_not_stored",
           "kunde_nicht_gefunden": "customer_not_found",
+          "kunde_und_zeilen": "customer_details_conflict",
+          "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
           "beleg_nicht_gefunden": "receipt_not_found",

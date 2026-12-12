@@ -2,6 +2,7 @@ import { ReceiptType, KeckPaymentMethod, CreditCardProvider, VoucherAction, Vouc
 import { readEnumKey, requireEnumKey } from './enum-payload.js';
 import { type ManualReceipt, readManualReceipt } from './manual-receipt.js';
 import { type InvoicePaymentRef, readInvoicePaymentRefs } from './invoice-payment-ref.js';
+import { readReceiptCustomer, type ReceiptCustomer } from './receipt-customer.js';
 import {
   type ReceiptItem,
   type ReceiptItemPayload,
@@ -101,6 +102,8 @@ export interface Receipt {
    * Bezug, in der Reihenfolge der Positionen (gespeichert `rechnungszahlung`). Siehe [InvoicePaymentRef].
    */
   invoicePayments?: InvoicePaymentRef[];
+  /** Der gewaehlte Kunde, eingefroren; fehlt an Belegen ohne Kunden. */
+  customer?: ReceiptCustomer;
 }
 
 /** Gemeinsame Ruecknahmestelle fuer Leergut (Name und Anschrift, wie der Server sie am Beleg stempelt). */
@@ -162,6 +165,7 @@ export interface ReceiptPayloadRead extends Omit<ReceiptPayload, 'items' | 'vouc
   onPremises?: boolean | null;
   sharedReturnPoint?: { name?: string | null; address?: string | null } | null;
   invoicePayments?: unknown;
+  customer?: unknown;
 }
 
 /**
@@ -252,7 +256,13 @@ export function fromReceiptPayload(payload: ReceiptPayloadRead): Receipt {
     ...(typeof payload.onPremises === 'boolean' ? { onPremises: payload.onPremises } : {}),
     ...pfandStelleFeld(payload.sharedReturnPoint),
     ...rechnungszahlungFeld(payload.invoicePayments),
+    ...kundenFeld(payload.customer),
   };
+}
+
+function kundenFeld(roh: unknown): { customer?: ReceiptCustomer } {
+  const customer = readReceiptCustomer(roh);
+  return customer ? { customer } : {};
 }
 
 function rechnungszahlungFeld(roh: unknown): { invoicePayments?: InvoicePaymentRef[] } {

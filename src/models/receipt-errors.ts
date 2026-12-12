@@ -25,6 +25,10 @@ export const RECEIPT_ERROR_CODES = Object.freeze([
   'cashregister_closed',
   'cashregister_decommissioned',
   // Seit Pfand & Leergut Teil 2: Pfandzeilen an createReceipt (Antworten des Servers, errorCodes.registerHandlersByEndpoint).
+  // Seit 1.53.0 (Kunden an der Kasse): customerId und customerDetails zusammen, Kunde an einem Nullbeleg, Kunde geloescht.
+  'customer_details_conflict',
+  'customer_not_allowed',
+  'customer_not_found',
   'deposit_not_enabled',
   'deposit_return_not_offered',
   'deposit_set_by_server',

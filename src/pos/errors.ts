@@ -2,7 +2,7 @@ import { KasseneckApiError } from '../client/errors.js';
 
 /**
  * Fehler der Kassen-Aufrufe um den Verkauf herum (Einstellungen, Logo,
- * Artikel, Drucker, Trinkgeld-Empfaenger, Lager, Inventur zaehlen, Wareneingang, Kartenleser, Schicht,
+ * Artikel, Drucker, Trinkgeld-Empfaenger, Kunden, Lager, Inventur zaehlen, Wareneingang, Kartenleser, Schicht,
  * Kassenstand, Lade-Protokoll und Kasseninfo fuer die Pruefung) auswerten:
  * am `code`, nie am Text.
  * Belege, Storno und Belegmail haben eigene Listen (`RECEIPT_ERROR_CODES`,
@@ -60,6 +60,8 @@ export const POS_ERROR_CODES = Object.freeze([
   'count_already_booked',
   'count_already_voided',
   'count_not_found',
+  'customer_not_found',
+  'customers_disabled',
   'deposit_follows_item',
   'deposit_not_enabled',
   'deposit_return_not_offered',
@@ -102,6 +104,7 @@ export const POS_ERROR_CODES = Object.freeze([
   'not_a_person_login',
   'not_found',
   'not_permitted',
+  'note_not_found',
   'note_required',
   'password_change_required',
   'position_not_found',
@@ -141,6 +144,7 @@ export const POS_ERROR_CODES = Object.freeze([
   'user_disabled',
   'user_verification_failed',
   'validation',
+  'vat_lookup_limit',
   // Code des Pakets (CLIENT_ERROR_CODES): HTML statt Backend, der Aufruf kam nie an
   'route_missing',
 ] as const);
