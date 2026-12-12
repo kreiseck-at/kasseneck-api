@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "a662cb7602c438ab5d5e535f73f5fdb3ba2f1f087694f409319e9685220e2c65",
-    "inputsSha256": "2dd9db6abca99d36a2d3866c8034cefda25b6bb352d7e9086c91945c318d2ecf",
+    "sha256": "e26c613b07ac9b5d75110f0e9c6422ebc30890781ff366b7512c85942e97664e",
+    "inputsSha256": "ec902d9774cbd6096c50c4c73d299a3f51c3b4a284404fbb3b46261e42a0996f",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -165,7 +165,9 @@
       "unfixTerminal",
       "listDepositTypes",
       "getEwpReport",
-      "setEwpExtraQuantities"
+      "setEwpExtraQuantities",
+      "listStockLosses",
+      "getStockLossReport"
     ],
     "v3Routed": [
       "createReceipt",
@@ -299,7 +301,9 @@
       "unfixTerminal",
       "listDepositTypes",
       "getEwpReport",
-      "setEwpExtraQuantities"
+      "setEwpExtraQuantities",
+      "listStockLosses",
+      "getStockLossReport"
     ],
     "register": [
       "pairRegisterDevice",
@@ -540,6 +544,7 @@
       "getReservation",
       "getSignatureCardOrder",
       "getStock",
+      "getStockLossReport",
       "getStocktake",
       "getStocktakePdf",
       "getTerminalAccess",
@@ -586,6 +591,7 @@
       "listRegisterUsersForDevice",
       "listReservations",
       "listStock",
+      "listStockLosses",
       "listStockMovements",
       "listStocktakeCounts",
       "listStocktakeItems",
@@ -1245,12 +1251,50 @@
       "abgelaufen": "expired",
       "entnahme": "withdrawal",
       "entsorgung": "disposal",
-      "sonstiges": "other"
+      "sonstiges": "other",
+      "betriebsverbrauch": "internal_use"
+    },
+    "LAGER_AKTEUR_ART": {
+      "inhaber": "owner",
+      "kassenbenutzer": "register_user",
+      "admin": "admin",
+      "api": "api",
+      "system": "system",
+      "panel": "app"
+    },
+    "LAGER_BERICHT_HINWEIS": {
+      "vorlaeufig": "provisional",
+      "vor_start": "before_start",
+      "nachtraeglich": "changed_later",
+      "berichtigung_090": "correction_box_090",
+      "satz_fehlt": "vat_rate_missing",
+      "kennzahl_fehlt": "box_missing",
+      "preis_fehlt": "price_missing",
+      "mehr_als_im_system": "exceeded_stock",
+      "geschenke_ertragsteuer": "gifts_income_tax",
+      "personal_freibetrag": "staff_allowance"
+    },
+    "LAGER_EMPFAENGER_ART": {
+      "inhaber": "owner",
+      "personal": "staff",
+      "kunde": "customer",
+      "sonstige": "other"
     },
     "LAGER_ENTNAHME_ART": {
       "privat": "private",
       "personal": "staff",
       "geschenk": "gift",
+      "muster": "sample"
+    },
+    "LAGER_ENTNAHME_QUELLE": {
+      "einkaufspreis": "purchase_price",
+      "lagerwert": "stock_value",
+      "keiner": "none",
+      "eingabe": "entered"
+    },
+    "LAGER_GRUND_OHNE_STEUER": {
+      "geschenk_unter_grenze": "below_gift_limit",
+      "kleinunternehmer": "small_business",
       "muster": "sample"
     },
     "LAGER_NEBENKOSTEN_ART": {
@@ -1260,6 +1304,11 @@
       "sonstiges": "other",
       "rabatt": "discount",
       "skonto": "cash_discount"
+    },
+    "LAGER_STEUERZEILE_ART": {
+      "entnahme": "withdrawal",
+      "nachversteuerung": "retaxation",
+      "storno": "reversal"
     },
     "LAGER_URSACHE": {
       "verkauf": "sale",
@@ -1596,6 +1645,7 @@
       "finanzonline_error",
       "fon_missing",
       "foreign_vat_kind_not_supported",
+      "gift_limit_entries",
       "group_balance_sheet_only",
       "group_not_found",
       "group_not_selectable",
@@ -1775,6 +1825,7 @@
       "print_job_not_found",
       "print_layout_failed",
       "printer_not_found",
+      "purchase_price_required",
       "quantity_exceeds_remaining",
       "range_too_long",
       "rate_limited",
@@ -1784,6 +1835,9 @@
       "receipt_outcome_unknown",
       "receipt_type_invalid",
       "receipt_type_not_cancellable",
+      "recipient_id_required",
+      "recipient_kind_mismatch",
+      "recipient_not_allowed",
       "recipient_required",
       "recount_exhausted",
       "refund_as_conflict",
@@ -2632,6 +2686,13 @@
       "serial_articles_not_supported",
       "invalid_expiry",
       "invoice_not_found",
+      "recipient_not_allowed",
+      "recipient_kind_mismatch",
+      "recipient_id_required",
+      "purchase_price_required",
+      "register_user_not_found",
+      "customer_not_found",
+      "gift_limit_entries",
       "code_not_found"
     ],
     "shift": [
@@ -3854,7 +3915,10 @@
       "uncounted_items",
       "not_booked",
       "recount_uncounted",
-      "booking_failed"
+      "booking_failed",
+      "exceeded_stock",
+      "recipient_missing",
+      "recipient_link_conflict"
     ]
   },
   "schemas": {
@@ -4147,6 +4211,7 @@
           {
             "__": "warnungen",
             "locationId": "standortId",
+            "missingQuantity": "fehlMenge",
             "message": "message"
           }
         ]
@@ -6838,6 +6903,195 @@
         "$function": "lagerwerteNachAussen"
       }
     },
+    "getStockLossReport": {
+      "data": {
+        "report": {
+          "__": "bericht",
+          "business": "betrieb",
+          "month": "monat",
+          "country": "land",
+          "createdAt": "erstellt",
+          "provisional": "vorlaeufig",
+          "ruleVersions": "regelFassungen",
+          "giftLimitCents": "grenzeCents",
+          "vatReturn": {
+            "__": "voranmeldung",
+            "lines": [
+              {
+                "__": "kennzahlen",
+                "box": "kennzahl",
+                "vatRateBp": "satzBp",
+                "taxBaseCents": "bemessungCents",
+                "taxCents": "steuerCents"
+              }
+            ],
+            "taxCents": "steuerCents",
+            "withoutRateCents": "ohneSatzCents",
+            "withoutBoxCents": "ohneKennzahlCents",
+            "correctionBox090Cents": "berichtigung090Cents"
+          },
+          "items": [
+            {
+              "__": "einzelliste",
+              "movementId": "bewegungId",
+              "operationId": "vorgangId",
+              "time": "zeit",
+              "viennaDay": "wienerTag",
+              "articleId": "articleId",
+              "articleName": "artikelName",
+              "quantity": "menge",
+              "condition": "zustand",
+              "reason": "grund",
+              "withdrawalType": "entnahmeArt",
+              "note": "notiz",
+              "recipient": {
+                "__": "empfaenger",
+                "kind": "art",
+                "name": "name",
+                "recipientKey": "schluessel"
+              },
+              "performedBy": {
+                "__": "person",
+                "kind": "art",
+                "name": "name",
+                "registerUserId": "kassenbenutzerId",
+                "externalSystem": "system",
+                "externalId": "id"
+              },
+              "stockValueCents": "lagerwertCents",
+              "withdrawalValueCents": "entnahmewertCents",
+              "withdrawalValueSource": "entnahmewertQuelle",
+              "taxable": "steuerpflichtig",
+              "reasonWithoutTax": "grundOhneSteuer",
+              "vatRateBp": "satzBp",
+              "box": "kennzahl",
+              "taxBaseCents": "bemessungCents",
+              "taxCents": "steuerCents",
+              "retaxed": "nachversteuert",
+              "priceMissing": "preisFehlt",
+              "exceededStock": "mehrAlsImSystem",
+              "missingQuantity": "fehlMenge",
+              "beforeStart": "vorStart",
+              "reversed": "storniert"
+            }
+          ],
+          "gifts": {
+            "__": "geschenke",
+            "year": "jahr",
+            "limitCents": "grenzeCents",
+            "recipients": [
+              {
+                "__": "empfaenger",
+                "recipientKey": "schluessel",
+                "name": "name",
+                "monthCents": "monatCents",
+                "monthCount": "monatAnzahl",
+                "yearToMonthEndCents": "bisMonatsendeCents",
+                "yearToMonthEndCount": "bisMonatsendeAnzahl",
+                "overLimit": "ueberschritten",
+                "currentYearCents": "standHeuteCents"
+              }
+            ],
+            "withoutRecipient": {
+              "__": "ohneEmpfaenger",
+              "count": "anzahl",
+              "stockValueCents": "lagerwertCents"
+            }
+          },
+          "staff": {
+            "__": "personal",
+            "year": "jahr",
+            "allowanceCents": "freibetragCents",
+            "people": [
+              {
+                "__": "mitarbeiter",
+                "recipientKey": "schluessel",
+                "name": "name",
+                "monthSalesValueCents": "monatVerkaufswertCents",
+                "monthStockValueCents": "monatLagerwertCents",
+                "monthCount": "monatAnzahl",
+                "yearSalesValueCents": "jahrVerkaufswertCents",
+                "yearStockValueCents": "jahrLagerwertCents",
+                "yearCount": "jahrAnzahl",
+                "overAllowance": "ueberFreibetrag"
+              }
+            ]
+          },
+          "stockValue": {
+            "__": "summenLagerwert",
+            "byReason": [
+              {
+                "__": "jeGrund",
+                "reason": "grund",
+                "count": "anzahl",
+                "stockValueCents": "lagerwertCents"
+              }
+            ],
+            "stocktake": {
+              "__": "inventur",
+              "count": "anzahl",
+              "balanceCents": "saldoCents"
+            },
+            "reductionCents": "minderungCents"
+          },
+          "laterChanges": [
+            {
+              "__": "nachtraeglich",
+              "lineId": "zeileId",
+              "kind": "art",
+              "bookedAt": "buchung",
+              "movementId": "bewegungId",
+              "operationId": "vorgangId",
+              "articleId": "articleId",
+              "articleName": "artikelName",
+              "withdrawalType": "entnahmeArt",
+              "recipientKey": "empfaengerSchluessel",
+              "vatRateBp": "satzBp",
+              "box": "kennzahl",
+              "taxBaseCents": "bemessungCents",
+              "taxCents": "steuerCents"
+            }
+          ],
+          "notices": "hinweise",
+          "checksum": "pruefsumme"
+        }
+      },
+      "werte": {
+        "report.items[].condition": {
+          "$catalog": "LAGER_ZUSTAND"
+        },
+        "report.items[].reason": {
+          "$catalog": "LAGER_ABGANG_GRUND"
+        },
+        "report.items[].withdrawalType": {
+          "$catalog": "LAGER_ENTNAHME_ART"
+        },
+        "report.items[].recipient.kind": {
+          "$catalog": "LAGER_EMPFAENGER_ART"
+        },
+        "report.items[].performedBy.kind": {
+          "$catalog": "LAGER_AKTEUR_ART"
+        },
+        "report.items[].withdrawalValueSource": {
+          "$catalog": "LAGER_ENTNAHME_QUELLE"
+        },
+        "report.items[].reasonWithoutTax": {
+          "$catalog": "LAGER_GRUND_OHNE_STEUER"
+        },
+        "report.stockValue.byReason[].reason": {
+          "$catalog": "LAGER_ABGANG_GRUND"
+        },
+        "report.laterChanges[].kind": {
+          "$catalog": "LAGER_STEUERZEILE_ART"
+        },
+        "report.laterChanges[].withdrawalType": {
+          "$catalog": "LAGER_ENTNAHME_ART"
+        },
+        "report.notices[]": {
+          "$catalog": "LAGER_BERICHT_HINWEIS"
+        }
+      }
+    },
     "getStocktake": {
       "ergaenze": {
         "$function": "inventurEinzelnNachAussen"
@@ -8204,6 +8458,114 @@
         "$function": "lagerwerteNachAussen"
       }
     },
+    "listStockLosses": {
+      "paramWerte": {
+        "reason": {
+          "$catalog": "LAGER_ABGANG_GRUND"
+        },
+        "withdrawalType": {
+          "$catalog": "LAGER_ENTNAHME_ART"
+        }
+      },
+      "data": {
+        "losses": [
+          {
+            "__": "abgangZeilen",
+            "type": "art",
+            "locationId": "standortId",
+            "condition": "zustand",
+            "quantityDelta": "mengeDelta",
+            "reservedDelta": "reserviertDelta",
+            "stockAfter": {
+              "__": "bestandNachher",
+              "sellable": "verkaufbar",
+              "defective": "defekt",
+              "reserved": "reserviert"
+            },
+            "operationId": "vorgangId",
+            "source": {
+              "__": "quelle",
+              "type": "art",
+              "register": "kasse"
+            },
+            "viennaDay": "wienerTag",
+            "time": "zeit",
+            "lots": [
+              {
+                "__": "lose",
+                "lotId": "losId",
+                "quantity": "menge",
+                "expiresOn": "ablaufAm",
+                "batch": "charge",
+                "serialNumber": "seriennummer",
+                "receivedAt": "zugangAt",
+                "valueCents": "wertCents"
+              }
+            ],
+            "valueDeltaCents": "wertDeltaCents",
+            "consumedValueCents": "verbrauchWertCents",
+            "reason": "grund",
+            "withdrawalType": "entnahmeArt",
+            "note": "notiz",
+            "recipient": {
+              "__": "empfaenger",
+              "kind": "art",
+              "registerUserId": "kassenbenutzerId",
+              "customerId": "kundeId",
+              "externalSystem": "fremdSystem",
+              "externalId": "fremdId",
+              "name": "name"
+            },
+            "performedBy": {
+              "__": "person",
+              "externalSystem": "system",
+              "externalId": "id",
+              "name": "name",
+              "registerUserId": "kassenbenutzerId"
+            },
+            "exceededStock": "ueberzogen",
+            "missingQuantity": "fehlMenge",
+            "withdrawalValueCents": "entnahmewertCents",
+            "withdrawalValueSource": "entnahmewertQuelle",
+            "recipientKey": "empfaengerSchluessel",
+            "taxable": "steuerpflichtig",
+            "reasonWithoutTax": "grundOhneSteuer",
+            "taxBaseCents": "bemessungCents",
+            "vatRateBp": "satzBp",
+            "taxCents": "steuerCents",
+            "taxMonth": "steuerMonat",
+            "reversed": "storniert"
+          }
+        ],
+        "nextCursor": "weiter"
+      },
+      "werte": {
+        "losses[].type": {
+          "$catalog": "BEWEGUNG_ART"
+        },
+        "losses[].source.type": {
+          "$catalog": "BEWEGUNG_QUELLE"
+        },
+        "losses[].condition": {
+          "$catalog": "LAGER_ZUSTAND"
+        },
+        "losses[].reason": {
+          "$catalog": "LAGER_ABGANG_GRUND"
+        },
+        "losses[].withdrawalType": {
+          "$catalog": "LAGER_ENTNAHME_ART"
+        },
+        "losses[].recipient.kind": {
+          "$catalog": "LAGER_EMPFAENGER_ART"
+        },
+        "losses[].withdrawalValueSource": {
+          "$catalog": "LAGER_ENTNAHME_QUELLE"
+        },
+        "losses[].reasonWithoutTax": {
+          "$catalog": "LAGER_GRUND_OHNE_STEUER"
+        }
+      }
+    },
     "listStockMovements": {
       "paramWerte": {
         "type": {
@@ -8249,7 +8611,30 @@
               }
             ],
             "valueDeltaCents": "wertDeltaCents",
-            "consumedValueCents": "verbrauchWertCents"
+            "consumedValueCents": "verbrauchWertCents",
+            "reason": "grund",
+            "withdrawalType": "entnahmeArt",
+            "note": "notiz",
+            "recipient": {
+              "__": "empfaenger",
+              "kind": "art",
+              "registerUserId": "kassenbenutzerId",
+              "customerId": "kundeId",
+              "externalSystem": "fremdSystem",
+              "externalId": "fremdId",
+              "name": "name"
+            },
+            "performedBy": {
+              "__": "person",
+              "externalSystem": "system",
+              "externalId": "id",
+              "name": "name",
+              "registerUserId": "kassenbenutzerId"
+            },
+            "exceededStock": "ueberzogen",
+            "missingQuantity": "fehlMenge",
+            "withdrawalValueCents": "entnahmewertCents",
+            "withdrawalValueSource": "entnahmewertQuelle"
           }
         ],
         "nextCursor": "weiter"
@@ -8263,6 +8648,18 @@
         },
         "movements[].condition": {
           "$catalog": "LAGER_ZUSTAND"
+        },
+        "movements[].reason": {
+          "$catalog": "LAGER_ABGANG_GRUND"
+        },
+        "movements[].withdrawalType": {
+          "$catalog": "LAGER_ENTNAHME_ART"
+        },
+        "movements[].recipient.kind": {
+          "$catalog": "LAGER_EMPFAENGER_ART"
+        },
+        "movements[].withdrawalValueSource": {
+          "$catalog": "LAGER_ENTNAHME_QUELLE"
         }
       }
     },
@@ -8641,6 +9038,7 @@
           {
             "__": "warnungen",
             "locationId": "standortId",
+            "missingQuantity": "fehlMenge",
             "message": "message"
           }
         ],
@@ -8809,6 +9207,9 @@
         },
         "condition": {
           "$catalog": "LAGER_ZUSTAND"
+        },
+        "recipient.kind": {
+          "$catalog": "LAGER_EMPFAENGER_ART"
         }
       },
       "data": {
@@ -8819,9 +9220,44 @@
           {
             "__": "warnungen",
             "locationId": "standortId",
+            "missingQuantity": "fehlMenge",
             "message": "message"
           }
-        ]
+        ],
+        "preview": [
+          {
+            "__": "vorschau",
+            "quantity": "menge",
+            "availableQuantity": "vorhanden",
+            "exceedsStock": "ueberzogen",
+            "valueCents": "lagerwertCents",
+            "withdrawalValueCents": "entnahmewertCents",
+            "withdrawalValueSource": "entnahmewertQuelle",
+            "taxable": "steuerpflichtig",
+            "reasonWithoutTax": "grundOhneSteuer",
+            "taxBaseCents": "bemessungCents",
+            "vatRateBp": "satzBp",
+            "taxCents": "steuerCents"
+          }
+        ],
+        "giftLimit": {
+          "__": "geschenkGrenze",
+          "limitCents": "grenzeCents",
+          "usedBeforeCents": "vorherCents",
+          "usedAfterCents": "nachherCents",
+          "exceeded": "ueberschritten",
+          "retroTaxBaseCents": "nachBemessungCents",
+          "retroTaxCents": "nachSteuerCents",
+          "retroMonths": "nachMonate"
+        }
+      },
+      "werte": {
+        "preview[].withdrawalValueSource": {
+          "$catalog": "LAGER_ENTNAHME_QUELLE"
+        },
+        "preview[].reasonWithoutTax": {
+          "$catalog": "LAGER_GRUND_OHNE_STEUER"
+        }
       },
       "fehler": {
         "nachrichtWoerter": {
@@ -9337,6 +9773,7 @@
           {
             "__": "warnungen",
             "locationId": "standortId",
+            "missingQuantity": "fehlMenge",
             "message": "message"
           }
         ]
@@ -10528,6 +10965,7 @@
           {
             "__": "warnungen",
             "locationId": "standortId",
+            "missingQuantity": "fehlMenge",
             "message": "message"
           }
         ]

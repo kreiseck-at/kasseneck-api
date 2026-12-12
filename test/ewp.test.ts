@@ -181,7 +181,7 @@ test('EwpWarning.code: die fuenf Werte des Vokabulars', () => {
   assert.deepEqual(werte, ['gtin_not_registered', 'foreign_not_reportable', 'master_data_missing', 'negative_quantity', 'invalid_posting']);
 });
 
-test('Einordnung: beide Aufrufe oeffentlich unter /v3, am Ende der Liste, wiederholbar, nicht am Kassenweg', () => {
+test('Einordnung: beide Aufrufe oeffentlich unter /v3, am Ende der Liste (seit 1.52.0 gefolgt von den Abgaengen der Lager-API), wiederholbar, nicht am Kassenweg', () => {
   for (const n of ['getEwpReport', 'setEwpExtraQuantities']) {
     assert.ok((PUBLIC_CALLS as readonly string[]).includes(n), n);
     assert.ok((ALL_CALLS as readonly string[]).includes(n), n);
@@ -190,8 +190,10 @@ test('Einordnung: beide Aufrufe oeffentlich unter /v3, am Ende der Liste, wieder
     assert.equal(isUnknownOutcomeCall(n), false, n);
     assert.ok(VOKABULAR.schemas[n], `${n}: kein Schema im Vertrag`);
   }
-  assert.deepEqual(PUBLIC_CALLS.slice(-3), ['listDepositTypes', 'getEwpReport', 'setEwpExtraQuantities']);
-  assert.deepEqual((VOKABULAR.endpoints.public as string[]).slice(-3), ['listDepositTypes', 'getEwpReport', 'setEwpExtraQuantities']);
+  // Seit 1.52.0 haengen listStockLosses und getStockLossReport (Ware ausbuchen) dahinter, wie im Vertrag.
+  const ende = ['listDepositTypes', 'getEwpReport', 'setEwpExtraQuantities', 'listStockLosses', 'getStockLossReport'];
+  assert.deepEqual(PUBLIC_CALLS.slice(-5), ende);
+  assert.deepEqual((VOKABULAR.endpoints.public as string[]).slice(-5), ende);
 });
 
 test('Vertrag: surface.json fuehrt beide Aufrufe', () => {

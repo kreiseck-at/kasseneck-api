@@ -186,7 +186,7 @@ test('Inventur blind: in counting traegt keine Position ein Soll, ab review scho
   assert.deepEqual(pruefung[0]!.checkReasons, ['far_from_key_date']);
   // blind: false zeigt beim Zaehlen den heutigen Buchbestand, kein Soll.
   const offen = (await rufe(fall('list_stocktake_items_not_blind'))).ergebnis.items as StocktakeItem[];
-  assert.equal(offen[0]!.bookStockNow, 3000);
+  assert.equal(offen[0]!.bookStockNow, 2000);
   assert.equal('expectedQuantity' in offen[0]!, false);
   assert.equal(offen[0]!.quantity, null, 'ungezaehlt ist null, nie 0');
   assert.equal(offen[0]!.counted, false);
@@ -206,7 +206,7 @@ test('Inventur: Werte nur mit Kosten-Recht; ohne fehlen sie ganz, nicht null', a
   const pos = (await rufe(fall('list_stocktake_items_closed'))).ergebnis.items[0] as StocktakeItem;
   assert.deepEqual(pos.inventory, { quantity: 21000, countedOn: '2026-10-06' });
   const posMit = (await rufe(fall('list_stocktake_items_closed_with_costs'))).ergebnis.items[0] as StocktakeItem;
-  assert.deepEqual(posMit.inventory, { quantity: 21000, countedOn: '2026-10-06', unitValueMicros: 407474, valueCents: 856 });
+  assert.deepEqual(posMit.inventory, { quantity: 21000, countedOn: '2026-10-06', unitValueMicros: 407527, valueCents: 856 });
   assert.equal(posMit.bookedQuantity, -3000);
 });
 
@@ -223,15 +223,15 @@ test('Inventur: progress.counted nur bei getStocktake, sonst null (nie 0)', asyn
 test('closeStocktake: Hinweise der Antwort (recount_uncounted), ohne Hinweis eine leere Liste', async () => {
   const kopf = fall('close_stocktake').response.data.stocktake;
   const mit = client(erfolg({ stocktake: kopf, warnings: [{ code: 'recount_uncounted', items: 2, message: '2 Position(en) zum Nachzählen wurden nicht gezählt und werden nicht gebucht.' }] }));
-  const r = await mit.lager.closeStocktake({ idempotencyKey: 'abschluss-1', stocktakeId: 'auto78', uncountedAsZero: false });
+  const r = await mit.lager.closeStocktake({ idempotencyKey: 'abschluss-1', stocktakeId: 'auto82', uncountedAsZero: false });
   assert.deepEqual(r.warnings, [{ code: 'recount_uncounted', items: 2, message: '2 Position(en) zum Nachzählen wurden nicht gezählt und werden nicht gebucht.' }]);
   assert.ok(isInventoryWarningCode(r.warnings[0]!.code));
-  assert.deepEqual(params(mit.anfragen[0]), { idempotencyKey: 'abschluss-1', stocktakeId: 'auto78', uncountedAsZero: false });
+  assert.deepEqual(params(mit.anfragen[0]), { idempotencyKey: 'abschluss-1', stocktakeId: 'auto82', uncountedAsZero: false });
   const ohne = client(erfolg({ stocktake: kopf }));
-  assert.deepEqual((await ohne.lager.closeStocktake({ idempotencyKey: 'abschluss-2', stocktakeId: 'auto78' })).warnings, []);
+  assert.deepEqual((await ohne.lager.closeStocktake({ idempotencyKey: 'abschluss-2', stocktakeId: 'auto82' })).warnings, []);
   // Ein Hinweis ohne Zahl ist kaputt, kein „0 Positionen“.
   const kaputt = client(erfolg({ stocktake: kopf, warnings: [{ code: 'recount_uncounted' }] }));
-  await assert.rejects(() => kaputt.lager.closeStocktake({ idempotencyKey: 'abschluss-3', stocktakeId: 'auto78' }), KasseneckValidationError);
+  await assert.rejects(() => kaputt.lager.closeStocktake({ idempotencyKey: 'abschluss-3', stocktakeId: 'auto82' }), KasseneckValidationError);
   for (const w of ['defect_capped', 'uncounted_items', 'not_booked', 'recount_uncounted']) {
     assert.ok((INVENTORY_WARNING_CODES as readonly string[]).includes(w), w);
   }
@@ -240,47 +240,47 @@ test('closeStocktake: Hinweise der Antwort (recount_uncounted), ohne Hinweis ein
 test('Inventurprotokoll: bis 9 MiB als Datei (Bytes unveraendert), darueber als Link, Fehler am Code', async () => {
   const pdf = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x37, 0x0a, 0xe2, 0x80, 0xff, 0x00, 0x25, 0x25, 0x45, 0x4f, 0x46]);
   const datei = client(antwort(pdf, 'application/pdf'));
-  const r = await datei.lager.getStocktakePdf('auto78');
+  const r = await datei.lager.getStocktakePdf('auto82');
   assert.equal(r.kind, 'pdf');
   assert.deepEqual(r.kind === 'pdf' ? [...r.pdf] : [], [...pdf], 'Bytes ueber 0x7F bleiben (keine Textdeutung)');
-  assert.deepEqual(params(datei.anfragen[0]), { stocktakeId: 'auto78' });
-  const link = await client(huelle(fall('get_stocktake_pdf_download').response)).lager.getStocktakePdf('auto78');
+  assert.deepEqual(params(datei.anfragen[0]), { stocktakeId: 'auto82' });
+  const link = await client(huelle(fall('get_stocktake_pdf_download').response)).lager.getStocktakePdf('auto82');
   assert.equal(link.kind, 'download');
   if (link.kind === 'download') {
     assert.equal(link.download.sizeBytes, 44);
-    assert.equal(link.download.fileName, 'stocktake-auto78-quantities.pdf');
+    assert.equal(link.download.fileName, 'stocktake-auto82-quantities.pdf');
     assert.match(link.download.sha256, /^[0-9a-f]{64}$/);
   }
   const vorher = client(huelle(fall('error_get_stocktake_pdf_not_closed').response));
-  await assert.rejects(() => vorher.lager.getStocktakePdf('auto81'), (e) => isInventoryError(e, 'stocktake_not_closed'));
+  await assert.rejects(() => vorher.lager.getStocktakePdf('auto85'), (e) => isInventoryError(e, 'stocktake_not_closed'));
   // Erfolg ohne Datei und ohne Link ist kaputt; ein Link ohne Pruefsumme ebenso.
-  await assert.rejects(() => client(erfolg({})).lager.getStocktakePdf('auto78'), (e) => e instanceof KasseneckValidationError && e.scope === 'response');
+  await assert.rejects(() => client(erfolg({})).lager.getStocktakePdf('auto82'), (e) => e instanceof KasseneckValidationError && e.scope === 'response');
   const { sha256: _weg, ...ohnePruefsumme } = fall('get_stocktake_pdf_download').response.data.download;
-  await assert.rejects(() => client(erfolg({ download: ohnePruefsumme })).lager.getStocktakePdf('auto78'), /sha256/);
-  await assert.rejects(() => client(erfolg({ download: { ...ohnePruefsumme, sha256: 'ab', sizeBytes: 4.5 } })).lager.getStocktakePdf('auto78'), /sizeBytes/);
+  await assert.rejects(() => client(erfolg({ download: ohnePruefsumme })).lager.getStocktakePdf('auto82'), /sha256/);
+  await assert.rejects(() => client(erfolg({ download: { ...ohnePruefsumme, sha256: 'ab', sizeBytes: 4.5 } })).lager.getStocktakePdf('auto82'), /sizeBytes/);
 });
 
 test('Inventur: vor dem Senden nur, was ohne Netz sicher falsch ist (nichts geht hinaus)', async () => {
   const { lager, anfragen } = client();
   const faelle: Array<[string, () => Promise<unknown>, RegExp]> = [
-    ['ohne Schluessel', () => lager.recordStocktakeCount({ stocktakeId: 'auto78', articleId: 'kornspitz', quantity: 37000 } as never), /idempotencyKey/],
-    ['Schluessel zu lang', () => lager.reviewStocktake({ idempotencyKey: 'k'.repeat(121), stocktakeId: 'auto78' }), /idempotencyKey/],
+    ['ohne Schluessel', () => lager.recordStocktakeCount({ stocktakeId: 'auto82', articleId: 'kornspitz', quantity: 37000 } as never), /idempotencyKey/],
+    ['Schluessel zu lang', () => lager.reviewStocktake({ idempotencyKey: 'k'.repeat(121), stocktakeId: 'auto82' }), /idempotencyKey/],
     ['ohne Inventur', () => lager.reviewStocktake({ idempotencyKey: 'k1', stocktakeId: ' ' }), /stocktakeId/],
-    ['Menge als Bruch', () => lager.recordStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto78', articleId: 'kornspitz', quantity: 37.5 }), /quantity/],
-    ['Menge fehlt', () => lager.recordStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto78', articleId: 'kornspitz' } as never), /quantity/],
-    ['ohne Artikel', () => lager.recordStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto78', articleId: '', quantity: 1000 }), /articleId/],
-    ['Seriennummern keine Liste', () => lager.recordStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto78', articleId: 'a', quantity: 1000, serialNumbers: 'KB-0001' as never }), /serialNumbers/],
-    ['Storno ohne Zaehlung', () => lager.voidStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto78', countId: '', reason: 'doppelt' }), /countId/],
-    ['Storno ohne Grund', () => lager.voidStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto78', countId: 'z1', reason: '  ' }), /reason/],
-    ['Nachzaehlen leer', () => lager.recountStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto78', items: [], reason: 'fehlt' }), /items/],
-    ['Nachzaehlen ohne Artikel', () => lager.recountStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto78', items: [{} as never], reason: 'fehlt' }), /items\[0\]\.articleId/],
-    ['Nachzaehlen ohne Grund', () => lager.recountStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto78', items: [{ articleId: 'a' }], reason: '' }), /reason/],
-    ['Abschluss mit Text statt Wahrheitswert', () => lager.closeStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto78', uncountedAsZero: 'ja' as never }), /uncountedAsZero/],
-    ['Abbruch ohne Grund', () => lager.cancelStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto78' } as never), /reason/],
+    ['Menge als Bruch', () => lager.recordStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto82', articleId: 'kornspitz', quantity: 37.5 }), /quantity/],
+    ['Menge fehlt', () => lager.recordStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto82', articleId: 'kornspitz' } as never), /quantity/],
+    ['ohne Artikel', () => lager.recordStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto82', articleId: '', quantity: 1000 }), /articleId/],
+    ['Seriennummern keine Liste', () => lager.recordStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto82', articleId: 'a', quantity: 1000, serialNumbers: 'KB-0001' as never }), /serialNumbers/],
+    ['Storno ohne Zaehlung', () => lager.voidStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto82', countId: '', reason: 'doppelt' }), /countId/],
+    ['Storno ohne Grund', () => lager.voidStocktakeCount({ idempotencyKey: 'k1', stocktakeId: 'auto82', countId: 'z1', reason: '  ' }), /reason/],
+    ['Nachzaehlen leer', () => lager.recountStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto82', items: [], reason: 'fehlt' }), /items/],
+    ['Nachzaehlen ohne Artikel', () => lager.recountStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto82', items: [{} as never], reason: 'fehlt' }), /items\[0\]\.articleId/],
+    ['Nachzaehlen ohne Grund', () => lager.recountStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto82', items: [{ articleId: 'a' }], reason: '' }), /reason/],
+    ['Abschluss mit Text statt Wahrheitswert', () => lager.closeStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto82', uncountedAsZero: 'ja' as never }), /uncountedAsZero/],
+    ['Abbruch ohne Grund', () => lager.cancelStocktake({ idempotencyKey: 'k1', stocktakeId: 'auto82' } as never), /reason/],
     ['Anlage ohne Umfang', () => lager.createStocktake({ idempotencyKey: 'k1', locationId: 'haupt', type: 'perpetual' } as never), /scope/],
     ['Anlage ohne Standort', () => lager.createStocktake({ idempotencyKey: 'k1', scope: { type: 'all' }, type: 'perpetual' } as never), /locationId/],
     ['Liste ohne Inventur', () => lager.listStocktakeItems({} as never), /stocktakeId/],
-    ['Liste mit limit 0', () => lager.listStocktakeCounts({ stocktakeId: 'auto78', limit: 0 }), /limit/],
+    ['Liste mit limit 0', () => lager.listStocktakeCounts({ stocktakeId: 'auto82', limit: 0 }), /limit/],
     ['Protokoll ohne Kennung', () => lager.getStocktakePdf(''), /stocktakeId/],
   ];
   for (const [name, aufruf, muster] of faelle) {
@@ -294,15 +294,15 @@ test('Inventur: kaputte Antworten werden nie zu 0 oder „ungezaehlt“', async 
   const zaehlung = fall('list_stocktake_counts').response.data.counts[0];
   const kopf = fall('get_stocktake_counting').response.data.stocktake;
   const kaputt: Array<[string, () => Promise<unknown>, string]> = [
-    ['Menge als Bruch', () => client(erfolg({ items: [{ ...pos, quantity: 12000.5 }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto78' }), 'items[0].quantity'],
-    ['gezaehlt ohne Menge', () => client(erfolg({ items: [{ ...pos, quantity: null }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto78' }), 'items[0].quantity'],
-    ['counted fehlt', () => client(erfolg({ items: [{ ...pos, counted: undefined }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto78' }), 'items[0].counted'],
-    ['Runde fehlt', () => client(erfolg({ items: [{ ...pos, round: undefined }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto78' }), 'items[0].round'],
-    ['Soll als Text', () => client(erfolg({ items: [{ ...pos, expectedQuantity: '24000' }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto78' }), 'items[0].expectedQuantity'],
-    ['Zaehlmenge fehlt', () => client(erfolg({ counts: [{ ...zaehlung, quantity: undefined }], nextCursor: null })).lager.listStocktakeCounts({ stocktakeId: 'auto78' }), 'counts[0].quantity'],
-    ['Positionen fehlen', () => client(erfolg({ stocktake: { ...kopf, progress: { recountOpen: false } } })).lager.getStocktake('auto78'), 'stocktake.progress.items'],
-    ['Liste fehlt', () => client(erfolg({ nextCursor: null })).lager.listStocktakeCounts({ stocktakeId: 'auto78' }), 'data.counts'],
-    ['Kopf ohne Kennung', () => client(erfolg({ stocktake: { ...kopf, id: '' } })).lager.getStocktake('auto78'), 'stocktake.id'],
+    ['Menge als Bruch', () => client(erfolg({ items: [{ ...pos, quantity: 12000.5 }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto82' }), 'items[0].quantity'],
+    ['gezaehlt ohne Menge', () => client(erfolg({ items: [{ ...pos, quantity: null }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto82' }), 'items[0].quantity'],
+    ['counted fehlt', () => client(erfolg({ items: [{ ...pos, counted: undefined }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto82' }), 'items[0].counted'],
+    ['Runde fehlt', () => client(erfolg({ items: [{ ...pos, round: undefined }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto82' }), 'items[0].round'],
+    ['Soll als Text', () => client(erfolg({ items: [{ ...pos, expectedQuantity: '24000' }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto82' }), 'items[0].expectedQuantity'],
+    ['Zaehlmenge fehlt', () => client(erfolg({ counts: [{ ...zaehlung, quantity: undefined }], nextCursor: null })).lager.listStocktakeCounts({ stocktakeId: 'auto82' }), 'counts[0].quantity'],
+    ['Positionen fehlen', () => client(erfolg({ stocktake: { ...kopf, progress: { recountOpen: false } } })).lager.getStocktake('auto82'), 'stocktake.progress.items'],
+    ['Liste fehlt', () => client(erfolg({ nextCursor: null })).lager.listStocktakeCounts({ stocktakeId: 'auto82' }), 'data.counts'],
+    ['Kopf ohne Kennung', () => client(erfolg({ stocktake: { ...kopf, id: '' } })).lager.getStocktake('auto82'), 'stocktake.id'],
   ];
   for (const [name, aufruf, stelle] of kaputt) {
     await assert.rejects(aufruf, (e) => e instanceof KasseneckValidationError && e.scope === 'response' && e.message.includes(stelle), name);
@@ -311,27 +311,27 @@ test('Inventur: kaputte Antworten werden nie zu 0 oder „ungezaehlt“', async 
 
 test('listStocktakes/iterateStocktakes: updatedSince als Date geht als ISO hinaus, Seiten folgen nextCursor, doppelter Cursor endet', async () => {
   const kopf = fall('list_stocktakes').response.data.stocktakes[0];
-  const zweiter = { ...kopf, id: 'auto79', updatedAt: '2026-10-06T09:00:00.000Z' };
+  const zweiter = { ...kopf, id: 'auto83', updatedAt: '2026-10-06T09:00:00.000Z' };
   const { lager, anfragen } = client(erfolg({ stocktakes: [kopf], nextCursor: 'c1' }), erfolg({ stocktakes: [zweiter], nextCursor: null }));
   const seit = new Date('2026-10-06T08:00:00.000Z');
   const gesehen: string[] = [];
   for await (const s of lager.iterateStocktakes({ updatedSince: seit, status: 'counting', limit: 1 })) gesehen.push(s.id);
-  assert.deepEqual(gesehen, ['auto78', 'auto79']);
+  assert.deepEqual(gesehen, ['auto82', 'auto83']);
   assert.deepEqual(params(anfragen[0]), { updatedSince: '2026-10-06T08:00:00.000Z', status: 'counting', limit: 1 });
   assert.deepEqual(params(anfragen[1]), { updatedSince: '2026-10-06T08:00:00.000Z', status: 'counting', limit: 1, cursor: 'c1' });
 
   const schleife = client(erfolg({ items: [], nextCursor: 'c1' }), erfolg({ items: [], nextCursor: 'c1' }));
   await assert.rejects(async () => {
-    for await (const _ of schleife.lager.iterateStocktakeItems({ stocktakeId: 'auto78' })) { /* leer */ }
+    for await (const _ of schleife.lager.iterateStocktakeItems({ stocktakeId: 'auto82' })) { /* leer */ }
   }, /nextCursor/);
 
   const zaehlungen = client(erfolg({ counts: fall('list_stocktake_counts').response.data.counts, nextCursor: null }));
   const alle = [];
-  for await (const z of zaehlungen.lager.iterateStocktakeCounts({ stocktakeId: 'auto78', articleId: 'kipferl' })) alle.push(z);
+  for await (const z of zaehlungen.lager.iterateStocktakeCounts({ stocktakeId: 'auto82', articleId: 'kipferl' })) alle.push(z);
   assert.equal(alle.length, 2);
   assert.equal(alle[0]!.voided?.reason, 'Kiste doppelt gezählt');
   assert.equal(alle[1]!.voided, null);
-  assert.deepEqual(params(zaehlungen.anfragen[0]), { stocktakeId: 'auto78', articleId: 'kipferl' });
+  assert.deepEqual(params(zaehlungen.anfragen[0]), { stocktakeId: 'auto82', articleId: 'kipferl' });
 });
 
 test('Kornspitz (Plan, Aufgabe 2): gezaehlt 37 bei Soll 37 ergibt Differenz 0, bei Soll 40 Differenz −3', async () => {
@@ -361,15 +361,15 @@ test('getStocktakePdf als freie Funktion: mit createPdfOrDataTransport von der P
     return antworten.shift()!;
   };
   const transport = createPdfOrDataTransport({ auth: inventoryKeyAuth({ apiKey: API_KEY }), fetch });
-  const datei = await getStocktakePdf(transport, 'auto78');
+  const datei = await getStocktakePdf(transport, 'auto82');
   assert.deepEqual(datei.kind === 'pdf' ? [...datei.pdf] : null, [...pdf]);
-  const link = await getStocktakePdf(transport, 'auto78');
-  assert.equal(link.kind === 'download' ? link.download.fileName : null, 'stocktake-auto78-quantities.pdf');
+  const link = await getStocktakePdf(transport, 'auto82');
+  assert.equal(link.kind === 'download' ? link.download.fileName : null, 'stocktake-auto82-quantities.pdf');
   assert.deepEqual(gesendet.map((g) => g.url), ['https://api.kasseneck.at/v3/getStocktakePdf', 'https://api.kasseneck.at/v3/getStocktakePdf']);
-  assert.deepEqual(gesendet[0]!.params, { stocktakeId: 'auto78' });
+  assert.deepEqual(gesendet[0]!.params, { stocktakeId: 'auto82' });
   // Der Transport selbst: PDF als Bytes, Erfolgshuelle als data.
   const roh = createPdfOrDataTransport({ auth: inventoryKeyAuth({ apiKey: API_KEY }), fetch: async () => erfolg({ ok: 1 }) });
-  assert.deepEqual(await roh('getStocktakePdf', { stocktakeId: 'auto78' }), { data: { ok: 1 } });
+  assert.deepEqual(await roh('getStocktakePdf', { stocktakeId: 'auto82' }), { data: { ok: 1 } });
 });
 
 test('Seriennummern der Position nur, wenn der Server sie sendet; die Zaehlung traegt sie immer', async () => {
@@ -379,7 +379,7 @@ test('Seriennummern der Position nur, wenn der Server sie sendet; die Zaehlung t
   assert.deepEqual(liste.serialNumbers, []);
   const zaehlung = fall('list_stocktake_counts').response.data.counts[0];
   const { serialNumbers: _weg, ...ohne } = zaehlung;
-  await assert.rejects(() => client(erfolg({ counts: [ohne], nextCursor: null })).lager.listStocktakeCounts({ stocktakeId: 'auto78' }),
+  await assert.rejects(() => client(erfolg({ counts: [ohne], nextCursor: null })).lager.listStocktakeCounts({ stocktakeId: 'auto82' }),
     (e) => e instanceof KasseneckValidationError && e.message.includes('counts[0].serialNumbers'));
 });
 
@@ -388,16 +388,16 @@ test('Akteure: ein kaputter Eintrag ist ein Antwortfehler, kein stilles Weglasse
   const kopf = fall('get_stocktake_counting').response.data.stocktake;
   const zaehlung = fall('list_stocktake_counts').response.data.counts[0];
   const kaputt: Array<[string, () => Promise<unknown>, string]> = [
-    ['Zaehler als Text', () => client(erfolg({ items: [{ ...pos, countedBy: ['kornblum'] }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto78' }), 'items[0].countedBy[0]'],
-    ['Zaehler null in der Liste', () => client(erfolg({ items: [{ ...pos, countedBy: [null] }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto78' }), 'items[0].countedBy[0]'],
-    ['Zaehlerliste fehlt', () => client(erfolg({ items: [{ ...pos, countedBy: undefined }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto78' }), 'items[0].countedBy'],
-    ['angelegt von als Text', () => client(erfolg({ stocktake: { ...kopf, createdBy: 'api' } })).lager.getStocktake('auto78'), 'stocktake.createdBy'],
-    ['Zaehler der Zaehlung als Zahl', () => client(erfolg({ counts: [{ ...zaehlung, countedBy: 7 }], nextCursor: null })).lager.listStocktakeCounts({ stocktakeId: 'auto78' }), 'counts[0].countedBy'],
+    ['Zaehler als Text', () => client(erfolg({ items: [{ ...pos, countedBy: ['kornblum'] }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto82' }), 'items[0].countedBy[0]'],
+    ['Zaehler null in der Liste', () => client(erfolg({ items: [{ ...pos, countedBy: [null] }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto82' }), 'items[0].countedBy[0]'],
+    ['Zaehlerliste fehlt', () => client(erfolg({ items: [{ ...pos, countedBy: undefined }], nextCursor: null })).lager.listStocktakeItems({ stocktakeId: 'auto82' }), 'items[0].countedBy'],
+    ['angelegt von als Text', () => client(erfolg({ stocktake: { ...kopf, createdBy: 'api' } })).lager.getStocktake('auto82'), 'stocktake.createdBy'],
+    ['Zaehler der Zaehlung als Zahl', () => client(erfolg({ counts: [{ ...zaehlung, countedBy: 7 }], nextCursor: null })).lager.listStocktakeCounts({ stocktakeId: 'auto82' }), 'counts[0].countedBy'],
   ];
   for (const [name, aufruf, stelle] of kaputt) {
     await assert.rejects(aufruf, (e) => e instanceof KasseneckValidationError && e.scope === 'response' && e.message.includes(stelle), name);
   }
   // Fehlt der Akteur ganz (null), bleibt er null.
-  const ohne = await client(erfolg({ stocktake: { ...kopf, createdBy: null } })).lager.getStocktake('auto78');
+  const ohne = await client(erfolg({ stocktake: { ...kopf, createdBy: null } })).lager.getStocktake('auto82');
   assert.equal(ohne.createdBy, null);
 });

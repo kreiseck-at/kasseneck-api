@@ -4,7 +4,7 @@
     "default": {
       "sha256": "b3ed9b5e54fb6a0c27c2e9b494c8676926b80b4527236f0f4f71403c455fa477",
       "head": [],
-      "inputsSha256": "011d7b3b92bb440fc823ee17544ae5c00a7518ab1ac12745c58129d3c003d9a1",
+      "inputsSha256": "dfe1b89ec01d699cc4ce42bae861cd1f07cb9dd7cc9f2f2fb77328c8ac619a17",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -24,7 +24,7 @@
         "channel",
         "note"
       ],
-      "inputsSha256": "9f0afbe9837dc28157630846290ec865c7906398210b5955f023af6cb7f1c985",
+      "inputsSha256": "344601ba249f7253125ee56b8f4c0fa85964ceb8d41a2f3bfe57e4172ac84702",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",

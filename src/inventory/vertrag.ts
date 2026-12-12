@@ -9,7 +9,9 @@
  * `BEWEGUNG_QUELLE`, `LAGER_ZUSTAND`, `LAGER_URSACHE`, `ZUSTELLUNG`,
  * `LAGER_ABGANG_GRUND`, `LAGER_ENTNAHME_ART`, `LAGER_NEBENKOSTEN_ART`,
  * `LAGER_VERTEILUNG`, `RESERVIERUNG_STATUS`, die Inventur-Kataloge `INVENTUR_*`,
- * dazu `events`, `errorCodes.inventory`
+ * seit 1.52.0 die Kataloge der Abgaenge (`LAGER_EMPFAENGER_ART`,
+ * `LAGER_ENTNAHME_QUELLE`, `LAGER_GRUND_OHNE_STEUER`, `LAGER_STEUERZEILE_ART`,
+ * `LAGER_AKTEUR_ART`, `LAGER_BERICHT_HINWEIS`), dazu `events`, `errorCodes.inventory`
  * und `warningCodes.inventory`; die Werte der Lieferungen (Status,
  * Abschlussart) aus `schemas.<name>.paramWerte`, weil der Vertrag sie nicht als
  * eigenen Katalog fuehrt. `test/inventory.test.ts` haelt jede Liste
@@ -17,8 +19,10 @@
  */
 
 /**
- * Die 52 Endpunkte (14 aus 5a, 13 aus 5b, 5 aus 5c, 12 der Inventur, seit
- * 1.47.0 die 8 der Lieferungen), in der Reihenfolge von `endpoints.public`.
+ * Die 54 Endpunkte (14 aus 5a, 13 aus 5b, 5 aus 5c, 12 der Inventur, seit
+ * 1.47.0 die 8 der Lieferungen, seit 1.52.0 die 2 der Abgaenge), in der
+ * Reihenfolge von `endpoints.public`. Die Abgaenge stehen dort am Ende der
+ * Liste, nicht neben den uebrigen Lager-Endpunkten.
  */
 export const INVENTORY_ENDPOINTS = [
   'getArticle',
@@ -73,6 +77,8 @@ export const INVENTORY_ENDPOINTS = [
   'voidInboundDeliveryCount',
   'closeInboundDelivery',
   'learnArticleCode',
+  'listStockLosses',
+  'getStockLossReport',
 ] as const;
 export type InventoryEndpoint = (typeof INVENTORY_ENDPOINTS)[number];
 
@@ -269,6 +275,20 @@ export const INVENTORY_LIST_LIMIT_MAX = 200;
  * (`invalid_quantity`, `invalid_expiry`, `article_not_found`,
  * `position_not_found`, `serial_articles_not_supported`,
  * `idempotency_conflict`) stehen im Ergebnis der Zaehlung und werfen nie.
+ *
+ * Seit 1.52.0 die Codes der Abgaenge (Ware ausbuchen), im Vertrag vor
+ * `code_not_found` eingefuegt: `recipient_not_allowed` (ein Empfaenger gehoert
+ * nur zu einer Entnahme), `recipient_kind_mismatch` (die Art des Empfaengers
+ * passt nicht zur Art der Entnahme), `recipient_id_required` (Personal,
+ * Kunde oder Sonstige ohne Kennung), `purchase_price_required` (Entnahme
+ * privat, Personal oder Geschenk ohne Einkaufspreis und ohne Lagerwert:
+ * nichts gebucht), `customer_not_found` (`recipient.customerId` ist kein Kunde
+ * des Kontos) und `gift_limit_entries` (mehr als 500 Geschenke an einen
+ * Empfaenger im Jahr). `register_user_not_found` (`registerUserId` ist kein
+ * Kassenbenutzer des Kontos) steht wie bisher bei
+ * [INVENTORY_REQUEST_ERROR_CODES], weil ihn auch die Anmeldung kennt.
+ * `exceeds_stock` traegt die Mengen je Position, siehe
+ * [inventoryStockExcesses].
  */
 export const INVENTORY_ERROR_CODES = [
   'validation',
@@ -372,6 +392,12 @@ export const INVENTORY_ERROR_CODES = [
   'serial_articles_not_supported',
   'invalid_expiry',
   'invoice_not_found',
+  'recipient_not_allowed',
+  'recipient_kind_mismatch',
+  'recipient_id_required',
+  'purchase_price_required',
+  'customer_not_found',
+  'gift_limit_entries',
   'code_not_found',
 ] as const;
 export type InventoryErrorCode = (typeof INVENTORY_ERROR_CODES)[number];
@@ -438,6 +464,14 @@ export type InventoryRequestErrorCode = (typeof INVENTORY_REQUEST_ERROR_CODES)[n
  * fachlich abgewiesen und nicht gebucht (`reason` nennt den Code, dazu
  * `positionId` und `articleId` bzw. `operationId`). Die Mengen bleiben offen;
  * ein Abschluss `complete` endet dann als `partial`.
+ *
+ * Seit 1.52.0 die Hinweise eines Abgangs: `exceeded_stock` (mit
+ * `allowNegativeStock` mehr ausgebucht als im System war; `missingQuantity`
+ * nennt die Fehlmenge in Tausendstel), `recipient_missing` (Entnahme fuer
+ * Personal oder als Geschenk ohne Empfaenger gebucht: bitte nachtragen, wem
+ * die Ware gegeben wurde) und `recipient_link_conflict` (der Kassenbenutzer
+ * ist schon mit einer anderen externen Kennung verknuepft; gezaehlt wurde auf
+ * die mitgeschickte).
  */
 export const INVENTORY_WARNING_CODES = [
   'insufficient_stock',
@@ -449,6 +483,9 @@ export const INVENTORY_WARNING_CODES = [
   'not_booked',
   'recount_uncounted',
   'booking_failed',
+  'exceeded_stock',
+  'recipient_missing',
+  'recipient_link_conflict',
 ] as const;
 export type InventoryWarningCode = (typeof INVENTORY_WARNING_CODES)[number];
 
@@ -460,13 +497,110 @@ export type InventoryWarningCode = (typeof INVENTORY_WARNING_CODES)[number];
 export const STOCK_KINDS = ['quantity', 'serial'] as const;
 export type StockKind = (typeof STOCK_KINDS)[number];
 
-/** Grund eines Abgangs (`recordStockLoss.reason`, Katalog `LAGER_ABGANG_GRUND`). `other` braucht `note`. */
-export const STOCK_LOSS_REASONS = ['breakage', 'shrinkage', 'theft', 'expired', 'withdrawal', 'disposal', 'other'] as const;
+/**
+ * Grund eines Abgangs (`recordStockLoss.reason`, Katalog `LAGER_ABGANG_GRUND`).
+ * `other` braucht `note`. Seit 1.52.0 hinten `internal_use`: Verbrauch im
+ * eigenen Betrieb (keine Umsatzsteuer, kein Empfaenger).
+ */
+export const STOCK_LOSS_REASONS = ['breakage', 'shrinkage', 'theft', 'expired', 'withdrawal', 'disposal', 'other', 'internal_use'] as const;
 export type StockLossReason = (typeof STOCK_LOSS_REASONS)[number];
 
 /** Art einer Entnahme (`withdrawalType`, Katalog `LAGER_ENTNAHME_ART`); Pflicht bei `reason: 'withdrawal'`, sonst nicht erlaubt. */
 export const WITHDRAWAL_TYPES = ['private', 'staff', 'gift', 'sample'] as const;
 export type WithdrawalType = (typeof WITHDRAWAL_TYPES)[number];
+
+// ---- Ware ausbuchen (seit 1.52.0) ------------------------------------------------
+
+/**
+ * Art des Empfaengers einer Entnahme (`recipient.kind`, Katalog
+ * `LAGER_EMPFAENGER_ART`). `owner` nur bei `private` (ohne Kennung), `staff` bei
+ * `staff` (mit `registerUserId` und/oder `externalSystem` + `externalId`),
+ * `customer` und `other` bei `gift` und `sample` (mit `customerId` **oder**
+ * `externalSystem` + `externalId`, nie beidem). Welche Art zu welcher Entnahme
+ * passt, prueft der Server (`recipient_kind_mismatch`, `recipient_not_allowed`).
+ */
+export const STOCK_LOSS_RECIPIENT_KINDS = ['owner', 'staff', 'customer', 'other'] as const;
+export type StockLossRecipientKind = (typeof STOCK_LOSS_RECIPIENT_KINDS)[number];
+
+/**
+ * Woher der Entnahmewert einer Entnahme kommt (`withdrawalValueSource`, Katalog
+ * `LAGER_ENTNAHME_QUELLE`): `purchase_price` (Einkaufspreis im Zeitpunkt der
+ * Entnahme), `stock_value` (kein Einkaufspreis, Naeherung aus dem Lagerwert:
+ * „Preis fehlt“), `none` (nur Muster ohne Wert) und `entered` (im
+ * Kundenbereich eingegeben).
+ */
+export const WITHDRAWAL_VALUE_SOURCES = ['purchase_price', 'stock_value', 'none', 'entered'] as const;
+export type WithdrawalValueSource = (typeof WITHDRAWAL_VALUE_SOURCES)[number];
+
+/**
+ * Warum eine Entnahme keine Umsatzsteuer traegt (`reasonWithoutTax`, Katalog
+ * `LAGER_GRUND_OHNE_STEUER`): `below_gift_limit` (Geschenk unter der Grenze je
+ * Empfaenger und Jahr), `small_business` (Kleinunternehmer) und `sample`
+ * (Muster, nicht steuerbar).
+ */
+export const STOCK_LOSS_REASONS_WITHOUT_TAX = ['below_gift_limit', 'small_business', 'sample'] as const;
+export type StockLossReasonWithoutTax = (typeof STOCK_LOSS_REASONS_WITHOUT_TAX)[number];
+
+/**
+ * Art einer Steuerzeile im Monatsbericht (`laterChanges[].kind`, Katalog
+ * `LAGER_STEUERZEILE_ART`): `withdrawal` (die Entnahme selbst), `retaxation`
+ * (Nachversteuerung eines frueheren Geschenks, als die Grenze ueberschritten
+ * wurde) und `reversal` (Gegenzeile eines Stornos).
+ */
+export const STOCK_LOSS_TAX_LINE_KINDS = ['withdrawal', 'retaxation', 'reversal'] as const;
+export type StockLossTaxLineKind = (typeof STOCK_LOSS_TAX_LINE_KINDS)[number];
+
+/**
+ * Wer einen Abgang gebucht hat (`report.items[].performedBy.kind`, Katalog
+ * `LAGER_AKTEUR_ART`): Inhaber, Kassenbenutzer, Admin, die Lager-API, das
+ * System oder die App.
+ */
+export const STOCK_LOSS_ACTOR_KINDS = ['owner', 'register_user', 'admin', 'api', 'system', 'app'] as const;
+export type StockLossActorKind = (typeof STOCK_LOSS_ACTOR_KINDS)[number];
+
+/**
+ * Hinweise im Monatsbericht (`report.notices[]`, Katalog
+ * `LAGER_BERICHT_HINWEIS`): `provisional` (laufender Monat), `before_start`
+ * (Abgaenge vor dem Start, Steuer nicht von Kasseneck gerechnet),
+ * `changed_later` (nach Monatsende geaendert: Voranmeldung berichtigen),
+ * `correction_box_090` (negative Summe, Berichtigung in Kennzahl 090),
+ * `vat_rate_missing`, `box_missing`, `price_missing` (Entnahmewert aus dem
+ * Lagerwert), `exceeded_stock` (mehr ausgebucht als im System),
+ * `gifts_income_tax` (Kundengeschenke sind ertragsteuerlich meist nicht
+ * abzugsfaehig) und `staff_allowance` (Freibetrag fuer Personal).
+ */
+export const STOCK_LOSS_REPORT_NOTICES = [
+  'provisional',
+  'before_start',
+  'changed_later',
+  'correction_box_090',
+  'vat_rate_missing',
+  'box_missing',
+  'price_missing',
+  'exceeded_stock',
+  'gifts_income_tax',
+  'staff_allowance',
+] as const;
+export type StockLossReportNotice = (typeof STOCK_LOSS_REPORT_NOTICES)[number];
+
+/**
+ * Formate des Monatsberichts als Datei (`getStockLossReport` mit `format`;
+ * [downloadStockLossReport]). Das dritte Format des Servers, `json`, liefert
+ * [getStockLossReport] als Daten. Kein Katalog des Vokabulars.
+ */
+export const STOCK_LOSS_REPORT_FILE_FORMATS = ['pdf', 'csv'] as const;
+export type StockLossReportFileFormat = (typeof STOCK_LOSS_REPORT_FILE_FORMATS)[number];
+
+/** Hoechstens so viele Tage zwischen `from` und `to` bei `listStockLosses`; prueft der Server (`validation` an `to`). */
+export const STOCK_LOSS_PERIOD_MAX_DAYS = 366;
+
+/**
+ * Zeitlimit des Monatsberichts je Aufruf in Millisekunden, wenn keines
+ * angegeben ist: der Server rechnet bis zu 120 s am Stueck (PDF mit vielen
+ * Abgaengen), dazu die Uebertragung. Das allgemeine Zeitlimit des Clients
+ * gilt fuer den Bericht nicht.
+ */
+export const STOCK_LOSS_REPORT_TIMEOUT_MS = 130_000;
 
 /** Art von Nebenkosten eines Wareneingangs (`landedCosts[].type`, Katalog `LAGER_NEBENKOSTEN_ART`). */
 export const LANDED_COST_TYPES = ['freight', 'customs', 'insurance', 'other', 'discount', 'cash_discount'] as const;

@@ -160,6 +160,7 @@ function huellen(holen: FetchLike): Huellen {
 
 const RECHNUNG_ANFRAGE = (): Json => ({ ...(RECHNUNG.request as Json) });
 const { dryRun: _ohne, ...VORSCHAU_EINGANG } = { ...lagerParams('receive_goods_dry_run') };
+const { dryRun: _ohneAbgang, ...VORSCHAU_ABGANG } = { ...lagerParams('record_stock_loss_dry_run') };
 
 /** [Bezeichnung, erwarteter Ausgang, Aufruf ueber die Huelle, gesendeter Name + dryRun]. */
 const FAELLE: Array<[string, ErrorOutcome, (h: Huellen) => Promise<unknown>, string]> = [
@@ -168,6 +169,8 @@ const FAELLE: Array<[string, ErrorOutcome, (h: Huellen) => Promise<unknown>, str
   ['lager: createArticle', 'unknown', (h) => h.lager.createArticle(lagerParams('create_article') as never), 'createArticle null'],
   ['lager: transferStock', 'unknown', (h) => h.lager.transferStock(lagerParams('transfer_stock') as never), 'transferStock null'],
   ['lager: createWebhook', 'unknown', (h) => h.lager.createWebhook(lagerParams('create_webhook') as never), 'createWebhook null'],
+  // Ware ausbuchen (1.52.0): Abgang mit Empfaenger und gebucht von.
+  ['lager: recordStockLoss', 'unknown', (h) => h.lager.recordStockLoss(lagerParams('record_stock_loss_gift') as never), 'recordStockLoss null'],
   // Reservierung mit Wirkung
   ['reservierung: createReservation', 'unknown', (h) => h.lager.createReservation(lagerParams('create_reservation') as never), 'createReservation null'],
   ['reservierung: extendReservation', 'unknown', (h) => h.lager.extendReservation(lagerParams('extend_reservation') as never), 'extendReservation null'],
@@ -201,8 +204,13 @@ const FAELLE: Array<[string, ErrorOutcome, (h: Huellen) => Promise<unknown>, str
   ['lesen: getStocktakePdf (Datei oder Link)', 'rejected', (h) => h.lager.getStocktakePdf('auto78'), 'getStocktakePdf null'],
   ['lesen: getInvoice', 'rejected', (h) => h.rechnung.getInvoice({ invoiceId: 'inv_beispiel' }), 'getInvoice null'],
   ['lesen: listInvoices', 'rejected', (h) => h.rechnung.listInvoices(), 'listInvoices null'],
+  ['lesen: listStockLosses', 'rejected', (h) => h.lager.listStockLosses(lagerParams('list_stock_losses') as never), 'listStockLosses null'],
+  // Der Monatsbericht hat ein eigenes Zeitlimit je Aufruf (Vorgabe 130 s); hier verkuerzt wie das des Clients.
+  ['lesen: getStockLossReport', 'rejected', (h) => h.lager.getStockLossReport({ month: '2026-10', timeoutMs: 20 }), 'getStockLossReport null'],
+  ['lesen: downloadStockLossReport (Datei)', 'rejected', (h) => h.lager.downloadStockLossReport({ month: '2026-10', format: 'csv', timeoutMs: 20 }), 'getStockLossReport null'],
   // Probelauf unter dem Namen des echten Aufrufs
   ['probelauf: previewGoodsReceipt', 'rejected', (h) => h.lager.previewGoodsReceipt(VORSCHAU_EINGANG as never), 'receiveGoods true'],
+  ['probelauf: previewStockLoss', 'rejected', (h) => h.lager.previewStockLoss(VORSCHAU_ABGANG as never), 'recordStockLoss true'],
   ['probelauf: previewInvoice', 'rejected', (h) => h.rechnung.previewInvoice(RECHNUNG_ANFRAGE() as never), 'issueInvoice true'],
   ['probelauf: issueInvoice mit dryRun (ohne Typen)', 'rejected', (h) => h.rechnung.issueInvoice({ ...RECHNUNG_ANFRAGE(), dryRun: true } as never), 'issueInvoice true'],
 ];

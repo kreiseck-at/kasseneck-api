@@ -380,10 +380,10 @@ test('Reservierung: Status aus dem Katalog, Positionen in Tausendstel; Lesen, Li
     antwort(fall('get_reservation_redeemed').response),
     antwort(fall('list_reservations_active').response),
     erfolg({ reservations: [RESERVIERUNG], nextCursor: 'c1' }),
-    erfolg({ reservations: [{ ...RESERVIERUNG, id: 'auto49' }], nextCursor: null }),
+    erfolg({ reservations: [{ ...RESERVIERUNG, id: 'auto53' }], nextCursor: null }),
   );
-  const r: Reservation = await lager.getReservation('auto53');
-  assert.deepEqual(params(anfragen[0]), { reservationId: 'auto53' });
+  const r: Reservation = await lager.getReservation('auto57');
+  assert.deepEqual(params(anfragen[0]), { reservationId: 'auto57' });
   assert.equal(r.status, 'redeemed');
   assert.ok((RESERVATION_STATUSES as readonly string[]).includes(r.status!));
   assert.deepEqual(r.items[0], { articleId: 'roggenbrot', locationId: 'haupt', quantity: 1000, redeemed: 1000, released: 0 });
@@ -392,7 +392,7 @@ test('Reservierung: Status aus dem Katalog, Positionen in Tausendstel; Lesen, Li
   assert.deepEqual(seite, daten('list_reservations_active'));
   const ids: string[] = [];
   for await (const x of lager.iterateReservations({ reference: 'Bestellung 1001' })) ids.push(x.id);
-  assert.deepEqual(ids, ['auto43', 'auto49']);
+  assert.deepEqual(ids, ['auto47', 'auto53']);
   assert.deepEqual(params(anfragen[3]), { reference: 'Bestellung 1001', cursor: 'c1' });
   await assert.rejects(lager.listReservations({ limit: 201 }), anfragefehler);
   assert.equal(anfragen.length, 4);
@@ -405,9 +405,9 @@ test('Reservierung: Bruchzahl, fehlende Menge oder Kennung ist ein Antwortfehler
     { items: 'roggenbrot' }, { id: '' },
   ]) {
     const { lager } = client(erfolg({ reservation: { ...RESERVIERUNG, ...kaputt } }));
-    await assert.rejects(lager.getReservation('auto43'), antwortfehler, JSON.stringify(kaputt));
+    await assert.rejects(lager.getReservation('auto47'), antwortfehler, JSON.stringify(kaputt));
   }
-  await assert.rejects(client(erfolg({})).lager.getReservation('auto43'), antwortfehler);
+  await assert.rejects(client(erfolg({})).lager.getReservation('auto47'), antwortfehler);
 });
 
 test('Reservierung: insufficient_available nennt die fehlenden Positionen, sonst ist die Liste leer', async () => {
@@ -415,7 +415,7 @@ test('Reservierung: insufficient_available nennt die fehlenden Positionen, sonst
   const { lager } = client(antwort(c.response), fehler('Reservierung nicht gefunden.', { code: 'reservation_not_found' }));
   const e = await lager.createReservation(c.params as never).catch((x: unknown) => x);
   assert.ok(isInventoryError(e, 'insufficient_available'));
-  assert.deepEqual(inventoryShortfalls(e), [{ articleId: 'roggenbrot', locationId: 'haupt', requested: 3000, available: 2000 }]);
+  assert.deepEqual(inventoryShortfalls(e), [{ articleId: 'roggenbrot', locationId: 'haupt', requested: 3000, available: 1000 }]);
   const anderer = await lager.getReservation('gibt_es_nicht').catch((x: unknown) => x);
   assert.ok(isInventoryError(anderer, 'reservation_not_found'));
   assert.deepEqual(inventoryShortfalls(anderer), []);
@@ -500,18 +500,18 @@ test('Ereignisse: die 5b-Antworten im Vertrag tragen jedes Feld ihres Schemas', 
 test('issueInvoice: items[].reservationId geht unveraendert hinaus; Hinweis reservation_expired mit reservationId', async () => {
   const anfragen: Aufzeichnung[] = [];
   const antworten = [
-    erfolg({ invoice: { id: 'inv1' }, replayed: false, notice: [{ code: 'reservation_expired', reservationId: 'auto43', message: 'Die Reservierung war schon abgelaufen.' }] }),
-    fehler('Die Reservierung passt nicht zur Position.', { code: 'reservation_mismatch', field: 'items[0].reservationId', reservationId: 'auto43' }),
+    erfolg({ invoice: { id: 'inv1' }, replayed: false, notice: [{ code: 'reservation_expired', reservationId: 'auto47', message: 'Die Reservierung war schon abgelaufen.' }] }),
+    fehler('Die Reservierung passt nicht zur Position.', { code: 'reservation_mismatch', field: 'items[0].reservationId', reservationId: 'auto47' }),
   ];
   const fetch: FetchLike = async (url, init) => { anfragen.push({ url, init }); return antworten[anfragen.length - 1]!; };
   const api = createInvoiceApi({ apiKey: API_KEY, fetch });
   const anfrage: IssueInvoiceRequest = {
     idempotencyKey: 'shop-rechnung-1001', priceMode: 'gross', serviceStart: '2026-10-06', stockLocationId: 'haupt',
-    items: [{ description: 'Roggenbrot', quantity: 2, unitPriceCents: 450, vatRate: 10, articleId: 'roggenbrot', reservationId: 'auto43' }],
+    items: [{ description: 'Roggenbrot', quantity: 2, unitPriceCents: 450, vatRate: 10, articleId: 'roggenbrot', reservationId: 'auto47' }],
   };
   const r = await api.issueInvoice(anfrage);
   assert.deepEqual(params(anfragen[0]), anfrage);
-  assert.deepEqual(r.notice, [{ code: 'reservation_expired', reservationId: 'auto43', message: 'Die Reservierung war schon abgelaufen.' }]);
+  assert.deepEqual(r.notice, [{ code: 'reservation_expired', reservationId: 'auto47', message: 'Die Reservierung war schon abgelaufen.' }]);
   const e = await api.issueInvoice(anfrage).catch((x: unknown) => x);
   assert.ok(isInvoiceError(e, 'reservation_mismatch'));
   assert.equal((e as KasseneckApiError).details['field'], 'items[0].reservationId');

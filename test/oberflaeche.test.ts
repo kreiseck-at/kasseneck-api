@@ -161,10 +161,10 @@ const vokabular = JSON.parse(
 ) as { endpoints: Record<string, string[]>; names: Record<string, string> };
 const aussenName = new Map(Object.entries(vokabular.names).map(([aussen, innen]) => [innen, aussen]));
 
-test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 132, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities, seit 1.47.0 mit den acht Lieferungs-Aufrufen)', () => {
+test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 134, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.52.0 mit listStockLosses und getStockLossReport)', () => {
   const erwartet = vokabular.endpoints['public']!.map((innen) => aussenName.get(innen) ?? innen);
   assert.deepEqual([...PUBLIC_CALLS], erwartet);
-  assert.equal(PUBLIC_CALLS.length, 132);
+  assert.equal(PUBLIC_CALLS.length, 134);
   // Unter /v3 geroutet ist genau die oeffentliche Liste.
   assert.deepEqual([...vokabular.endpoints['v3Routed']!].sort(), [...vokabular.endpoints['public']!].sort());
 });

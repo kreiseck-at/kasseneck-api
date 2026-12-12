@@ -329,7 +329,7 @@ export function createPdfOrDataTransport(options: TransportOptions): KasseneckPd
 /**
  * Ergebnis eines Aufrufs, der eine beliebige Datei **oder** eine Nutzlast
  * liefert: die Datei mit Namen und Inhaltstyp aus den Kopfzeilen der Antwort
- * (`Content-Disposition: attachment`), oder die `data` einer Erfolgshuelle
+ * (`Content-Disposition: attachment` oder `inline`), oder die `data` einer Erfolgshuelle
  * (etwa ein Lese-Link, wenn die Datei zu gross fuer die Antwort ist).
  */
 export type FileOrData =
@@ -355,11 +355,14 @@ export type KasseneckFileOrDataTransport = (
 
 /**
  * Vierter Einstiegspunkt, fuer Aufrufe, deren Datei kein PDF ist (DEP-JSON,
- * CSV, ZIP: `getDepExportFile`). Die Antwort wird nur als Bytes gelesen.
- * Entschieden wird an der Kopfzeile `Content-Disposition: attachment` — eine
+ * CSV, ZIP: `getDepExportFile`; seit 1.52.0 der Monatsbericht der Abgaenge,
+ * `getStockLossReport`). Die Antwort wird nur als Bytes gelesen.
+ * Entschieden wird an der Kopfzeile `Content-Disposition` der Art
+ * `attachment` oder `inline` (so sendet die Lager-API ihre Dateien) — eine
  * Datei ist hier selbst JSON und liesse sich am Inhalt nicht von der
- * Erfolgshuelle trennen. Ohne diese Kopfzeile gilt der Rumpf als Huelle
- * (Erfolg: `{ data }`, Fehler: derselbe fachliche Fehler wie auf dem JSON-Weg).
+ * Erfolgshuelle trennen; eine Huelle traegt die Kopfzeile nie. Ohne sie gilt
+ * der Rumpf als Huelle (Erfolg: `{ data }`, Fehler: derselbe fachliche Fehler
+ * wie auf dem JSON-Weg).
  */
 export function createFileOrDataTransport(options: TransportOptions): KasseneckFileOrDataTransport {
   const kern = createCore(options);
@@ -395,7 +398,7 @@ function dateiOderDatenAuswerten(
   geheimnisse: readonly string[],
   unlesbar: ErrorOutcome,
 ): FileOrData {
-  if (roh.disposition !== null && /^\s*attachment\b/i.test(roh.disposition)) {
+  if (roh.disposition !== null && /^\s*(attachment|inline)\b/i.test(roh.disposition)) {
     return { file: { bytes: roh.bytes, fileName: dateinameAusKopf(roh.disposition), contentType: inhaltstyp } };
   }
   const text = new TextDecoder('utf-8').decode(roh.bytes);

@@ -150,6 +150,9 @@ export const ALL_CALLS = [
   'voidInboundDeliveryCount',
   'closeInboundDelivery',
   'learnArticleCode',
+  // Ware ausbuchen lesen: Abgaenge und Monatsbericht (Lager-API, ./inventory, seit 1.52.0)
+  'listStockLosses',
+  'getStockLossReport',
   // Signaturkarte bestellen und Bestellung lesen
   'orderSignatureCard',
   'getSignatureCardOrder',
@@ -382,6 +385,9 @@ export const PUBLIC_CALLS = [
   // EWP-Meldung (Einwegpfand) lesen und Zusatzmengen setzen, nur unter /v3.
   'getEwpReport',
   'setEwpExtraQuantities',
+  // Lager-API: Abgaenge lesen und Monatsbericht (Ware ausbuchen, seit 1.52.0), im Vertrag am Ende der Liste.
+  'listStockLosses',
+  'getStockLossReport',
 ] as const;
 
 /**
@@ -630,7 +636,7 @@ export type CallWithoutEffectReason = 'read' | 'repeatable';
  *   zugestellter Link wird nie bezahlt; Geld bewegt erst die Zahlung bzw.
  *   `stripeCaptureIntent`).
  *
- * Probelaeufe (`previewGoodsReceipt`, `previewInvoice`) teilen den Namen mit
+ * Probelaeufe (`previewGoodsReceipt`, `previewStockLoss`, `previewInvoice`) teilen den Namen mit
  * dem echten Aufruf und stehen darum nicht hier; die Huellen setzen fuer sie
  * `hasEffect: false` beim Aufruf, das nur zusammen mit `dryRun: true` gilt
  * (siehe `TransportCallOptions`).
@@ -702,6 +708,8 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   getStocktake: 'read',
   getSignatureCardOrder: 'read',
   getStocktakePdf: 'read',
+  // Monatsbericht der Abgaenge (Daten oder Datei): reines Lesen, vermerkt nichts.
+  getStockLossReport: 'read',
   // Behaelt die TID des Geraets bzw. vergibt eine freie; eine Wiederholung liefert dieselbe Zuordnung und bucht nichts.
   getTerminalAccess: 'repeatable',
   getVariantGroup: 'read',
@@ -736,6 +744,7 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   listRegisterUsersForDevice: 'read',
   listReservations: 'read',
   listStock: 'read',
+  listStockLosses: 'read',
   listStockMovements: 'read',
   listStocktakeCounts: 'read',
   listStocktakeItems: 'read',
