@@ -9,19 +9,27 @@
  *
  * Reihenfolge: Ueberschrift, Leerzeile, Zahl (zentriert, doppelt gross, fett),
  * Leerzeile, Pruefzeile mit den Umlauten, Modell (wenn bekannt), auf Wunsch die
- * Pruefzeile ueber die volle Breite mit ihrem Hinweis, Schnitt. Die Pruefzeile
- * steht in der Code-Tabelle des Druckers (`codePage`): druckt sie falsch, passt
- * die Tabelle nicht.
+ * Pruefzeile ueber die volle Breite mit ihrem Hinweis, Schnitt.
+ *
+ * Nur die Pruefzeile steht in der Code-Tabelle des Druckers (`codePage`):
+ * druckt sie falsch, passt die Tabelle nicht. Alles andere (Ueberschrift,
+ * Modell, Hinweis) geht vorher durch `escPosPrintableText(text, 'replacement')`
+ * und ist danach ASCII, je Zeichen ein Byte: „Kasseneck - Drucker verbinden“,
+ * „waehlen“. So bleibt der Bon auch auf einem Drucker mit anderer echter
+ * Tabelle lesbar, und npm und Dart brechen dieselben Zeilen um. Am Bildschirm
+ * der Kasse bleibt der Katalogtext unveraendert.
  *
  * Bildschirm und Papier zeigen dasselbe Blatt: `printerCheckSheet` liefert es
  * im Zeilenmodell des Beleg-Blatts, `printerCheckSheetBytes` druckt genau diese
  * Zeilen. Gemeinsamer Prueffall mit dem Dart-Zwilling:
- * `fixtures/expected/printer-check-sheet.{mm58,mm80}.hex` und `.lines.json`.
+ * `fixtures/expected/printer-check-sheet.{mm80,mm58,mm58-umbruch,mm58-pc437}.hex`
+ * und `.lines.json`.
  */
 import type { ReceiptSheet, SheetBlock } from './blatt.js';
 import { CHARS_PER_PAPER_SIZE } from './grid.js';
 import { labelText, messageText } from '../pos/texte.js';
-import type { CodeTableId } from '../printing/code-tables.js';
+import { CODE_TABLES, type CodeTableId } from '../printing/code-tables.js';
+import { escPosPrintableText } from '../printing/printable.js';
 import {
   createEscPosDocument,
   escPosBytes,
@@ -31,16 +39,33 @@ import {
   escPosText,
   wrapText,
   type PosAlign,
+  type PosCodeTable,
   type PosPaperSize,
 } from '../printing/escpos.js';
 
 export interface PrinterCheckSheetInput {
-  /** Die Pruefzahl, zweistellig (10 bis 99). */
+  /** Die Pruefzahl, eine ganze Zahl von 10 bis 99; alles andere wirft `RangeError`. */
   number: number;
   paperSize: PosPaperSize;
-  /** Code-Tabelle des Druckers; `wpc1252` ist die Vorgabe des Pakets. */
-  codePage: CodeTableId;
-  /** Modell des Druckers, wenn bekannt; sonst entfaellt die Zeile. */
+  /**
+   * Code-Tabelle des Druckers, Pflicht und ohne Vorgabe. Genommen wird eine
+   * Tabelle des Katalogs (`CodeTableId`) oder ein Name der Kassen, und zwar
+   * ausdruecklich abgebildet:
+   * - `'CP1252'` -> `wpc1252`, `'CP437'` -> `pc437`: so stehen sie in der
+   *   Geraete-Einstellung `codePage` (`PosCodePage`) und im Druckerkatalog;
+   * - `PosCodeTable` (die Web-Kasse aus `bonZeichensatz`) nach derselben
+   *   Bedeutung: die beiden alten Namen wie oben, eine Tabelle des Katalogs
+   *   bleibt sie selbst.
+   * Alles andere wirft `RangeError`, auch `'cp1252'`/`'cp437'` klein; nie
+   * still `wpc1252`. Darum nicht ueber `codeTableFromSetting` gehen: die nimmt
+   * nur die kleinen Namen und macht aus `'CP437'` `wpc1252`.
+   */
+  codePage: PosCodeTable;
+  /**
+   * Modell des Druckers, wenn bekannt; sonst (oder leer) entfaellt die Zeile.
+   * Steuerzeichen (0x00-0x1F, 0x7F) werden Leerzeichen, nie Befehle an den
+   * Drucker; gedruckt werden hoechstens 64 Zeichen.
+   */
   model: string | null;
   /** Die Pruefzeile ueber die volle Breite (Einrichten am Computer mit Breitenwahl). */
   checkLine: boolean;
@@ -52,6 +77,41 @@ const PRUEFZEILE = 'Ä Ö Ü ä ö ü ß €';
 const MIN_ZAHL = 10;
 const MAX_ZAHL = 99;
 
+/** Hoechstens so viele Zeichen des Modells kommen auf den Bon (wie die Einstellung `printerModel`). */
+const MODELL_MAX = 64;
+
+/** Die Zahl muss zweistellig und ganz sein: sie wird abgetippt und verglichen. */
+function pruefeZahl(number: number): void {
+  if (!Number.isInteger(number) || number < MIN_ZAHL || number > MAX_ZAHL) {
+    throw new RangeError(`Die Pruefzahl muss eine ganze Zahl von ${MIN_ZAHL} bis ${MAX_ZAHL} sein: ${String(number)}`);
+  }
+}
+
+/** Die Tabelle des Druckers aus `codePage` (siehe `PrinterCheckSheetInput.codePage`). */
+function tabelleDesDruckers(codePage: PosCodeTable): CodeTableId {
+  if (codePage === 'CP1252') return 'wpc1252';
+  if (codePage === 'CP437') return 'pc437';
+  const tabelle = CODE_TABLES.find((t) => t.id === codePage);
+  if (tabelle === undefined) throw new RangeError(`Unbekannte Code-Tabelle fuer den Pruefbon: ${String(codePage)}`);
+  return tabelle.id;
+}
+
+/** Nur Leerzeichen an den Raendern weg (nicht `trim()`: npm und Dart sollen gleich kuerzen). */
+const ohneRandLeerzeichen = (text: string): string => text.replace(/^ +| +$/g, '');
+
+/**
+ * Das Modell, wie es auf den Bon kommt: Steuerzeichen werden Leerzeichen
+ * (ein `ESC p` im Namen oeffnete sonst die Lade), dann hoechstens 64 Zeichen.
+ */
+function modellZeile(model: string | null): string {
+  if (model === null) return '';
+  const ohneSteuerzeichen = ohneRandLeerzeichen(model.replace(/[\x00-\x1f\x7f]/g, ' '));
+  return ohneRandLeerzeichen(Array.from(ohneSteuerzeichen).slice(0, MODELL_MAX).join(''));
+}
+
+/** Text ausser der Pruefzeile: ASCII, je Zeichen ein Byte, in jeder Tabelle gleich. */
+const druckbar = (text: string): string => escPosPrintableText(text, 'replacement');
+
 /** Ein Block mit der Ausrichtung, in der ihn der Drucker setzt. */
 interface Eintrag {
   readonly block: SheetBlock & { readonly kind: 'line' };
@@ -59,6 +119,8 @@ interface Eintrag {
 }
 
 function eintraege(eingabe: PrinterCheckSheetInput): Eintrag[] {
+  pruefeZahl(eingabe.number);
+  tabelleDesDruckers(eingabe.codePage);
   const breite = CHARS_PER_PAPER_SIZE[eingabe.paperSize];
   if (breite === undefined) throw new Error(`Unbekannte Papierbreite: ${String(eingabe.paperSize)}`);
   const zeile = (text: string, align: PosAlign, bold = false, doubleSizeLead?: number): Eintrag => {
@@ -70,7 +132,9 @@ function eintraege(eingabe: PrinterCheckSheetInput): Eintrag[] {
       align,
     };
   };
-  const mehrere = (text: string, align: PosAlign, bold = false): Eintrag[] => wrapText(text, breite).map((t) => zeile(t, align, bold));
+  // Erst druckbar machen, dann umbrechen: der Umbruch zaehlt dann die Zeichen, die auch gedruckt werden.
+  const mehrere = (text: string, align: PosAlign, bold = false): Eintrag[] =>
+    wrapText(druckbar(text), breite).map((t) => zeile(t, align, bold));
 
   const liste: Eintrag[] = [
     ...mehrere(labelText('printer.check_title'), 'center', true),
@@ -80,7 +144,7 @@ function eintraege(eingabe: PrinterCheckSheetInput): Eintrag[] {
     zeile('', 'left'),
     zeile(PRUEFZEILE, 'center'),
   ];
-  const modell = eingabe.model?.trim() ?? '';
+  const modell = modellZeile(eingabe.model ?? null);
   if (modell !== '') liste.push(...mehrere(modell, 'center'));
   if (eingabe.checkLine) {
     liste.push(zeile(`|${'-'.repeat(breite - 2)}|`, 'left'));
@@ -100,9 +164,10 @@ export function printerCheckSheet(input: PrinterCheckSheetInput): ReceiptSheet {
  * mittig), voller Schnitt.
  */
 export function printerCheckSheetBytes(input: PrinterCheckSheetInput): Uint8Array {
-  const doc = createEscPosDocument({ paperSize: input.paperSize, codeTable: input.codePage });
+  const zeilen = eintraege(input);
+  const doc = createEscPosDocument({ paperSize: input.paperSize, codeTable: tabelleDesDruckers(input.codePage) });
   escPosReset(doc);
-  for (const { block, align } of eintraege(input)) {
+  for (const { block, align } of zeilen) {
     if (block.blank) {
       escPosEmptyLines(doc, 1);
       continue;
@@ -120,10 +185,16 @@ export function printerCheckSheetBytes(input: PrinterCheckSheetInput): Uint8Arra
  * Die naechste Pruefzahl: gleichverteilt von 10 bis 99, nie die vom vorigen
  * Versuch (sonst taeuscht ein alter Bon im Schacht). Ist `previous` keine Zahl
  * von 10 bis 99, wird nichts ausgenommen.
+ *
+ * `random` liefert Werte in [0, 1); Werte darunter oder darueber werden auf
+ * diesen Bereich geklemmt (unter 0 die kleinste, ab 1 die groesste Zahl), ein
+ * nicht endlicher Wert (`NaN`, `Infinity`) wirft `RangeError`.
  */
 export function nextPrinterCheckNumber(previous: number | null, random: () => number = Math.random): number {
   const ausnahme = previous !== null && Number.isInteger(previous) && previous >= MIN_ZAHL && previous <= MAX_ZAHL ? previous : null;
   const anzahl = MAX_ZAHL - MIN_ZAHL + 1 - (ausnahme === null ? 0 : 1);
-  const n = MIN_ZAHL + Math.min(anzahl - 1, Math.floor(random() * anzahl));
+  const wert = random();
+  if (!Number.isFinite(wert)) throw new RangeError(`random muss eine endliche Zahl liefern: ${String(wert)}`);
+  const n = MIN_ZAHL + Math.min(anzahl - 1, Math.floor(Math.min(Math.max(wert, 0), 1) * anzahl));
   return ausnahme !== null && n >= ausnahme ? n + 1 : n;
 }

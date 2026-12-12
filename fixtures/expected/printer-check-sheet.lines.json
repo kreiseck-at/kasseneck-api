@@ -12,7 +12,7 @@
       "blocks": [
         {
           "kind": "line",
-          "text": "         Kasseneck – Drucker verbinden          ",
+          "text": "         Kasseneck - Drucker verbinden          ",
           "bold": true,
           "blank": false
         },
@@ -55,7 +55,7 @@
         },
         {
           "kind": "line",
-          "text": "   Linie in einer Zeile? Sonst 58 mm wählen.    ",
+          "text": "   Linie in einer Zeile? Sonst 58 mm waehlen.   ",
           "bold": false,
           "blank": false
         }
@@ -75,7 +75,7 @@
       "blocks": [
         {
           "kind": "line",
-          "text": " Kasseneck – Drucker verbinden  ",
+          "text": " Kasseneck - Drucker verbinden  ",
           "bold": true,
           "blank": false
         },
@@ -126,7 +126,7 @@
       "blocks": [
         {
           "kind": "line",
-          "text": " Kasseneck – Drucker verbinden  ",
+          "text": " Kasseneck - Drucker verbinden  ",
           "bold": true,
           "blank": false
         },
@@ -181,7 +181,82 @@
         },
         {
           "kind": "line",
-          "text": "           mm wählen.           ",
+          "text": "          mm waehlen.           ",
+          "bold": false,
+          "blank": false
+        }
+      ]
+    }
+  },
+  "mm58-pc437": {
+    "input": {
+      "number": 83,
+      "paperSize": "mm58",
+      "codePage": "pc437",
+      "model": "Bondrucker Größe 58 Küchenbon Xä",
+      "checkLine": true
+    },
+    "sheet": {
+      "charsPerLine": 32,
+      "blocks": [
+        {
+          "kind": "line",
+          "text": " Kasseneck - Drucker verbinden  ",
+          "bold": true,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "                                ",
+          "bold": false,
+          "blank": true
+        },
+        {
+          "kind": "line",
+          "text": "               83               ",
+          "bold": true,
+          "blank": false,
+          "doubleSizeLead": 32
+        },
+        {
+          "kind": "line",
+          "text": "                                ",
+          "bold": false,
+          "blank": true
+        },
+        {
+          "kind": "line",
+          "text": "        Ä Ö Ü ä ö ü ß €         ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "Bondrucker Groesse 58 Kuechenbon",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "              Xae               ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "|------------------------------|",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": " Linie in einer Zeile? Sonst 58 ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "          mm waehlen.           ",
           "bold": false,
           "blank": false
         }
