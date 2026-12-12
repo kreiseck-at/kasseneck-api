@@ -62,10 +62,11 @@ export type SheetBlock =
       /**
        * Die ersten n Spalten sind EINE Zelle, deren Inhalt (ohne Leerraum)
        * doppelt breit und doppelt hoch steht -- die Zeile ist dann zwei
-       * Zeilen hoch. Nur das Testblatt des Zeichensatzes setzt das (Nummern
-       * links); fehlt es, ist alles einfach gross. Ein Zeichner, der das Feld
-       * nicht kennt, zeigt die Zeile in einfacher Groesse, die Spalten
-       * bleiben dieselben.
+       * Zeilen hoch. Gesetzt wird es vom Testblatt des Zeichensatzes (die
+       * Nummern links) und vom Pruefbon zum Verbinden eines Druckers (die
+       * Pruefzahl, n ist dort die ganze Zeile); fehlt es, ist alles einfach
+       * gross. Ein Zeichner, der das Feld nicht kennt, zeigt die Zeile in
+       * einfacher Groesse, die Spalten bleiben dieselben.
        */
       readonly doubleSizeLead?: number;
     }
