@@ -20,6 +20,8 @@ Check receipt for connecting a printer. Reason: the POS only keeps a found print
 - **Number:** `nextPrinterCheckNumber(previous, random?)` is uniform over 10 to 99 and never the previous one; a `previous` outside 10 to 99 excludes nothing. A `random` value below 0 or from 1 on is clamped to the range; one that is not finite throws `RangeError`.
 - **Contract:** `fixtures/expected/printer-check-sheet.mm80.hex` (80 mm with ruler), `printer-check-sheet.mm58.hex` (58 mm without), `printer-check-sheet.mm58-umbruch.hex` (long model, wraps), `printer-check-sheet.mm58-pc437.hex` (PC437, a model as wide as the line that grows when made printable) and `printer-check-sheet.lines.json` with all four cases (`npm run fixtures:pruefbon`); the Dart twin checks against the same files.
 
+Contract refresh. Reason: since keck#1184 a register user without the right `sell` may not search, read or change customers, and the backend's `/v3` export lists `not_permitted` for `searchMyCustomers`, `saveMyCustomer`, `listMyCustomerNotes`, `addMyCustomerNote` and `lookupMyCustomerVatId`. The vendored `/v3` export comes from backend main with keck#1184 (byte-identical to the backend's `functions/vertrag/v3`); the stored vocabulary follows its new hash. `not_permitted` is already in `POS_ERROR_CODES`, so no code changes.
+
 ## 1.53.0 - 2026-12-12
 
 Customers at the register (backend spec 2026-12-12-kasse-kunden). Reason: hairdressers keep short notes per customer (colour, mixture, time), and a business customer needs name, address and VAT id on the receipt once it counts as an invoice over 400 €; until now neither was possible at the register. Additive and only under `/api/v3` and `/v3`; every existing call, golden and text behaves as before.
