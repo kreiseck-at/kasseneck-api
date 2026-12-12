@@ -17,6 +17,8 @@ const ziel = (name) => new URL(`../fixtures/expected/printer-check-sheet.${name}
 const faelle = {
   mm80: { number: 47, paperSize: 'mm80', codePage: 'wpc1252', model: 'TM-T20III', checkLine: true },
   mm58: { number: 47, paperSize: 'mm58', codePage: 'wpc1252', model: 'TM-T20III', checkLine: false },
+  // Langer Modellname und Linie auf 58 mm: Modellzeile und Hinweis brechen um (gleicher Umbruch in npm und Dart).
+  'mm58-umbruch': { number: 47, paperSize: 'mm58', codePage: 'wpc1252', model: 'Bonblitz Kassendrucker Serie 58 Modell X', checkLine: true },
 };
 const lines = {};
 for (const [name, input] of Object.entries(faelle)) {

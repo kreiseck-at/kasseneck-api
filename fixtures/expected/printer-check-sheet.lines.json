@@ -112,5 +112,80 @@
         }
       ]
     }
+  },
+  "mm58-umbruch": {
+    "input": {
+      "number": 47,
+      "paperSize": "mm58",
+      "codePage": "wpc1252",
+      "model": "Bonblitz Kassendrucker Serie 58 Modell X",
+      "checkLine": true
+    },
+    "sheet": {
+      "charsPerLine": 32,
+      "blocks": [
+        {
+          "kind": "line",
+          "text": " Kasseneck – Drucker verbinden  ",
+          "bold": true,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "                                ",
+          "bold": false,
+          "blank": true
+        },
+        {
+          "kind": "line",
+          "text": "               47               ",
+          "bold": true,
+          "blank": false,
+          "doubleSizeLead": 32
+        },
+        {
+          "kind": "line",
+          "text": "                                ",
+          "bold": false,
+          "blank": true
+        },
+        {
+          "kind": "line",
+          "text": "        Ä Ö Ü ä ö ü ß €         ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "Bonblitz Kassendrucker Serie 58 ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "            Modell X            ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "|------------------------------|",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": " Linie in einer Zeile? Sonst 58 ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "           mm wählen.           ",
+          "bold": false,
+          "blank": false
+        }
+      ]
+    }
   }
 }

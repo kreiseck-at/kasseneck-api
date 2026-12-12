@@ -21,6 +21,8 @@ import { labelText, messageText } from '../src/pos/texte.js';
 const FALL_80: PrinterCheckSheetInput = { number: 47, paperSize: 'mm80', codePage: 'wpc1252', model: 'TM-T20III', checkLine: true };
 const FALL_58: PrinterCheckSheetInput = { number: 47, paperSize: 'mm58', codePage: 'wpc1252', model: 'TM-T20III', checkLine: false };
 
+const FALL_UMBRUCH: PrinterCheckSheetInput = { number: 47, paperSize: 'mm58', codePage: 'wpc1252', model: 'Bonblitz Kassendrucker Serie 58 Modell X', checkLine: true };
+
 const hex = (bytes: Uint8Array): string => {
   const teile: string[] = [];
   for (let i = 0; i < bytes.length; i += 32) teile.push(Array.from(bytes.subarray(i, i + 32), (b) => b.toString(16).padStart(2, '0')).join(''));
@@ -33,12 +35,14 @@ const texte = (eingabe: PrinterCheckSheetInput): string[] =>
 test('Prueffall: Bytes gleich den Dateien (80 mm mit Linie, 58 mm ohne)', () => {
   assert.equal(hex(printerCheckSheetBytes(FALL_80)), readFileSync(pfad('mm80.hex'), 'utf8'));
   assert.equal(hex(printerCheckSheetBytes(FALL_58)), readFileSync(pfad('mm58.hex'), 'utf8'));
+  assert.equal(hex(printerCheckSheetBytes(FALL_UMBRUCH)), readFileSync(pfad('mm58-umbruch.hex'), 'utf8'));
 });
 
 test('Prueffall: Zeilen gleich lines.json', () => {
   const datei = JSON.parse(readFileSync(pfad('lines.json'), 'utf8')) as Record<string, { input: unknown; sheet: unknown }>;
   assert.deepEqual(datei.mm80, { input: FALL_80, sheet: JSON.parse(JSON.stringify(printerCheckSheet(FALL_80))) });
   assert.deepEqual(datei.mm58, { input: FALL_58, sheet: JSON.parse(JSON.stringify(printerCheckSheet(FALL_58))) });
+  assert.deepEqual(datei['mm58-umbruch'], { input: FALL_UMBRUCH, sheet: JSON.parse(JSON.stringify(printerCheckSheet(FALL_UMBRUCH))) });
 });
 
 test('Blatt: Ueberschrift aus dem Textkatalog, Zahl doppelt gross, Pruefzeile mit Umlauten', () => {
@@ -120,4 +124,12 @@ test('nextPrinterCheckNumber: 10 bis 99, nie die vorige, auch bei ausserhalb lie
     const n = nextPrinterCheckNumber(47);
     assert.ok(n >= 10 && n <= 99 && n !== 47);
   }
+});
+
+test('Umbruch: langer Modellname und Hinweis brechen auf 58 mm in mehrere Zeilen', () => {
+  assert.deepEqual(texte(FALL_UMBRUCH), [
+    labelText('printer.check_title'), '', '47', '', 'Ä Ö Ü ä ö ü ß €',
+    'Bonblitz Kassendrucker Serie 58', 'Modell X', '|' + '-'.repeat(30) + '|',
+    'Linie in einer Zeile? Sonst 58', 'mm wählen.',
+  ]);
 });
