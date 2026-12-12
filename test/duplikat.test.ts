@@ -54,7 +54,7 @@ function erwartet(erst: ReceiptLayout, zeit: string): ReceiptLayout {
 
 /** Alle Golden-Layouts des Vertrags: jede Belegart, die das Layout kennt, dazu die Schicht-Bons. */
 const GOLDENS = readdirSync(new URL('expected/', wurzel))
-  .filter((d) => d.endsWith('.lines.json') && !d.startsWith('code-table-'))
+  .filter((d) => d.endsWith('.lines.json') && !d.startsWith('code-table-') && !d.startsWith('printer-check-'))
   .map((d) => d.slice(0, -'.lines.json'.length))
   .sort();
 

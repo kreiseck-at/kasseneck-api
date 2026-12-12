@@ -1,6 +1,6 @@
 {
   "name": "@kreiseck/kasseneck-api",
-  "version": "1.53.0",
+  "version": "1.54.0",
   "description": "Austrian fiscal cash register (RKSV) client for JavaScript and TypeScript: signed receipts, cancellations, card payments, receipt printing (ESC/POS), invoices, inventory. RKSV-Registrierkasse für JavaScript und TypeScript.",
   "license": "Apache-2.0",
   "author": "Kreiseck",
@@ -215,7 +215,8 @@
     "fixtures:stored": "node scripts/stored-vokabular.mjs",
     "fixtures:stored-zwillinge": "node scripts/stored-zwillinge.mjs",
     "fixtures:zeichensatz": "npm run build && node scripts/zeichensatz-fixtures.mjs",
-    "fixtures:zeichensatz-vorlage": "python3 scripts/zeichensatz-vorlage.py"
+    "fixtures:zeichensatz-vorlage": "python3 scripts/zeichensatz-vorlage.py",
+    "fixtures:pruefbon": "npm run build && node scripts/pruefbon-fixtures.mjs"
   },
   "peerDependencies": {
     "react": ">=18.0.0"

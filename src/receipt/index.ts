@@ -98,3 +98,9 @@ export {
   voucherRedeemMaxCents,
   VOUCHER_ZERO_RATE_BUCKET_FROM,
 } from './due.js';
+export {
+  type PrinterCheckSheetInput,
+  printerCheckSheet,
+  printerCheckSheetBytes,
+  nextPrinterCheckNumber,
+} from './printer-check-sheet.js';

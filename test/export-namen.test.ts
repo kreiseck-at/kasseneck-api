@@ -248,7 +248,7 @@ inbound interval invoice item items kept key kind label language last layout log
 input lines number options out outcome output page paper patch pattern payload payment payments price printed provider quantities quantity query rate raw reason receipt reference refund report
 request reservation result rule scheme scope search
 secret serial server session setting settings shortcuts size standard status step stocktake stored stripe styles surface table
-target tax terminal text timed timeout tip to transport twelfths type unit value values variant version voucher vouchers wanted webhook
+previous random target tax terminal text timed timeout tip to transport twelfths type unit value values variant version voucher vouchers wanted webhook
 width
 `.split(/\s+/).filter(Boolean));
 

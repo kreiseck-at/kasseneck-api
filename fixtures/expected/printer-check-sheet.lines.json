@@ -1,0 +1,116 @@
+{
+  "mm80": {
+    "input": {
+      "number": 47,
+      "paperSize": "mm80",
+      "codePage": "wpc1252",
+      "model": "TM-T20III",
+      "checkLine": true
+    },
+    "sheet": {
+      "charsPerLine": 48,
+      "blocks": [
+        {
+          "kind": "line",
+          "text": "         Kasseneck – Drucker verbinden          ",
+          "bold": true,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "                                                ",
+          "bold": false,
+          "blank": true
+        },
+        {
+          "kind": "line",
+          "text": "                       47                       ",
+          "bold": true,
+          "blank": false,
+          "doubleSizeLead": 48
+        },
+        {
+          "kind": "line",
+          "text": "                                                ",
+          "bold": false,
+          "blank": true
+        },
+        {
+          "kind": "line",
+          "text": "                Ä Ö Ü ä ö ü ß €                 ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "                   TM-T20III                    ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "|----------------------------------------------|",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "   Linie in einer Zeile? Sonst 58 mm wählen.    ",
+          "bold": false,
+          "blank": false
+        }
+      ]
+    }
+  },
+  "mm58": {
+    "input": {
+      "number": 47,
+      "paperSize": "mm58",
+      "codePage": "wpc1252",
+      "model": "TM-T20III",
+      "checkLine": false
+    },
+    "sheet": {
+      "charsPerLine": 32,
+      "blocks": [
+        {
+          "kind": "line",
+          "text": " Kasseneck – Drucker verbinden  ",
+          "bold": true,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "                                ",
+          "bold": false,
+          "blank": true
+        },
+        {
+          "kind": "line",
+          "text": "               47               ",
+          "bold": true,
+          "blank": false,
+          "doubleSizeLead": 32
+        },
+        {
+          "kind": "line",
+          "text": "                                ",
+          "bold": false,
+          "blank": true
+        },
+        {
+          "kind": "line",
+          "text": "        Ä Ö Ü ä ö ü ß €         ",
+          "bold": false,
+          "blank": false
+        },
+        {
+          "kind": "line",
+          "text": "           TM-T20III            ",
+          "bold": false,
+          "blank": false
+        }
+      ]
+    }
+  }
+}

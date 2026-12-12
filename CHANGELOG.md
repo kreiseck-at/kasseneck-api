@@ -12,6 +12,12 @@ Texts for "Drucker findet sich" (backend spec 2026-12-12-drucker-findet-sich). R
 - **Messages:** `print.check_number_question`, `print.check_number_wrong`, `print.printer_connected`, `print.printer_inherited` and `print.printer_new_address` ("Drucker gefunden · neue Adresse?", for the app).
 - **Texts file:** `version` in `fixtures/pos-texts.json` stays the one of `package.json` (`npm run fixtures:texte`); the version bump comes with the release.
 
+Check receipt for connecting a printer. Reason: the POS only keeps a found printer after the cashier has typed the number from a check receipt, and the web POS and the app have to print exactly the same bytes, so the sheet lives in the package. Additive.
+
+- **Receipt:** `printerCheckSheet(input)` returns the sheet in the line model of the receipt sheet, `printerCheckSheetBytes(input)` the ESC/POS bytes of the same lines. `PrinterCheckSheetInput`: `number` (two digits), `paperSize`, `codePage` (a `CodeTableId`, `wpc1252` is the default), `model` (`null` leaves the line out) and `checkLine`. Order: headline (`printer.check_title`), blank line, the number centered in bold and double width and height (`doubleSizeLead`, `GS ! 0x11`), blank line, the check line `Ä Ö Ü ä ö ü ß €` in the printer's code page, model, and with `checkLine` the ruler `|---|` over the full width with its hint (`print.test_ruler_hint`), cut.
+- **Number:** `nextPrinterCheckNumber(previous, random?)` is uniform over 10 to 99 and never the previous one; a `previous` outside 10 to 99 excludes nothing.
+- **Contract:** `fixtures/expected/printer-check-sheet.{mm58,mm80}.hex` and `.lines.json` (`npm run fixtures:pruefbon`); the Dart twin checks against the same files.
+
 ## 1.53.0 - 2026-12-12
 
 Customers at the register (backend spec 2026-12-12-kasse-kunden). Reason: hairdressers keep short notes per customer (colour, mixture, time), and a business customer needs name, address and VAT id on the receipt once it counts as an invoice over 400 €; until now neither was possible at the register. Additive and only under `/api/v3` and `/v3`; every existing call, golden and text behaves as before.
