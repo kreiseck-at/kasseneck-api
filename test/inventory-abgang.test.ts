@@ -504,6 +504,10 @@ test('downloadStockLossReport: CSV und PDF als Datei mit Namen und Inhaltstyp de
   assert.deepEqual(params(anfragen[1]), { month: '2026-10', format: 'pdf' });
   assert.deepEqual(b, { format: 'pdf', bytes: pdf, fileName: 'stock-losses-2026-10.pdf', contentType: 'application/pdf' });
   assert.deepEqual([...STOCK_LOSS_REPORT_FILE_FORMATS], ['pdf', 'csv']);
+  // Der Name kommt wirklich aus der Kopfzeile (ohne Anfuehrungszeichen, wie der Server sie sendet), nicht aus der Vorgabe.
+  const anders = await client(datei(csv, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'inline; filename=abgaenge-oktober.csv' }))
+    .lager.downloadStockLossReport({ month: '2026-10', format: 'csv' });
+  assert.equal(anders.fileName, 'abgaenge-oktober.csv');
 });
 
 test('downloadStockLossReport: ohne Namen und Typ im Kopf gelten stock-losses-<Monat> und der Typ des Formats', async () => {
@@ -543,6 +547,23 @@ test('Monatsbericht: eigenes Zeitlimit je Aufruf (Vorgabe 130 s, der Server rech
   const j = await lager.getStockLossReport({ month: '2026-10', timeoutMs: 15 }).catch((x: unknown) => x);
   assert.ok(j instanceof KasseneckNetworkError && j.timedOut && j.timeoutMs === 15);
   assert.ok(Date.now() - start < 4_000);
+});
+
+test('Monatsbericht: ein kurzes Zeitlimit des Clients bricht den Bericht nicht ab (Vorgabe je Aufruf gilt, auch nach oben)', async () => {
+  const bericht = fall('get_stock_loss_report_with_costs').response;
+  const csv = new TextEncoder().encode('Monat;2026-10\r\n');
+  let n = 0;
+  // Antwortet erst nach 80 ms; das Zeitlimit des Clients (20 ms) waere da laengst abgelaufen.
+  const langsam: FetchLike = (_url, init) => new Promise((erfuellen, ablehnen) => {
+    init.signal.addEventListener('abort', () => ablehnen(new Error('abgebrochen')), { once: true });
+    const r = n++ === 0 ? antwort(bericht) : datei(csv, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'inline; filename=stock-losses-2026-10.csv' });
+    setTimeout(() => erfuellen(r), 80);
+  });
+  const lager = createInventoryClient({ apiKey: API_KEY, fetch: langsam, timeoutMs: 20 });
+  const r = await lager.getStockLossReport({ month: '2026-10' });
+  assert.equal(r.month, '2026-10');
+  const f = await lager.downloadStockLossReport({ month: '2026-10', format: 'csv' });
+  assert.deepEqual(f.bytes, csv);
 });
 
 test('Monatsbericht als freie Funktion: mit createFileOrDataTransport von der Paketwurzel', async () => {

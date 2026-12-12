@@ -2040,7 +2040,7 @@ answer of the first call, the same key with different content gives
 webhook call reports `outcome: 'unknown'` in that case (also after HTTP 5xx or
 an unreadable answer; before: `'rejected'`), so `isOutcomeUnknown(error)` is
 the signal to resend writes and reservations with the same key;
-`previewGoodsReceipt` and the reading calls stay `'rejected'`. The webhook
+`previewGoodsReceipt`, `previewStockLoss` and the reading calls stay `'rejected'`. The webhook
 calls (`createWebhook`, `updateWebhook`, `deleteWebhook`,
 `rotateWebhookSecret`, `sendWebhookTest`) have no key: after `'unknown'` look
 the state up first (`listWebhooks`, `listWebhookDeliveries`) instead of
@@ -2096,8 +2096,9 @@ try {
   legacy field without effect; use `minStockByLocation`.
 - **Bookings.** `receiveGoods`, `transferStock`, `recordStockLoss` (`reason`
   from `STOCK_LOSS_REASONS`; `other` needs `note`, `withdrawal` needs
-  `withdrawalType`; recipient, preview and tax: [Writing off stock](#writing-off-stock)), `changeStockCondition` (`sellable` ↔ `defective`) and
-  `reverseStockMovement({ operationId, reason })` answer with a
+  `withdrawalType`; recipient, preview and tax: [Writing off
+  stock](#writing-off-stock)), `changeStockCondition` (`sellable` ↔
+  `defective`) and `reverseStockMovement({ operationId, reason })` answer with a
   `StockOperation`. `warnings[]` are notices from `INVENTORY_WARNING_CODES`,
   never errors: the booking took effect. Prices may be sent without the
   permission `costs`; values come back only in `previewGoodsReceipt`, which is

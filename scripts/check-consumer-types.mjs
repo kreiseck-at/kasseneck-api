@@ -41,7 +41,7 @@ import { listMyPrinters, setMyPosSettings, POS_SHORTCUT_ACTIONS, recordMyStockta
 import { createPartnerApi, verifyWebhookSignature, KasseneckSecret, reportCustomerContract, partnerErrorAdvice, type Business } from '@kreiseck/kasseneck-api/partner';
 import { createInvoiceApi, INVOICE_ERROR_CODES, type IssueInvoiceItemInput, type IssueInvoiceRequest, type Invoice, type InvoiceVatIdProof } from '@kreiseck/kasseneck-api/invoice';
 import { calculateInvoice } from '@kreiseck/kasseneck-api/invoice/calc';
-import { createInventoryClient, verifyInventoryWebhookSignature, parseInventoryWebhookEvent, inventoryShortfalls, INVENTORY_WEBHOOK_EVENTS, RESERVATION_STATUSES, VARIANT_MATRIX_MAX, STOCKTAKE_STATUSES, inventoryBusyStocktakeId, type StockLevel, type Reservation, type StockOperation, type CreateReservationRequest, type VariantGroup, type AddVariantRequest, type Article, type Stocktake, type StocktakePdf, type CloseStocktakeResult } from '@kreiseck/kasseneck-api/inventory';
+import { createInventoryClient, verifyInventoryWebhookSignature, parseInventoryWebhookEvent, inventoryShortfalls, INVENTORY_WEBHOOK_EVENTS, RESERVATION_STATUSES, VARIANT_MATRIX_MAX, STOCKTAKE_STATUSES, inventoryBusyStocktakeId, inventoryStockExcesses, STOCK_LOSS_REPORT_TIMEOUT_MS, type StockLossPreview, type StockLossReport, type StockLossReportFile, type StockLevel, type Reservation, type StockOperation, type CreateReservationRequest, type VariantGroup, type AddVariantRequest, type Article, type Stocktake, type StocktakePdf, type CloseStocktakeResult } from '@kreiseck/kasseneck-api/inventory';
 // 1.0 hat die deutschen Unterpfade ohne Alias entfernt (./kasse -> ./pos,
 // ./rechnung -> ./invoice, ./rechnung/rechnen -> ./invoice/calc). Loest einer
 // wieder auf, meldet tsc die unbenutzte Erwartung.
@@ -138,6 +138,16 @@ export const inventurStaende: readonly string[] = STOCKTAKE_STATUSES;
 export const belegterStandort: string | undefined = inventoryBusyStocktakeId(null);
 declare const kopfInventur: Stocktake;
 export const soll: number | null | undefined = kopfInventur.totals?.withDifference;
+// ./inventory Ware ausbuchen (1.52.0): Vorschau ohne Schluessel, Bericht als Daten und als Datei.
+export const vorschau: Promise<StockLossPreview> = lager.previewStockLoss({
+  reason: 'withdrawal', withdrawalType: 'gift', items: [{ articleId: 'kipferl', quantity: 2000 }], recipient: { kind: 'customer', customerId: 'k1' },
+});
+// @ts-expect-error ohne idempotencyKey keine Buchung
+export const abgangOhneSchluessel = lager.recordStockLoss({ reason: 'internal_use', items: [{ articleId: 'kipferl', quantity: 1000 }] });
+export const monatsbericht: Promise<StockLossReport> = lager.getStockLossReport({ month: '2026-10' });
+export const berichtDatei: Promise<StockLossReportFile> = lager.downloadStockLossReport({ month: '2026-10', format: 'csv' });
+export const zuWenig: number = inventoryStockExcesses(null)[0]?.availableQuantity ?? 0;
+export const berichtZeitlimit: number = STOCK_LOSS_REPORT_TIMEOUT_MS;
 // ./pos Inventur zaehlen: Menge ohne Gleitkomma, Satz aus dem Katalog.
 export const gezaehlt: Promise<StocktakeCountResult> = recordMyStocktakeCount(rufen, {
   idempotencyKey: 'k-1', stocktakeId: 'inv_1', articleId: 'kornspitz', quantity: parseQuantityMilli('37', 'Stk') ?? 0,
