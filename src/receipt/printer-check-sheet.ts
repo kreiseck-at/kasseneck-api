@@ -12,12 +12,13 @@
  * Pruefzeile ueber die volle Breite mit ihrem Hinweis, Schnitt.
  *
  * Nur die Pruefzeile steht in der Code-Tabelle des Druckers (`codePage`):
- * druckt sie falsch, passt die Tabelle nicht. Alles andere (Ueberschrift,
- * Modell, Hinweis) geht vorher durch `escPosPrintableText(text, 'replacement')`
- * und ist danach ASCII, je Zeichen ein Byte: „Kasseneck - Drucker verbinden“,
- * „waehlen“. So bleibt der Bon auch auf einem Drucker mit anderer echter
- * Tabelle lesbar, und npm und Dart brechen dieselben Zeilen um. Am Bildschirm
- * der Kasse bleibt der Katalogtext unveraendert.
+ * druckt sie falsch, passt die Tabelle nicht. Ueberschrift, Hinweis und Modell
+ * gehen als ASCII hinaus, je Zeichen ein Byte: alle drei gehen vorher durch
+ * `escPosPrintableText(text, 'replacement')` („Kasseneck - Drucker verbinden“,
+ * „waehlen“), das Modell wird danach ganz auf ASCII gefaltet (jedes Zeichen
+ * ueber 0x7E wird `?`). So bleibt der Bon auch auf einem Drucker mit anderer
+ * echter Tabelle lesbar, und npm und Dart brechen dieselben Zeilen um. Am
+ * Bildschirm der Kasse bleibt der Katalogtext unveraendert.
  *
  * Bildschirm und Papier zeigen dasselbe Blatt: `printerCheckSheet` liefert es
  * im Zeilenmodell des Beleg-Blatts, `printerCheckSheetBytes` druckt genau diese
@@ -64,7 +65,9 @@ export interface PrinterCheckSheetInput {
   /**
    * Modell des Druckers, wenn bekannt; sonst (oder leer) entfaellt die Zeile.
    * Steuerzeichen (0x00-0x1F, 0x7F) werden Leerzeichen, nie Befehle an den
-   * Drucker; gedruckt werden hoechstens 64 Zeichen.
+   * Drucker; dann druckbar (`replacement`) und ganz ASCII (jedes Zeichen
+   * ueber 0x7E wird `?`, „Café“ -> „Caf?“), gedruckt werden hoechstens 64
+   * Zeichen.
    */
   model: string | null;
   /** Die Pruefzeile ueber die volle Breite (Einrichten am Computer mit Breitenwahl). */
@@ -77,7 +80,7 @@ const PRUEFZEILE = 'Ä Ö Ü ä ö ü ß €';
 const MIN_ZAHL = 10;
 const MAX_ZAHL = 99;
 
-/** Hoechstens so viele Zeichen des Modells kommen auf den Bon (wie die Einstellung `printerModel`). */
+/** Hoechstens so viele Zeichen des Modells kommen auf den Bon, gezaehlt nach dem Druckbarmachen. */
 const MODELL_MAX = 64;
 
 /** Die Zahl muss zweistellig und ganz sein: sie wird abgetippt und verglichen. */
@@ -99,18 +102,20 @@ function tabelleDesDruckers(codePage: PosCodeTable): CodeTableId {
 /** Nur Leerzeichen an den Raendern weg (nicht `trim()`: npm und Dart sollen gleich kuerzen). */
 const ohneRandLeerzeichen = (text: string): string => text.replace(/^ +| +$/g, '');
 
+/** Ueberschrift, Hinweis und Modell: ohne Zeichen, die nur einzelne Tabellen kennen. */
+const druckbar = (text: string): string => escPosPrintableText(text, 'replacement');
+
 /**
  * Das Modell, wie es auf den Bon kommt: Steuerzeichen werden Leerzeichen
- * (ein `ESC p` im Namen oeffnete sonst die Lade), dann hoechstens 64 Zeichen.
+ * (ein `ESC p` im Namen oeffnete sonst die Lade), dann druckbar, dann ganz
+ * ASCII (was danach noch ueber 0x7E liegt, etwa „é“, wird `?`: sonst stuende
+ * es je Tabelle als anderes Byte da), zuletzt hoechstens 64 Zeichen.
  */
 function modellZeile(model: string | null): string {
   if (model === null) return '';
-  const ohneSteuerzeichen = ohneRandLeerzeichen(model.replace(/[\x00-\x1f\x7f]/g, ' '));
-  return ohneRandLeerzeichen(Array.from(ohneSteuerzeichen).slice(0, MODELL_MAX).join(''));
+  const ascii = druckbar(model.replace(/[\x00-\x1f\x7f]/g, ' ')).replace(/[^\x00-\x7e]/gu, '?');
+  return ohneRandLeerzeichen(ohneRandLeerzeichen(ascii).slice(0, MODELL_MAX));
 }
-
-/** Text ausser der Pruefzeile: ASCII, je Zeichen ein Byte, in jeder Tabelle gleich. */
-const druckbar = (text: string): string => escPosPrintableText(text, 'replacement');
 
 /** Ein Block mit der Ausrichtung, in der ihn der Drucker setzt. */
 interface Eintrag {
@@ -133,8 +138,8 @@ function eintraege(eingabe: PrinterCheckSheetInput): Eintrag[] {
     };
   };
   // Erst druckbar machen, dann umbrechen: der Umbruch zaehlt dann die Zeichen, die auch gedruckt werden.
-  const mehrere = (text: string, align: PosAlign, bold = false): Eintrag[] =>
-    wrapText(druckbar(text), breite).map((t) => zeile(t, align, bold));
+  const umbrochen = (text: string, align: PosAlign, bold = false): Eintrag[] => wrapText(text, breite).map((t) => zeile(t, align, bold));
+  const mehrere = (text: string, align: PosAlign, bold = false): Eintrag[] => umbrochen(druckbar(text), align, bold);
 
   const liste: Eintrag[] = [
     ...mehrere(labelText('printer.check_title'), 'center', true),
@@ -145,7 +150,7 @@ function eintraege(eingabe: PrinterCheckSheetInput): Eintrag[] {
     zeile(PRUEFZEILE, 'center'),
   ];
   const modell = modellZeile(eingabe.model ?? null);
-  if (modell !== '') liste.push(...mehrere(modell, 'center'));
+  if (modell !== '') liste.push(...umbrochen(modell, 'center'));
   if (eingabe.checkLine) {
     liste.push(zeile(`|${'-'.repeat(breite - 2)}|`, 'left'));
     liste.push(...mehrere(messageText('print.test_ruler_hint'), 'center'));

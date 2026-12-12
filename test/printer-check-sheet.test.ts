@@ -116,7 +116,8 @@ test('Bytes: Zahl in doppelter Groesse (GS ! 0x11), danach die Zahl, Pruefzeile 
 });
 
 test('Zeichensatz: ausser ESC t n und der Pruefzeile sind die Bytes in jeder Tabelle gleich und ASCII', () => {
-  for (const eingabe of [FALL_80, FALL_UMBRUCH, FALL_PC437]) {
+  const sonderzeichen: PrinterCheckSheetInput = { ...FALL_80, model: 'Café Señor Øre – „Küche“ € § ° ™ 😀' };
+  for (const eingabe of [FALL_80, FALL_UMBRUCH, FALL_PC437, sonderzeichen]) {
     const ohne = (tabelle: (typeof CODE_TABLES)[number]): string => {
       const b = flach(printerCheckSheetBytes({ ...eingabe, codePage: tabelle.id }));
       const pruefzeile = flach(encodeForCodeTable(PRUEFZEILE, tabelle.id));
@@ -175,7 +176,27 @@ test('Modell: Steuerzeichen werden Leerzeichen, nie Befehle an den Drucker', () 
   assert.deepEqual(texte({ ...FALL_58, model: '\x1b\x07\r\n\t' }), [UEBERSCHRIFT, '', '47', '', PRUEFZEILE]);
 });
 
+test('Modell: ganz ASCII, „Café“ druckt auf jeder Tabelle dieselben Bytes', () => {
+  assert.deepEqual(texte({ ...FALL_58, model: 'Café' }).slice(5), ['Caf?']);
+  assert.deepEqual(texte({ ...FALL_80, model: 'Café Señor Øre – „Küche“ € § ° ™ 😀' }).slice(5, 6), [
+    'Caf? Se?or ?re - "Kueche" EUR Par. Grad TM',
+  ]);
+  const ohneEscT = (tabelle: (typeof CODE_TABLES)[number]): string => {
+    const b = flach(printerCheckSheetBytes({ ...FALL_58, model: 'Café', codePage: tabelle.id }));
+    return b.replace(flach(encodeForCodeTable(PRUEFZEILE, tabelle.id)), '<pruefzeile>').split('1b74' + tabelle.escT.toString(16).padStart(2, '0')).join('<esc t>');
+  };
+  for (const tabelle of CODE_TABLES) {
+    const b = ohneEscT(tabelle);
+    assert.equal(b, ohneEscT(CODE_TABLES[0]!), tabelle.id);
+    assert.ok(b.includes('436166' + '3f' + '0a'), `Caf? in ${tabelle.id}`);
+  }
+});
+
 test('Modell: auf 64 Zeichen gekappt, Bindestriche brechen wie im Dart-Zwilling', () => {
+  // Gekappt wird nach dem Druckbarmachen: 64 mal ß sind 128 Zeichen ss, auf dem Papier stehen 64.
+  const ss = texte({ ...FALL_80, model: 'ß'.repeat(64) }).slice(5, -2);
+  assert.deepEqual(ss, ['s'.repeat(48), 's'.repeat(16)]);
+  assert.ok(ss.join('').length <= 64);
   assert.deepEqual(texte({ ...FALL_80, model: 'X'.repeat(70) }).slice(5, 7), ['X'.repeat(48), 'X'.repeat(16)]);
   assert.deepEqual(texte({ ...FALL_58, model: 'X'.repeat(70) }).slice(5), ['X'.repeat(32), 'X'.repeat(32)]);
   assert.deepEqual(texte({ ...FALL_58, model: '  ' + 'Y'.repeat(64) + 'Z  ' }).slice(5), ['Y'.repeat(32), 'Y'.repeat(32)]);
