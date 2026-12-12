@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "2829a883eeb18fc3c64885291e03b31319aead0a99665cd591979d40e7141d23",
-    "inputsSha256": "933d8a0ace870180e4085a6e5487b9273c027ebb6af158880823867ac7eff7a5",
+    "sha256": "64cc6abb40d3278da868b5364c8dcc9e7886c412e95b7e7727e7d503d838a2bc",
+    "inputsSha256": "0e5f0e897bdbae99ab23568d873d3db664b6a4af355baf21a4f57bc02082d1c5",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -6370,6 +6370,832 @@
           },
           "outputs": []
         }
+      }
+    },
+    {
+      "name": "sale_with_customer",
+      "endpoint": "createReceipt",
+      "path": "/v3/createReceipt",
+      "params": {
+        "receiptType": "standard",
+        "items": [
+          {
+            "name": "Coloration",
+            "quantity": 1,
+            "unitPriceCents": 42500,
+            "vatRate": 20
+          }
+        ],
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": 42500
+          }
+        ],
+        "customerId": "kunde-firma",
+        "printCustomer": true
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "is_small_business": false,
+          "company": "Bäckerei Kornblum",
+          "phone": "+43 1 234",
+          "street": "Hauptplatz 1",
+          "zip": "1010",
+          "city": "Wien",
+          "footer1": "Danke",
+          "footer2": null,
+          "footer3": null,
+          "footer4": null,
+          "logo_url": null,
+          "kreiseck_logo": false,
+          "thanks_message": "Bis bald",
+          "receipt": {
+            "counter": 11,
+            "receiptType": "standard",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-11",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": "Max Hollerer GmbH\nLindengasse 7\n8010 Graz\nUID: ATU12345675",
+            "legalMessage": null,
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": 425,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "05KgKBNYtces/pQSFUHUVQ==",
+            "signaturePreviousReceipt": "WMdZwwz95Kw=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": 42500
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTFfMjAyNi0wOS0yNlQxMDowMDowMF80MjUsMDBfMCwwMF8wLDAwXzAsMDBfMCwwMF8wNUtnS0JOWV9BQkMxMjNfV01kWnd3ejk1S3c9.62KbwFdHIJ85ZhrkQnSxfE1bnZlRnbBPbDe7dEtvoAMHn1KPTwyuj8_kZvVKKVSfjC6c8MnzXbaHR85Sfn975w",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-11_2026-09-26T10:00:00_425,00_0,00_0,00_0,00_0,00_05KgKBNY_ABC123_WMdZwwz95Kw=_62KbwFdHIJ85ZhrkQnSxfE1bnZlRnbBPbDe7dEtvoAMHn1KPTwyuj8/kZvVKKVSfjC6c8MnzXbaHR85Sfn975w==",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Coloration",
+                "quantity": 1,
+                "unitPriceCents": 42500,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": 42500,
+                "priceOne": 425
+              }
+            ],
+            "customer": {
+              "id": "kunde-firma",
+              "type": "company",
+              "printed": true,
+              "name": "Max Hollerer GmbH",
+              "street": "Lindengasse",
+              "houseNumber": "7",
+              "zip": "8010",
+              "city": "Graz",
+              "country": "AT",
+              "vatId": "ATU12345675"
+            }
+          },
+          "taxNumber": "91-123/4565",
+          "vatId": "ATU12345675",
+          "headerVersionId": "auto3",
+          "registrationInfo": null,
+          "testCashregister": true,
+          "testSignature": false,
+          "logo_scale": "M",
+          "layout": {
+            "paperSize": "mm80",
+            "ruleset": 2,
+            "lines": [
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              },
+              {
+                "kind": "text",
+                "text": "Bäckerei Kornblum",
+                "align": "center",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "text": "Hauptplatz 1",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "1010 Wien",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "ATU12345675",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "+43 1 234",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Kunde:",
+                    "width": 5,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Max Hollerer GmbH",
+                    "width": 7,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "",
+                    "width": 1,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Lindengasse 7",
+                    "width": 11,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "",
+                    "width": 1,
+                    "align": "left"
+                  },
+                  {
+                    "text": "8010 Graz",
+                    "width": 11,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "",
+                    "width": 1,
+                    "align": "left"
+                  },
+                  {
+                    "text": "UID: ATU12345675",
+                    "width": 11,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Datum:",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "26.09.2026 10:00:00",
+                    "width": 8,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Kassen-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Beleg-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1-ID-11",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "1  x Coloration",
+                    "width": 7,
+                    "align": "left"
+                  },
+                  {
+                    "text": "425,00 A",
+                    "width": 5,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "MwSt%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "MwSt",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Netto",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Brutto",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "A 20%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "70,83",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "354,17",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "425,00",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "char": "-"
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Gesamt:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "425,00 €",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Zahlungsart:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Barzahlung",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "qr",
+                "data": "_R1-AT100_KECK-1_KECK-1-ID-11_2026-09-26T10:00:00_425,00_0,00_0,00_0,00_0,00_05KgKBNY_ABC123_WMdZwwz95Kw=_62KbwFdHIJ85ZhrkQnSxfE1bnZlRnbBPbDe7dEtvoAMHn1KPTwyuj8/kZvVKKVSfjC6c8MnzXbaHR85Sfn975w=="
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "text",
+                "text": "Bis bald",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "Danke",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "sale_with_customer_not_printed",
+      "endpoint": "createReceipt",
+      "path": "/v3/createReceipt",
+      "params": {
+        "receiptType": "standard",
+        "items": [
+          {
+            "name": "Kaffee",
+            "amount": 2,
+            "priceOneCents": 300,
+            "vat": 20
+          }
+        ],
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": 600
+          }
+        ],
+        "customerId": "kunde-privat",
+        "printCustomer": false
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "is_small_business": false,
+          "company": "Bäckerei Kornblum",
+          "phone": "+43 1 234",
+          "street": "Hauptplatz 1",
+          "zip": "1010",
+          "city": "Wien",
+          "footer1": "Danke",
+          "footer2": null,
+          "footer3": null,
+          "footer4": null,
+          "logo_url": null,
+          "kreiseck_logo": false,
+          "thanks_message": "Bis bald",
+          "receipt": {
+            "counter": 12,
+            "receiptType": "standard",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-12",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": null,
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": 6,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "LLyfP//GXLrUvVlgdvzwmA==",
+            "signaturePreviousReceipt": "n2s4+inV64A=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000c686300c",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": 600
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTJfMjAyNi0wOS0yNlQxMDowMDowMF82LDAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfTEx5ZlAvL0dfQUJDMTIzX24yczQraW5WNjRBPQ.MPaoR2qXP4HdWBgQ6wlm6YcFT7Cgl9TcGgzT2Q4j9yZKnUou4L8i7j7xlc6z5Gw6JMQlwkGxlBG9ODvDHeUJKA",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-12_2026-09-26T10:00:00_6,00_0,00_0,00_0,00_0,00_LLyfP//G_ABC123_n2s4+inV64A=_MPaoR2qXP4HdWBgQ6wlm6YcFT7Cgl9TcGgzT2Q4j9yZKnUou4L8i7j7xlc6z5Gw6JMQlwkGxlBG9ODvDHeUJKA==",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Kaffee",
+                "amount": 2,
+                "priceOneCents": 300,
+                "vat": 20,
+                "priceOne": 3
+              }
+            ],
+            "customer": {
+              "id": "kunde-privat",
+              "printed": false
+            }
+          },
+          "taxNumber": "91-123/4565",
+          "vatId": "ATU12345675",
+          "headerVersionId": "auto3",
+          "registrationInfo": null,
+          "testCashregister": true,
+          "testSignature": false,
+          "logo_scale": "M",
+          "layout": {
+            "paperSize": "mm80",
+            "ruleset": 2,
+            "lines": [
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              },
+              {
+                "kind": "text",
+                "text": "Bäckerei Kornblum",
+                "align": "center",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "text": "Hauptplatz 1",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "1010 Wien",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "ATU12345675",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "+43 1 234",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Datum:",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "26.09.2026 10:00:00",
+                    "width": 8,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Kassen-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Beleg-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1-ID-12",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "2  x Kaffee je 3,00",
+                    "width": 7,
+                    "align": "left"
+                  },
+                  {
+                    "text": "6,00 A",
+                    "width": 5,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "MwSt%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "MwSt",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Netto",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Brutto",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "A 20%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "1,00",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "5,00",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "6,00",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "char": "-"
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Gesamt:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "6,00 €",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Zahlungsart:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Barzahlung",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "qr",
+                "data": "_R1-AT100_KECK-1_KECK-1-ID-12_2026-09-26T10:00:00_6,00_0,00_0,00_0,00_0,00_LLyfP//G_ABC123_n2s4+inV64A=_MPaoR2qXP4HdWBgQ6wlm6YcFT7Cgl9TcGgzT2Q4j9yZKnUou4L8i7j7xlc6z5Gw6JMQlwkGxlBG9ODvDHeUJKA=="
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "text",
+                "text": "Bis bald",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "Danke",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "error_customer_not_found",
+      "endpoint": "createReceipt",
+      "path": "/v3/createReceipt",
+      "params": {
+        "receiptType": "standard",
+        "items": [
+          {
+            "name": "Coloration",
+            "quantity": 1,
+            "unitPriceCents": 42500,
+            "vatRate": 20
+          }
+        ],
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": 42500
+          }
+        ],
+        "customerId": "kunde-weg"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Diesen Kunden gibt es nicht mehr. Bitte neu wählen.",
+        "data": {
+          "code": "customer_not_found"
+        },
+        "code": "customer_not_found"
+      }
+    },
+    {
+      "name": "error_customer_details_conflict",
+      "endpoint": "createReceipt",
+      "path": "/v3/createReceipt",
+      "params": {
+        "receiptType": "standard",
+        "items": [
+          {
+            "name": "Coloration",
+            "quantity": 1,
+            "unitPriceCents": 42500,
+            "vatRate": 20
+          }
+        ],
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": 42500
+          }
+        ],
+        "customerId": "kunde-firma",
+        "customerDetails": "Max Hollerer GmbH"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "customerId und customerDetails schließen einander aus.",
+        "data": {
+          "code": "customer_details_conflict"
+        },
+        "code": "customer_details_conflict"
       }
     },
     {

@@ -37,7 +37,7 @@ import { createEscPosDocument, escPosText } from '@kreiseck/kasseneck-api/printi
 import type { HobexPayOptions } from '@kreiseck/kasseneck-api/payments';
 import { pairRegisterDevice, isRegisterError, registerErrorDetails, reportMyPrinterAddress, PAIRING_INHERITED, type PairedRegisterDevice, type ReportedPrinterAddress } from '@kreiseck/kasseneck-api/register';
 import { ReceiptLayoutView } from '@kreiseck/kasseneck-api/react';
-import { listMyPrinters, setMyPosSettings, setMyRegisterDeviceSettings, posPrinterSuggestionOff, PRINTER_IDENTITY_SOURCE, POS_DEVICE_OPTIONAL_TEXTS, POS_SHORTCUT_ACTIONS, recordMyStocktakeCount, parseQuantityMilli, labelText, type PosSettings, type PosArticle, type StocktakeCountResult } from '@kreiseck/kasseneck-api/pos';
+import { listMyPrinters, setMyPosSettings, setMyRegisterDeviceSettings, posPrinterSuggestionOff, posCustomersEnabled, searchMyCustomers, saveMyCustomer, receiptCustomerLines, receiptCustomerHint, RECEIPT_CUSTOMER_HINT_MESSAGES, messageText, type PosCustomer, type CustomerVatLookup, PRINTER_IDENTITY_SOURCE, POS_DEVICE_OPTIONAL_TEXTS, POS_SHORTCUT_ACTIONS, recordMyStocktakeCount, parseQuantityMilli, labelText, type PosSettings, type PosArticle, type StocktakeCountResult } from '@kreiseck/kasseneck-api/pos';
 import { createPartnerApi, verifyWebhookSignature, KasseneckSecret, reportCustomerContract, partnerErrorAdvice, type Business } from '@kreiseck/kasseneck-api/partner';
 import { createInvoiceApi, INVOICE_ERROR_CODES, type IssueInvoiceItemInput, type IssueInvoiceRequest, type Invoice, type InvoiceVatIdProof } from '@kreiseck/kasseneck-api/invoice';
 import { calculateInvoice } from '@kreiseck/kasseneck-api/invoice/calc';
@@ -81,6 +81,12 @@ declare const rufen: KasseneckTransport;
 export const drucker = listMyPrinters(rufen);
 export const betrieb = setMyPosSettings(rufen, { theme: 'night', vatRates: { '20': true } });
 export const aktionen: readonly string[] = POS_SHORTCUT_ACTIONS;
+export async function kundeAmBeleg(): Promise<string[]> {
+  const kunde: PosCustomer = await saveMyCustomer(rufen, { idempotencyKey: 'f-1', customer: { type: 'company', name: 'Max Hollerer GmbH', phone: null } });
+  const hinweis = receiptCustomerHint({ customer: kunde, print: kunde.printOnReceipt, amountCents: 42500 });
+  return [...receiptCustomerLines(kunde, { print: true, amountCents: 42500 }), ...(hinweis ? [messageText(RECEIPT_CUSTOMER_HINT_MESSAGES[hinweis])] : []), ...(await searchMyCustomers(rufen)).map((k) => k.name)];
+}
+export const uidStand = (u: CustomerVatLookup): boolean => u.status === 'valid' && posCustomersEnabled({ customers: true });
 export const druckerKennung = setMyRegisterDeviceSettings(rufen, 'dev_pin', { printerModel: 'TM-T20III', printerSerial: 'X5ZT000123', printerIdentitySource: 'escpos' });
 export const vorschlagAus: boolean = posPrinterSuggestionOff({ printerSuggestionOff: true });
 export const kennungsQuellen: readonly string[] = PRINTER_IDENTITY_SOURCE;

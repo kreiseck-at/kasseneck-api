@@ -201,6 +201,13 @@ export const ALL_CALLS = [
   'reportRegisterConnectionLog',
   // Neue Adresse des Netzwerk-Druckers still melden (./register, Ausweis des Geraets); nur ueber den Kassenweg.
   'reportMyPrinterAddress',
+  // Kunden an der Kasse (./pos): suchen, speichern, Notizen, UID nachschlagen; nur ueber den Kassenweg.
+  'searchMyCustomers',
+  'saveMyCustomer',
+  'listMyCustomerNotes',
+  'addMyCustomerNote',
+  'deleteMyCustomerNote',
+  'lookupMyCustomerVatId',
   // Kartenterminal am Handy: Geraet, Zugang, TID und Code (nur /v3).
   'registerTerminalDevice',
   'getTerminalAccess',
@@ -496,6 +503,13 @@ export const POS_CALLS = [
   'reportRegisterConnectionLog',
   // Neue Adresse des Netzwerk-Druckers melden: nur ueber den Kassenweg, Ausweis des Geraets (keine Sitzung).
   'reportMyPrinterAddress',
+  // Kunden an der Kasse: nur ueber den Kassenweg, Kassen-Sitzung.
+  'searchMyCustomers',
+  'saveMyCustomer',
+  'listMyCustomerNotes',
+  'addMyCustomerNote',
+  'deleteMyCustomerNote',
+  'lookupMyCustomerVatId',
 ] as const;
 
 export type PublicCall = typeof PUBLIC_CALLS[number];
@@ -525,6 +539,7 @@ export const UNKNOWN_OUTCOME_CALLS = [
   // Kasse `getCardReaderPayment` bzw. `getCardReaderRefund` mit DERSELBEN Kennung, nie mit einer neuen (Eintrag fehlt =
   // `card_payment_not_found` = nichts gesendet).
   'activateCashregister',
+  'addMyCustomerNote',
   'addVariant',
   'cancelCardReaderPayment',
   'cancelInvoice',
@@ -549,6 +564,7 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'createVariantGroup',
   'createWebhook',
   'deactivateArticle',
+  'deleteMyCustomerNote',
   'deletePartnerWebhook',
   'deleteWebhook',
   'disconnectCardAccount',
@@ -592,6 +608,7 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'revokeCustomerMandate',
   'rotatePartnerWebhookSecret',
   'rotateWebhookSecret',
+  'saveMyCustomer',
   'sendPartnerCustomerFonLink',
   'sendPartnerWebhookTest',
   'sendReceiptEmail',
@@ -729,6 +746,7 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   listMyArticleGroups: 'read',
   listMyArticles: 'read',
   listMyCashregisters: 'read',
+  listMyCustomerNotes: 'read',
   listMyInboundDeliveries: 'read',
   listMyInboundDeliveryCounts: 'read',
   listMyPrinters: 'read',
@@ -757,6 +775,7 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   listWebhookDeliveries: 'read',
   listWebhooks: 'read',
   lookupArticleByCode: 'read',
+  lookupMyCustomerVatId: 'read',
   registerPinLogin: 'repeatable',
   registerUserLogin: 'repeatable',
   renewRegisterSession: 'repeatable',
@@ -777,6 +796,7 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   // Eine offene Code-Anfrage juenger als 6 Minuten bleibt; eine Wiederholung legt keine neue an.
   requestTerminalCode: 'repeatable',
   searchCustomers: 'read',
+  searchMyCustomers: 'read',
 });
 
 const MIT_WIRKUNG: ReadonlySet<string> = new Set(UNKNOWN_OUTCOME_CALLS);
@@ -796,7 +816,7 @@ const OEFFENTLICH: ReadonlySet<string> = new Set(PUBLIC_CALLS);
 const KASSENWEG: ReadonlySet<string> = new Set(POS_CALLS);
 const NUR_KASSE: ReadonlySet<string> = new Set(POS_CALLS.filter((name) => !OEFFENTLICH.has(name)));
 
-/** Einer der 77 Aufrufe des Kassenwegs. */
+/** Einer der 85 Aufrufe des Kassenwegs. */
 export function isPosCall(name: string): boolean {
   return KASSENWEG.has(name);
 }

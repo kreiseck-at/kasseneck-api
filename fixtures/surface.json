@@ -1,5 +1,5 @@
 {
-  "version": "1.52.0",
+  "version": "1.53.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -196,6 +196,12 @@
       "reportMyRegisterClient",
       "reportRegisterConnectionLog",
       "reportMyPrinterAddress",
+      "searchMyCustomers",
+      "saveMyCustomer",
+      "listMyCustomerNotes",
+      "addMyCustomerNote",
+      "deleteMyCustomerNote",
+      "lookupMyCustomerVatId",
       "getCardReaderSetup",
       "startCardAccountConnection",
       "disconnectCardAccount",
@@ -428,11 +434,18 @@
       "closeMyInboundDelivery",
       "learnMyArticleCode",
       "reportRegisterConnectionLog",
-      "reportMyPrinterAddress"
+      "reportMyPrinterAddress",
+      "searchMyCustomers",
+      "saveMyCustomer",
+      "listMyCustomerNotes",
+      "addMyCustomerNote",
+      "deleteMyCustomerNote",
+      "lookupMyCustomerVatId"
     ]
   },
   "unknownOutcomeCalls": [
     "activateCashregister",
+    "addMyCustomerNote",
     "addVariant",
     "cancelCardReaderPayment",
     "cancelInvoice",
@@ -457,6 +470,7 @@
     "createVariantGroup",
     "createWebhook",
     "deactivateArticle",
+    "deleteMyCustomerNote",
     "deletePartnerWebhook",
     "deleteWebhook",
     "disconnectCardAccount",
@@ -499,6 +513,7 @@
     "revokeCustomerMandate",
     "rotatePartnerWebhookSecret",
     "rotateWebhookSecret",
+    "saveMyCustomer",
     "sendPartnerCustomerFonLink",
     "sendPartnerWebhookTest",
     "sendReceiptEmail",
@@ -875,6 +890,15 @@
       "bank",
       "safe"
     ],
+    "customerTypes": [
+      "private",
+      "company"
+    ],
+    "customerVatLookupStatuses": [
+      "valid",
+      "invalid",
+      "no_answer"
+    ],
     "depositKinds": [
       "single_use",
       "reusable"
@@ -1023,7 +1047,8 @@
       "customDiscountAllowed",
       "tipCardKeptByDefault",
       "tipSelfPayout",
-      "printerSuggestionOff"
+      "printerSuggestionOff",
+      "customers"
     ],
     "posBusinessOptionalIds": [
       "sumupMerchantCode"
@@ -1084,6 +1109,8 @@
       "count_already_booked",
       "count_already_voided",
       "count_not_found",
+      "customer_not_found",
+      "customers_disabled",
       "deposit_follows_item",
       "deposit_not_enabled",
       "deposit_return_not_offered",
@@ -1126,6 +1153,7 @@
       "not_a_person_login",
       "not_found",
       "not_permitted",
+      "note_not_found",
       "note_required",
       "password_change_required",
       "position_not_found",
@@ -1165,6 +1193,7 @@
       "user_disabled",
       "user_verification_failed",
       "validation",
+      "vat_lookup_limit",
       "route_missing"
     ],
     "printerIdentitySource": [

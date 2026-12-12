@@ -2,9 +2,9 @@
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
     "default": {
-      "sha256": "e5ed8eb2bdb2b8cba51102c6e00f73fe20bcaa0d8c355ed93901508fa7abc97e",
+      "sha256": "34b5d7c42ece55507824720eb438d0a6ce91d04efc24866b3f95be3d83a594c8",
       "head": [],
-      "inputsSha256": "f871e912b4af1568ea4085e929735ea963127d3b2d052a79cdd46a106af33b57",
+      "inputsSha256": "29d88548669b7dca7302d07fcc16391b829a8a0634f370999ef78633a6340cd6",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -24,7 +24,7 @@
         "note",
         "baseline"
       ],
-      "inputsSha256": "ddc3f89f798226ce79b372ec4fadca32e123c4d6a53e31db93cbff59d8d5827f",
+      "inputsSha256": "35255ffb73351ce9bd83c08f4e92173a10e602c24329280a3dc064c99a0249b8",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -12584,6 +12584,170 @@
               "tag": "2026-09-26",
               "anzahl": 1
             }
+          }
+        }
+      }
+    },
+    "saveMyCustomer": {
+      "codebase": "default",
+      "cases": {
+        "success_new": {
+          "users/kw_betrieb1/customers/ic858a800d3b6ef37259516efda3": {
+            "legalForm": null,
+            "email": null,
+            "shortCode": null,
+            "note": null,
+            "isAuthority": false,
+            "sepa": null,
+            "type": "private",
+            "name": "Mirela Weinzierl",
+            "phone": null,
+            "street": null,
+            "houseNumber": null,
+            "zip": null,
+            "city": null,
+            "country": "AT",
+            "uid": null,
+            "source": "kasse",
+            "kasseZuletztMs": 1790409600000,
+            "nameSearch": "mirela weinzierl",
+            "emailSearch": null,
+            "vatIdSearch": null,
+            "searchWords": [
+              "mi",
+              "mir",
+              "mire",
+              "mirel",
+              "mirela",
+              "we",
+              "wei",
+              "wein",
+              "weinz",
+              "weinzi",
+              "weinzie",
+              "weinzier",
+              "weinzierl"
+            ],
+            "created_at": 1790409600000,
+            "updated_at": 1790409600000
+          }
+        },
+        "success_changed": {
+          "users/kw_betrieb1/customers/k_firma": {
+            "type": "company",
+            "name": "Max Hollerer GmbH",
+            "street": "Lindengasse",
+            "houseNumber": "7",
+            "zip": "4020",
+            "city": "Linz",
+            "country": "AT",
+            "uid": "ATU12345675",
+            "note": "nur für den Inhaber",
+            "kasseZuletztMs": 1790409600000,
+            "searchWords": [
+              "ma",
+              "max",
+              "ho",
+              "hol",
+              "holl",
+              "holle",
+              "holler",
+              "hollere",
+              "hollerer",
+              "gm",
+              "gmb",
+              "gmbh",
+              "atu",
+              "atu1",
+              "atu12",
+              "atu123",
+              "atu1234",
+              "atu12345",
+              "atu123456",
+              "atu1234567",
+              "atu12345675",
+              "123",
+              "1234",
+              "12345",
+              "123456",
+              "1234567",
+              "12345675"
+            ],
+            "nameSearch": "max hollerer gmbh",
+            "emailSearch": null,
+            "vatIdSearch": "ATU12345675",
+            "updated_at": 1790409600000
+          }
+        }
+      }
+    },
+    "addMyCustomerNote": {
+      "codebase": "default",
+      "cases": {
+        "success_cashier": {
+          "users/kw_betrieb1/customers/k_livia": {
+            "type": "private",
+            "name": "Livia Lindmayr",
+            "country": "AT",
+            "kasseZuletztMs": 1790409600000,
+            "letzteNotiz": {
+              "text": "6/0",
+              "tag": "2026-09-26"
+            }
+          },
+          "users/kw_betrieb1/customers/k_livia/notizen/i38a1deaf3759b3738576ef55cc5": {
+            "text": "6/0",
+            "tag": "2026-09-26",
+            "am": 1790409600000,
+            "von": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            }
+          }
+        }
+      }
+    },
+    "deleteMyCustomerNote": {
+      "codebase": "default",
+      "cases": {
+        "success_cashier": {
+          "users/kw_betrieb1/customers/k_livia/notizen/n_alt": null
+        },
+        "success_manager": {
+          "users/kw_betrieb1/customers/k_livia": {
+            "type": "private",
+            "name": "Livia Lindmayr",
+            "country": "AT",
+            "kasseZuletztMs": 2,
+            "letzteNotiz": {
+              "text": "7/1",
+              "tag": "2026-08-20"
+            }
+          },
+          "users/kw_betrieb1/customers/k_livia/notizen/n_neu": null
+        },
+        "success_owner": {
+          "users/kw_betrieb1/customers/k_livia": {
+            "type": "private",
+            "name": "Livia Lindmayr",
+            "country": "AT",
+            "kasseZuletztMs": 2,
+            "letzteNotiz": {
+              "text": "7/1",
+              "tag": "2026-08-20"
+            }
+          },
+          "users/kw_betrieb1/customers/k_livia/notizen/n_neu": null
+        }
+      }
+    },
+    "lookupMyCustomerVatId": {
+      "codebase": "default",
+      "cases": {
+        "success_without_response": {
+          "users/kw_betrieb1/kasse_kunden_status/uid_suche": {
+            "tag": "2026-09-26",
+            "anzahl": 1
           }
         }
       }

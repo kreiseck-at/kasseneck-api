@@ -640,6 +640,20 @@ const MELDUNGEN_ROH = {
   'stocktake.reason_missing': { text: 'Bitte einen Grund für das Stornieren eingeben.' },
   'stocktake.outcome_unknown': { text: 'Unklar, ob die Zählung angekommen ist. „Erneut senden“ schickt dieselbe Zählung – sie zählt auch dann nur einmal.' },
 
+  // Kunden an der Kasse: die Hinweise sperren nie, ein Bon ohne Empfaenger bleibt gueltig (§ 11 Abs 6 UStG).
+  'customer.hint_ask': { text: 'Über 400 €: Braucht der Kunde eine Rechnung?' },
+  'customer.hint_address_missing': { text: 'Über 400 €: Für die Rechnung fehlt die Anschrift.' },
+  'customer.hint_vat_id_missing': { text: 'Über 10.000 €: Für die Rechnung fehlt die UID.' },
+  'customer.none_found': { text: 'Niemand gefunden.' },
+  'customer.no_notes': { text: 'Noch keine Notiz.' },
+  'customer.vat_found': { text: 'Gefunden und übernommen.' },
+  'customer.vat_address_hint': { text: 'Anschrift laut EU-Register: {address}.', placeholders: ['address'] },
+  'customer.vat_invalid': { text: 'Diese UID-Nummer ist im EU-Register nicht gültig. Bitte prüfen.' },
+  'customer.vat_no_answer': { text: 'Das EU-Register antwortet gerade nicht. Bitte Firma und Anschrift selbst eintragen.' },
+  'customer.gone': { text: 'Diesen Kunden gibt es nicht mehr. Bitte neu wählen oder ohne Kunden kassieren.' },
+  'customer.save_unknown': { text: 'Unklar, ob der Kunde gespeichert ist. Bitte noch einmal speichern – angelegt wird er nur einmal.' },
+  'customer.exists': { text: '{name} ist schon angelegt.', placeholders: ['name'] },
+  'customer.locked': { text: 'Zuerst den offenen Beleg klären, dann den Kunden ändern.' },
   // --- Wareneingang (Lieferungen) -------------------------------------------
   // Gezählt wird gegen die erwartete Lieferung, im Stapel und nur online; bei
   // unklarem Ausgang schickt „Erneut senden“ dieselben Zählungen mit denselben
@@ -1381,6 +1395,35 @@ const BESCHRIFTUNGEN_ROH = {
   'stocktake.unconfirmed': { text: 'unbestätigt' },
   'stocktake.voided': { text: 'storniert' },
 
+  // --- Kunden an der Kasse -----------------------------------------------------
+  'customer.title': { text: 'Kunde' },
+  'customer.company': { text: 'Firma' },
+  'customer.search': { text: 'Name oder Telefon' },
+  'customer.recent': { text: 'Zuletzt' },
+  'customer.new': { text: 'Neuer Kunde' },
+  'customer.create_named': { text: '„{name}“ anlegen', placeholders: ['name'] },
+  'customer.choose': { text: 'Kunde wählen' },
+  'customer.change': { text: 'Anderer Kunde' },
+  'customer.remove': { text: 'Kunde entfernen' },
+  'customer.complete': { text: 'Ergänzen' },
+  'customer.new_note': { text: 'Neue Notiz' },
+  'customer.print_name': { text: 'Name auf den Beleg' },
+  'customer.on_receipt': { text: 'Auf dem Beleg' },
+  'customer.address_on_receipt': { text: 'Anschrift und UID am Beleg' },
+  'customer.not_on_receipt': { text: 'Nicht auf dem Beleg' },
+  'customer.vat_id': { text: 'UID-Nummer' },
+  'customer.company_name': { text: 'Firmenname' },
+  'customer.name': { text: 'Name' },
+  'customer.phone': { text: 'Telefon' },
+  'customer.address': { text: 'Anschrift' },
+  'customer.street': { text: 'Straße' },
+  'customer.house_number': { text: 'Nr.' },
+  'customer.zip': { text: 'PLZ' },
+  'customer.city': { text: 'Ort' },
+  'customer.edit': { text: 'Kunde ändern' },
+  'customer.use_existing': { text: 'Diesen nehmen' },
+  'customer.delete_note': { text: 'Notiz löschen' },
+  'settings.customers': { text: 'Kunden an der Kasse' },
   // --- Wareneingang (Lieferungen) ----------------------------------------------
   // Liste, Zählbildschirm und Abschluss. „Soll“ ist die Menge laut Rechnung
   // (anders als bei der Inventur nicht blind); „unbestätigt“ steht an

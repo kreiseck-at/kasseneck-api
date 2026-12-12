@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "ebac6f488dc946aebb1e7fc6ea9ccdeef3a21bfb60ff07478972b32c229f2183",
-    "inputsSha256": "933d8a0ace870180e4085a6e5487b9273c027ebb6af158880823867ac7eff7a5",
+    "sha256": "8bb98fa0b29d3df127306dcd1f58c622ac72e01648cc397b9be5187d4c9613c5",
+    "inputsSha256": "0e5f0e897bdbae99ab23568d873d3db664b6a4af355baf21a4f57bc02082d1c5",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -388,6 +388,111 @@
           "code": "receipt_not_found"
         },
         "code": "receipt_not_found"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "cancel_sale_with_customer",
+      "endpoint": "cancelReceipt",
+      "path": "/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-11",
+        "reason": "input_error",
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": -42500,
+            "refundOf": "p1"
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-11",
+            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            0
+          ],
+          "receipt": {
+            "counter": 13,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-13",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": "Max Hollerer GmbH\nLindengasse 7\n8010 Graz\nUID: ATU12345675",
+            "legalMessage": "STORNO zu KECK-1-ID-11 – Fehleingabe",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -425,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "Xm2F9aockYBddGQEzhZytA==",
+            "signaturePreviousReceipt": "7fN3NQp6Cyw=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000bf5f8834",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -42500,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTNfMjAyNi0wOS0yNlQxMDowMDowMF8tNDI1LDAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfVTFSUF9BQkMxMjNfN2ZOM05RcDZDeXc9.U5eTC3XNRHL1gFh97t5auFbrlVfrLhp2jmgf45A_JDdLZkUuh0HT59QtkuCnB9Bpk4_J9jWicQnZSv83aMa4Nw",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-13_2026-09-26T10:00:00_-425,00_0,00_0,00_0,00_0,00_U1RP_ABC123_7fN3NQp6Cyw=_U5eTC3XNRHL1gFh97t5auFbrlVfrLhp2jmgf45A/JDdLZkUuh0HT59QtkuCnB9Bpk4/J9jWicQnZSv83aMa4Nw==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-11",
+              "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "input_error",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Coloration",
+                "quantity": 1,
+                "unitPriceCents": -42500,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -42500,
+                "priceOne": -425
+              }
+            ],
+            "customer": {
+              "id": "kunde-firma",
+              "type": "company",
+              "printed": true,
+              "name": "Max Hollerer GmbH",
+              "street": "Lindengasse",
+              "houseNumber": "7",
+              "zip": "8010",
+              "city": "Graz",
+              "country": "AT",
+              "vatId": "ATU12345675"
+            }
+          }
+        }
       }
     },
     {
@@ -955,6 +1060,111 @@
           "code": "receipt_not_found"
         },
         "code": "receipt_not_found"
+      }
+    },
+    {
+      "channel": "app",
+      "name": "cancel_sale_with_customer",
+      "endpoint": "cancelReceipt",
+      "path": "/api/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-11",
+        "reason": "input_error",
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": -42500,
+            "refundOf": "p1"
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-11",
+            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            0
+          ],
+          "receipt": {
+            "counter": 13,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-13",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": "Max Hollerer GmbH\nLindengasse 7\n8010 Graz\nUID: ATU12345675",
+            "legalMessage": "STORNO zu KECK-1-ID-11 – Fehleingabe",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -425,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "Xm2F9aockYBddGQEzhZytA==",
+            "signaturePreviousReceipt": "7fN3NQp6Cyw=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000bf5f8834",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -42500,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTNfMjAyNi0wOS0yNlQxMDowMDowMF8tNDI1LDAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfVTFSUF9BQkMxMjNfN2ZOM05RcDZDeXc9.U5eTC3XNRHL1gFh97t5auFbrlVfrLhp2jmgf45A_JDdLZkUuh0HT59QtkuCnB9Bpk4_J9jWicQnZSv83aMa4Nw",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-13_2026-09-26T10:00:00_-425,00_0,00_0,00_0,00_0,00_U1RP_ABC123_7fN3NQp6Cyw=_U5eTC3XNRHL1gFh97t5auFbrlVfrLhp2jmgf45A/JDdLZkUuh0HT59QtkuCnB9Bpk4/J9jWicQnZSv83aMa4Nw==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-11",
+              "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "input_error",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Coloration",
+                "quantity": 1,
+                "unitPriceCents": -42500,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -42500,
+                "priceOne": -425
+              }
+            ],
+            "customer": {
+              "id": "kunde-firma",
+              "type": "company",
+              "printed": true,
+              "name": "Max Hollerer GmbH",
+              "street": "Lindengasse",
+              "houseNumber": "7",
+              "zip": "8010",
+              "city": "Graz",
+              "country": "AT",
+              "vatId": "ATU12345675"
+            }
+          }
+        }
       }
     },
     {

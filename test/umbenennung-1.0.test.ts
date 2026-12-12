@@ -52,6 +52,9 @@ const NACH_1_0 = {
     'stocktake.none_open', 'stocktake.scan_or_search', 'stocktake.counted', 'stocktake.blind_hint', 'stocktake.recount_hint', 'stocktake.unknown_code',
     'stocktake.quantity_invalid', 'stocktake.serials_capture', 'stocktake.serials_mismatch', 'stocktake.reason_missing', 'stocktake.outcome_unknown',
     // Wareneingang (Lieferungen, 1.47.0)
+    // Kunden an der Kasse (1.53.0)
+    'customer.hint_ask', 'customer.hint_address_missing', 'customer.hint_vat_id_missing', 'customer.none_found', 'customer.no_notes', 'customer.vat_found',
+    'customer.vat_address_hint', 'customer.vat_invalid', 'customer.vat_no_answer', 'customer.gone', 'customer.save_unknown', 'customer.exists', 'customer.locked',
     'delivery.none_open', 'delivery.scan_or_search', 'delivery.counted', 'delivery.not_expected', 'delivery.unknown_code', 'delivery.count_failed',
     'delivery.outcome_unknown', 'delivery.reason_missing', 'delivery.without_invoice_hint', 'delivery.close_complete_confirm', 'delivery.closed_partial',
     'delivery.closed_complete', 'delivery.booking_failed', 'delivery.code_learned',
@@ -146,6 +149,12 @@ const NACH_1_0 = {
     'stocktake.progress', 'stocktake.serial_numbers', 'stocktake.recount', 'stocktake.resend', 'stocktake.my_counts', 'stocktake.sent',
     'stocktake.unconfirmed', 'stocktake.voided',
     // Wareneingang (Lieferungen, 1.47.0)
+    // Kunden an der Kasse (1.53.0)
+    'customer.title', 'customer.company', 'customer.search', 'customer.recent', 'customer.new', 'customer.create_named',
+    'customer.choose', 'customer.change', 'customer.remove', 'customer.complete', 'customer.new_note', 'customer.print_name',
+    'customer.on_receipt', 'customer.address_on_receipt', 'customer.not_on_receipt', 'customer.vat_id', 'customer.company_name',
+    'customer.name', 'customer.phone', 'customer.address', 'customer.street', 'customer.house_number', 'customer.zip', 'customer.city',
+    'customer.edit', 'customer.use_existing', 'customer.delete_note', 'settings.customers',
     'delivery.title', 'delivery.list_title', 'delivery.start_without_invoice', 'delivery.expected', 'delivery.counted', 'delivery.open',
     'delivery.not_expected', 'delivery.unknown_codes', 'delivery.batch', 'delivery.expires_on', 'delivery.close_partial', 'delivery.close_complete',
     'delivery.assign_code', 'delivery.void', 'delivery.resend', 'delivery.last_scans', 'delivery.unconfirmed', 'delivery.status_open',
@@ -567,6 +576,8 @@ const NEU_SEIT_1_0 = ['receipts/card-sumup-cloud.json', 'receipts/card-sumup-clo
   'dep-folder-cases.json',
   // Kasseninfo für die Prüfung (1.23.0): Zeilen für Bildschirm und Druck, gleich im Dart-Zwilling.
   'inspection-info-cases.json',
+  // Kunde am Beleg (1.53.0): Zeilen wie der Server, Hinweis ueber 400 Euro; gleich im Dart-Zwilling.
+  'customer-on-receipt-cases.json',
   // Papierschnitt am Bon (1.23.0): Prueffaelle und Bytes, gleich im Dart-Zwilling.
   'print-cut-cases.json', ...SCHNITT_FAELLE.cases.map((c) => `expected/print-cut.${c.name}.hex`)];
 

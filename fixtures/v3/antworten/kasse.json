@@ -2,9 +2,9 @@
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
     "default": {
-      "sha256": "b3ed9b5e54fb6a0c27c2e9b494c8676926b80b4527236f0f4f71403c455fa477",
+      "sha256": "6ee09344ab4e5961f9f5cd75015e3b0c83a53348d7a62d58c34c5306dc8ccb33",
       "head": [],
-      "inputsSha256": "f871e912b4af1568ea4085e929735ea963127d3b2d052a79cdd46a106af33b57",
+      "inputsSha256": "29d88548669b7dca7302d07fcc16391b829a8a0634f370999ef78633a6340cd6",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -24,7 +24,7 @@
         "channel",
         "note"
       ],
-      "inputsSha256": "ddc3f89f798226ce79b372ec4fadca32e123c4d6a53e31db93cbff59d8d5827f",
+      "inputsSha256": "35255ffb73351ce9bd83c08f4e92173a10e602c24329280a3dc064c99a0249b8",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -36058,6 +36058,991 @@
             "data": {
               "changed": false,
               "devices": 0
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "searchMyCustomers": {
+      "codebase": "default",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "not_enabled",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Kunden an der Kasse sind für diesen Betrieb nicht eingeschaltet.",
+            "data": {
+              "code": "customers_disabled"
+            },
+            "code": "customers_disabled"
+          }
+        },
+        {
+          "case": "success_recent",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "customers": [
+                {
+                  "id": "k_livia",
+                  "type": "private",
+                  "name": "Livia Lindmayr",
+                  "phone": null,
+                  "street": null,
+                  "houseNumber": null,
+                  "zip": null,
+                  "city": null,
+                  "country": "AT",
+                  "vatId": null,
+                  "printOnReceipt": false,
+                  "lastNote": {
+                    "text": "6/0 und 6/1",
+                    "date": "2026-09-25"
+                  }
+                },
+                {
+                  "id": "k_firma",
+                  "type": "company",
+                  "name": "Max Hollerer GmbH",
+                  "phone": null,
+                  "street": "Lindengasse",
+                  "houseNumber": "7",
+                  "zip": "8010",
+                  "city": "Graz",
+                  "country": "AT",
+                  "vatId": "ATU12345675",
+                  "printOnReceipt": true,
+                  "lastNote": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "success_search",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "query": "Hollerer"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "customers": [
+                {
+                  "id": "k_firma",
+                  "type": "company",
+                  "name": "Max Hollerer GmbH",
+                  "phone": null,
+                  "street": "Lindengasse",
+                  "houseNumber": "7",
+                  "zip": "8010",
+                  "city": "Graz",
+                  "country": "AT",
+                  "vatId": "ATU12345675",
+                  "printOnReceipt": true,
+                  "lastNote": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "saveMyCustomer": {
+      "codebase": "default",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "customer": {
+              "type": "private",
+              "name": "Mirela Weinzierl"
+            }
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "not_enabled",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customer": {
+              "type": "private",
+              "name": "Mirela Weinzierl"
+            }
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Kunden an der Kasse sind für diesen Betrieb nicht eingeschaltet.",
+            "data": {
+              "code": "customers_disabled"
+            },
+            "code": "customers_disabled"
+          }
+        },
+        {
+          "case": "name_missing",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customer": {
+              "type": "private"
+            }
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "customer.name",
+                  "message": "Bitte einen Namen eingeben."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "customer_unknown",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_weg",
+            "customer": {
+              "type": "private",
+              "name": "Mirela Weinzierl"
+            }
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diesen Kunden gibt es nicht mehr.",
+            "data": {
+              "code": "customer_not_found"
+            },
+            "code": "customer_not_found"
+          }
+        },
+        {
+          "case": "success_new",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customer": {
+              "type": "private",
+              "name": "Mirela Weinzierl"
+            },
+            "idempotencyKey": "kunde-0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "customer": {
+                "id": "ic858a800d3b6ef37259516efda3",
+                "type": "private",
+                "name": "Mirela Weinzierl",
+                "phone": null,
+                "street": null,
+                "houseNumber": null,
+                "zip": null,
+                "city": null,
+                "country": "AT",
+                "vatId": null,
+                "printOnReceipt": false,
+                "lastNote": null
+              }
+            }
+          }
+        },
+        {
+          "case": "success_changed",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "customerId": "k_firma",
+            "customer": {
+              "city": "Linz",
+              "zip": "4020"
+            }
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "customer": {
+                "id": "k_firma",
+                "type": "company",
+                "name": "Max Hollerer GmbH",
+                "phone": null,
+                "street": "Lindengasse",
+                "houseNumber": "7",
+                "zip": "4020",
+                "city": "Linz",
+                "country": "AT",
+                "vatId": "ATU12345675",
+                "printOnReceipt": true,
+                "lastNote": null
+              }
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "listMyCustomerNotes": {
+      "codebase": "default",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "customerId": "k_livia"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "not_enabled",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_livia"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Kunden an der Kasse sind für diesen Betrieb nicht eingeschaltet.",
+            "data": {
+              "code": "customers_disabled"
+            },
+            "code": "customers_disabled"
+          }
+        },
+        {
+          "case": "customer_unknown",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_weg"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diesen Kunden gibt es nicht mehr.",
+            "data": {
+              "code": "customer_not_found"
+            },
+            "code": "customer_not_found"
+          }
+        },
+        {
+          "case": "success_cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_livia"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "notes": [
+                {
+                  "id": "n_neu",
+                  "text": "6/0 und 6/1",
+                  "date": "2026-09-25",
+                  "author": "Anna Chef",
+                  "deletable": false
+                },
+                {
+                  "id": "n_alt",
+                  "text": "7/1",
+                  "date": "2026-08-20",
+                  "author": "Ben Kellner",
+                  "deletable": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "customerId": "k_livia"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "notes": [
+                {
+                  "id": "n_neu",
+                  "text": "6/0 und 6/1",
+                  "date": "2026-09-25",
+                  "author": "Anna Chef",
+                  "deletable": true
+                },
+                {
+                  "id": "n_alt",
+                  "text": "7/1",
+                  "date": "2026-08-20",
+                  "author": "Ben Kellner",
+                  "deletable": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "addMyCustomerNote": {
+      "codebase": "default",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "customerId": "k_livia",
+            "text": "6/0"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "not_enabled",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_livia",
+            "text": "6/0"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Kunden an der Kasse sind für diesen Betrieb nicht eingeschaltet.",
+            "data": {
+              "code": "customers_disabled"
+            },
+            "code": "customers_disabled"
+          }
+        },
+        {
+          "case": "text_missing",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_livia"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "text",
+                  "message": "Bitte eine Notiz eingeben."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "customer_unknown",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_weg",
+            "text": "6/0"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diesen Kunden gibt es nicht mehr.",
+            "data": {
+              "code": "customer_not_found"
+            },
+            "code": "customer_not_found"
+          }
+        },
+        {
+          "case": "success_cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_livia",
+            "text": "6/0",
+            "idempotencyKey": "notiz-0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "note": {
+                "id": "i38a1deaf3759b3738576ef55cc5",
+                "text": "6/0",
+                "date": "2026-09-26",
+                "author": "Ben Kellner",
+                "deletable": true
+              }
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "deleteMyCustomerNote": {
+      "codebase": "default",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "customerId": "k_livia",
+            "noteId": "n_alt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "not_enabled",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_livia",
+            "noteId": "n_alt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Kunden an der Kasse sind für diesen Betrieb nicht eingeschaltet.",
+            "data": {
+              "code": "customers_disabled"
+            },
+            "code": "customers_disabled"
+          }
+        },
+        {
+          "case": "customer_unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "customerId": "k_weg",
+            "noteId": "n_alt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diesen Kunden gibt es nicht mehr.",
+            "data": {
+              "code": "customer_not_found"
+            },
+            "code": "customer_not_found"
+          }
+        },
+        {
+          "case": "unknown",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "customerId": "k_livia",
+            "noteId": "n_weg"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Notiz gibt es nicht mehr.",
+            "data": {
+              "code": "note_not_found"
+            },
+            "code": "note_not_found"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_livia",
+            "noteId": "n_neu"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Löschen kann die Notiz, wer sie geschrieben hat, oder der Chef.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "success_cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "customerId": "k_livia",
+            "noteId": "n_alt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "lastNote": {
+                "text": "6/0 und 6/1",
+                "date": "2026-09-25"
+              }
+            }
+          }
+        },
+        {
+          "case": "success_manager",
+          "method": "POST",
+          "caller": "register_user_manager",
+          "params": {
+            "customerId": "k_livia",
+            "noteId": "n_neu"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "lastNote": {
+                "text": "7/1",
+                "date": "2026-08-20"
+              }
+            }
+          }
+        },
+        {
+          "case": "success_owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "customerId": "k_livia",
+            "noteId": "n_neu"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "lastNote": {
+                "text": "7/1",
+                "date": "2026-08-20"
+              }
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "lookupMyCustomerVatId": {
+      "codebase": "default",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "vatId": "ATU12345675"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "not_enabled",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "vatId": "ATU12345675"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Kunden an der Kasse sind für diesen Betrieb nicht eingeschaltet.",
+            "data": {
+              "code": "customers_disabled"
+            },
+            "code": "customers_disabled"
+          }
+        },
+        {
+          "case": "data_invalid",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "vatId": "ATU1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "vatId",
+                  "message": "UID-Nummer ungültig, z. B. ATU12345675."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "success_without_response",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "vatId": "ATU12345675"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "status": "no_answer",
+              "name": null,
+              "country": "AT",
+              "address": null,
+              "addressText": null,
+              "vatId": "ATU12345675"
             }
           }
         },

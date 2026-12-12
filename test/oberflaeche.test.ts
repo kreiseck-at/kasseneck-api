@@ -169,16 +169,16 @@ test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 
   assert.deepEqual([...vokabular.endpoints['v3Routed']!].sort(), [...vokabular.endpoints['public']!].sort());
 });
 
-test('v3: POS_CALLS ist deckungsgleich mit endpoints.register (79, seit 1.45.0 mit getCardSdkToken, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.48.0 mit dem Verbindungsprotokoll, seit 1.52.0 mit reportMyPrinterAddress)', () => {
+test('v3: POS_CALLS ist deckungsgleich mit endpoints.register (85, seit 1.45.0 mit getCardSdkToken, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.48.0 mit dem Verbindungsprotokoll, seit 1.52.0 mit reportMyPrinterAddress, seit 1.53.0 mit den sechs Kunden-Aufrufen)', () => {
   assert.deepEqual([...POS_CALLS], vokabular.endpoints['register']);
-  assert.equal(POS_CALLS.length, 79);
+  assert.equal(POS_CALLS.length, 85);
 });
 
-test('v3: nur ueber den Kassenweg gehen genau die 68 Namen aus endpoints.registerInternal', () => {
+test('v3: nur ueber den Kassenweg gehen genau die 74 Namen aus endpoints.registerInternal', () => {
   const alle = new Set<string>([...PUBLIC_CALLS, ...POS_CALLS, ...vokabular.endpoints['registerInternal']!]);
   const nurKasse = [...alle].filter((name) => isPosOnlyCall(name)).sort();
   assert.deepEqual(nurKasse, [...vokabular.endpoints['registerInternal']!].sort());
-  assert.equal(nurKasse.length, 68);
+  assert.equal(nurKasse.length, 74);
   // Das Verbindungsprotokoll (1.48.0) gibt es nur am Kassenweg.
   assert.ok(isPosOnlyCall('reportRegisterConnectionLog'));
   // Die Terminal-Adresse melden (1.39.0) gibt es nur am Kassenweg.

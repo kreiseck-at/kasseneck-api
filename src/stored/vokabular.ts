@@ -2,7 +2,7 @@
 // Nicht von Hand aendern: test/stored.test.ts vergleicht mit dem Vertrag.
 
 /** Fingerabdruck des Vertrags-Exports, aus dem diese Datei stammt (`_quelle.sha256`). */
-export const VOKABULAR_QUELLE = "a878bc282c8839ac5c5654164720e7094b5e1d5c38281c5d02d161e6959c5a72";
+export const VOKABULAR_QUELLE = "945189b20087ddb9dab30f4520bd3d09bd8176d60da5e1ab9b9e3a103c7b837f";
 
 /** Schema-Notation des Vertrags: Blatt 'aussen': 'innen', Objekt { __: 'innen', ... }, Liste [ { __: 'innen', ... } ]. */
 export type SchemaEintrag = string | SchemaObjekt | readonly [SchemaObjekt];
@@ -65,7 +65,11 @@ export const SCHEMAS: Readonly<Record<'getReceipt' | 'getKasseSettings' | 'listM
             "paidOn": "zahlungVom",
             "taxNote": "steuerhinweis"
           }
-        ]
+        ],
+        "customer": {
+          "__": "customer",
+          "vatId": "uid"
+        }
       },
       "taxNumber": "taxnr",
       "vatId": "uid",
@@ -222,7 +226,8 @@ export const SCHEMAS: Readonly<Record<'getReceipt' | 'getKasseSettings' | 'listM
           }
         ],
         "customDiscountAllowed": "rabattFrei",
-        "printerSuggestionOff": "druckerVorschlagAus"
+        "printerSuggestionOff": "druckerVorschlagAus",
+        "customers": "kunden"
       },
       "device": {
         "__": "geraet",

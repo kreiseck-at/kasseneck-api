@@ -4,6 +4,17 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.53.0 - 2026-12-12
+
+Customers at the register (backend spec 2026-12-12-kasse-kunden). Reason: hairdressers keep short notes per customer (colour, mixture, time), and a business customer needs name, address and VAT id on the receipt once it counts as an invoice over 400 €; until now neither was possible at the register. Additive and only under `/api/v3` and `/v3`; every existing call, golden and text behaves as before.
+
+- **`./pos`:** `searchMyCustomers`, `saveMyCustomer`, `listMyCustomerNotes`, `addMyCustomerNote`, `deleteMyCustomerNote` and `lookupMyCustomerVatId` with the models `PosCustomer`, `CustomerNote` and `CustomerVatLookup`. The register sees no bank data, e-mail or the owner's remark. Saving and adding a note take an `idempotencyKey`: after a lost answer the same key hits the same customer (with the newer input) or the same note, so bad reception never creates a second one. Checked before sending is only what is certainly wrong (missing ids, an empty or too long note, an unusable key); field errors come from the server (`posFieldErrors`, e.g. `customer.vatId`).
+- **Receipt:** `sellReceipt` and `createReceipt` take `customerId` and `printCustomer` (only `standard` and `training`, not together with `customerDetails`). `Receipt.customer` (`ReceiptCustomer`) is the customer frozen at creation; fields that were not printed are absent, and receipts without a customer have no such key. `./stored` reads it from the stored receipt. New in `RECEIPT_ERROR_CODES`: `customer_not_found`, `customer_details_conflict`, `customer_not_allowed`.
+- **Same lines, same hint in both registers:** `receiptCustomerLines` gives the lines the server prints, `receiptCustomerHint` says what an invoice still lacks (`ask_customer` and `address_missing` above 400 €, `vat_id_missing` for companies above 10.000 €, § 11 UStG). It is a hint, never a block. The cases are in `fixtures/customer-on-receipt-cases.json`, the lines taken from the backend fixture.
+- **Setting:** `customers` in `POS_BUSINESS_OPTIONAL_FIELDS`, `posCustomersEnabled(business)` gives `false` when it is missing.
+- **Codes and texts:** `POS_ERROR_CODES` gains `customers_disabled`, `customer_not_found`, `note_not_found` and `vat_lookup_limit`; the catalogue gains `customer.*` (messages and labels) for the browser register and the app.
+- **Contract:** the vendored `/v3` export comes from the backend branch `feature/kasse-kunden` (byte-identical to the backend's `functions/vertrag/v3`). `POS_CALLS` 79 → 85, register-only calls 68 → 74.
+
 ## 1.52.0 - 2026-12-12
 
 Writing off stock with a recipient, its VAT and a monthly report, through the inventory API (backend spec 2026-12-11-ware-ausbuchen-design, stage 1). Reason: shops take goods out of stock without a sale (used in the business, broken, missing, taken privately, given away, handed to staff); some of these are taxable withdrawals, and until now the API could book the loss but not say who received the goods, who booked it, what tax it causes or what a month adds up to. Kasseneck now computes the VAT and the gift limit itself; a connected app only books, shows and shares the report. Additive and only under `/v3` (`./inventory`); every existing call, golden and text behaves as before.
