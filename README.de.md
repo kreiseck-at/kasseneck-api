@@ -5,7 +5,10 @@
 stellt Belege aus, das Kasseneck-Backend signiert und verkettet sie, und das
 Paket liefert das Ergebnis als typisierte Objekte. Dazu kommen Storno,
 Kartenzahlung, Beleg-Layout und Bondruck (ESC/POS, Epson ePOS, WebUSB), die
-Partner-API und die Rechnungs-API.
+Partner-API, die Rechnungs-API und die Lager-API, seit 1.52.0 auch Ware
+ausbuchen mit Empfänger, Vorschau, Umsatzsteuer auf Entnahmen und
+Monatsbericht (`recordStockLoss`, `previewStockLoss`, `listStockLosses`,
+`getStockLossReport`, `downloadStockLossReport`).
 
 Die vollständige Dokumentation steht auf Englisch in der
 [README.md](https://github.com/kreiseck-at/kasseneck-api/blob/main/README.md).

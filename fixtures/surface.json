@@ -1,5 +1,5 @@
 {
-  "version": "1.51.0",
+  "version": "1.52.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -114,6 +114,8 @@
       "voidInboundDeliveryCount",
       "closeInboundDelivery",
       "learnArticleCode",
+      "listStockLosses",
+      "getStockLossReport",
       "orderSignatureCard",
       "getSignatureCardOrder",
       "registerTerminalDevice",
@@ -193,6 +195,7 @@
       "reportMyTerminalAddress",
       "reportMyRegisterClient",
       "reportRegisterConnectionLog",
+      "reportMyPrinterAddress",
       "getCardReaderSetup",
       "startCardAccountConnection",
       "disconnectCardAccount",
@@ -342,7 +345,9 @@
       "unfixTerminal",
       "listDepositTypes",
       "getEwpReport",
-      "setEwpExtraQuantities"
+      "setEwpExtraQuantities",
+      "listStockLosses",
+      "getStockLossReport"
     ],
     "pos": [
       "pairRegisterDevice",
@@ -422,7 +427,8 @@
       "voidMyInboundDeliveryCount",
       "closeMyInboundDelivery",
       "learnMyArticleCode",
-      "reportRegisterConnectionLog"
+      "reportRegisterConnectionLog",
+      "reportMyPrinterAddress"
     ]
   },
   "unknownOutcomeCalls": [
@@ -720,6 +726,7 @@
     "device_takeover_required",
     "dialect_mismatch",
     "internal_translation_error",
+    "invalid_printer_address",
     "invalid_terminal_address",
     "licenses_exhausted",
     "live_not_enabled",
@@ -736,6 +743,7 @@
     "pairing_code_used",
     "pairing_failed",
     "password_change_required",
+    "printer_serial_mismatch",
     "register_user_no_business",
     "register_user_not_allowed",
     "register_user_not_found",
@@ -1014,7 +1022,8 @@
       "tipKeptByDefault",
       "customDiscountAllowed",
       "tipCardKeptByDefault",
-      "tipSelfPayout"
+      "tipSelfPayout",
+      "printerSuggestionOff"
     ],
     "posBusinessOptionalIds": [
       "sumupMerchantCode"
@@ -1024,13 +1033,18 @@
     ],
     "posDeviceOptionalChoices": [
       "cartWidth",
-      "keepScreenOn"
+      "keepScreenOn",
+      "printerIdentitySource"
     ],
     "posDeviceOptionalFields": [
       "drawerId"
     ],
     "posDeviceOptionalSwitches": [
       "printerHint"
+    ],
+    "posDeviceOptionalTexts": [
+      "printerModel",
+      "printerSerial"
     ],
     "posErrorCodes": [
       "account_not_found",
@@ -1152,6 +1166,10 @@
       "user_verification_failed",
       "validation",
       "route_missing"
+    ],
+    "printerIdentitySource": [
+      "escpos",
+      "mdns"
     ],
     "printJobSources": [
       "pos",
@@ -1785,7 +1803,9 @@
       "recordInboundDeliveryCounts",
       "voidInboundDeliveryCount",
       "closeInboundDelivery",
-      "learnArticleCode"
+      "learnArticleCode",
+      "listStockLosses",
+      "getStockLossReport"
     ],
     "inventoryErrorCodes": [
       "validation",
@@ -1887,6 +1907,12 @@
       "serial_articles_not_supported",
       "invalid_expiry",
       "invoice_not_found",
+      "recipient_not_allowed",
+      "recipient_kind_mismatch",
+      "recipient_id_required",
+      "purchase_price_required",
+      "customer_not_found",
+      "gift_limit_entries",
       "code_not_found"
     ],
     "inventoryRequestErrorCodes": [
@@ -1929,7 +1955,10 @@
       "uncounted_items",
       "not_booked",
       "recount_uncounted",
-      "booking_failed"
+      "booking_failed",
+      "exceeded_stock",
+      "recipient_missing",
+      "recipient_link_conflict"
     ],
     "inventoryWebhookEnvelopeFields": [
       "id",
@@ -2049,6 +2078,14 @@
       "quantity",
       "serial"
     ],
+    "stockLossActorKinds": [
+      "owner",
+      "register_user",
+      "admin",
+      "api",
+      "system",
+      "app"
+    ],
     "stockLossReasons": [
       "breakage",
       "shrinkage",
@@ -2056,7 +2093,40 @@
       "expired",
       "withdrawal",
       "disposal",
+      "other",
+      "internal_use"
+    ],
+    "stockLossReasonsWithoutTax": [
+      "below_gift_limit",
+      "small_business",
+      "sample"
+    ],
+    "stockLossRecipientKinds": [
+      "owner",
+      "staff",
+      "customer",
       "other"
+    ],
+    "stockLossReportFileFormats": [
+      "pdf",
+      "csv"
+    ],
+    "stockLossReportNotices": [
+      "provisional",
+      "before_start",
+      "changed_later",
+      "correction_box_090",
+      "vat_rate_missing",
+      "box_missing",
+      "price_missing",
+      "exceeded_stock",
+      "gifts_income_tax",
+      "staff_allowance"
+    ],
+    "stockLossTaxLineKinds": [
+      "withdrawal",
+      "retaxation",
+      "reversal"
     ],
     "stockMovementSources": [
       "receipt",
@@ -2097,6 +2167,12 @@
       "staff",
       "gift",
       "sample"
+    ],
+    "withdrawalValueSources": [
+      "purchase_price",
+      "stock_value",
+      "none",
+      "entered"
     ]
   }
 }

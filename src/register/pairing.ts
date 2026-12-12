@@ -111,7 +111,24 @@ export interface PairRegisterDeviceOptions extends RegisterDeviceConnection, Reg
   code: string;
   /** Bezeichnung dieses Geraets in der Geraeteliste; ohne Angabe "Kasse". */
   label?: string;
+  /**
+   * Kennung dieser Installation (UUID v4), die die Kasse einmal erzeugt und ueber eine Neukopplung hinweg behaelt.
+   * Kein Geheimnis. Kommt dieselbe Installation an dieselbe Kasse zurueck, uebernimmt der Server ihre Einstellungen
+   * (siehe [PairedRegisterDevice.inherited]). Die Form prueft der Server: eine Kennung, die keine UUID v4 ist,
+   * uebergeht er still, die Kopplung gelingt dann ohne diese Uebernahme. Ohne Angabe geht das Feld nicht hinaus.
+   */
+  installationId?: string;
 }
+
+/**
+ * Was die Kopplung von einem Vorgaenger derselben Kasse uebernommen hat (nur `/api/v3`): `printer` = nur den Drucker
+ * eines Geraets derselben Art (Kassen-App oder Browser), bevorzugt des Geraets, das zuletzt damit gedruckt hat; `all` =
+ * dieselbe Installation ([PairRegisterDeviceOptions.installationId]) kam wieder, sie erhaelt ihre Geraete-Einstellungen
+ * ohne Kartenterminal und Kartenanbieter zurueck.
+ */
+export const PAIRING_INHERITED = Object.freeze(['printer', 'all'] as const);
+/** Ein Wert aus [PAIRING_INHERITED]; ein kuenftiger Wert des Servers kommt als Text durch. */
+export type PairingInherited = typeof PAIRING_INHERITED[number] | (string & {});
 
 /**
  * Ergebnis der Kopplung: der vollstaendige Ausweis dieses Geraets.
@@ -132,6 +149,12 @@ export interface PairedRegisterDevice extends RegisterDeviceCredentials {
   cashregisterLabel: string;
   /** Die Kopplung gilt der Test-Umgebung des Betriebs (`kr_test_`-Konto). */
   testEnvironment: boolean;
+  /**
+   * Was der Server von einem Vorgaenger derselben Kasse uebernommen hat ([PAIRING_INHERITED]); `null` = nichts.
+   * Die Kasse kann es kurz anzeigen („Drucker uebernommen“). Nur unter `/api/v3`; eine fehlende oder unlesbare
+   * Angabe ist `null`, nie ein Fehler: der Kopplungs-Code ist dann schon verbraucht.
+   */
+  inherited: PairingInherited | null;
 }
 
 /**
@@ -461,16 +484,17 @@ export interface RegisterPinLoginOptions extends RegisterDeviceConnection, Regis
  * [PairedRegisterDevice]).
  */
 export async function pairRegisterDevice(options: PairRegisterDeviceOptions): Promise<PairedRegisterDevice> {
-  const { code, label, client, geo, takeover, ...verbindung } = options;
+  const { code, label, client, geo, takeover, installationId, ...verbindung } = options;
   pflicht('pairRegisterDevice', 'code', code);
 
-  // Der Code ist das Geheimnis dieses Aufrufs — siehe Modulkommentar.
+  // Der Code ist das Geheimnis dieses Aufrufs — siehe Modulkommentar. installationId ist keines.
   const daten = await transportFuer(verbindung)<Record<string, unknown>>(
     'pairRegisterDevice',
-    { code, label, client, geo: geo ?? undefined, takeover: takeover === true ? true : undefined },
+    { code, label, client, geo: geo ?? undefined, takeover: takeover === true ? true : undefined, installationId },
     undefined,
     [code],
   );
+  const geerbt = daten?.['inherited'];
 
   return {
     deviceId: pflichtfeld('pairRegisterDevice', daten, 'deviceId'),
@@ -480,6 +504,7 @@ export async function pairRegisterDevice(options: PairRegisterDeviceOptions): Pr
     companyName: text(daten?.['companyName']),
     cashregisterLabel: text(daten?.['cashregisterLabel']),
     testEnvironment: daten?.['testEnvironment'] === true,
+    inherited: typeof geerbt === 'string' && geerbt !== '' ? geerbt : null,
   };
 }
 
@@ -556,6 +581,70 @@ export async function reportMyTerminalAddress(options: ReportMyTerminalAddressOp
     throw antwortfehler(name, 'Antwort enthaelt kein changed');
   }
   return { changed: daten.changed };
+}
+
+/** Eingabe von [reportMyPrinterAddress]: Ausweis des Geraets plus Seriennummer und Adresse des gefundenen Druckers. */
+export interface ReportMyPrinterAddressOptions extends RegisterDeviceConnection, RegisterDeviceCredentials {
+  /**
+   * Seriennummer, die der Drucker ueber sich verraet (ESC/POS-Abfrage oder mDNS). Geht wie uebergeben hinaus; der
+   * Server vergleicht sie mit der gespeicherten `printerSerial` ohne Gross/klein und Leerzeichen.
+   */
+  serial: string;
+  /** IPv4-Adresse im lokalen Netz, unter der der Drucker antwortet. */
+  host: string;
+  /** Port, 1 bis 65535 (ESC/POS ueblich 9100). */
+  port: number;
+}
+
+/**
+ * Antwort von [reportMyPrinterAddress]: ob der Server eine Adresse geaendert hat (`false` = war schon so) und an wie
+ * vielen Geraeten. `devices` zaehlt das meldende Geraet mit: dieselbe Kasse mit zwei Geraeten am selben Drucker
+ * liefert `2`, wenn beide umgestellt wurden; ohne Aenderung `0`.
+ */
+export interface ReportedPrinterAddress {
+  changed: boolean;
+  devices: number;
+}
+
+/**
+ * Meldet still, dass der Netzwerk-Drucker dieses Geraets unter einer neuen Adresse antwortet (nur Kassenweg
+ * `/api/v3`, Ausweis des Geraets wie bei [reportMyTerminalAddress]; keine Sitzung einer Person noetig).
+ *
+ * Der Server schreibt nur IP und Port des Druckers, nie die Seriennummer, und nur, wenn die Seriennummer zum
+ * gespeicherten Netzwerk-Drucker dieses Geraets passt. Andere Geraete derselben Kasse mit demselben Drucker stellt er
+ * gleich mit um; jede Aenderung steht im Kassen-Protokoll. Wiederholen ist gefahrlos: dieselbe Adresse noch einmal
+ * meldet `changed: false`. Die Kasse zeigt dazu nichts an.
+ *
+ * Fehlercodes: `printer_serial_mismatch` (an diesem Geraet ist kein eingeschalteter Netzwerk-Drucker mit dieser
+ * Seriennummer gespeichert), `invalid_printer_address` (keine Adresse im eigenen Netz oder Port ausserhalb),
+ * `too_many_changes` (heute zu oft geaendert, hoechstens 20 Mal je Geraet und Wiener Tag), dazu `device_not_paired`.
+ * Geprueft wird hier nur die Form; die Adresse beurteilt der Server.
+ */
+export async function reportMyPrinterAddress(options: ReportMyPrinterAddressOptions): Promise<ReportedPrinterAddress> {
+  const { ownerUid, deviceId, deviceSecret, serial, host, port, ...verbindung } = options;
+  const name = 'reportMyPrinterAddress';
+  pflicht(name, 'ownerUid', ownerUid);
+  pflicht(name, 'deviceId', deviceId);
+  pflicht(name, 'deviceSecret', deviceSecret);
+  pflicht(name, 'serial', serial);
+  pflicht(name, 'host', host);
+  if (typeof port !== 'number' || !Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new KasseneckValidationError(name, 'port muss eine ganze Zahl von 1 bis 65535 sein', 'request');
+  }
+  const daten = await transportFuer(verbindung)<{ changed?: unknown; devices?: unknown }>(
+    name,
+    { ownerUid, deviceId, deviceSecret, serial, host, port },
+    undefined,
+    [deviceSecret],
+  );
+  if (typeof daten?.changed !== 'boolean') {
+    throw antwortfehler(name, 'Antwort enthaelt kein changed');
+  }
+  const geraete = daten.devices;
+  if (typeof geraete !== 'number' || !Number.isSafeInteger(geraete) || geraete < 0) {
+    throw antwortfehler(name, 'Antwort enthaelt kein gueltiges devices');
+  }
+  return { changed: daten.changed, devices: geraete };
 }
 
 /** Eingabe von [reportMyRegisterClient]: Ausweis des Geraets plus die Bau-Kennung der laufenden Kasse. */

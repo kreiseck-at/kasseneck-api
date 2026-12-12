@@ -24,13 +24,13 @@
  * **demselben** `idempotencyKey` noch einmal senden. Er wirkt genau einmal und
  * liefert die gespeicherte Antwort; ein neuer Schluessel buchte ein zweites Mal.
  * Darum meldet jeder schreibende Aufruf in diesen Faellen (auch HTTP 5xx und
- * unlesbare Antwort) `outcome: 'unknown'`, nie `'rejected'`. Lesen und der
- * Probelauf (`previewGoodsReceipt`) bleiben `'rejected'`.
+ * unlesbare Antwort) `outcome: 'unknown'`, nie `'rejected'`. Lesen und die
+ * Probelaeufe (`previewGoodsReceipt`, `previewStockLoss`) bleiben `'rejected'`.
  */
 
 import type { ApiCall, InternerTransport } from '../client/aufrufe.js';
 import { abfrage, anfragefehler, kennung, seitenweise } from './endpunkte.js';
-import { artikel, liste, naechsterCursor, objekt, reservierung, vorgang, vorschauZeile } from './lesen.js';
+import { abgangVorschau, artikel, liste, naechsterCursor, objekt, reservierung, vorgang, vorschauZeile } from './lesen.js';
 import { INVENTORY_IDEMPOTENCY_KEY_MAX, RESERVATION_MINUTES_MAX, RESERVATION_MINUTES_MIN } from './vertrag.js';
 import type {
   Article,
@@ -48,6 +48,8 @@ import type {
   ReservationListQuery,
   ReservationPage,
   ReverseStockMovementRequest,
+  StockLossPreview,
+  StockLossPreviewRequest,
   StockOperation,
   TransferStockRequest,
   UpdateArticleRequest,
@@ -250,13 +252,81 @@ export async function transferStock(transport: InternerTransport, request: Trans
   return vorgang(name, await transport(name, p));
 }
 
-/** Bucht einen Abgang (Bruch, Schwund, Diebstahl, Entnahme …); ueberzieht nie (`exceeds_stock`). */
+/** `externalSystem` und `externalId` nur gemeinsam (eine Kennung im eigenen System). */
+function fremdKennung(name: ApiCall, praefix: string, o: Params): void {
+  const system = o.externalSystem !== undefined;
+  const id = o.externalId !== undefined;
+  if (system && !id) throw anfragefehler(name, `${praefix}.externalId fehlt (nur zusammen mit ${praefix}.externalSystem)`);
+  if (id && !system) throw anfragefehler(name, `${praefix}.externalSystem fehlt (nur zusammen mit ${praefix}.externalId)`);
+}
+
+/**
+ * Empfaenger, gebucht von und Buchen ins Minus eines Abgangs (seit 1.52.0):
+ * nur die Form. Ob die Art des Empfaengers zur Entnahme passt, ob eine Kennung
+ * fehlt oder dem Konto gehoert, prueft der Server (`recipient_kind_mismatch`,
+ * `recipient_id_required`, `customer_not_found` …).
+ */
+function abgangAngaben(name: ApiCall, p: Params): void {
+  const e = p.recipient;
+  if (e !== undefined) {
+    if (e === null || typeof e !== 'object' || Array.isArray(e)) throw anfragefehler(name, 'recipient muss ein Objekt { kind, … } sein');
+    const r = e as Params;
+    if (typeof r.kind !== 'string' || r.kind.trim() === '') throw anfragefehler(name, 'recipient.kind fehlt (owner, staff, customer oder other)');
+    fremdKennung(name, 'recipient', r);
+  }
+  const g = p.performedBy;
+  if (g !== undefined) {
+    if (g === null || typeof g !== 'object' || Array.isArray(g)) {
+      throw anfragefehler(name, 'performedBy muss ein Objekt { externalSystem, externalId, … } sein');
+    }
+    kennung(name, 'performedBy.externalSystem', (g as Params).externalSystem);
+    kennung(name, 'performedBy.externalId', (g as Params).externalId);
+  }
+  if (p.allowNegativeStock !== undefined && typeof p.allowNegativeStock !== 'boolean') {
+    throw anfragefehler(name, 'allowNegativeStock muss true oder false sein');
+  }
+}
+
+/**
+ * Bucht einen Abgang (Bruch, Schwund, Diebstahl, Betriebsverbrauch, Entnahme …).
+ * Ueberzieht nicht (`exceeds_stock`, Mengen je Position ueber
+ * [inventoryStockExcesses]), ausser mit `allowNegativeStock: true` (Hinweis
+ * `exceeded_stock`). Eine Entnahme traegt seit 1.52.0 ihren Empfaenger
+ * (`recipient`) und wer gebucht hat (`performedBy`); der Server rechnet daraus
+ * die Umsatzsteuer und die Geschenkgrenze. Fuer die Vorschau: [previewStockLoss].
+ */
 export async function recordStockLoss(transport: InternerTransport, request: RecordStockLossRequest): Promise<StockOperation> {
   const name = 'recordStockLoss';
   const p = anfrage(name, request);
+  if (p.dryRun === true) {
+    throw anfragefehler(name, 'dryRun: true bucht nichts und liefert eine Vorschau statt eines Vorgangs; dafuer previewStockLoss aufrufen');
+  }
   schluessel(name, p, { pflicht: true });
   stueckPositionen(name, p);
+  abgangAngaben(name, p);
   return vorgang(name, await transport(name, p));
+}
+
+/**
+ * Vorschau eines Abgangs (`recordStockLoss` mit `dryRun: true`, seit 1.52.0):
+ * dieselbe Pruefung und Rechnung wie die Buchung, geschrieben wird nichts. Je
+ * Position vorhanden und ueberzogen, Umsatzsteuer, bei einem Geschenk der Stand
+ * der Geschenkgrenze. Eine Position mit zu wenig Bestand rechnet der Server,
+ * als waere `allowNegativeStock` gesetzt (`exceedsStock: true`). Werte nur mit
+ * dem Recht `costs`. Ein `idempotencyKey` ist freigestellt (`null` wie nicht
+ * angegeben) und wird nicht verbraucht.
+ */
+export async function previewStockLoss(transport: InternerTransport, request: StockLossPreviewRequest): Promise<StockLossPreview> {
+  const name = 'recordStockLoss';
+  const p = anfrage(name, request);
+  // null heisst hier „kein Schluessel“ und geht wie undefined nicht hinaus.
+  if (p.idempotencyKey === null) delete p.idempotencyKey;
+  schluessel(name, p, { pflicht: false });
+  stueckPositionen(name, p);
+  abgangAngaben(name, p);
+  // Ein Probelauf schreibt nichts: nach einem Zeitlimit bleibt er `rejected`.
+  const daten = await transport(name, { ...p, dryRun: true }, undefined, undefined, { hasEffect: false });
+  return abgangVorschau(name, daten);
 }
 
 /** Bucht Ware zwischen `sellable` und `defective` um; ueberzieht nie (`exceeds_stock`). */

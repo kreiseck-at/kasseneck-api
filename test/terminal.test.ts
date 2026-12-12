@@ -110,8 +110,9 @@ test('Kartenterminal: sieben oeffentliche Aufrufe nur unter /v3, nicht am Kassen
     assert.equal(isPosOnlyCall(n), false, `${n} geht an die oeffentliche Basis`);
     assert.ok(VOKABULAR.schemas[n], `${n}: kein Schema im Vertrag`);
   }
-  // In Vertragsreihenfolge am Ende der oeffentlichen Liste, danach nur unfixTerminal (nur dem Namen nach), listDepositTypes und die EWP-Meldung.
-  assert.deepEqual(PUBLIC_CALLS.slice(-11, -4), NAMEN);
+  // In Vertragsreihenfolge am Ende der oeffentlichen Liste, danach nur unfixTerminal (nur dem Namen nach), listDepositTypes,
+  // die EWP-Meldung und die Abgaenge der Lager-API (1.52.0).
+  assert.deepEqual(PUBLIC_CALLS.slice(-13, -6), NAMEN);
 });
 
 test('Kartenterminal: Ausgang nach Zeitlimit – nur Geraet anmelden und Code holen haben Wirkung, der Rest ist wiederholbar', () => {

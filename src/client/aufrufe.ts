@@ -150,6 +150,9 @@ export const ALL_CALLS = [
   'voidInboundDeliveryCount',
   'closeInboundDelivery',
   'learnArticleCode',
+  // Ware ausbuchen lesen: Abgaenge und Monatsbericht (Lager-API, ./inventory, seit 1.52.0)
+  'listStockLosses',
+  'getStockLossReport',
   // Signaturkarte bestellen und Bestellung lesen
   'orderSignatureCard',
   'getSignatureCardOrder',
@@ -196,6 +199,8 @@ export const ALL_CALLS = [
   'reportMyRegisterClient',
   // Verbindungsprotokoll der Kasse (./register, Kassen-Sitzung); nur ueber den Kassenweg.
   'reportRegisterConnectionLog',
+  // Neue Adresse des Netzwerk-Druckers still melden (./register, Ausweis des Geraets); nur ueber den Kassenweg.
+  'reportMyPrinterAddress',
   // Kartenterminal am Handy: Geraet, Zugang, TID und Code (nur /v3).
   'registerTerminalDevice',
   'getTerminalAccess',
@@ -382,6 +387,9 @@ export const PUBLIC_CALLS = [
   // EWP-Meldung (Einwegpfand) lesen und Zusatzmengen setzen, nur unter /v3.
   'getEwpReport',
   'setEwpExtraQuantities',
+  // Lager-API: Abgaenge lesen und Monatsbericht (Ware ausbuchen, seit 1.52.0), im Vertrag am Ende der Liste.
+  'listStockLosses',
+  'getStockLossReport',
 ] as const;
 
 /**
@@ -486,6 +494,8 @@ export const POS_CALLS = [
   'learnMyArticleCode',
   // Verbindungsprotokoll der Kasse: nur ueber den Kassenweg, Kassen-Sitzung.
   'reportRegisterConnectionLog',
+  // Neue Adresse des Netzwerk-Druckers melden: nur ueber den Kassenweg, Ausweis des Geraets (keine Sitzung).
+  'reportMyPrinterAddress',
 ] as const;
 
 export type PublicCall = typeof PUBLIC_CALLS[number];
@@ -630,7 +640,7 @@ export type CallWithoutEffectReason = 'read' | 'repeatable';
  *   zugestellter Link wird nie bezahlt; Geld bewegt erst die Zahlung bzw.
  *   `stripeCaptureIntent`).
  *
- * Probelaeufe (`previewGoodsReceipt`, `previewInvoice`) teilen den Namen mit
+ * Probelaeufe (`previewGoodsReceipt`, `previewStockLoss`, `previewInvoice`) teilen den Namen mit
  * dem echten Aufruf und stehen darum nicht hier; die Huellen setzen fuer sie
  * `hasEffect: false` beim Aufruf, das nur zusammen mit `dryRun: true` gilt
  * (siehe `TransportCallOptions`).
@@ -702,6 +712,8 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   getStocktake: 'read',
   getSignatureCardOrder: 'read',
   getStocktakePdf: 'read',
+  // Monatsbericht der Abgaenge (Daten oder Datei): reines Lesen, vermerkt nichts.
+  getStockLossReport: 'read',
   // Behaelt die TID des Geraets bzw. vergibt eine freie; eine Wiederholung liefert dieselbe Zuordnung und bucht nichts.
   getTerminalAccess: 'repeatable',
   getVariantGroup: 'read',
@@ -736,6 +748,7 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   listRegisterUsersForDevice: 'read',
   listReservations: 'read',
   listStock: 'read',
+  listStockLosses: 'read',
   listStockMovements: 'read',
   listStocktakeCounts: 'read',
   listStocktakeItems: 'read',
@@ -750,6 +763,8 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   // Kartenterminal: Anmeldung und Einrichtung melden schreiben denselben Stand noch einmal.
   // Dieselbe Adresse noch einmal gemeldet aendert nichts (`changed: false`); der Tageszaehler zaehlt nur echte Aenderungen.
   reportMyTerminalAddress: 'repeatable',
+  // Drucker ebenso: dieselbe Adresse noch einmal aendert nichts (`changed: false`, `devices: 0`).
+  reportMyPrinterAddress: 'repeatable',
   // Dieselbe Kennung noch einmal gemeldet schreibt nichts (`written: false`).
   reportMyRegisterClient: 'repeatable',
   // Verbindungsprotokoll: bucht nichts und verfaellt nach 30 Tagen; eine Wiederholung zeigt Ereignisse hoechstens doppelt.

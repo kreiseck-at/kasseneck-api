@@ -1,13 +1,15 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "6ef7ac11c7dba56df13acbc75b363a9c6638356217defa209b94d68db5c7ff09",
-    "inputsSha256": "4da156a0c061820274370fdb8d0be2b5fedf3f25e4153fd460ee3192a5fef772",
+    "sha256": "c0afe2a518e48bc88e468ad81824d8c4cef0ffd251a21df90a1473f6a8153e45",
+    "inputsSha256": "6dece25046ac89b8e0f6413e1d37546d1b8a27f978a3cfe05e68251568bd1691",
     "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
     "inputs": [
       "functions-kasse/article-endpoints.js",
       "functions-kasse/articles-core.js",
       "functions-kasse/code-lernen.js",
+      "functions-kasse/entnahme-regeln.js",
+      "functions-kasse/entnahme-steuer.js",
       "functions-kasse/gemeinsam/api-rand.js",
       "functions-kasse/gemeinsam/api-vokabular-v3.js",
       "functions-kasse/gemeinsam/webhook-versand.js",
@@ -21,6 +23,7 @@
       "functions-kasse/lager-api-buchen.js",
       "functions-kasse/lager-api-core.js",
       "functions-kasse/lager-api-endpoints.js",
+      "functions-kasse/lager-api-entnahme.js",
       "functions-kasse/lager-api-ereignisse.js",
       "functions-kasse/lager-api-idempotenz.js",
       "functions-kasse/lager-api-inventur.js",
@@ -30,6 +33,7 @@
       "functions-kasse/lager-buchung.js",
       "functions-kasse/lager-core.js",
       "functions-kasse/lager-endpoints.js",
+      "functions-kasse/lager-entnahme.js",
       "functions-kasse/lager-laeufe.js",
       "functions-kasse/lager-reservierung-core.js",
       "functions-kasse/lager-reservierung.js",
@@ -677,7 +681,14 @@
                   "serialNumber": null,
                   "receivedAt": "2026-10-06T06:00:03.000Z"
                 }
-              ]
+              ],
+              "reason": "breakage",
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             },
             {
               "id": "auto1_0",
@@ -710,7 +721,14 @@
                   "serialNumber": null,
                   "receivedAt": "2026-10-06T06:00:03.000Z"
                 }
-              ]
+              ],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             }
           ],
           "nextCursor": null
@@ -768,7 +786,14 @@
                   "serialNumber": null,
                   "receivedAt": "2026-10-06T06:00:03.000Z"
                 }
-              ]
+              ],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             },
             {
               "id": "auto1_0",
@@ -801,7 +826,14 @@
                   "serialNumber": null,
                   "receivedAt": "2026-10-06T06:00:03.000Z"
                 }
-              ]
+              ],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             }
           ],
           "nextCursor": null
@@ -976,7 +1008,16 @@
                 }
               ],
               "valueDeltaCents": -960,
-              "consumedValueCents": 960
+              "consumedValueCents": 960,
+              "reason": "breakage",
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0,
+              "withdrawalValueCents": null,
+              "withdrawalValueSource": null
             }
           ],
           "nextCursor": "eyJ6ZWl0IjoxNzkxMjY2NDA0MDAwLCJpZCI6ImF1dG8yXzAifQ"
@@ -2556,7 +2597,13 @@
             "auto38_0"
           ],
           "lotIds": [],
-          "warnings": []
+          "warnings": [
+            {
+              "code": "recipient_missing",
+              "articleId": "kipferl",
+              "message": "Ohne Empfänger gebucht: bitte nachtragen, wem die Ware gegeben wurde."
+            }
+          ]
         }
       }
     },
@@ -2642,7 +2689,15 @@
         "status": "error",
         "message": "Mehr als am Standort vorhanden.",
         "data": {
-          "code": "exceeds_stock"
+          "code": "exceeds_stock",
+          "errors": [
+            {
+              "articleId": "roggenbrot",
+              "locationId": "haupt",
+              "requestedQuantity": 6000,
+              "availableQuantity": 4000
+            }
+          ]
         },
         "code": "exceeds_stock"
       }
@@ -2843,7 +2898,14 @@
                   "serialNumber": null,
                   "receivedAt": "2026-10-06T06:00:03.000Z"
                 }
-              ]
+              ],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             },
             {
               "id": "auto41_0",
@@ -2876,7 +2938,14 @@
                   "serialNumber": null,
                   "receivedAt": "2026-10-06T06:00:03.000Z"
                 }
-              ]
+              ],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             },
             {
               "id": "auto40_1",
@@ -2909,10 +2978,498 @@
                   "serialNumber": null,
                   "receivedAt": "2026-10-06T06:00:03.000Z"
                 }
-              ]
+              ],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             }
           ],
           "nextCursor": "eyJ6ZWl0IjoxNzkxMjY2NTI3MDAwLCJpZCI6ImF1dG80MF8xIn0"
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "record_stock_loss_dry_run",
+      "endpoint": "recordStockLoss",
+      "path": "/v3/recordStockLoss",
+      "params": {
+        "reason": "withdrawal",
+        "withdrawalType": "gift",
+        "recipient": {
+          "kind": "customer",
+          "customerId": "k1"
+        },
+        "items": [
+          {
+            "articleId": "kipferl",
+            "quantity": 2000
+          }
+        ],
+        "dryRun": true
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "warnings": [],
+          "preview": [
+            {
+              "articleId": "kipferl",
+              "quantity": 2000,
+              "availableQuantity": 74000,
+              "exceedsStock": false,
+              "taxable": false,
+              "reasonWithoutTax": "below_gift_limit",
+              "vatRateBp": 1000
+            }
+          ],
+          "giftLimit": {
+            "exceeded": false,
+            "retroMonths": []
+          }
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "record_stock_loss_dry_run_with_costs",
+      "endpoint": "recordStockLoss",
+      "path": "/v3/recordStockLoss",
+      "params": {
+        "reason": "withdrawal",
+        "withdrawalType": "gift",
+        "recipient": {
+          "kind": "customer",
+          "customerId": "k1"
+        },
+        "items": [
+          {
+            "articleId": "kipferl",
+            "quantity": 2000
+          }
+        ],
+        "dryRun": true
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "warnings": [],
+          "preview": [
+            {
+              "articleId": "kipferl",
+              "quantity": 2000,
+              "availableQuantity": 74000,
+              "exceedsStock": false,
+              "valueCents": 81,
+              "withdrawalValueCents": 83,
+              "withdrawalValueSource": "purchase_price",
+              "taxable": false,
+              "reasonWithoutTax": "below_gift_limit",
+              "taxBaseCents": 0,
+              "vatRateBp": 1000,
+              "taxCents": 0
+            }
+          ],
+          "giftLimit": {
+            "limitCents": 4000,
+            "usedBeforeCents": 0,
+            "usedAfterCents": 81,
+            "exceeded": false,
+            "retroTaxBaseCents": 0,
+            "retroTaxCents": 0,
+            "retroMonths": []
+          }
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "record_stock_loss_gift",
+      "endpoint": "recordStockLoss",
+      "path": "/v3/recordStockLoss",
+      "params": {
+        "idempotencyKey": "shop-ab-6",
+        "reason": "withdrawal",
+        "withdrawalType": "gift",
+        "recipient": {
+          "kind": "customer",
+          "customerId": "k1"
+        },
+        "items": [
+          {
+            "articleId": "kipferl",
+            "quantity": 2000
+          }
+        ],
+        "performedBy": {
+          "externalSystem": "shop",
+          "externalId": "m-3",
+          "name": "Livia Lindmayr",
+          "registerUserId": "kb1"
+        }
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "operationId": "auto45",
+          "movementIds": [
+            "auto45_0"
+          ],
+          "lotIds": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "record_stock_loss_allow_negative_stock",
+      "endpoint": "recordStockLoss",
+      "path": "/v3/recordStockLoss",
+      "params": {
+        "idempotencyKey": "shop-ab-7",
+        "reason": "withdrawal",
+        "withdrawalType": "staff",
+        "recipient": {
+          "kind": "staff",
+          "registerUserId": "kb1",
+          "externalSystem": "shop",
+          "externalId": "p-7"
+        },
+        "allowNegativeStock": true,
+        "items": [
+          {
+            "articleId": "roggenbrot",
+            "quantity": 6000
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "operationId": "auto46",
+          "movementIds": [
+            "auto46_0"
+          ],
+          "lotIds": [],
+          "warnings": [
+            {
+              "code": "insufficient_stock",
+              "articleId": "roggenbrot",
+              "locationId": "haupt",
+              "message": "Roggenbrot 1 kg: Bestand am Standort ist negativ."
+            },
+            {
+              "code": "below_minimum",
+              "articleId": "roggenbrot",
+              "locationId": "haupt",
+              "message": "Roggenbrot 1 kg: unter dem Mindestbestand."
+            },
+            {
+              "code": "exceeded_stock",
+              "articleId": "roggenbrot",
+              "locationId": "haupt",
+              "missingQuantity": 2000,
+              "message": "Roggenbrot 1 kg: mehr ausgebucht, als im System lag."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "reverse_stock_movement_negative_loss",
+      "endpoint": "reverseStockMovement",
+      "path": "/v3/reverseStockMovement",
+      "params": {
+        "idempotencyKey": "shop-gb-4",
+        "operationId": "auto46",
+        "reason": "Falsch ausgebucht"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "operationId": "auto47",
+          "movementIds": [
+            "auto47_0",
+            "auto47_1"
+          ],
+          "lotIds": [
+            "auto47_L0"
+          ],
+          "warnings": [
+            {
+              "code": "below_minimum",
+              "articleId": "roggenbrot",
+              "locationId": "haupt",
+              "message": "Roggenbrot 1 kg: unter dem Mindestbestand."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_record_stock_loss_customer_not_found",
+      "endpoint": "recordStockLoss",
+      "path": "/v3/recordStockLoss",
+      "params": {
+        "idempotencyKey": "shop-ab-8",
+        "reason": "withdrawal",
+        "withdrawalType": "gift",
+        "recipient": {
+          "kind": "customer",
+          "customerId": "k9"
+        },
+        "items": [
+          {
+            "articleId": "kipferl",
+            "quantity": 2000
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Kunde nicht gefunden.",
+        "data": {
+          "code": "customer_not_found"
+        },
+        "code": "customer_not_found"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_record_stock_loss_recipient_kind_mismatch",
+      "endpoint": "recordStockLoss",
+      "path": "/v3/recordStockLoss",
+      "params": {
+        "idempotencyKey": "shop-ab-9",
+        "reason": "withdrawal",
+        "withdrawalType": "gift",
+        "recipient": {
+          "kind": "owner"
+        },
+        "items": [
+          {
+            "articleId": "kipferl",
+            "quantity": 2000
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Dieser Empfänger passt nicht zur Art der Entnahme.",
+        "data": {
+          "code": "recipient_kind_mismatch"
+        },
+        "code": "recipient_kind_mismatch"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_record_stock_loss_recipient_not_allowed",
+      "endpoint": "recordStockLoss",
+      "path": "/v3/recordStockLoss",
+      "params": {
+        "idempotencyKey": "shop-ab-10",
+        "reason": "breakage",
+        "recipient": {
+          "kind": "owner"
+        },
+        "items": [
+          {
+            "articleId": "kipferl",
+            "quantity": 1000
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Ein Empfänger gehört nur zu einer Entnahme.",
+        "data": {
+          "code": "recipient_not_allowed"
+        },
+        "code": "recipient_not_allowed"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "list_stock_movements_losses_with_costs",
+      "endpoint": "listStockMovements",
+      "path": "/v3/listStockMovements",
+      "params": {
+        "type": "loss",
+        "limit": 2
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "movements": [
+            {
+              "id": "auto46_0",
+              "articleId": "roggenbrot",
+              "type": "loss",
+              "locationId": "haupt",
+              "condition": "sellable",
+              "quantityDelta": -6000,
+              "reservedDelta": 0,
+              "stockAfter": {
+                "sellable": -2000,
+                "defective": 0,
+                "reserved": null
+              },
+              "operationId": "auto46",
+              "source": {
+                "id": null,
+                "position": null,
+                "type": "api",
+                "register": null
+              },
+              "viennaDay": "2026-10-06",
+              "time": "2026-10-06T06:02:21.000Z",
+              "lots": [
+                {
+                  "lotId": "auto34_L0",
+                  "quantity": 4000,
+                  "expiresOn": "2026-10-12",
+                  "batch": "C-41",
+                  "serialNumber": null,
+                  "receivedAt": "2026-10-06T06:01:50.000Z",
+                  "valueCents": 514
+                }
+              ],
+              "valueDeltaCents": -514,
+              "consumedValueCents": 775,
+              "reason": "withdrawal",
+              "withdrawalType": "staff",
+              "note": null,
+              "recipient": {
+                "kind": "staff",
+                "registerUserId": "kb1",
+                "customerId": null,
+                "externalSystem": "shop",
+                "externalId": "p-7",
+                "name": "Livia Lindmayr"
+              },
+              "performedBy": null,
+              "exceededStock": true,
+              "missingQuantity": 2000,
+              "withdrawalValueCents": 782,
+              "withdrawalValueSource": "purchase_price"
+            },
+            {
+              "id": "auto45_0",
+              "articleId": "kipferl",
+              "type": "loss",
+              "locationId": "haupt",
+              "condition": "sellable",
+              "quantityDelta": -2000,
+              "reservedDelta": 0,
+              "stockAfter": {
+                "sellable": 72000,
+                "defective": 0,
+                "reserved": null
+              },
+              "operationId": "auto45",
+              "source": {
+                "id": null,
+                "position": null,
+                "type": "api",
+                "register": null
+              },
+              "viennaDay": "2026-10-06",
+              "time": "2026-10-06T06:02:19.000Z",
+              "lots": [
+                {
+                  "lotId": "auto1_L1",
+                  "quantity": 2000,
+                  "expiresOn": null,
+                  "batch": null,
+                  "serialNumber": null,
+                  "receivedAt": "2026-10-06T06:00:03.000Z",
+                  "valueCents": 81
+                }
+              ],
+              "valueDeltaCents": -81,
+              "consumedValueCents": 81,
+              "reason": "withdrawal",
+              "withdrawalType": "gift",
+              "note": null,
+              "recipient": {
+                "kind": "customer",
+                "registerUserId": null,
+                "customerId": "k1",
+                "externalSystem": null,
+                "externalId": null,
+                "name": "Mirela Weinzierl"
+              },
+              "performedBy": {
+                "externalSystem": "shop",
+                "externalId": "m-3",
+                "name": "Livia Lindmayr",
+                "registerUserId": "kb1"
+              },
+              "exceededStock": false,
+              "missingQuantity": 0,
+              "withdrawalValueCents": 83,
+              "withdrawalValueSource": "purchase_price"
+            }
+          ],
+          "nextCursor": "eyJ6ZWl0IjoxNzkxMjY2NTI3MDAwLCJpZCI6ImF1dG80MF8wIn0"
         }
       }
     },
@@ -2947,7 +3504,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto43",
+            "id": "auto48",
             "status": "active",
             "reference": "Bestellung 1001",
             "items": [
@@ -2966,8 +3523,8 @@
                 "released": 0
               }
             ],
-            "expiresAt": "2026-10-06T06:32:17.000Z",
-            "createdAt": "2026-10-06T06:02:17.000Z"
+            "expiresAt": "2026-10-06T06:32:31.000Z",
+            "createdAt": "2026-10-06T06:02:31.000Z"
           }
         }
       }
@@ -3003,7 +3560,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto43",
+            "id": "auto48",
             "status": "active",
             "reference": "Bestellung 1001",
             "items": [
@@ -3022,8 +3579,8 @@
                 "released": 0
               }
             ],
-            "expiresAt": "2026-10-06T06:32:17.000Z",
-            "createdAt": "2026-10-06T06:02:17.000Z"
+            "expiresAt": "2026-10-06T06:32:31.000Z",
+            "createdAt": "2026-10-06T06:02:31.000Z"
           }
         }
       }
@@ -3109,7 +3666,7 @@
       "endpoint": "getReservation",
       "path": "/v3/getReservation",
       "params": {
-        "reservationId": "auto43"
+        "reservationId": "auto48"
       },
       "httpStatus": 200,
       "headers": {
@@ -3121,7 +3678,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto43",
+            "id": "auto48",
             "status": "active",
             "reference": "Bestellung 1001",
             "items": [
@@ -3140,8 +3697,8 @@
                 "released": 0
               }
             ],
-            "expiresAt": "2026-10-06T06:32:17.000Z",
-            "createdAt": "2026-10-06T06:02:17.000Z"
+            "expiresAt": "2026-10-06T06:32:31.000Z",
+            "createdAt": "2026-10-06T06:02:31.000Z"
           }
         }
       }
@@ -3175,7 +3732,7 @@
       "path": "/v3/extendReservation",
       "params": {
         "idempotencyKey": "shop-res-1001-verl",
-        "reservationId": "auto43",
+        "reservationId": "auto48",
         "expiresInMinutes": 60
       },
       "httpStatus": 200,
@@ -3188,7 +3745,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto43",
+            "id": "auto48",
             "status": "active",
             "reference": "Bestellung 1001",
             "items": [
@@ -3207,8 +3764,8 @@
                 "released": 0
               }
             ],
-            "expiresAt": "2026-10-06T07:02:23.000Z",
-            "createdAt": "2026-10-06T06:02:17.000Z"
+            "expiresAt": "2026-10-06T07:02:37.000Z",
+            "createdAt": "2026-10-06T06:02:31.000Z"
           }
         }
       }
@@ -3220,7 +3777,7 @@
       "path": "/v3/releaseReservation",
       "params": {
         "idempotencyKey": "shop-res-1001-frei",
-        "reservationId": "auto43",
+        "reservationId": "auto48",
         "items": [
           {
             "articleId": "kipferl",
@@ -3238,7 +3795,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto43",
+            "id": "auto48",
             "status": "active",
             "reference": "Bestellung 1001",
             "items": [
@@ -3257,8 +3814,8 @@
                 "released": 2000
               }
             ],
-            "expiresAt": "2026-10-06T07:02:23.000Z",
-            "createdAt": "2026-10-06T06:02:17.000Z"
+            "expiresAt": "2026-10-06T07:02:37.000Z",
+            "createdAt": "2026-10-06T06:02:31.000Z"
           }
         }
       }
@@ -3288,7 +3845,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto49",
+            "id": "auto54",
             "status": "active",
             "reference": "Bestellung 1004",
             "items": [
@@ -3300,8 +3857,8 @@
                 "released": 0
               }
             ],
-            "expiresAt": "2026-10-13T06:02:27.000Z",
-            "createdAt": "2026-10-06T06:02:27.000Z"
+            "expiresAt": "2026-10-13T06:02:41.000Z",
+            "createdAt": "2026-10-06T06:02:41.000Z"
           }
         }
       }
@@ -3313,7 +3870,7 @@
       "path": "/v3/releaseReservation",
       "params": {
         "idempotencyKey": "shop-res-1004-frei",
-        "reservationId": "auto49"
+        "reservationId": "auto54"
       },
       "httpStatus": 200,
       "headers": {
@@ -3325,7 +3882,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto49",
+            "id": "auto54",
             "status": "released",
             "reference": "Bestellung 1004",
             "items": [
@@ -3337,8 +3894,8 @@
                 "released": 3000
               }
             ],
-            "expiresAt": "2026-10-13T06:02:27.000Z",
-            "createdAt": "2026-10-06T06:02:27.000Z"
+            "expiresAt": "2026-10-13T06:02:41.000Z",
+            "createdAt": "2026-10-06T06:02:41.000Z"
           }
         }
       }
@@ -3350,7 +3907,7 @@
       "path": "/v3/extendReservation",
       "params": {
         "idempotencyKey": "shop-res-1004-verl",
-        "reservationId": "auto49",
+        "reservationId": "auto54",
         "expiresInMinutes": 30
       },
       "httpStatus": 200,
@@ -3386,7 +3943,7 @@
         "data": {
           "reservations": [
             {
-              "id": "auto43",
+              "id": "auto48",
               "status": "active",
               "reference": "Bestellung 1001",
               "items": [
@@ -3405,8 +3962,8 @@
                   "released": 2000
                 }
               ],
-              "expiresAt": "2026-10-06T07:02:23.000Z",
-              "createdAt": "2026-10-06T06:02:17.000Z"
+              "expiresAt": "2026-10-06T07:02:37.000Z",
+              "createdAt": "2026-10-06T06:02:31.000Z"
             }
           ],
           "nextCursor": null
@@ -3432,7 +3989,7 @@
         "data": {
           "reservations": [
             {
-              "id": "auto49",
+              "id": "auto54",
               "status": "released",
               "reference": "Bestellung 1004",
               "items": [
@@ -3444,8 +4001,8 @@
                   "released": 3000
                 }
               ],
-              "expiresAt": "2026-10-13T06:02:27.000Z",
-              "createdAt": "2026-10-06T06:02:27.000Z"
+              "expiresAt": "2026-10-13T06:02:41.000Z",
+              "createdAt": "2026-10-06T06:02:41.000Z"
             }
           ],
           "nextCursor": null
@@ -3473,7 +4030,7 @@
         "data": {
           "movements": [
             {
-              "id": "auto51_0",
+              "id": "auto56_0",
               "articleId": "kipferl",
               "type": "reservation",
               "locationId": "haupt",
@@ -3481,11 +4038,11 @@
               "quantityDelta": 0,
               "reservedDelta": -3000,
               "stockAfter": {
-                "sellable": 74000,
+                "sellable": 72000,
                 "defective": 0,
                 "reserved": 0
               },
-              "operationId": "auto51",
+              "operationId": "auto56",
               "source": {
                 "id": null,
                 "position": null,
@@ -3493,11 +4050,18 @@
                 "register": null
               },
               "viennaDay": "2026-10-06",
-              "time": "2026-10-06T06:02:29.000Z",
-              "lots": []
+              "time": "2026-10-06T06:02:43.000Z",
+              "lots": [],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             },
             {
-              "id": "auto50_0",
+              "id": "auto55_0",
               "articleId": "kipferl",
               "type": "reservation",
               "locationId": "haupt",
@@ -3505,11 +4069,11 @@
               "quantityDelta": 0,
               "reservedDelta": 3000,
               "stockAfter": {
-                "sellable": 74000,
+                "sellable": 72000,
                 "defective": 0,
                 "reserved": 3000
               },
-              "operationId": "auto50",
+              "operationId": "auto55",
               "source": {
                 "id": null,
                 "position": null,
@@ -3517,11 +4081,18 @@
                 "register": null
               },
               "viennaDay": "2026-10-06",
-              "time": "2026-10-06T06:02:27.000Z",
-              "lots": []
+              "time": "2026-10-06T06:02:41.000Z",
+              "lots": [],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             },
             {
-              "id": "auto47_0",
+              "id": "auto52_0",
               "articleId": "kipferl",
               "type": "reservation",
               "locationId": "lieferwagen",
@@ -3533,7 +4104,7 @@
                 "defective": 0,
                 "reserved": 4000
               },
-              "operationId": "auto47",
+              "operationId": "auto52",
               "source": {
                 "id": null,
                 "position": null,
@@ -3541,11 +4112,18 @@
                 "register": null
               },
               "viennaDay": "2026-10-06",
-              "time": "2026-10-06T06:02:25.000Z",
-              "lots": []
+              "time": "2026-10-06T06:02:39.000Z",
+              "lots": [],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             }
           ],
-          "nextCursor": "eyJ6ZWl0IjoxNzkxMjY2NTQ1MDAwLCJpZCI6ImF1dG80N18wIn0"
+          "nextCursor": "eyJ6ZWl0IjoxNzkxMjY2NTU5MDAwLCJpZCI6ImF1dG81Ml8wIn0"
         }
       }
     },
@@ -3555,7 +4133,7 @@
       "endpoint": "getReservation",
       "path": "/v3/getReservation",
       "params": {
-        "reservationId": "auto53"
+        "reservationId": "auto58"
       },
       "httpStatus": 200,
       "headers": {
@@ -3567,7 +4145,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto53",
+            "id": "auto58",
             "status": "redeemed",
             "reference": "Bestellung 1005",
             "items": [
@@ -3579,8 +4157,8 @@
                 "released": 0
               }
             ],
-            "expiresAt": "2026-10-13T06:02:35.000Z",
-            "createdAt": "2026-10-06T06:02:35.000Z"
+            "expiresAt": "2026-10-13T06:02:49.000Z",
+            "createdAt": "2026-10-06T06:02:49.000Z"
           }
         }
       }
@@ -3591,7 +4169,7 @@
       "endpoint": "getReservation",
       "path": "/v3/getReservation",
       "params": {
-        "reservationId": "auto43"
+        "reservationId": "auto48"
       },
       "httpStatus": 200,
       "headers": {
@@ -3603,7 +4181,7 @@
         "message": "",
         "data": {
           "reservation": {
-            "id": "auto43",
+            "id": "auto48",
             "status": "expired",
             "reference": "Bestellung 1001",
             "items": [
@@ -3622,8 +4200,8 @@
                 "released": 6000
               }
             ],
-            "expiresAt": "2026-10-06T07:02:23.000Z",
-            "createdAt": "2026-10-06T06:02:17.000Z"
+            "expiresAt": "2026-10-06T07:02:37.000Z",
+            "createdAt": "2026-10-06T06:02:31.000Z"
           }
         }
       }
@@ -3672,7 +4250,7 @@
         "message": "",
         "data": {
           "variantGroup": {
-            "id": "auto61",
+            "id": "auto66",
             "name": "Schürze",
             "attributes": [
               {
@@ -3701,50 +4279,50 @@
             "active": true,
             "variants": [
               {
-                "articleId": "auto62",
+                "articleId": "auto67",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "S"
                 }
               },
               {
-                "articleId": "auto63",
+                "articleId": "auto68",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "S"
                 }
               },
               {
-                "articleId": "auto64",
+                "articleId": "auto69",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "M"
                 }
               },
               {
-                "articleId": "auto65",
+                "articleId": "auto70",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "M"
                 }
               },
               {
-                "articleId": "auto66",
+                "articleId": "auto71",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "L"
                 }
               },
               {
-                "articleId": "auto67",
+                "articleId": "auto72",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "L"
                 }
               }
             ],
-            "createdAt": "2026-10-06T08:02:41.000Z",
-            "updatedAt": "2026-10-06T08:02:41.000Z"
+            "createdAt": "2026-10-06T08:02:55.000Z",
+            "updatedAt": "2026-10-06T08:02:55.000Z"
           }
         }
       }
@@ -3805,7 +4383,7 @@
         "message": "",
         "data": {
           "variantGroup": {
-            "id": "auto69",
+            "id": "auto74",
             "name": "Geschirrtuch",
             "attributes": [
               {
@@ -3826,20 +4404,20 @@
             "active": true,
             "variants": [
               {
-                "articleId": "auto70",
+                "articleId": "auto75",
                 "variantAttributes": {
                   "farbe": "rot"
                 }
               },
               {
-                "articleId": "auto71",
+                "articleId": "auto76",
                 "variantAttributes": {
                   "farbe": "blau"
                 }
               }
             ],
-            "createdAt": "2026-10-06T08:02:42.000Z",
-            "updatedAt": "2026-10-06T08:02:42.000Z"
+            "createdAt": "2026-10-06T08:02:56.000Z",
+            "updatedAt": "2026-10-06T08:02:56.000Z"
           }
         }
       }
@@ -4978,7 +5556,7 @@
       "path": "/v3/addVariant",
       "params": {
         "idempotencyKey": "shop-variante-3002-gruen",
-        "variantGroupId": "auto69",
+        "variantGroupId": "auto74",
         "variantAttributes": {
           "farbe": "grün"
         },
@@ -4996,7 +5574,7 @@
         "message": "",
         "data": {
           "article": {
-            "id": "auto73",
+            "id": "auto78",
             "name": "Geschirrtuch grün",
             "description": null,
             "unitPriceCents": 590,
@@ -5014,12 +5592,12 @@
             "externalIds": {
               "shop": "3002-gruen"
             },
-            "variantGroupId": "auto69",
+            "variantGroupId": "auto74",
             "variantAttributes": {
               "farbe": "grün"
             },
-            "createdAt": "2026-10-06T08:02:45.000Z",
-            "updatedAt": "2026-10-06T08:02:45.000Z",
+            "createdAt": "2026-10-06T08:02:59.000Z",
+            "updatedAt": "2026-10-06T08:02:59.000Z",
             "stockLocationIds": [],
             "minStockByLocation": {}
           }
@@ -5033,7 +5611,7 @@
       "path": "/v3/addVariant",
       "params": {
         "idempotencyKey": "shop-variante-3002-gruen",
-        "variantGroupId": "auto69",
+        "variantGroupId": "auto74",
         "variantAttributes": {
           "farbe": "grün"
         },
@@ -5051,7 +5629,7 @@
         "message": "",
         "data": {
           "article": {
-            "id": "auto73",
+            "id": "auto78",
             "name": "Geschirrtuch grün",
             "description": null,
             "unitPriceCents": 590,
@@ -5069,12 +5647,12 @@
             "externalIds": {
               "shop": "3002-gruen"
             },
-            "variantGroupId": "auto69",
+            "variantGroupId": "auto74",
             "variantAttributes": {
               "farbe": "grün"
             },
-            "createdAt": "2026-10-06T08:02:45.000Z",
-            "updatedAt": "2026-10-06T08:02:45.000Z",
+            "createdAt": "2026-10-06T08:02:59.000Z",
+            "updatedAt": "2026-10-06T08:02:59.000Z",
             "stockLocationIds": [],
             "minStockByLocation": {}
           }
@@ -5088,7 +5666,7 @@
       "path": "/v3/addVariant",
       "params": {
         "idempotencyKey": "shop-variante-3002-rot",
-        "variantGroupId": "auto69",
+        "variantGroupId": "auto74",
         "variantAttributes": {
           "farbe": "rot"
         }
@@ -5104,7 +5682,7 @@
         "data": {
           "code": "variant_already_exists",
           "field": "variantAttributes",
-          "articleId": "auto70"
+          "articleId": "auto75"
         },
         "code": "variant_already_exists"
       }
@@ -5116,7 +5694,7 @@
       "path": "/v3/addVariant",
       "params": {
         "idempotencyKey": "shop-variante-3002-gelb",
-        "variantGroupId": "auto69",
+        "variantGroupId": "auto74",
         "variantAttributes": {
           "farbe": "gelb"
         }
@@ -5149,7 +5727,7 @@
       "path": "/v3/updateVariantGroup",
       "params": {
         "idempotencyKey": "shop-gruppe-3001-xl",
-        "variantGroupId": "auto61",
+        "variantGroupId": "auto66",
         "addAttributeValues": {
           "groesse": [
             "M",
@@ -5167,7 +5745,7 @@
         "message": "",
         "data": {
           "variantGroup": {
-            "id": "auto61",
+            "id": "auto66",
             "name": "Schürze",
             "attributes": [
               {
@@ -5197,50 +5775,50 @@
             "active": true,
             "variants": [
               {
-                "articleId": "auto62",
+                "articleId": "auto67",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "S"
                 }
               },
               {
-                "articleId": "auto63",
+                "articleId": "auto68",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "S"
                 }
               },
               {
-                "articleId": "auto64",
+                "articleId": "auto69",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "M"
                 }
               },
               {
-                "articleId": "auto65",
+                "articleId": "auto70",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "M"
                 }
               },
               {
-                "articleId": "auto66",
+                "articleId": "auto71",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "L"
                 }
               },
               {
-                "articleId": "auto67",
+                "articleId": "auto72",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "L"
                 }
               }
             ],
-            "createdAt": "2026-10-06T08:02:41.000Z",
-            "updatedAt": "2026-10-06T08:02:49.000Z"
+            "createdAt": "2026-10-06T08:02:55.000Z",
+            "updatedAt": "2026-10-06T08:03:03.000Z"
           }
         }
       }
@@ -5252,7 +5830,7 @@
       "path": "/v3/updateVariantGroup",
       "params": {
         "idempotencyKey": "shop-gruppe-3002-aus",
-        "variantGroupId": "auto69",
+        "variantGroupId": "auto74",
         "active": false
       },
       "httpStatus": 200,
@@ -5265,7 +5843,7 @@
         "message": "",
         "data": {
           "variantGroup": {
-            "id": "auto69",
+            "id": "auto74",
             "name": "Geschirrtuch",
             "attributes": [
               {
@@ -5286,26 +5864,26 @@
             "active": false,
             "variants": [
               {
-                "articleId": "auto70",
+                "articleId": "auto75",
                 "variantAttributes": {
                   "farbe": "rot"
                 }
               },
               {
-                "articleId": "auto71",
+                "articleId": "auto76",
                 "variantAttributes": {
                   "farbe": "blau"
                 }
               },
               {
-                "articleId": "auto73",
+                "articleId": "auto78",
                 "variantAttributes": {
                   "farbe": "grün"
                 }
               }
             ],
-            "createdAt": "2026-10-06T08:02:42.000Z",
-            "updatedAt": "2026-10-06T08:02:50.000Z"
+            "createdAt": "2026-10-06T08:02:56.000Z",
+            "updatedAt": "2026-10-06T08:03:04.000Z"
           }
         }
       }
@@ -5317,7 +5895,7 @@
       "path": "/v3/addVariant",
       "params": {
         "idempotencyKey": "shop-variante-3002-blau-2",
-        "variantGroupId": "auto69",
+        "variantGroupId": "auto74",
         "variantAttributes": {
           "farbe": "blau"
         }
@@ -5342,7 +5920,7 @@
       "endpoint": "getVariantGroup",
       "path": "/v3/getVariantGroup",
       "params": {
-        "variantGroupId": "auto61"
+        "variantGroupId": "auto66"
       },
       "httpStatus": 200,
       "headers": {
@@ -5354,7 +5932,7 @@
         "message": "",
         "data": {
           "variantGroup": {
-            "id": "auto61",
+            "id": "auto66",
             "name": "Schürze",
             "attributes": [
               {
@@ -5384,50 +5962,50 @@
             "active": true,
             "variants": [
               {
-                "articleId": "auto62",
+                "articleId": "auto67",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "S"
                 }
               },
               {
-                "articleId": "auto63",
+                "articleId": "auto68",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "S"
                 }
               },
               {
-                "articleId": "auto64",
+                "articleId": "auto69",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "M"
                 }
               },
               {
-                "articleId": "auto65",
+                "articleId": "auto70",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "M"
                 }
               },
               {
-                "articleId": "auto66",
+                "articleId": "auto71",
                 "variantAttributes": {
                   "farbe": "rot",
                   "groesse": "L"
                 }
               },
               {
-                "articleId": "auto67",
+                "articleId": "auto72",
                 "variantAttributes": {
                   "farbe": "blau",
                   "groesse": "L"
                 }
               }
             ],
-            "createdAt": "2026-10-06T08:02:41.000Z",
-            "updatedAt": "2026-10-06T08:02:49.000Z"
+            "createdAt": "2026-10-06T08:02:55.000Z",
+            "updatedAt": "2026-10-06T08:03:03.000Z"
           }
         }
       }
@@ -5471,7 +6049,7 @@
         "data": {
           "variantGroups": [
             {
-              "id": "auto61",
+              "id": "auto66",
               "name": "Schürze",
               "attributes": [
                 {
@@ -5501,53 +6079,53 @@
               "active": true,
               "variants": [
                 {
-                  "articleId": "auto62",
+                  "articleId": "auto67",
                   "variantAttributes": {
                     "farbe": "rot",
                     "groesse": "S"
                   }
                 },
                 {
-                  "articleId": "auto63",
+                  "articleId": "auto68",
                   "variantAttributes": {
                     "farbe": "blau",
                     "groesse": "S"
                   }
                 },
                 {
-                  "articleId": "auto64",
+                  "articleId": "auto69",
                   "variantAttributes": {
                     "farbe": "rot",
                     "groesse": "M"
                   }
                 },
                 {
-                  "articleId": "auto65",
+                  "articleId": "auto70",
                   "variantAttributes": {
                     "farbe": "blau",
                     "groesse": "M"
                   }
                 },
                 {
-                  "articleId": "auto66",
+                  "articleId": "auto71",
                   "variantAttributes": {
                     "farbe": "rot",
                     "groesse": "L"
                   }
                 },
                 {
-                  "articleId": "auto67",
+                  "articleId": "auto72",
                   "variantAttributes": {
                     "farbe": "blau",
                     "groesse": "L"
                   }
                 }
               ],
-              "createdAt": "2026-10-06T08:02:41.000Z",
-              "updatedAt": "2026-10-06T08:02:49.000Z"
+              "createdAt": "2026-10-06T08:02:55.000Z",
+              "updatedAt": "2026-10-06T08:03:03.000Z"
             },
             {
-              "id": "auto69",
+              "id": "auto74",
               "name": "Geschirrtuch",
               "attributes": [
                 {
@@ -5568,26 +6146,26 @@
               "active": false,
               "variants": [
                 {
-                  "articleId": "auto70",
+                  "articleId": "auto75",
                   "variantAttributes": {
                     "farbe": "rot"
                   }
                 },
                 {
-                  "articleId": "auto71",
+                  "articleId": "auto76",
                   "variantAttributes": {
                     "farbe": "blau"
                   }
                 },
                 {
-                  "articleId": "auto73",
+                  "articleId": "auto78",
                   "variantAttributes": {
                     "farbe": "grün"
                   }
                 }
               ],
-              "createdAt": "2026-10-06T08:02:42.000Z",
-              "updatedAt": "2026-10-06T08:02:50.000Z"
+              "createdAt": "2026-10-06T08:02:56.000Z",
+              "updatedAt": "2026-10-06T08:03:04.000Z"
             }
           ],
           "nextCursor": null
@@ -5600,7 +6178,7 @@
       "endpoint": "listArticles",
       "path": "/v3/listArticles",
       "params": {
-        "variantGroupId": "auto61",
+        "variantGroupId": "auto66",
         "limit": 3
       },
       "httpStatus": 200,
@@ -5614,7 +6192,7 @@
         "data": {
           "articles": [
             {
-              "id": "auto62",
+              "id": "auto67",
               "name": "Schürze S rot",
               "description": null,
               "unitPriceCents": 2490,
@@ -5629,18 +6207,18 @@
               "stockKind": "quantity",
               "minStock": null,
               "active": true,
-              "variantGroupId": "auto61",
+              "variantGroupId": "auto66",
               "variantAttributes": {
                 "farbe": "rot",
                 "groesse": "S"
               },
-              "createdAt": "2026-10-06T08:02:41.000Z",
-              "updatedAt": "2026-10-06T08:02:41.000Z",
+              "createdAt": "2026-10-06T08:02:55.000Z",
+              "updatedAt": "2026-10-06T08:02:55.000Z",
               "stockLocationIds": [],
               "minStockByLocation": {}
             },
             {
-              "id": "auto63",
+              "id": "auto68",
               "name": "Schürze S blau",
               "description": null,
               "unitPriceCents": 2490,
@@ -5655,18 +6233,18 @@
               "stockKind": "quantity",
               "minStock": null,
               "active": true,
-              "variantGroupId": "auto61",
+              "variantGroupId": "auto66",
               "variantAttributes": {
                 "farbe": "blau",
                 "groesse": "S"
               },
-              "createdAt": "2026-10-06T08:02:41.000Z",
-              "updatedAt": "2026-10-06T08:02:41.000Z",
+              "createdAt": "2026-10-06T08:02:55.000Z",
+              "updatedAt": "2026-10-06T08:02:55.000Z",
               "stockLocationIds": [],
               "minStockByLocation": {}
             },
             {
-              "id": "auto64",
+              "id": "auto69",
               "name": "Schürze M rot",
               "description": null,
               "unitPriceCents": 2490,
@@ -5681,18 +6259,18 @@
               "stockKind": "quantity",
               "minStock": null,
               "active": true,
-              "variantGroupId": "auto61",
+              "variantGroupId": "auto66",
               "variantAttributes": {
                 "farbe": "rot",
                 "groesse": "M"
               },
-              "createdAt": "2026-10-06T08:02:41.000Z",
-              "updatedAt": "2026-10-06T08:02:41.000Z",
+              "createdAt": "2026-10-06T08:02:55.000Z",
+              "updatedAt": "2026-10-06T08:02:55.000Z",
               "stockLocationIds": [],
               "minStockByLocation": {}
             }
           ],
-          "nextCursor": "eyJ6ZWl0IjoxNzkxMjczNzYxMDAwMDAwLCJpZCI6ImF1dG82NCJ9"
+          "nextCursor": "eyJ6ZWl0IjoxNzkxMjczNzc1MDAwMDAwLCJpZCI6ImF1dG82OSJ9"
         }
       }
     },
@@ -5724,7 +6302,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto78",
+            "id": "auto83",
             "name": "Inventur Lieferwagen Oktober",
             "locationId": "lieferwagen",
             "scope": {
@@ -5742,14 +6320,14 @@
               "items": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:03:04.000Z",
+            "createdAt": "2026-10-06T08:03:18.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:03:06.000Z",
+            "updatedAt": "2026-10-06T08:03:20.000Z",
             "review": null,
             "closing": null,
             "cancellation": null
@@ -5785,7 +6363,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto78",
+            "id": "auto83",
             "name": "Inventur Lieferwagen Oktober",
             "locationId": "lieferwagen",
             "scope": {
@@ -5803,14 +6381,14 @@
               "items": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:03:04.000Z",
+            "createdAt": "2026-10-06T08:03:18.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:03:06.000Z",
+            "updatedAt": "2026-10-06T08:03:20.000Z",
             "review": null,
             "closing": null,
             "cancellation": null
@@ -5846,7 +6424,7 @@
         "message": "An diesem Standort läuft schon eine Inventur.",
         "data": {
           "code": "stocktake_location_busy",
-          "stocktakeId": "auto78"
+          "stocktakeId": "auto83"
         },
         "code": "stocktake_location_busy"
       }
@@ -5858,7 +6436,7 @@
       "path": "/v3/recordStocktakeCount",
       "params": {
         "idempotencyKey": "shop-zaehlung-1",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "articleId": "kipferl",
         "quantity": 12000,
         "note": "Kiste vorne"
@@ -5886,7 +6464,7 @@
             },
             "source": "api",
             "cashregisterId": null,
-            "countedAt": "2026-10-06T08:03:11.000Z",
+            "countedAt": "2026-10-06T08:03:25.000Z",
             "note": "Kiste vorne",
             "voided": null
           },
@@ -5900,8 +6478,8 @@
             "counted": true,
             "quantity": 12000,
             "counts": 1,
-            "firstCountedAt": "2026-10-06T08:03:11.000Z",
-            "referenceTime": "2026-10-06T08:03:11.000Z",
+            "firstCountedAt": "2026-10-06T08:03:25.000Z",
+            "referenceTime": "2026-10-06T08:03:25.000Z",
             "countedBy": [
               {
                 "type": "api",
@@ -5922,7 +6500,7 @@
       "path": "/v3/recordStocktakeCount",
       "params": {
         "idempotencyKey": "shop-zaehlung-1",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "articleId": "kipferl",
         "quantity": 12000,
         "note": "Kiste vorne"
@@ -5950,7 +6528,7 @@
             },
             "source": "api",
             "cashregisterId": null,
-            "countedAt": "2026-10-06T08:03:11.000Z",
+            "countedAt": "2026-10-06T08:03:25.000Z",
             "note": "Kiste vorne",
             "voided": null
           },
@@ -5964,8 +6542,8 @@
             "counted": true,
             "quantity": 12000,
             "counts": 1,
-            "firstCountedAt": "2026-10-06T08:03:11.000Z",
-            "referenceTime": "2026-10-06T08:03:11.000Z",
+            "firstCountedAt": "2026-10-06T08:03:25.000Z",
+            "referenceTime": "2026-10-06T08:03:25.000Z",
             "countedBy": [
               {
                 "type": "api",
@@ -5986,7 +6564,7 @@
       "path": "/v3/recordStocktakeCount",
       "params": {
         "idempotencyKey": "shop-zaehlung-2",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "articleId": "kipferl",
         "quantity": 9000,
         "note": "Kiste hinten"
@@ -6014,7 +6592,7 @@
             },
             "source": "api",
             "cashregisterId": null,
-            "countedAt": "2026-10-06T08:03:14.000Z",
+            "countedAt": "2026-10-06T08:03:28.000Z",
             "note": "Kiste hinten",
             "voided": null
           },
@@ -6028,8 +6606,8 @@
             "counted": true,
             "quantity": 21000,
             "counts": 2,
-            "firstCountedAt": "2026-10-06T08:03:11.000Z",
-            "referenceTime": "2026-10-06T08:03:14.000Z",
+            "firstCountedAt": "2026-10-06T08:03:25.000Z",
+            "referenceTime": "2026-10-06T08:03:28.000Z",
             "countedBy": [
               {
                 "type": "api",
@@ -6050,7 +6628,7 @@
       "path": "/v3/voidStocktakeCount",
       "params": {
         "idempotencyKey": "shop-zaehlung-2-storno",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "countId": "c4bcbef939611668aec06aeda0ccb5ffec860093571702e7f569aa9a26f49b8d",
         "reason": "Kiste doppelt gezählt"
       },
@@ -6077,11 +6655,11 @@
             },
             "source": "api",
             "cashregisterId": null,
-            "countedAt": "2026-10-06T08:03:14.000Z",
+            "countedAt": "2026-10-06T08:03:28.000Z",
             "note": "Kiste hinten",
             "voided": {
               "reason": "Kiste doppelt gezählt",
-              "voidedAt": "2026-10-06T08:03:16.000Z",
+              "voidedAt": "2026-10-06T08:03:30.000Z",
               "voidedBy": {
                 "type": "api",
                 "id": "kornblum",
@@ -6099,8 +6677,8 @@
             "counted": true,
             "quantity": 12000,
             "counts": 1,
-            "firstCountedAt": "2026-10-06T08:03:11.000Z",
-            "referenceTime": "2026-10-06T08:03:11.000Z",
+            "firstCountedAt": "2026-10-06T08:03:25.000Z",
+            "referenceTime": "2026-10-06T08:03:25.000Z",
             "countedBy": [
               {
                 "type": "api",
@@ -6121,7 +6699,7 @@
       "path": "/v3/recordStocktakeCount",
       "params": {
         "idempotencyKey": "shop-zaehlung-3",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "articleId": "roggenbrot",
         "quantity": 1000
       },
@@ -6145,7 +6723,7 @@
       "endpoint": "getStocktake",
       "path": "/v3/getStocktake",
       "params": {
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6157,7 +6735,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto78",
+            "id": "auto83",
             "name": "Inventur Lieferwagen Oktober",
             "locationId": "lieferwagen",
             "scope": {
@@ -6176,14 +6754,14 @@
               "counted": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:03:04.000Z",
+            "createdAt": "2026-10-06T08:03:18.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:03:06.000Z",
+            "updatedAt": "2026-10-06T08:03:20.000Z",
             "review": null,
             "closing": null,
             "cancellation": null
@@ -6208,7 +6786,7 @@
         "data": {
           "stocktakes": [
             {
-              "id": "auto78",
+              "id": "auto83",
               "name": "Inventur Lieferwagen Oktober",
               "locationId": "lieferwagen",
               "scope": {
@@ -6226,14 +6804,14 @@
                 "items": 1,
                 "recountOpen": false
               },
-              "createdAt": "2026-10-06T08:03:04.000Z",
+              "createdAt": "2026-10-06T08:03:18.000Z",
               "createdBy": {
                 "type": "api",
                 "id": "kornblum",
                 "name": null
               },
               "source": "api",
-              "updatedAt": "2026-10-06T08:03:06.000Z",
+              "updatedAt": "2026-10-06T08:03:20.000Z",
               "review": null,
               "closing": null,
               "cancellation": null
@@ -6249,7 +6827,7 @@
       "endpoint": "listStocktakeItems",
       "path": "/v3/listStocktakeItems",
       "params": {
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6271,8 +6849,8 @@
               "counted": true,
               "quantity": 12000,
               "counts": 1,
-              "firstCountedAt": "2026-10-06T08:03:11.000Z",
-              "referenceTime": "2026-10-06T08:03:11.000Z",
+              "firstCountedAt": "2026-10-06T08:03:25.000Z",
+              "referenceTime": "2026-10-06T08:03:25.000Z",
               "countedBy": [
                 {
                   "type": "api",
@@ -6295,7 +6873,7 @@
       "endpoint": "listStocktakeCounts",
       "path": "/v3/listStocktakeCounts",
       "params": {
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6321,11 +6899,11 @@
               },
               "source": "api",
               "cashregisterId": null,
-              "countedAt": "2026-10-06T08:03:14.000Z",
+              "countedAt": "2026-10-06T08:03:28.000Z",
               "note": "Kiste hinten",
               "voided": {
                 "reason": "Kiste doppelt gezählt",
-                "voidedAt": "2026-10-06T08:03:16.000Z",
+                "voidedAt": "2026-10-06T08:03:30.000Z",
                 "voidedBy": {
                   "type": "api",
                   "id": "kornblum",
@@ -6347,7 +6925,7 @@
               },
               "source": "api",
               "cashregisterId": null,
-              "countedAt": "2026-10-06T08:03:11.000Z",
+              "countedAt": "2026-10-06T08:03:25.000Z",
               "note": "Kiste vorne",
               "voided": null
             }
@@ -6363,7 +6941,7 @@
       "path": "/v3/reviewStocktake",
       "params": {
         "idempotencyKey": "shop-inventur-lw-pruefen-1",
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6375,7 +6953,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto78",
+            "id": "auto83",
             "name": "Inventur Lieferwagen Oktober",
             "locationId": "lieferwagen",
             "scope": {
@@ -6393,16 +6971,16 @@
               "items": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:03:04.000Z",
+            "createdAt": "2026-10-06T08:03:18.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:03:24.000Z",
+            "updatedAt": "2026-10-06T08:03:38.000Z",
             "review": {
-              "startedAt": "2026-10-06T08:03:24.000Z",
+              "startedAt": "2026-10-06T08:03:38.000Z",
               "startedBy": {
                 "type": "api",
                 "id": "kornblum",
@@ -6423,7 +7001,7 @@
       "path": "/v3/recordStocktakeCount",
       "params": {
         "idempotencyKey": "shop-zaehlung-4",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "articleId": "kipferl",
         "quantity": 1000
       },
@@ -6447,7 +7025,7 @@
       "endpoint": "listStocktakeItems",
       "path": "/v3/listStocktakeItems",
       "params": {
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6469,8 +7047,8 @@
               "counted": true,
               "quantity": 12000,
               "counts": 1,
-              "firstCountedAt": "2026-10-06T08:03:11.000Z",
-              "referenceTime": "2026-10-06T08:03:11.000Z",
+              "firstCountedAt": "2026-10-06T08:03:25.000Z",
+              "referenceTime": "2026-10-06T08:03:25.000Z",
               "countedBy": [
                 {
                   "type": "api",
@@ -6487,7 +7065,7 @@
               "checkReasons": [
                 "far_from_key_date"
               ],
-              "expectedAsOf": "2026-10-06T08:03:11.000Z",
+              "expectedAsOf": "2026-10-06T08:03:25.000Z",
               "missingSerialNumbers": [],
               "extraSerialNumbers": []
             }
@@ -6503,7 +7081,7 @@
       "path": "/v3/recountStocktake",
       "params": {
         "idempotencyKey": "shop-inventur-lw-nachzaehlen-1",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "items": [
           {
             "articleId": "kipferl"
@@ -6521,7 +7099,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto78",
+            "id": "auto83",
             "name": "Inventur Lieferwagen Oktober",
             "locationId": "lieferwagen",
             "scope": {
@@ -6539,23 +7117,23 @@
               "items": 1,
               "recountOpen": true
             },
-            "createdAt": "2026-10-06T08:03:04.000Z",
+            "createdAt": "2026-10-06T08:03:18.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:03:30.000Z",
+            "updatedAt": "2026-10-06T08:03:44.000Z",
             "review": {
-              "startedAt": "2026-10-06T08:03:24.000Z",
+              "startedAt": "2026-10-06T08:03:38.000Z",
               "startedBy": {
                 "type": "api",
                 "id": "kornblum",
                 "name": null
               },
               "complete": true,
-              "expectedAsOf": "2026-10-06T08:03:26.000Z",
+              "expectedAsOf": "2026-10-06T08:03:40.000Z",
               "recountUncounted": 0
             },
             "closing": null,
@@ -6571,7 +7149,7 @@
       "path": "/v3/recordStocktakeCount",
       "params": {
         "idempotencyKey": "shop-zaehlung-5",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "articleId": "kipferl",
         "quantity": 21000
       },
@@ -6598,7 +7176,7 @@
             },
             "source": "api",
             "cashregisterId": null,
-            "countedAt": "2026-10-06T08:03:33.000Z",
+            "countedAt": "2026-10-06T08:03:47.000Z",
             "note": null,
             "voided": null
           },
@@ -6612,8 +7190,8 @@
             "counted": true,
             "quantity": 21000,
             "counts": 1,
-            "firstCountedAt": "2026-10-06T08:03:33.000Z",
-            "referenceTime": "2026-10-06T08:03:33.000Z",
+            "firstCountedAt": "2026-10-06T08:03:47.000Z",
+            "referenceTime": "2026-10-06T08:03:47.000Z",
             "countedBy": [
               {
                 "type": "api",
@@ -6624,7 +7202,7 @@
             "recountRequested": true,
             "recount": {
               "reason": "Kiste hinten fehlt",
-              "requestedAt": "2026-10-06T08:03:30.000Z",
+              "requestedAt": "2026-10-06T08:03:44.000Z",
               "requestedBy": {
                 "type": "api",
                 "id": "kornblum",
@@ -6644,7 +7222,7 @@
       "path": "/v3/closeStocktake",
       "params": {
         "idempotencyKey": "shop-inventur-lw-schluss-0",
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6667,7 +7245,7 @@
       "path": "/v3/closeStocktake",
       "params": {
         "idempotencyKey": "shop-inventur-lw-schluss-1",
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6679,7 +7257,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto78",
+            "id": "auto83",
             "name": "Inventur Lieferwagen Oktober",
             "locationId": "lieferwagen",
             "scope": {
@@ -6697,27 +7275,27 @@
               "items": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:03:04.000Z",
+            "createdAt": "2026-10-06T08:03:18.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:03:40.000Z",
+            "updatedAt": "2026-10-06T08:03:54.000Z",
             "review": {
-              "startedAt": "2026-10-06T08:03:36.000Z",
+              "startedAt": "2026-10-06T08:03:50.000Z",
               "startedBy": {
                 "type": "api",
                 "id": "kornblum",
                 "name": null
               },
               "complete": true,
-              "expectedAsOf": "2026-10-06T08:03:38.000Z",
+              "expectedAsOf": "2026-10-06T08:03:52.000Z",
               "recountUncounted": 0
             },
             "closing": {
-              "startedAt": "2026-10-06T08:03:40.000Z",
+              "startedAt": "2026-10-06T08:03:54.000Z",
               "startedBy": {
                 "type": "api",
                 "id": "kornblum",
@@ -6738,7 +7316,7 @@
       "endpoint": "getStocktake",
       "path": "/v3/getStocktake",
       "params": {
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6750,7 +7328,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto78",
+            "id": "auto83",
             "name": "Inventur Lieferwagen Oktober",
             "locationId": "lieferwagen",
             "scope": {
@@ -6769,27 +7347,27 @@
               "counted": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:03:04.000Z",
+            "createdAt": "2026-10-06T08:03:18.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:06:12.000Z",
+            "updatedAt": "2026-10-06T08:06:26.000Z",
             "review": {
-              "startedAt": "2026-10-06T08:03:36.000Z",
+              "startedAt": "2026-10-06T08:03:50.000Z",
               "startedBy": {
                 "type": "api",
                 "id": "kornblum",
                 "name": null
               },
               "complete": true,
-              "expectedAsOf": "2026-10-06T08:03:38.000Z",
+              "expectedAsOf": "2026-10-06T08:03:52.000Z",
               "recountUncounted": 0
             },
             "closing": {
-              "startedAt": "2026-10-06T08:03:40.000Z",
+              "startedAt": "2026-10-06T08:03:54.000Z",
               "startedBy": {
                 "type": "api",
                 "id": "kornblum",
@@ -6798,7 +7376,7 @@
               "uncountedAsZero": false,
               "parts": 1,
               "bookedParts": 1,
-              "completedAt": "2026-10-06T08:06:12.000Z"
+              "completedAt": "2026-10-06T08:06:26.000Z"
             },
             "totals": {
               "items": 1,
@@ -6819,11 +7397,11 @@
               "gaps": [],
               "gapCount": 0
             },
-            "checksum": "5ad6dc60c7f1b9a4062a35c4f70897be77212607c2fea776ec9ad9740dd8c9c6",
+            "checksum": "06e1211a276cf677f5b04f9d260cd93d05167201dc30b2549574897b5098698f",
             "inventoryAsOf": "count_date",
             "pdf": {
               "available": true,
-              "quantitiesSha256": "a271816287c89e663f21ba4afbf51c3ae8a68175ef4558c54ec07636b873f7dc"
+              "quantitiesSha256": "b42de2697dc2c08ab99b6ae8543bae67801dd47c65c488978407e39a7fb8fe33"
             },
             "cancellation": null
           }
@@ -6836,7 +7414,7 @@
       "endpoint": "listStocktakeItems",
       "path": "/v3/listStocktakeItems",
       "params": {
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6858,8 +7436,8 @@
               "counted": true,
               "quantity": 21000,
               "counts": 1,
-              "firstCountedAt": "2026-10-06T08:03:33.000Z",
-              "referenceTime": "2026-10-06T08:03:33.000Z",
+              "firstCountedAt": "2026-10-06T08:03:47.000Z",
+              "referenceTime": "2026-10-06T08:03:47.000Z",
               "countedBy": [
                 {
                   "type": "api",
@@ -6871,7 +7449,7 @@
               "recountRequested": true,
               "recount": {
                 "reason": "Kiste hinten fehlt",
-                "requestedAt": "2026-10-06T08:03:30.000Z",
+                "requestedAt": "2026-10-06T08:03:44.000Z",
                 "requestedBy": {
                   "type": "api",
                   "id": "kornblum",
@@ -6886,7 +7464,7 @@
               "checkReasons": [
                 "far_from_key_date"
               ],
-              "expectedAsOf": "2026-10-06T08:03:33.000Z",
+              "expectedAsOf": "2026-10-06T08:03:47.000Z",
               "missingSerialNumbers": [],
               "extraSerialNumbers": [],
               "bookedQuantity": -3000,
@@ -6907,7 +7485,7 @@
       "endpoint": "getStocktake",
       "path": "/v3/getStocktake",
       "params": {
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -6919,7 +7497,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto78",
+            "id": "auto83",
             "name": "Inventur Lieferwagen Oktober",
             "locationId": "lieferwagen",
             "scope": {
@@ -6938,27 +7516,27 @@
               "counted": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:03:04.000Z",
+            "createdAt": "2026-10-06T08:03:18.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:06:12.000Z",
+            "updatedAt": "2026-10-06T08:06:26.000Z",
             "review": {
-              "startedAt": "2026-10-06T08:03:36.000Z",
+              "startedAt": "2026-10-06T08:03:50.000Z",
               "startedBy": {
                 "type": "api",
                 "id": "kornblum",
                 "name": null
               },
               "complete": true,
-              "expectedAsOf": "2026-10-06T08:03:38.000Z",
+              "expectedAsOf": "2026-10-06T08:03:52.000Z",
               "recountUncounted": 0
             },
             "closing": {
-              "startedAt": "2026-10-06T08:03:40.000Z",
+              "startedAt": "2026-10-06T08:03:54.000Z",
               "startedBy": {
                 "type": "api",
                 "id": "kornblum",
@@ -6967,7 +7545,7 @@
               "uncountedAsZero": false,
               "parts": 1,
               "bookedParts": 1,
-              "completedAt": "2026-10-06T08:06:12.000Z"
+              "completedAt": "2026-10-06T08:06:26.000Z"
             },
             "totals": {
               "items": 1,
@@ -6990,12 +7568,12 @@
               "gaps": [],
               "gapCount": 0
             },
-            "checksum": "5ad6dc60c7f1b9a4062a35c4f70897be77212607c2fea776ec9ad9740dd8c9c6",
+            "checksum": "06e1211a276cf677f5b04f9d260cd93d05167201dc30b2549574897b5098698f",
             "inventoryAsOf": "count_date",
             "pdf": {
               "available": true,
-              "valuesSha256": "952eda0669f9b416e1653ba140a1c014db29fa058fb0ef553ba96023bb9627d9",
-              "quantitiesSha256": "a271816287c89e663f21ba4afbf51c3ae8a68175ef4558c54ec07636b873f7dc"
+              "valuesSha256": "7a9f1ee6fa04d907305355a62818b4e195b876336c5ed1532bf63621b78d624b",
+              "quantitiesSha256": "b42de2697dc2c08ab99b6ae8543bae67801dd47c65c488978407e39a7fb8fe33"
             },
             "cancellation": null
           }
@@ -7008,7 +7586,7 @@
       "endpoint": "listStocktakeItems",
       "path": "/v3/listStocktakeItems",
       "params": {
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "limit": 1
       },
       "httpStatus": 200,
@@ -7031,8 +7609,8 @@
               "counted": true,
               "quantity": 21000,
               "counts": 1,
-              "firstCountedAt": "2026-10-06T08:03:33.000Z",
-              "referenceTime": "2026-10-06T08:03:33.000Z",
+              "firstCountedAt": "2026-10-06T08:03:47.000Z",
+              "referenceTime": "2026-10-06T08:03:47.000Z",
               "countedBy": [
                 {
                   "type": "api",
@@ -7044,7 +7622,7 @@
               "recountRequested": true,
               "recount": {
                 "reason": "Kiste hinten fehlt",
-                "requestedAt": "2026-10-06T08:03:30.000Z",
+                "requestedAt": "2026-10-06T08:03:44.000Z",
                 "requestedBy": {
                   "type": "api",
                   "id": "kornblum",
@@ -7059,7 +7637,7 @@
               "checkReasons": [
                 "far_from_key_date"
               ],
-              "expectedAsOf": "2026-10-06T08:03:33.000Z",
+              "expectedAsOf": "2026-10-06T08:03:47.000Z",
               "differenceValueCents": -122,
               "missingSerialNumbers": [],
               "extraSerialNumbers": [],
@@ -7067,7 +7645,7 @@
               "notBooked": null,
               "inventory": {
                 "quantity": 21000,
-                "unitValueMicros": 407474,
+                "unitValueMicros": 407527,
                 "valueCents": 856,
                 "countedOn": "2026-10-06"
               }
@@ -7083,7 +7661,7 @@
       "endpoint": "getStocktakePdf",
       "path": "/v3/getStocktakePdf",
       "params": {
-        "stocktakeId": "auto78"
+        "stocktakeId": "auto83"
       },
       "httpStatus": 200,
       "headers": {
@@ -7095,11 +7673,11 @@
         "message": "",
         "data": {
           "download": {
-            "url": "https://storage.googleapis.com/kasseneck.appspot.com/users/kornblum/lager_inventuren/auto78/inventurprotokoll-mengen.pdf?X-Goog-Expires=900&X-Goog-Signature=EXAMPLE1791274887000",
-            "expiresAt": "2026-10-06T08:21:27.000Z",
+            "url": "https://storage.googleapis.com/kasseneck.appspot.com/users/kornblum/lager_inventuren/auto83/inventurprotokoll-mengen.pdf?X-Goog-Expires=900&X-Goog-Signature=EXAMPLE1791274901000",
+            "expiresAt": "2026-10-06T08:21:41.000Z",
             "sizeBytes": 44,
-            "sha256": "a271816287c89e663f21ba4afbf51c3ae8a68175ef4558c54ec07636b873f7dc",
-            "fileName": "stocktake-auto78-quantities.pdf",
+            "sha256": "b42de2697dc2c08ab99b6ae8543bae67801dd47c65c488978407e39a7fb8fe33",
+            "fileName": "stocktake-auto83-quantities.pdf",
             "contentType": "application/pdf"
           }
         }
@@ -7112,7 +7690,7 @@
       "path": "/v3/recordStocktakeCount",
       "params": {
         "idempotencyKey": "shop-zaehlung-6",
-        "stocktakeId": "auto78",
+        "stocktakeId": "auto83",
         "articleId": "kipferl",
         "quantity": 1000
       },
@@ -7150,7 +7728,7 @@
         "data": {
           "movements": [
             {
-              "id": "inventur_auto78_1_0",
+              "id": "inventur_auto83_1_0",
               "articleId": "kipferl",
               "type": "stocktake",
               "locationId": "lieferwagen",
@@ -7162,15 +7740,15 @@
                 "defective": 0,
                 "reserved": null
               },
-              "operationId": "inventur_auto78_1",
+              "operationId": "inventur_auto83_1",
               "source": {
-                "id": "auto78",
+                "id": "auto83",
                 "position": null,
                 "type": "stocktake",
                 "register": null
               },
               "viennaDay": "2026-10-06",
-              "time": "2026-10-06T08:03:42.000Z",
+              "time": "2026-10-06T08:03:56.000Z",
               "lots": [
                 {
                   "lotId": "auto35_L0",
@@ -7180,10 +7758,17 @@
                   "serialNumber": null,
                   "receivedAt": "2026-10-06T06:00:03.000Z"
                 }
-              ]
+              ],
+              "reason": null,
+              "withdrawalType": null,
+              "note": null,
+              "recipient": null,
+              "performedBy": null,
+              "exceededStock": false,
+              "missingQuantity": 0
             }
           ],
-          "nextCursor": "eyJ6ZWl0IjoxNzkxMjY2NTEwMDAwLCJpZCI6ImF1dG8zNF8xIn0"
+          "nextCursor": "eyJ6ZWl0IjoxNzkxMjY2NTIxMDAwLCJpZCI6ImF1dG8zOF8wIn0"
         }
       }
     },
@@ -7214,7 +7799,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto81",
+            "id": "auto86",
             "name": "Inventur Hauptstandort 06.10.2026",
             "locationId": "haupt",
             "scope": {
@@ -7232,14 +7817,14 @@
               "items": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:06:31.000Z",
+            "createdAt": "2026-10-06T08:06:45.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:06:33.000Z",
+            "updatedAt": "2026-10-06T08:06:47.000Z",
             "review": null,
             "closing": null,
             "cancellation": null
@@ -7253,7 +7838,7 @@
       "endpoint": "listStocktakeItems",
       "path": "/v3/listStocktakeItems",
       "params": {
-        "stocktakeId": "auto81"
+        "stocktakeId": "auto86"
       },
       "httpStatus": 200,
       "headers": {
@@ -7295,7 +7880,7 @@
       "path": "/v3/cancelStocktake",
       "params": {
         "idempotencyKey": "shop-inventur-haupt-abbruch",
-        "stocktakeId": "auto81",
+        "stocktakeId": "auto86",
         "reason": "Falscher Standort"
       },
       "httpStatus": 200,
@@ -7308,7 +7893,7 @@
         "message": "",
         "data": {
           "stocktake": {
-            "id": "auto81",
+            "id": "auto86",
             "name": "Inventur Hauptstandort 06.10.2026",
             "locationId": "haupt",
             "scope": {
@@ -7326,19 +7911,19 @@
               "items": 1,
               "recountOpen": false
             },
-            "createdAt": "2026-10-06T08:06:31.000Z",
+            "createdAt": "2026-10-06T08:06:45.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
             "source": "api",
-            "updatedAt": "2026-10-06T08:06:36.000Z",
+            "updatedAt": "2026-10-06T08:06:50.000Z",
             "review": null,
             "closing": null,
             "cancellation": {
               "reason": "Falscher Standort",
-              "cancelledAt": "2026-10-06T08:06:36.000Z",
+              "cancelledAt": "2026-10-06T08:06:50.000Z",
               "cancelledBy": {
                 "type": "api",
                 "id": "kornblum",
@@ -7355,7 +7940,7 @@
       "endpoint": "getStocktakePdf",
       "path": "/v3/getStocktakePdf",
       "params": {
-        "stocktakeId": "auto81"
+        "stocktakeId": "auto86"
       },
       "httpStatus": 200,
       "headers": {
@@ -7562,7 +8147,7 @@
             }
           ],
           "unknownCodes": [],
-          "serverMs": 1791274002000
+          "serverMs": 1791274016000
         }
       }
     },
@@ -7658,7 +8243,7 @@
               "bookedQuantity": 0,
               "openQuantity": 8000,
               "revision": 1,
-              "changedMs": 1791274006000,
+              "changedMs": 1791274020000,
               "article": {
                 "name": "Roggenbrot 1 kg",
                 "number": "A-100",
@@ -7688,7 +8273,7 @@
               "bookedQuantity": 0,
               "openQuantity": 20000,
               "revision": 1,
-              "changedMs": 1791274006000,
+              "changedMs": 1791274020000,
               "article": {
                 "name": "Butterkipferl",
                 "number": "A-200",
@@ -7704,7 +8289,7 @@
               }
             }
           ],
-          "serverMs": 1791274007000
+          "serverMs": 1791274021000
         }
       }
     },
@@ -7778,7 +8363,7 @@
               "bookedQuantity": 0,
               "openQuantity": 8000,
               "revision": 1,
-              "changedMs": 1791274006000,
+              "changedMs": 1791274020000,
               "article": {
                 "name": "Roggenbrot 1 kg",
                 "number": "A-100",
@@ -7808,7 +8393,7 @@
               "bookedQuantity": 0,
               "openQuantity": 20000,
               "revision": 1,
-              "changedMs": 1791274006000,
+              "changedMs": 1791274020000,
               "article": {
                 "name": "Butterkipferl",
                 "number": "A-200",
@@ -7824,7 +8409,7 @@
               }
             }
           ],
-          "serverMs": 1791274010000
+          "serverMs": 1791274024000
         }
       }
     },
@@ -7870,11 +8455,11 @@
             },
             "operatorName": "Lena Lager",
             "cashregisterId": null,
-            "countedAt": "2026-10-06T08:06:46.000Z",
+            "countedAt": "2026-10-06T08:07:00.000Z",
             "closingNumber": null,
             "voided": {
               "reason": "Kiste doppelt gescannt",
-              "voidedAt": "2026-10-06T08:06:52.000Z",
+              "voidedAt": "2026-10-06T08:07:06.000Z",
               "voidedBy": {
                 "type": "api",
                 "id": "kornblum",
@@ -7899,7 +8484,7 @@
               "bookedQuantity": 0,
               "openQuantity": 50000,
               "revision": 2,
-              "changedMs": 1791274012000,
+              "changedMs": 1791274026000,
               "article": {
                 "name": "Butterkipferl",
                 "number": "A-200",
@@ -7915,7 +8500,7 @@
               }
             }
           ],
-          "serverMs": 1791274014000
+          "serverMs": 1791274028000
         }
       }
     },
@@ -7961,7 +8546,7 @@
               "bookedQuantity": 0,
               "openQuantity": 0,
               "revision": 2,
-              "changedMs": 1791274016000,
+              "changedMs": 1791274030000,
               "article": {
                 "name": "Roggenbrot 1 kg",
                 "number": "A-100",
@@ -8025,7 +8610,7 @@
               },
               "operatorName": "Lena Lager",
               "cashregisterId": null,
-              "countedAt": "2026-10-06T08:06:46.000Z",
+              "countedAt": "2026-10-06T08:07:00.000Z",
               "closingNumber": null,
               "voided": null,
               "unknownCode": false
@@ -8052,11 +8637,11 @@
               },
               "operatorName": "Lena Lager",
               "cashregisterId": null,
-              "countedAt": "2026-10-06T08:06:46.000Z",
+              "countedAt": "2026-10-06T08:07:00.000Z",
               "closingNumber": null,
               "voided": {
                 "reason": "Kiste doppelt gescannt",
-                "voidedAt": "2026-10-06T08:06:52.000Z",
+                "voidedAt": "2026-10-06T08:07:06.000Z",
                 "voidedBy": {
                   "type": "api",
                   "id": "kornblum",
@@ -8087,7 +8672,7 @@
               },
               "operatorName": "Lena Lager",
               "cashregisterId": null,
-              "countedAt": "2026-10-06T08:06:46.000Z",
+              "countedAt": "2026-10-06T08:07:00.000Z",
               "closingNumber": null,
               "voided": null,
               "unknownCode": false
@@ -8166,8 +8751,8 @@
               {
                 "number": 1,
                 "type": "partial",
-                "startedAt": "2026-10-06T08:07:02.000Z",
-                "completedAt": "2026-10-06T08:07:05.000Z",
+                "startedAt": "2026-10-06T08:07:16.000Z",
+                "completedAt": "2026-10-06T08:07:19.000Z",
                 "by": {
                   "type": "api",
                   "id": "kornblum",
@@ -8188,7 +8773,7 @@
               "id": "kornblum",
               "name": null
             },
-            "updatedAt": "2026-10-06T08:07:05.000Z",
+            "updatedAt": "2026-10-06T08:07:19.000Z",
             "cancellation": null
           },
           "operationIds": [
@@ -8283,8 +8868,8 @@
               {
                 "number": 1,
                 "type": "partial",
-                "startedAt": "2026-10-06T08:07:02.000Z",
-                "completedAt": "2026-10-06T08:07:05.000Z",
+                "startedAt": "2026-10-06T08:07:16.000Z",
+                "completedAt": "2026-10-06T08:07:19.000Z",
                 "by": {
                   "type": "api",
                   "id": "kornblum",
@@ -8311,7 +8896,7 @@
               "id": "kornblum",
               "name": null
             },
-            "updatedAt": "2026-10-06T08:07:05.000Z",
+            "updatedAt": "2026-10-06T08:07:19.000Z",
             "cancellation": null
           },
           "positions": [
@@ -8332,7 +8917,7 @@
               "lineValueCents": 2400,
               "bookedValueCents": 2400,
               "revision": 3,
-              "changedMs": 1791274025000,
+              "changedMs": 1791274039000,
               "article": {
                 "name": "Roggenbrot 1 kg",
                 "number": "A-100",
@@ -8369,7 +8954,7 @@
               "lineValueCents": 2200,
               "bookedValueCents": 0,
               "revision": 2,
-              "changedMs": 1791274012000,
+              "changedMs": 1791274026000,
               "article": {
                 "name": "Butterkipferl",
                 "number": "A-200",
@@ -8386,7 +8971,7 @@
             }
           ],
           "unknownCodes": [],
-          "serverMs": 1791274028000
+          "serverMs": 1791274042000
         }
       }
     },
@@ -8410,7 +8995,7 @@
         "message": "",
         "data": {
           "inboundDelivery": {
-            "id": "auto82",
+            "id": "auto87",
             "status": "open",
             "source": {
               "type": "without_invoice",
@@ -8425,13 +9010,13 @@
             "closings": [],
             "openDeviations": 0,
             "note": "Abholung beim Großhandel",
-            "createdAt": "2026-10-06T08:07:10.000Z",
+            "createdAt": "2026-10-06T08:07:24.000Z",
             "createdBy": {
               "type": "api",
               "id": "kornblum",
               "name": null
             },
-            "updatedAt": "2026-10-06T08:07:10.000Z",
+            "updatedAt": "2026-10-06T08:07:24.000Z",
             "cancellation": null
           }
         }
@@ -8444,7 +9029,7 @@
       "path": "/v3/closeInboundDelivery",
       "params": {
         "idempotencyKey": "shop-lf-schluss-2",
-        "inboundDeliveryId": "auto82",
+        "inboundDeliveryId": "auto87",
         "type": "complete"
       },
       "httpStatus": 200,
@@ -8459,6 +9044,529 @@
           "code": "invoice_missing"
         },
         "code": "invoice_missing"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "list_stock_losses",
+      "endpoint": "listStockLosses",
+      "path": "/v3/listStockLosses",
+      "params": {
+        "from": "2026-10-06T06:00:00.000Z",
+        "to": "2026-10-07T06:00:00.000Z",
+        "withdrawalType": "gift",
+        "limit": 2
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "losses": [
+            {
+              "id": "auto45_0",
+              "articleId": "kipferl",
+              "type": "loss",
+              "locationId": "haupt",
+              "condition": "sellable",
+              "quantityDelta": -2000,
+              "reservedDelta": 0,
+              "stockAfter": {
+                "sellable": 72000,
+                "defective": 0,
+                "reserved": null
+              },
+              "operationId": "auto45",
+              "source": {
+                "id": null,
+                "position": null,
+                "type": "api",
+                "register": null
+              },
+              "viennaDay": "2026-10-06",
+              "time": "2026-10-06T06:02:19.000Z",
+              "lots": [
+                {
+                  "lotId": "auto1_L1",
+                  "quantity": 2000,
+                  "expiresOn": null,
+                  "batch": null,
+                  "serialNumber": null,
+                  "receivedAt": "2026-10-06T06:00:03.000Z"
+                }
+              ],
+              "reason": "withdrawal",
+              "withdrawalType": "gift",
+              "note": null,
+              "recipient": {
+                "kind": "customer",
+                "registerUserId": null,
+                "customerId": "k1",
+                "externalSystem": null,
+                "externalId": null,
+                "name": "Mirela Weinzierl"
+              },
+              "performedBy": {
+                "externalSystem": "shop",
+                "externalId": "m-3",
+                "name": "Livia Lindmayr",
+                "registerUserId": "kb1"
+              },
+              "exceededStock": false,
+              "missingQuantity": 0,
+              "recipientKey": "customer:k1",
+              "taxable": false,
+              "reasonWithoutTax": "below_gift_limit",
+              "vatRateBp": 1000,
+              "taxMonth": "2026-10",
+              "reversed": false
+            }
+          ],
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_list_stock_losses_period",
+      "endpoint": "listStockLosses",
+      "path": "/v3/listStockLosses",
+      "params": {
+        "from": "2026-10-06T06:00:00.000Z",
+        "to": "2027-10-08T06:00:00.000Z"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Bitte Eingaben prüfen.",
+        "data": {
+          "code": "validation",
+          "errors": [
+            {
+              "field": "to",
+              "message": "Höchstens 366 Tage nach from."
+            }
+          ]
+        },
+        "code": "validation"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "list_stock_losses_by_recipient_with_costs",
+      "endpoint": "listStockLosses",
+      "path": "/v3/listStockLosses",
+      "params": {
+        "from": "2026-10-06T06:00:00.000Z",
+        "to": "2026-10-07T06:00:00.000Z",
+        "recipientKey": "customer:k1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "losses": [
+            {
+              "id": "auto45_0",
+              "articleId": "kipferl",
+              "type": "loss",
+              "locationId": "haupt",
+              "condition": "sellable",
+              "quantityDelta": -2000,
+              "reservedDelta": 0,
+              "stockAfter": {
+                "sellable": 72000,
+                "defective": 0,
+                "reserved": null
+              },
+              "operationId": "auto45",
+              "source": {
+                "id": null,
+                "position": null,
+                "type": "api",
+                "register": null
+              },
+              "viennaDay": "2026-10-06",
+              "time": "2026-10-06T06:02:19.000Z",
+              "lots": [
+                {
+                  "lotId": "auto1_L1",
+                  "quantity": 2000,
+                  "expiresOn": null,
+                  "batch": null,
+                  "serialNumber": null,
+                  "receivedAt": "2026-10-06T06:00:03.000Z",
+                  "valueCents": 81
+                }
+              ],
+              "valueDeltaCents": -81,
+              "consumedValueCents": 81,
+              "reason": "withdrawal",
+              "withdrawalType": "gift",
+              "note": null,
+              "recipient": {
+                "kind": "customer",
+                "registerUserId": null,
+                "customerId": "k1",
+                "externalSystem": null,
+                "externalId": null,
+                "name": "Mirela Weinzierl"
+              },
+              "performedBy": {
+                "externalSystem": "shop",
+                "externalId": "m-3",
+                "name": "Livia Lindmayr",
+                "registerUserId": "kb1"
+              },
+              "exceededStock": false,
+              "missingQuantity": 0,
+              "withdrawalValueCents": 83,
+              "withdrawalValueSource": "purchase_price",
+              "recipientKey": "customer:k1",
+              "taxable": false,
+              "reasonWithoutTax": "below_gift_limit",
+              "taxBaseCents": 0,
+              "vatRateBp": 1000,
+              "taxCents": 0,
+              "taxMonth": "2026-10",
+              "reversed": false
+            }
+          ],
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_get_stock_loss_report_costs",
+      "endpoint": "getStockLossReport",
+      "path": "/v3/getStockLossReport",
+      "params": {
+        "month": "2026-10"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Werte über die Lager-API sind für dieses Konto nicht freigeschaltet.",
+        "data": {
+          "code": "inventory_api_not_enabled"
+        },
+        "code": "inventory_api_not_enabled"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "get_stock_loss_report_with_costs",
+      "endpoint": "getStockLossReport",
+      "path": "/v3/getStockLossReport",
+      "params": {
+        "month": "2026-10"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "report": {
+            "business": null,
+            "month": "2026-10",
+            "country": "AT",
+            "createdAt": "2026-10-06T08:07:31.000Z",
+            "provisional": true,
+            "ruleVersions": [
+              1
+            ],
+            "giftLimitCents": 4000,
+            "vatReturn": {
+              "lines": [
+                {
+                  "box": "001",
+                  "taxBaseCents": 83
+                },
+                {
+                  "box": "029",
+                  "vatRateBp": 1000,
+                  "taxBaseCents": 83,
+                  "taxCents": 8
+                }
+              ],
+              "taxCents": 8,
+              "withoutRateCents": 0,
+              "withoutBoxCents": 0,
+              "correctionBox090Cents": 0
+            },
+            "items": [
+              {
+                "movementId": "auto2_0",
+                "operationId": "auto2",
+                "time": "2026-10-06T06:00:04.000Z",
+                "viennaDay": "2026-10-06",
+                "articleId": "roggenbrot",
+                "articleName": "Roggenbrot 1 kg",
+                "quantity": 8000,
+                "condition": "sellable",
+                "reason": "breakage",
+                "withdrawalType": null,
+                "note": null,
+                "recipient": null,
+                "performedBy": {
+                  "kind": "owner",
+                  "name": null,
+                  "registerUserId": null,
+                  "externalSystem": null,
+                  "externalId": null
+                },
+                "stockValueCents": 960,
+                "withdrawalValueCents": null,
+                "withdrawalValueSource": null,
+                "taxable": false,
+                "reasonWithoutTax": null,
+                "vatRateBp": null,
+                "box": null,
+                "taxBaseCents": null,
+                "taxCents": null,
+                "retaxed": false,
+                "priceMissing": false,
+                "exceededStock": false,
+                "missingQuantity": 0,
+                "beforeStart": false,
+                "reversed": false
+              },
+              {
+                "movementId": "auto37_0",
+                "operationId": "auto37",
+                "time": "2026-10-06T06:01:59.000Z",
+                "viennaDay": "2026-10-06",
+                "articleId": "roggenbrot",
+                "articleName": "Roggenbrot 1 kg",
+                "quantity": 20000,
+                "condition": "sellable",
+                "reason": "breakage",
+                "withdrawalType": null,
+                "note": null,
+                "recipient": null,
+                "performedBy": {
+                  "kind": "api",
+                  "name": null,
+                  "registerUserId": null,
+                  "externalSystem": null,
+                  "externalId": null
+                },
+                "stockValueCents": 2571,
+                "withdrawalValueCents": null,
+                "withdrawalValueSource": null,
+                "taxable": false,
+                "reasonWithoutTax": null,
+                "vatRateBp": null,
+                "box": null,
+                "taxBaseCents": null,
+                "taxCents": null,
+                "retaxed": false,
+                "priceMissing": false,
+                "exceededStock": false,
+                "missingQuantity": 0,
+                "beforeStart": false,
+                "reversed": false
+              },
+              {
+                "movementId": "auto38_0",
+                "operationId": "auto38",
+                "time": "2026-10-06T06:02:01.000Z",
+                "viennaDay": "2026-10-06",
+                "articleId": "kipferl",
+                "articleName": "Butterkipferl",
+                "quantity": 2000,
+                "condition": "sellable",
+                "reason": "withdrawal",
+                "withdrawalType": "staff",
+                "note": null,
+                "recipient": null,
+                "performedBy": {
+                  "kind": "api",
+                  "name": null,
+                  "registerUserId": null,
+                  "externalSystem": null,
+                  "externalId": null
+                },
+                "stockValueCents": 82,
+                "withdrawalValueCents": 83,
+                "withdrawalValueSource": "purchase_price",
+                "taxable": true,
+                "reasonWithoutTax": null,
+                "vatRateBp": 1000,
+                "box": "029",
+                "taxBaseCents": 83,
+                "taxCents": 8,
+                "retaxed": false,
+                "priceMissing": false,
+                "exceededStock": false,
+                "missingQuantity": 0,
+                "beforeStart": false,
+                "reversed": false
+              },
+              {
+                "movementId": "auto45_0",
+                "operationId": "auto45",
+                "time": "2026-10-06T06:02:19.000Z",
+                "viennaDay": "2026-10-06",
+                "articleId": "kipferl",
+                "articleName": "Butterkipferl",
+                "quantity": 2000,
+                "condition": "sellable",
+                "reason": "withdrawal",
+                "withdrawalType": "gift",
+                "note": null,
+                "recipient": {
+                  "kind": "customer",
+                  "name": "Mirela Weinzierl",
+                  "recipientKey": "customer:k1"
+                },
+                "performedBy": {
+                  "kind": "api",
+                  "name": "Livia Lindmayr",
+                  "registerUserId": "kb1",
+                  "externalSystem": "shop",
+                  "externalId": "m-3"
+                },
+                "stockValueCents": 81,
+                "withdrawalValueCents": 83,
+                "withdrawalValueSource": "purchase_price",
+                "taxable": false,
+                "reasonWithoutTax": "below_gift_limit",
+                "vatRateBp": 1000,
+                "box": "029",
+                "taxBaseCents": 0,
+                "taxCents": 0,
+                "retaxed": false,
+                "priceMissing": false,
+                "exceededStock": false,
+                "missingQuantity": 0,
+                "beforeStart": false,
+                "reversed": false
+              },
+              {
+                "movementId": "auto46_0",
+                "operationId": "auto46",
+                "time": "2026-10-06T06:02:21.000Z",
+                "viennaDay": "2026-10-06",
+                "articleId": "roggenbrot",
+                "articleName": "Roggenbrot 1 kg",
+                "quantity": 6000,
+                "condition": "sellable",
+                "reason": "withdrawal",
+                "withdrawalType": "staff",
+                "note": null,
+                "recipient": {
+                  "kind": "staff",
+                  "name": "Livia Lindmayr",
+                  "recipientKey": "external:shop:p-7"
+                },
+                "performedBy": {
+                  "kind": "api",
+                  "name": null,
+                  "registerUserId": null,
+                  "externalSystem": null,
+                  "externalId": null
+                },
+                "stockValueCents": 775,
+                "withdrawalValueCents": 782,
+                "withdrawalValueSource": "purchase_price",
+                "taxable": true,
+                "reasonWithoutTax": null,
+                "vatRateBp": 1000,
+                "box": "029",
+                "taxBaseCents": 0,
+                "taxCents": 0,
+                "retaxed": false,
+                "priceMissing": false,
+                "exceededStock": true,
+                "missingQuantity": 2000,
+                "beforeStart": false,
+                "reversed": true
+              }
+            ],
+            "gifts": {
+              "year": 2026,
+              "limitCents": 4000,
+              "recipients": [
+                {
+                  "recipientKey": "customer:k1",
+                  "name": "Mirela Weinzierl",
+                  "monthCents": 81,
+                  "monthCount": 1,
+                  "yearToMonthEndCents": 81,
+                  "yearToMonthEndCount": 1,
+                  "overLimit": false,
+                  "currentYearCents": 81
+                }
+              ],
+              "withoutRecipient": {
+                "count": 0,
+                "stockValueCents": 0
+              }
+            },
+            "staff": {
+              "year": 2026,
+              "allowanceCents": 100000,
+              "people": [
+                {
+                  "recipientKey": null,
+                  "name": null,
+                  "monthSalesValueCents": 260,
+                  "monthStockValueCents": 82,
+                  "monthCount": 1,
+                  "yearSalesValueCents": 260,
+                  "yearStockValueCents": 82,
+                  "yearCount": 1,
+                  "overAllowance": false
+                }
+              ]
+            },
+            "stockValue": {
+              "byReason": [
+                {
+                  "reason": "breakage",
+                  "count": 2,
+                  "stockValueCents": 3531
+                }
+              ],
+              "stocktake": {
+                "count": 1,
+                "balanceCents": -122
+              },
+              "reductionCents": 3653
+            },
+            "laterChanges": [],
+            "notices": [
+              "provisional",
+              "exceeded_stock",
+              "gifts_income_tax",
+              "staff_allowance"
+            ],
+            "checksum": "5e914e6075bb3d60b3b946c976dbc3fe41383a84635029b571a4782319d4e9fb"
+          }
+        }
       }
     }
   ],
@@ -8622,10 +9730,10 @@
       "body": {
         "id": "evt_Dfmu8JDwcnPAV1FQs0I1",
         "type": "reservation.released",
-        "createdAt": 1791266545000,
+        "createdAt": 1791266559000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto43",
+          "id": "auto48",
           "status": "active",
           "reference": "Bestellung 1001",
           "items": [
@@ -8644,8 +9752,8 @@
               "released": 2000
             }
           ],
-          "expiresAt": "2026-10-06T07:02:23.000Z",
-          "createdAt": "2026-10-06T06:02:17.000Z"
+          "expiresAt": "2026-10-06T07:02:37.000Z",
+          "createdAt": "2026-10-06T06:02:31.000Z"
         }
       }
     },
@@ -8654,10 +9762,10 @@
       "body": {
         "id": "evt_rUOsoTiFTFFLwqzYMk0T",
         "type": "reservation.released",
-        "createdAt": 1791266549000,
+        "createdAt": 1791266563000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto49",
+          "id": "auto54",
           "status": "released",
           "reference": "Bestellung 1004",
           "items": [
@@ -8669,8 +9777,8 @@
               "released": 3000
             }
           ],
-          "expiresAt": "2026-10-13T06:02:27.000Z",
-          "createdAt": "2026-10-06T06:02:27.000Z"
+          "expiresAt": "2026-10-13T06:02:41.000Z",
+          "createdAt": "2026-10-06T06:02:41.000Z"
         }
       }
     },
@@ -8679,10 +9787,10 @@
       "body": {
         "id": "evt_8OrjPFWWKMAG8SzUBqCW",
         "type": "reservation.redeemed",
-        "createdAt": 1791266555000,
+        "createdAt": 1791266569000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto53",
+          "id": "auto58",
           "status": "redeemed",
           "reference": "Bestellung 1005",
           "items": [
@@ -8694,8 +9802,8 @@
               "released": 0
             }
           ],
-          "expiresAt": "2026-10-13T06:02:35.000Z",
-          "createdAt": "2026-10-06T06:02:35.000Z"
+          "expiresAt": "2026-10-13T06:02:49.000Z",
+          "createdAt": "2026-10-06T06:02:49.000Z"
         }
       }
     },
@@ -8704,10 +9812,10 @@
       "body": {
         "id": "evt_yURAAwBJvs0LxnT5JTcl",
         "type": "reservation.expired",
-        "createdAt": 1791273757000,
+        "createdAt": 1791273771000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto43",
+          "id": "auto48",
           "status": "expired",
           "reference": "Bestellung 1001",
           "items": [
@@ -8726,8 +9834,8 @@
               "released": 6000
             }
           ],
-          "expiresAt": "2026-10-06T07:02:23.000Z",
-          "createdAt": "2026-10-06T06:02:17.000Z"
+          "expiresAt": "2026-10-06T07:02:37.000Z",
+          "createdAt": "2026-10-06T06:02:31.000Z"
         }
       }
     },
@@ -8736,10 +9844,10 @@
       "body": {
         "id": "evt_IAR3WQVOsAFKylh1U2BQ",
         "type": "variant_group.created",
-        "createdAt": 1791273761000,
+        "createdAt": 1791273775000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto61",
+          "id": "auto66",
           "name": "Schürze",
           "attributes": [
             {
@@ -8768,50 +9876,50 @@
           "active": true,
           "variants": [
             {
-              "articleId": "auto62",
+              "articleId": "auto67",
               "variantAttributes": {
                 "farbe": "rot",
                 "groesse": "S"
               }
             },
             {
-              "articleId": "auto63",
+              "articleId": "auto68",
               "variantAttributes": {
                 "farbe": "blau",
                 "groesse": "S"
               }
             },
             {
-              "articleId": "auto64",
+              "articleId": "auto69",
               "variantAttributes": {
                 "farbe": "rot",
                 "groesse": "M"
               }
             },
             {
-              "articleId": "auto65",
+              "articleId": "auto70",
               "variantAttributes": {
                 "farbe": "blau",
                 "groesse": "M"
               }
             },
             {
-              "articleId": "auto66",
+              "articleId": "auto71",
               "variantAttributes": {
                 "farbe": "rot",
                 "groesse": "L"
               }
             },
             {
-              "articleId": "auto67",
+              "articleId": "auto72",
               "variantAttributes": {
                 "farbe": "blau",
                 "groesse": "L"
               }
             }
           ],
-          "createdAt": "2026-10-06T08:02:41.000Z",
-          "updatedAt": "2026-10-06T08:02:41.000Z"
+          "createdAt": "2026-10-06T08:02:55.000Z",
+          "updatedAt": "2026-10-06T08:02:55.000Z"
         }
       }
     },
@@ -8820,10 +9928,10 @@
       "body": {
         "id": "evt_40NGWtM80JBIe8b5ZUUm",
         "type": "variant_group.created",
-        "createdAt": 1791273762000,
+        "createdAt": 1791273776000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto69",
+          "id": "auto74",
           "name": "Geschirrtuch",
           "attributes": [
             {
@@ -8844,20 +9952,20 @@
           "active": true,
           "variants": [
             {
-              "articleId": "auto70",
+              "articleId": "auto75",
               "variantAttributes": {
                 "farbe": "rot"
               }
             },
             {
-              "articleId": "auto71",
+              "articleId": "auto76",
               "variantAttributes": {
                 "farbe": "blau"
               }
             }
           ],
-          "createdAt": "2026-10-06T08:02:42.000Z",
-          "updatedAt": "2026-10-06T08:02:42.000Z"
+          "createdAt": "2026-10-06T08:02:56.000Z",
+          "updatedAt": "2026-10-06T08:02:56.000Z"
         }
       }
     },
@@ -8866,10 +9974,10 @@
       "body": {
         "id": "evt_aJdQAftj5BgdB2iC99rF",
         "type": "variant_group.updated",
-        "createdAt": 1791273765000,
+        "createdAt": 1791273779000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto69",
+          "id": "auto74",
           "name": "Geschirrtuch",
           "attributes": [
             {
@@ -8890,26 +9998,26 @@
           "active": true,
           "variants": [
             {
-              "articleId": "auto70",
+              "articleId": "auto75",
               "variantAttributes": {
                 "farbe": "rot"
               }
             },
             {
-              "articleId": "auto71",
+              "articleId": "auto76",
               "variantAttributes": {
                 "farbe": "blau"
               }
             },
             {
-              "articleId": "auto73",
+              "articleId": "auto78",
               "variantAttributes": {
                 "farbe": "grün"
               }
             }
           ],
-          "createdAt": "2026-10-06T08:02:42.000Z",
-          "updatedAt": "2026-10-06T08:02:45.000Z"
+          "createdAt": "2026-10-06T08:02:56.000Z",
+          "updatedAt": "2026-10-06T08:02:59.000Z"
         }
       }
     },
@@ -8918,10 +10026,10 @@
       "body": {
         "id": "evt_x3IKfltELZrP4BBfQ1GO",
         "type": "variant_group.updated",
-        "createdAt": 1791273769000,
+        "createdAt": 1791273783000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto61",
+          "id": "auto66",
           "name": "Schürze",
           "attributes": [
             {
@@ -8951,50 +10059,50 @@
           "active": true,
           "variants": [
             {
-              "articleId": "auto62",
+              "articleId": "auto67",
               "variantAttributes": {
                 "farbe": "rot",
                 "groesse": "S"
               }
             },
             {
-              "articleId": "auto63",
+              "articleId": "auto68",
               "variantAttributes": {
                 "farbe": "blau",
                 "groesse": "S"
               }
             },
             {
-              "articleId": "auto64",
+              "articleId": "auto69",
               "variantAttributes": {
                 "farbe": "rot",
                 "groesse": "M"
               }
             },
             {
-              "articleId": "auto65",
+              "articleId": "auto70",
               "variantAttributes": {
                 "farbe": "blau",
                 "groesse": "M"
               }
             },
             {
-              "articleId": "auto66",
+              "articleId": "auto71",
               "variantAttributes": {
                 "farbe": "rot",
                 "groesse": "L"
               }
             },
             {
-              "articleId": "auto67",
+              "articleId": "auto72",
               "variantAttributes": {
                 "farbe": "blau",
                 "groesse": "L"
               }
             }
           ],
-          "createdAt": "2026-10-06T08:02:41.000Z",
-          "updatedAt": "2026-10-06T08:02:49.000Z"
+          "createdAt": "2026-10-06T08:02:55.000Z",
+          "updatedAt": "2026-10-06T08:03:03.000Z"
         }
       }
     },
@@ -9003,10 +10111,10 @@
       "body": {
         "id": "evt_a573FtSb4SwirpUo683R",
         "type": "variant_group.updated",
-        "createdAt": 1791273770000,
+        "createdAt": 1791273784000,
         "accountId": "kornblum",
         "data": {
-          "id": "auto69",
+          "id": "auto74",
           "name": "Geschirrtuch",
           "attributes": [
             {
@@ -9027,26 +10135,26 @@
           "active": false,
           "variants": [
             {
-              "articleId": "auto70",
+              "articleId": "auto75",
               "variantAttributes": {
                 "farbe": "rot"
               }
             },
             {
-              "articleId": "auto71",
+              "articleId": "auto76",
               "variantAttributes": {
                 "farbe": "blau"
               }
             },
             {
-              "articleId": "auto73",
+              "articleId": "auto78",
               "variantAttributes": {
                 "farbe": "grün"
               }
             }
           ],
-          "createdAt": "2026-10-06T08:02:42.000Z",
-          "updatedAt": "2026-10-06T08:02:50.000Z"
+          "createdAt": "2026-10-06T08:02:56.000Z",
+          "updatedAt": "2026-10-06T08:03:04.000Z"
         }
       }
     },
@@ -9055,7 +10163,7 @@
       "body": {
         "id": "evt_jZnZoygxYWe7NEyLxhmn",
         "type": "stock.changed",
-        "createdAt": 1791273982000,
+        "createdAt": 1791273996000,
         "accountId": "kornblum",
         "data": {
           "articleId": "kipferl",
@@ -9065,9 +10173,9 @@
           "available": 21000,
           "defective": 0,
           "sequence": 5,
-          "updatedAt": "2026-10-06T08:03:42.000Z",
+          "updatedAt": "2026-10-06T08:03:56.000Z",
           "cause": "stocktake",
-          "movementId": "inventur_auto78_1_0"
+          "movementId": "inventur_auto83_1_0"
         }
       }
     }

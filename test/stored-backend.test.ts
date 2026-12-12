@@ -97,6 +97,12 @@ const EINSTELLUNGEN: Json[] = [
   { betrieb: { rabattFrei: true } },
   { betrieb: { rabattFrei: 'nein' } },
   { betrieb: { rabattFrei: 0 } },
+  // Drucker findet sich (1.52.0): Kennung des Druckers am Geraet, Vorschlag aus am Betrieb; Ungueltiges fehlt still.
+  { geraet: { druckerModell: 'TM-T20III (LAN)', druckerSerie: 'X5ZT 000123', druckerKennungQuelle: 'escpos' }, betrieb: { druckerVorschlagAus: true } },
+  { geraet: { druckerModell: '', druckerSerie: 'X'.repeat(64), druckerKennungQuelle: 'mdns' }, betrieb: { druckerVorschlagAus: false } },
+  { geraet: { druckerModell: 'X'.repeat(65), druckerSerie: 'Seriennr. Ä1', druckerKennungQuelle: 'usb' }, betrieb: { druckerVorschlagAus: 'ja' } },
+  { geraet: { druckerModell: 7, druckerSerie: null, druckerKennungQuelle: '' }, betrieb: { druckerVorschlagAus: null } },
+  { geraet: { druckerModell: 'TM\tT20', druckerSerie: ' ', druckerKennungQuelle: 'ESCPOS' }, betrieb: { druckerVorschlagAus: 1 } },
 ];
 
 function einstellungenServer(stand: Json): { modell: PosSettings; weg: string[] } {

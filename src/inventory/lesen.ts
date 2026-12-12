@@ -31,6 +31,7 @@ import type {
   InboundDeliveryWarning,
   GoodsReceiptPreviewLine,
   InventoryShortfall,
+  InventoryStockExcess,
   InventoryWarning,
   InventoryWebhook,
   InventoryWebhookDelivery,
@@ -41,8 +42,18 @@ import type {
   StockBelowMinimumEventData,
   StockChangedEventData,
   StockLevel,
+  StockLoss,
+  StockLossGiftLimit,
+  StockLossLaterChange,
+  StockLossPreview,
+  StockLossPreviewLine,
+  StockLossReport,
+  StockLossReportItem,
+  StockLossVatReturnLine,
   StockMovement,
   StockMovementLot,
+  StockMovementPerformer,
+  StockMovementRecipient,
   StockOperation,
   StockValue,
   Stocktake,
@@ -283,10 +294,47 @@ export function bewegung(ort: Ort, w: unknown): StockMovement {
     viennaDay: text(b.viennaDay),
     time: text(b.time),
     lots: lose.map((l, i) => los({ name: ort.name, pfad: `${ort.pfad}.lots[${i}]` }, l)),
+    reason: textOderNull(b.reason),
+    withdrawalType: textOderNull(b.withdrawalType),
+    note: textOderNull(b.note),
+    recipient: bewegungsEmpfaenger(ort, b.recipient),
+    performedBy: bewegungsPerson(ort, b.performedBy),
+    exceededStock: b.exceededStock === undefined ? false : wahrheitswert(ort, 'exceededStock', b.exceededStock),
+    missingQuantity: b.missingQuantity === undefined ? 0 : ganzzahl(ort, 'missingQuantity', b.missingQuantity),
   };
   if (hat(b, 'valueDeltaCents')) raus.valueDeltaCents = ganzzahlOderNull(ort, 'valueDeltaCents', b.valueDeltaCents);
   if (hat(b, 'consumedValueCents')) raus.consumedValueCents = ganzzahlOderNull(ort, 'consumedValueCents', b.consumedValueCents);
+  // Ware ausbuchen (seit 1.52.0). Ein aelterer Server sendet diese Felder nicht: dort hatte kein Abgang Empfaenger,
+  // gebucht von oder Notiz am Draht, und keiner konnte ueberziehen.
+  if (hat(b, 'withdrawalValueCents')) raus.withdrawalValueCents = ganzzahlOderNull(ort, 'withdrawalValueCents', b.withdrawalValueCents);
+  if (hat(b, 'withdrawalValueSource')) raus.withdrawalValueSource = textOderNull(b.withdrawalValueSource);
   return raus;
+}
+
+/** Empfaenger an einer Abgangsbewegung; fehlt er, `null`. Etwas anderes als ein Objekt ist kaputt. */
+function bewegungsEmpfaenger(ort: Ort, w: unknown): StockMovementRecipient | null {
+  const e = objektOderNull(ort, 'recipient', w);
+  if (!e) return null;
+  return {
+    kind: textOderNull(e.kind),
+    registerUserId: textOderNull(e.registerUserId),
+    customerId: textOderNull(e.customerId),
+    externalSystem: textOderNull(e.externalSystem),
+    externalId: textOderNull(e.externalId),
+    name: textOderNull(e.name),
+  };
+}
+
+/** Wer gebucht hat (`performedBy`); fehlt die Angabe, `null`. */
+function bewegungsPerson(ort: Ort, w: unknown): StockMovementPerformer | null {
+  const p = objektOderNull(ort, 'performedBy', w);
+  if (!p) return null;
+  return {
+    externalSystem: textOderNull(p.externalSystem),
+    externalId: textOderNull(p.externalId),
+    name: textOderNull(p.name),
+    registerUserId: textOderNull(p.registerUserId),
+  };
 }
 
 // ---- Webhooks ------------------------------------------------------------------
@@ -361,12 +409,22 @@ export function unterMindestbestand(ort: Ort, w: unknown): StockBelowMinimumEven
 function warnung(ort: Ort, w: unknown): InventoryWarning {
   const h = eintrag(ort, w);
   if (typeof h.code !== 'string' || h.code === '') throw antwortfehler(ort.name, `Hinweis ohne Code (data.${ort.pfad}.code)`);
-  return {
+  const raus: InventoryWarning = {
     code: h.code,
     articleId: textOderNull(h.articleId),
     locationId: textOderNull(h.locationId),
     message: typeof h.message === 'string' ? h.message : '',
   };
+  // Nur exceeded_stock nennt eine Fehlmenge (seit 1.52.0).
+  if (hat(h, 'missingQuantity')) raus.missingQuantity = ganzzahl(ort, 'missingQuantity', h.missingQuantity);
+  return raus;
+}
+
+/** Die Hinweise `data.warnings` einer Buchung oder Vorschau; fehlt die Liste, gibt es keine. */
+function warnungen(name: string, d: Roh): InventoryWarning[] {
+  const hinweise = d.warnings === undefined || d.warnings === null ? [] : d.warnings;
+  if (!Array.isArray(hinweise)) throw antwortfehler(name, 'Antwort ist unbrauchbar (data.warnings ist keine Liste)');
+  return hinweise.map((h, i) => warnung({ name, pfad: `warnings[${i}]` }, h));
 }
 
 /** Antwort einer Buchung; ohne `operationId` ist nicht belegt, dass gebucht wurde. */
@@ -377,13 +435,11 @@ export function vorgang(name: string, daten: unknown): StockOperation {
   if (typeof d.operationId !== 'string' || d.operationId === '') {
     throw antwortfehler(name, 'Antwort enthaelt keine Kennung (data.operationId fehlt)');
   }
-  const hinweise = d.warnings === undefined || d.warnings === null ? [] : d.warnings;
-  if (!Array.isArray(hinweise)) throw antwortfehler(name, 'Antwort ist unbrauchbar (data.warnings ist keine Liste)');
   return {
     operationId: d.operationId,
     movementIds: kennungsliste(ort, 'movementIds', d.movementIds),
     lotIds: kennungsliste(ort, 'lotIds', d.lotIds),
-    warnings: hinweise.map((h, i) => warnung({ name, pfad: `warnings[${i}]` }, h)),
+    warnings: warnungen(name, d),
   };
 }
 
@@ -1068,6 +1124,264 @@ export function codeGelernt(name: string, daten: unknown): ArticleCodeLearnResul
     code: { code: kennung(ort, 'code', c.code), factor: ganzzahl(ort, 'factor', c.factor), created: wahrheitswert(ort, 'created', c.created) },
     positions: liste(name, daten, 'positions', lieferungPosition),
   };
+}
+
+// ---- Ware ausbuchen (seit 1.52.0) ------------------------------------------------------
+
+/** Ein Wahrheitswert, der `null` sein darf (nicht gerechnet); fehlt er, ebenfalls `null`. */
+function wahrheitswertOderNull(ort: Ort, feld: string, w: unknown): boolean | null {
+  if (w === undefined || w === null) return null;
+  return wahrheitswert(ort, feld, w);
+}
+
+/** Eine Liste, die da sein muss, Eintrag fuer Eintrag gelesen. */
+function pflichtListe<T>(ort: Ort, feld: string, w: unknown, lesen: (ort: Ort, e: unknown) => T): T[] {
+  if (!Array.isArray(w)) throw antwortfehler(ort.name, `Antwort ist unbrauchbar (data.${ort.pfad}.${feld} ist keine Liste)`);
+  return w.map((e, i) => lesen({ name: ort.name, pfad: `${ort.pfad}.${feld}[${i}]` }, e));
+}
+
+/** Eine Liste von Ganzzahlen, die da sein muss (`ruleVersions`). */
+function ganzzahlliste(ort: Ort, feld: string, w: unknown): number[] {
+  if (!Array.isArray(w)) throw antwortfehler(ort.name, `Antwort ist unbrauchbar (data.${ort.pfad}.${feld} ist keine Liste)`);
+  return w.map((x, i) => ganzzahl(ort, `${feld}[${i}]`, x));
+}
+
+/** Werte, die nur mit dem Recht `costs` kommen: im Modell nur, wenn der Server sie sendet. */
+function kostenWerte<T extends object>(ort: Ort, quelle: Roh, ziel: T, felder: readonly string[]): void {
+  for (const feld of felder) if (hat(quelle, feld)) (ziel as Roh)[feld] = ganzzahlOderNull(ort, feld, quelle[feld]);
+}
+
+/** Eine Position der Vorschau eines Abgangs. */
+function abgangVorschauZeile(ort: Ort, w: unknown): StockLossPreviewLine {
+  const z = eintrag(ort, w);
+  const raus: StockLossPreviewLine = {
+    articleId: kennung(ort, 'articleId', z.articleId),
+    quantity: ganzzahl(ort, 'quantity', z.quantity),
+    availableQuantity: ganzzahl(ort, 'availableQuantity', z.availableQuantity),
+    exceedsStock: wahrheitswert(ort, 'exceedsStock', z.exceedsStock),
+    // Fehlt bei einer ueberzogenen Position im Zustand defective: nicht gerechnet, nie „steuerfrei“.
+    taxable: wahrheitswertOderNull(ort, 'taxable', z.taxable),
+    reasonWithoutTax: textOderNull(z.reasonWithoutTax),
+    vatRateBp: ganzzahlOderNull(ort, 'vatRateBp', z.vatRateBp),
+  };
+  kostenWerte(ort, z, raus, ['valueCents', 'withdrawalValueCents', 'taxBaseCents', 'taxCents']);
+  if (hat(z, 'withdrawalValueSource')) raus.withdrawalValueSource = textOderNull(z.withdrawalValueSource);
+  return raus;
+}
+
+/** Stand der Geschenkgrenze; `null` ohne Geschenk. Betraege nur, wenn der Server sie sendet. */
+function geschenkGrenze(name: string, w: unknown): StockLossGiftLimit | null {
+  if (w === undefined || w === null) return null;
+  const g = objekt(w);
+  if (!g) throw antwortfehler(name, 'Antwort ist unbrauchbar (data.giftLimit ist kein Objekt)');
+  const innen = { name, pfad: 'giftLimit' };
+  const raus: StockLossGiftLimit = {
+    exceeded: wahrheitswert(innen, 'exceeded', g.exceeded),
+    retroMonths: textliste(innen, 'retroMonths', g.retroMonths),
+  };
+  kostenWerte(innen, g, raus, ['limitCents', 'usedBeforeCents', 'usedAfterCents', 'retroTaxBaseCents', 'retroTaxCents']);
+  return raus;
+}
+
+/** Antwort der Vorschau eines Abgangs (`recordStockLoss` mit `dryRun: true`). */
+export function abgangVorschau(name: string, daten: unknown): StockLossPreview {
+  const d = objekt(daten);
+  if (!d) throw antwortfehler(name, 'Antwort ist unbrauchbar (data ist kein Objekt)');
+  return {
+    preview: liste(name, d, 'preview', abgangVorschauZeile),
+    giftLimit: geschenkGrenze(name, d.giftLimit),
+    warnings: warnungen(name, d),
+  };
+}
+
+/** Eine Zeile aus `listStockLosses`: die Bewegung und die Steuer der Entnahme. */
+export function abgang(ort: Ort, w: unknown): StockLoss {
+  const b = eintrag(ort, w);
+  const raus: StockLoss = {
+    ...bewegung(ort, b),
+    recipientKey: textOderNull(b.recipientKey),
+    taxable: wahrheitswertOderNull(ort, 'taxable', b.taxable),
+    reasonWithoutTax: textOderNull(b.reasonWithoutTax),
+    vatRateBp: ganzzahlOderNull(ort, 'vatRateBp', b.vatRateBp),
+    taxMonth: textOderNull(b.taxMonth),
+    reversed: wahrheitswert(ort, 'reversed', b.reversed),
+  };
+  kostenWerte(ort, b, raus, ['taxBaseCents', 'taxCents']);
+  return raus;
+}
+
+function berichtZeile(ort: Ort, w: unknown): StockLossReportItem {
+  const z = eintrag(ort, w);
+  const e = objektOderNull(ort, 'recipient', z.recipient);
+  const p = objektOderNull(ort, 'performedBy', z.performedBy);
+  return {
+    movementId: kennung(ort, 'movementId', z.movementId),
+    operationId: textOderNull(z.operationId),
+    time: textOderNull(z.time),
+    viennaDay: textOderNull(z.viennaDay),
+    articleId: textOderNull(z.articleId),
+    articleName: textOderNull(z.articleName),
+    quantity: ganzzahlOderNull(ort, 'quantity', z.quantity),
+    condition: textOderNull(z.condition),
+    reason: textOderNull(z.reason),
+    withdrawalType: textOderNull(z.withdrawalType),
+    note: textOderNull(z.note),
+    recipient: e ? { kind: textOderNull(e.kind), name: textOderNull(e.name), recipientKey: textOderNull(e.recipientKey) } : null,
+    performedBy: p
+      ? {
+        kind: textOderNull(p.kind),
+        name: textOderNull(p.name),
+        registerUserId: textOderNull(p.registerUserId),
+        externalSystem: textOderNull(p.externalSystem),
+        externalId: textOderNull(p.externalId),
+      }
+      : null,
+    stockValueCents: ganzzahlOderNull(ort, 'stockValueCents', z.stockValueCents),
+    withdrawalValueCents: ganzzahlOderNull(ort, 'withdrawalValueCents', z.withdrawalValueCents),
+    withdrawalValueSource: textOderNull(z.withdrawalValueSource),
+    taxable: wahrheitswertOderNull(ort, 'taxable', z.taxable),
+    reasonWithoutTax: textOderNull(z.reasonWithoutTax),
+    vatRateBp: ganzzahlOderNull(ort, 'vatRateBp', z.vatRateBp),
+    box: textOderNull(z.box),
+    taxBaseCents: ganzzahlOderNull(ort, 'taxBaseCents', z.taxBaseCents),
+    taxCents: ganzzahlOderNull(ort, 'taxCents', z.taxCents),
+    retaxed: wahrheitswert(ort, 'retaxed', z.retaxed),
+    priceMissing: wahrheitswert(ort, 'priceMissing', z.priceMissing),
+    exceededStock: wahrheitswert(ort, 'exceededStock', z.exceededStock),
+    missingQuantity: ganzzahl(ort, 'missingQuantity', z.missingQuantity),
+    beforeStart: wahrheitswert(ort, 'beforeStart', z.beforeStart),
+    reversed: wahrheitswert(ort, 'reversed', z.reversed),
+  };
+}
+
+function kennzahlZeile(ort: Ort, w: unknown): StockLossVatReturnLine {
+  const z = eintrag(ort, w);
+  return {
+    box: textOderNull(z.box),
+    vatRateBp: ganzzahlOderNull(ort, 'vatRateBp', z.vatRateBp),
+    taxBaseCents: ganzzahl(ort, 'taxBaseCents', z.taxBaseCents),
+    taxCents: ganzzahlOderNull(ort, 'taxCents', z.taxCents),
+  };
+}
+
+function nachtraeglicheZeile(ort: Ort, w: unknown): StockLossLaterChange {
+  const z = eintrag(ort, w);
+  return {
+    lineId: kennung(ort, 'lineId', z.lineId),
+    kind: textOderNull(z.kind),
+    bookedAt: textOderNull(z.bookedAt),
+    movementId: textOderNull(z.movementId),
+    operationId: textOderNull(z.operationId),
+    articleId: textOderNull(z.articleId),
+    articleName: textOderNull(z.articleName),
+    withdrawalType: textOderNull(z.withdrawalType),
+    recipientKey: textOderNull(z.recipientKey),
+    vatRateBp: ganzzahlOderNull(ort, 'vatRateBp', z.vatRateBp),
+    box: textOderNull(z.box),
+    taxBaseCents: ganzzahl(ort, 'taxBaseCents', z.taxBaseCents),
+    taxCents: ganzzahlOderNull(ort, 'taxCents', z.taxCents),
+  };
+}
+
+/** Der Monatsbericht (`getStockLossReport`, Format json): jede Zahl eine Ganzzahl, jeder Abschnitt da. */
+export function abgangsBericht(name: string, daten: unknown): StockLossReport {
+  const ort = { name, pfad: 'report' };
+  const r = eintrag(ort, objekt(daten)?.report);
+  const voranmeldung = eintrag(unter(ort, 'vatReturn'), r.vatReturn);
+  const geschenke = eintrag(unter(ort, 'gifts'), r.gifts);
+  const ohneEmpfaenger = eintrag(unter(ort, 'gifts.withoutRecipient'), geschenke.withoutRecipient);
+  const personal = eintrag(unter(ort, 'staff'), r.staff);
+  const lagerwert = eintrag(unter(ort, 'stockValue'), r.stockValue);
+  const inventur = eintrag(unter(ort, 'stockValue.stocktake'), lagerwert.stocktake);
+  const vOrt = unter(ort, 'vatReturn');
+  const gOrt = unter(ort, 'gifts');
+  const pOrt = unter(ort, 'staff');
+  const lOrt = unter(ort, 'stockValue');
+  return {
+    business: textOderNull(r.business),
+    month: kennung(ort, 'month', r.month),
+    country: textOderNull(r.country),
+    createdAt: textOderNull(r.createdAt),
+    provisional: wahrheitswert(ort, 'provisional', r.provisional),
+    ruleVersions: ganzzahlliste(ort, 'ruleVersions', r.ruleVersions),
+    giftLimitCents: ganzzahl(ort, 'giftLimitCents', r.giftLimitCents),
+    vatReturn: {
+      lines: pflichtListe(vOrt, 'lines', voranmeldung.lines, kennzahlZeile),
+      taxCents: ganzzahl(vOrt, 'taxCents', voranmeldung.taxCents),
+      withoutRateCents: ganzzahl(vOrt, 'withoutRateCents', voranmeldung.withoutRateCents),
+      withoutBoxCents: ganzzahl(vOrt, 'withoutBoxCents', voranmeldung.withoutBoxCents),
+      correctionBox090Cents: ganzzahl(vOrt, 'correctionBox090Cents', voranmeldung.correctionBox090Cents),
+    },
+    items: pflichtListe(ort, 'items', r.items, berichtZeile),
+    gifts: {
+      year: ganzzahl(gOrt, 'year', geschenke.year),
+      limitCents: ganzzahl(gOrt, 'limitCents', geschenke.limitCents),
+      recipients: pflichtListe(gOrt, 'recipients', geschenke.recipients, (o, w) => {
+        const e = eintrag(o, w);
+        return {
+          recipientKey: textOderNull(e.recipientKey),
+          name: textOderNull(e.name),
+          monthCents: ganzzahl(o, 'monthCents', e.monthCents),
+          monthCount: ganzzahl(o, 'monthCount', e.monthCount),
+          yearToMonthEndCents: ganzzahl(o, 'yearToMonthEndCents', e.yearToMonthEndCents),
+          yearToMonthEndCount: ganzzahl(o, 'yearToMonthEndCount', e.yearToMonthEndCount),
+          overLimit: wahrheitswert(o, 'overLimit', e.overLimit),
+          currentYearCents: ganzzahl(o, 'currentYearCents', e.currentYearCents),
+        };
+      }),
+      withoutRecipient: {
+        count: ganzzahl(unter(gOrt, 'withoutRecipient'), 'count', ohneEmpfaenger.count),
+        stockValueCents: ganzzahl(unter(gOrt, 'withoutRecipient'), 'stockValueCents', ohneEmpfaenger.stockValueCents),
+      },
+    },
+    staff: {
+      year: ganzzahl(pOrt, 'year', personal.year),
+      allowanceCents: ganzzahl(pOrt, 'allowanceCents', personal.allowanceCents),
+      people: pflichtListe(pOrt, 'people', personal.people, (o, w) => {
+        const m = eintrag(o, w);
+        return {
+          recipientKey: textOderNull(m.recipientKey),
+          name: textOderNull(m.name),
+          monthSalesValueCents: ganzzahl(o, 'monthSalesValueCents', m.monthSalesValueCents),
+          monthStockValueCents: ganzzahl(o, 'monthStockValueCents', m.monthStockValueCents),
+          monthCount: ganzzahl(o, 'monthCount', m.monthCount),
+          yearSalesValueCents: ganzzahl(o, 'yearSalesValueCents', m.yearSalesValueCents),
+          yearStockValueCents: ganzzahl(o, 'yearStockValueCents', m.yearStockValueCents),
+          yearCount: ganzzahl(o, 'yearCount', m.yearCount),
+          overAllowance: wahrheitswert(o, 'overAllowance', m.overAllowance),
+        };
+      }),
+    },
+    stockValue: {
+      byReason: pflichtListe(lOrt, 'byReason', lagerwert.byReason, (o, w) => {
+        const g = eintrag(o, w);
+        return { reason: textOderNull(g.reason), count: ganzzahl(o, 'count', g.count), stockValueCents: ganzzahl(o, 'stockValueCents', g.stockValueCents) };
+      }),
+      stocktake: {
+        count: ganzzahl(unter(lOrt, 'stocktake'), 'count', inventur.count),
+        balanceCents: ganzzahl(unter(lOrt, 'stocktake'), 'balanceCents', inventur.balanceCents),
+      },
+      reductionCents: ganzzahl(lOrt, 'reductionCents', lagerwert.reductionCents),
+    },
+    laterChanges: pflichtListe(ort, 'laterChanges', r.laterChanges, nachtraeglicheZeile),
+    notices: textliste(ort, 'notices', r.notices),
+    checksum: kennung(ort, 'checksum', r.checksum),
+  };
+}
+
+/** Die ueberzogenen Positionen aus `exceeds_stock` (`data.errors[]`); ein kaputter Eintrag faellt weg. */
+export function ueberzogeneMengen(roh: unknown): InventoryStockExcess[] {
+  if (!Array.isArray(roh)) return [];
+  const raus: InventoryStockExcess[] = [];
+  for (const e of roh) {
+    const o = objekt(e);
+    if (!o) continue;
+    const { articleId, locationId, requestedQuantity, availableQuantity } = o;
+    if (typeof articleId !== 'string' || typeof locationId !== 'string') continue;
+    if (!Number.isSafeInteger(requestedQuantity) || !Number.isSafeInteger(availableQuantity)) continue;
+    raus.push({ articleId, locationId, requestedQuantity: requestedQuantity as number, availableQuantity: availableQuantity as number });
+  }
+  return raus;
 }
 
 // ---- Listen ------------------------------------------------------------------

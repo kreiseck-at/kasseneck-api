@@ -40,6 +40,12 @@ import {
   STOCKTAKE_SOURCES,
   STOCKTAKE_ACTOR_TYPES,
   STOCKTAKE_INVENTORY_AS_OF,
+  STOCK_LOSS_RECIPIENT_KINDS,
+  WITHDRAWAL_VALUE_SOURCES,
+  STOCK_LOSS_REASONS_WITHOUT_TAX,
+  STOCK_LOSS_TAX_LINE_KINDS,
+  STOCK_LOSS_ACTOR_KINDS,
+  STOCK_LOSS_REPORT_NOTICES,
   type Article,
   type InventoryWebhookEvent,
 } from '../src/inventory/index.js';
@@ -117,27 +123,30 @@ const ZUSTELLUNG: Json = daten('list_webhook_deliveries').deliveries[0];
 
 const AEUSSER = (namen: string[]) => namen.map((n) => (VOKABULAR.names as Record<string, string>)[n] ?? n);
 
-test('Lager-API: INVENTORY_ENDPOINTS sind die 52 Endpunkte von Stufe 5a, 5b, 5c, der Inventur und der Lieferungen in endpoints.public, in Vertragsreihenfolge', () => {
+test('Lager-API: INVENTORY_ENDPOINTS sind die 52 zusammenhaengenden Endpunkte von Stufe 5a, 5b, 5c, der Inventur und der Lieferungen in endpoints.public, dahinter die zwei der Abgaenge (1.52.0), in Vertragsreihenfolge', () => {
   const oeffentlich = AEUSSER(VOKABULAR.endpoints.public as string[]);
   const start = oeffentlich.indexOf('getArticle');
   assert.ok(start > 0, 'getArticle fehlt im Vertrag');
-  assert.deepEqual([...INVENTORY_ENDPOINTS], oeffentlich.slice(start, start + 52));
-  assert.equal(INVENTORY_ENDPOINTS.length, 52);
+  assert.deepEqual([...INVENTORY_ENDPOINTS.slice(0, 52)], oeffentlich.slice(start, start + 52));
+  assert.equal(INVENTORY_ENDPOINTS.length, 54);
   assert.deepEqual(oeffentlich.slice(start + 52), [
     'orderSignatureCard', 'getSignatureCardOrder', 'listReceipts', 'createDepExport', 'getDepExport', 'getDepExportFile', 'createDepHandoverLink', 'revokeDepHandoverLink',
     'registerTerminalDevice', 'getTerminalAccess', 'claimTerminal', 'requestTerminalCode', 'getTerminalCode', 'reportTerminalLogin', 'reportTerminalReady', 'unfixTerminal', 'listDepositTypes',
-    'getEwpReport', 'setEwpExtraQuantities',
-  ], 'hinter der Lager-API folgen nur die Signaturkarten-Bestellung, die Belegliste, der DEP-Export, das Kartenterminal, die Pfandarten und die EWP-Meldung');
+    'getEwpReport', 'setEwpExtraQuantities', 'listStockLosses', 'getStockLossReport',
+  ], 'hinter der Lager-API folgen nur die Signaturkarten-Bestellung, die Belegliste, der DEP-Export, das Kartenterminal, die Pfandarten, die EWP-Meldung und (seit 1.52.0) die Abgaenge der Lager-API');
+  // Seit 1.52.0 (Ware ausbuchen): die zwei Lese-Aufrufe stehen im Vertrag am Ende der Liste, im Paket hinter den Lieferungen.
+  assert.deepEqual(INVENTORY_ENDPOINTS.slice(52), oeffentlich.slice(-2));
   assert.equal(INVENTORY_ENDPOINTS[13], 'listWebhookDeliveries');
   assert.equal(INVENTORY_ENDPOINTS[26], 'listReservations');
   assert.equal(INVENTORY_ENDPOINTS[31], 'addVariant');
   assert.equal(INVENTORY_ENDPOINTS[32], 'createStocktake');
   assert.equal(INVENTORY_ENDPOINTS[43], 'getStocktakePdf');
   // Seit 1.47.0 die Lieferungen (Wareneingang gegen erwartete Lieferung) hinter der Inventur.
-  assert.deepEqual(INVENTORY_ENDPOINTS.slice(44), [
+  assert.deepEqual(INVENTORY_ENDPOINTS.slice(44, 52), [
     'listInboundDeliveries', 'getInboundDelivery', 'listInboundDeliveryCounts', 'startInboundDelivery',
     'recordInboundDeliveryCounts', 'voidInboundDeliveryCount', 'closeInboundDelivery', 'learnArticleCode',
   ]);
+  assert.deepEqual(INVENTORY_ENDPOINTS.slice(52), ['listStockLosses', 'getStockLossReport']);
   for (const name of INVENTORY_ENDPOINTS) {
     assert.ok((PUBLIC_CALLS as readonly string[]).includes(name), `${name} fehlt in PUBLIC_CALLS`);
     assert.ok((ALL_CALLS as readonly string[]).includes(name), `${name} fehlt in ALL_CALLS`);
@@ -169,6 +178,26 @@ test('Lager-API: die Wertlisten sind die Kataloge des Vertrags (aussen, in Katal
   assert.deepEqual([...STOCKTAKE_SOURCES], werte('INVENTUR_QUELLE'));
   assert.deepEqual([...STOCKTAKE_ACTOR_TYPES], werte('INVENTUR_AKTEUR'));
   assert.deepEqual([...STOCKTAKE_INVENTORY_AS_OF], werte('INVENTUR_INVENTAR_ZUM'));
+  // Ware ausbuchen (1.52.0): Betriebsverbrauch hinten an den Gruenden, dazu die neuen Kataloge.
+  assert.equal(STOCK_LOSS_REASONS.at(-1), 'internal_use', 'neuer Grund hinten (gespeicherte Reihenfolgen bleiben gueltig)');
+  assert.deepEqual([...STOCK_LOSS_RECIPIENT_KINDS], werte('LAGER_EMPFAENGER_ART'));
+  assert.deepEqual([...WITHDRAWAL_VALUE_SOURCES], werte('LAGER_ENTNAHME_QUELLE'));
+  assert.deepEqual([...STOCK_LOSS_REASONS_WITHOUT_TAX], werte('LAGER_GRUND_OHNE_STEUER'));
+  assert.deepEqual([...STOCK_LOSS_TAX_LINE_KINDS], werte('LAGER_STEUERZEILE_ART'));
+  assert.deepEqual([...STOCK_LOSS_ACTOR_KINDS], werte('LAGER_AKTEUR_ART'));
+  assert.deepEqual([...STOCK_LOSS_REPORT_NOTICES], werte('LAGER_BERICHT_HINWEIS'));
+  assert.deepEqual(INVENTORY_WARNING_CODES.slice(-3), ['exceeded_stock', 'recipient_missing', 'recipient_link_conflict']);
+  assert.deepEqual(VOKABULAR.schemas.listStockLosses.paramWerte, { reason: { $catalog: 'LAGER_ABGANG_GRUND' }, withdrawalType: { $catalog: 'LAGER_ENTNAHME_ART' } });
+  assert.deepEqual(VOKABULAR.schemas.recordStockLoss.werte, {
+    'preview[].withdrawalValueSource': { $catalog: 'LAGER_ENTNAHME_QUELLE' }, 'preview[].reasonWithoutTax': { $catalog: 'LAGER_GRUND_OHNE_STEUER' },
+  });
+  for (const [k, katalog] of Object.entries({
+    'losses[].recipient.kind': 'LAGER_EMPFAENGER_ART', 'losses[].withdrawalValueSource': 'LAGER_ENTNAHME_QUELLE', 'losses[].reasonWithoutTax': 'LAGER_GRUND_OHNE_STEUER',
+  })) assert.deepEqual(VOKABULAR.schemas.listStockLosses.werte[k], { $catalog: katalog }, k);
+  for (const [k, katalog] of Object.entries({
+    'report.items[].performedBy.kind': 'LAGER_AKTEUR_ART', 'report.laterChanges[].kind': 'LAGER_STEUERZEILE_ART', 'report.notices[]': 'LAGER_BERICHT_HINWEIS',
+    'report.items[].recipient.kind': 'LAGER_EMPFAENGER_ART', 'report.stockValue.byReason[].reason': 'LAGER_ABGANG_GRUND',
+  })) assert.deepEqual(VOKABULAR.schemas.getStockLossReport.werte[k], { $catalog: katalog }, k);
   assert.deepEqual(VOKABULAR.schemas.createStocktake.paramWerte, { 'scope.type': { $catalog: 'INVENTUR_UMFANG' }, type: { $catalog: 'INVENTUR_ART' } });
   assert.deepEqual(VOKABULAR.schemas.listStocktakes.paramWerte, { status: { $catalog: 'INVENTUR_STATUS' } });
   assert.deepEqual(VOKABULAR.schemas.recordStocktakeCount.paramWerte, { condition: { $catalog: 'LAGER_ZUSTAND' } });
@@ -182,6 +211,7 @@ test('Lager-API: die Wertlisten sind die Kataloge des Vertrags (aussen, in Katal
   assert.deepEqual(VOKABULAR.events['stock.changed'].werte.cause, { $catalog: 'LAGER_URSACHE' });
   assert.deepEqual(VOKABULAR.schemas.recordStockLoss.paramWerte, {
     reason: { $catalog: 'LAGER_ABGANG_GRUND' }, withdrawalType: { $catalog: 'LAGER_ENTNAHME_ART' }, condition: { $catalog: 'LAGER_ZUSTAND' },
+    'recipient.kind': { $catalog: 'LAGER_EMPFAENGER_ART' },
   });
   assert.deepEqual(VOKABULAR.schemas.changeStockCondition.paramWerte, { from: { $catalog: 'LAGER_ZUSTAND' }, to: { $catalog: 'LAGER_ZUSTAND' } });
   assert.deepEqual(VOKABULAR.schemas.receiveGoods.paramWerte, { allocation: { $catalog: 'LAGER_VERTEILUNG' }, 'landedCosts[].type': { $catalog: 'LAGER_NEBENKOSTEN_ART' } });
@@ -222,7 +252,15 @@ test('Lager-API: jedes Feld der Schemata kommt im gelesenen Modell an (Artikel, 
     erfolg({ article: { ...ARTIKEL, purchasePriceMicros: 1_234_500 } }),
     erfolg({ stock: [BESTAND] }),
     erfolg({ locations: STANDORTE }),
-    erfolg({ movements: [{ ...BEWEGUNG, valueDeltaCents: -90, consumedValueCents: 90, lots: [{ ...BEWEGUNG.lots[0], valueCents: 90 }] }], nextCursor: null }),
+    erfolg({
+      movements: [{
+        ...BEWEGUNG, valueDeltaCents: -90, consumedValueCents: 90, withdrawalValueCents: null, withdrawalValueSource: null,
+        lots: [{ ...BEWEGUNG.lots[0], valueCents: 90 }],
+      }],
+      nextCursor: null,
+    }),
+    // Ein Abgang mit Empfaenger, gebucht von und Entnahmewert (Recht costs, seit 1.52.0).
+    erfolg(daten('list_stock_movements_losses_with_costs')),
   );
   const artikel = await lager.getArticle('roggenbrot');
   for (const k of schluessel(VOKABULAR.schemas.getArticle.data.article)) assert.ok(k in artikel, `Article.${k}`);
@@ -244,6 +282,10 @@ test('Lager-API: jedes Feld der Schemata kommt im gelesenen Modell an (Artikel, 
   for (const k of schluessel(m.stockAfter)) assert.ok(k in b.stockAfter!, `StockMovement.stockAfter.${k}`);
   for (const k of schluessel(m.source)) assert.ok(k in b.source!, `StockMovement.source.${k}`);
   for (const k of schluessel(m.lots[0])) assert.ok(k in b.lots[0]!, `StockMovement.lots.${k}`);
+  const abgang = (await lager.listStockMovements()).movements[1]!;
+  for (const k of schluessel(m)) assert.ok(k in abgang, `StockMovement.${k} (Abgang)`);
+  for (const k of schluessel(m.recipient)) assert.ok(k in abgang.recipient!, `StockMovement.recipient.${k}`);
+  for (const k of schluessel(m.performedBy)) assert.ok(k in abgang.performedBy!, `StockMovement.performedBy.${k}`);
 });
 
 test('Lager-API: jedes Feld der Webhook-Schemata kommt im gelesenen Modell an', async () => {
@@ -280,7 +322,8 @@ const RUFE: Record<string, (l: Lager, p: Json) => Promise<unknown>> = {
   // Die Vorschau ist ein eigener Aufruf: dryRun gehoert nicht in die Buchung.
   receiveGoods: (l, { dryRun, ...p }) => (dryRun === true ? l.previewGoodsReceipt(p as never) : l.receiveGoods(p as never)),
   transferStock: (l, p) => l.transferStock(p as never),
-  recordStockLoss: (l, p) => l.recordStockLoss(p as never),
+  // Wie beim Wareneingang: die Vorschau (dryRun) ist ein eigener Aufruf.
+  recordStockLoss: (l, { dryRun, ...p }) => (dryRun === true ? l.previewStockLoss(p as never) : l.recordStockLoss(p as never)),
   changeStockCondition: (l, p) => l.changeStockCondition(p as never),
   reverseStockMovement: (l, p) => l.reverseStockMovement(p as never),
   createReservation: (l, p) => l.createReservation(p as never),
@@ -313,6 +356,8 @@ const RUFE: Record<string, (l: Lager, p: Json) => Promise<unknown>> = {
   voidInboundDeliveryCount: (l, p) => l.voidInboundDeliveryCount(p as never),
   closeInboundDelivery: (l, p) => l.closeInboundDelivery(p as never),
   learnArticleCode: (l, p) => l.learnArticleCode(p as never),
+  listStockLosses: (l, p) => l.listStockLosses(p as never),
+  getStockLossReport: (l, p) => l.getStockLossReport(p as never),
 };
 
 /**
@@ -397,10 +442,15 @@ test('Vertrag antworten/lager.json: jedes zugestellte Ereignis liest sich typisi
   assert.ok(zugang.every((c: string) => (STOCK_CHANGE_CAUSES as readonly string[]).includes(c)), zugang.join());
 });
 
-test('Lager-API: INVENTORY_ERROR_CODES = errorCodes.inventory (ohne register_user_not_allowed), 5a-Reihenfolge vorn, 5b, 5c, Inventur und Lieferungen hinten', () => {
+test('Lager-API: INVENTORY_ERROR_CODES = errorCodes.inventory (ohne register_user_not_allowed und register_user_not_found), 5a-Reihenfolge vorn, 5b, 5c, Inventur, Lieferungen und Abgaenge hinten', () => {
   const alle = new Set(VOKABULAR.errorCodes.all as string[]);
   assert.deepEqual(INVENTORY_ERROR_CODES.filter((c) => !alle.has(c)), []);
-  const vertrag = (VOKABULAR.errorCodes.inventory as string[]).filter((c) => c !== 'register_user_not_allowed');
+  // Beide Kassenbenutzer-Codes kommen auch aus der Anmeldung und stehen darum bei INVENTORY_REQUEST_ERROR_CODES
+  // (register_user_not_found seit 1.52.0 auch als Fehler eines Empfaengers oder von performedBy).
+  const anmeldung = new Set(['register_user_not_allowed', 'register_user_not_found']);
+  const vertrag = (VOKABULAR.errorCodes.inventory as string[]).filter((c) => !anmeldung.has(c));
+  for (const c of anmeldung) assert.ok((VOKABULAR.errorCodes.inventory as string[]).includes(c), `${c} steht im Vertrag`);
+  for (const c of anmeldung) assert.ok((INVENTORY_REQUEST_ERROR_CODES as readonly string[]).includes(c), c);
   assert.deepEqual([...INVENTORY_ERROR_CODES].sort(), [...vertrag].sort());
   // Die 12 Codes aus 1.4.0 stehen unveraendert vorn, dahinter (wie im Vertrag) webhook_event_not_available der
   // Beleg-Webhooks, dann 5b in Vertragsreihenfolge.
@@ -425,7 +475,10 @@ test('Lager-API: INVENTORY_ERROR_CODES = errorCodes.inventory (ohne register_use
     'inbound_delivery_not_found', 'inbound_delivery_closed', 'inbound_delivery_closing', 'inbound_delivery_has_bookings',
     'invoice_has_no_lines', 'invoice_already_linked', 'invoice_missing', 'position_not_found', 'count_already_booked',
     'deviation_not_found', 'deviation_already_resolved', 'price_required', 'invalid_code', 'too_many_codes',
-    'serial_articles_not_supported', 'invalid_expiry', 'invoice_not_found', 'code_not_found',
+    'serial_articles_not_supported', 'invalid_expiry', 'invoice_not_found',
+    // Ware ausbuchen (1.52.0), im Vertrag vor code_not_found eingefuegt.
+    'recipient_not_allowed', 'recipient_kind_mismatch', 'recipient_id_required', 'purchase_price_required',
+    'customer_not_found', 'gift_limit_entries', 'code_not_found',
   ]);
   // Hinweise sind nie Fehler.
   for (const w of INVENTORY_WARNING_CODES) assert.ok(!(INVENTORY_ERROR_CODES as readonly string[]).includes(w), w);

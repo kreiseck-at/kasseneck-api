@@ -10,8 +10,8 @@
 
 import type { KasseneckApiError } from '../client/errors.js';
 import { bekannterCode, feldfehlerVon } from '../client/fehlercodes.js';
-import { fehlmengen } from './lesen.js';
-import type { InventoryShortfall } from './typen.js';
+import { fehlmengen, ueberzogeneMengen } from './lesen.js';
+import type { InventoryShortfall, InventoryStockExcess } from './typen.js';
 import {
   INVENTORY_ERROR_CODES,
   INVENTORY_REQUEST_ERROR_CODES,
@@ -74,6 +74,19 @@ export function inventoryRetryAfterSec(error: unknown): number | undefined {
 export function inventoryShortfalls(error: unknown): InventoryShortfall[] {
   if (inventoryErrorCode(error) !== 'insufficient_available') return [];
   return fehlmengen((error as KasseneckApiError).details['details']);
+}
+
+/**
+ * Die Positionen, fuer die der Bestand am Standort nicht reicht
+ * (`exceeds_stock`, `data.errors[]`, seit 1.52.0 an `recordStockLoss`): je
+ * Artikel und Standort angefragt und vorhanden, in Tausendstel. Leer, wenn der
+ * Fehler ein anderer ist oder der Server die Mengen nicht nennt. Gebucht wurde
+ * nichts; mit `allowNegativeStock: true` liesse sich der Abgang trotzdem
+ * buchen (Hinweis `exceeded_stock`).
+ */
+export function inventoryStockExcesses(error: unknown): InventoryStockExcess[] {
+  if (inventoryErrorCode(error) !== 'exceeds_stock') return [];
+  return ueberzogeneMengen((error as KasseneckApiError).details['errors']);
 }
 
 const HINWEISE: ReadonlySet<string> = new Set<string>(INVENTORY_WARNING_CODES);

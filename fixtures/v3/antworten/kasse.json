@@ -4,7 +4,7 @@
     "default": {
       "sha256": "b3ed9b5e54fb6a0c27c2e9b494c8676926b80b4527236f0f4f71403c455fa477",
       "head": [],
-      "inputsSha256": "011d7b3b92bb440fc823ee17544ae5c00a7518ab1ac12745c58129d3c003d9a1",
+      "inputsSha256": "f871e912b4af1568ea4085e929735ea963127d3b2d052a79cdd46a106af33b57",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "f58d29d2cf489560e726bbcd9dca0a40a48823b9bfef2cf3d303324839ee4de8",
+      "sha256": "ac140f063a4e54d9f4f45227438b2fe87123c04f3a5b9231aae75d668284f29c",
       "head": [
         "channel",
         "note"
       ],
-      "inputsSha256": "9f0afbe9837dc28157630846290ec865c7906398210b5955f023af6cb7f1c985",
+      "inputsSha256": "ddc3f89f798226ce79b372ec4fadca32e123c4d6a53e31db93cbff59d8d5827f",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -311,7 +311,8 @@
               "cashregisterId": "KASSE1",
               "companyName": "Café Welt",
               "cashregisterLabel": "Theke 1",
-              "testEnvironment": false
+              "testEnvironment": false,
+              "inherited": null
             }
           }
         },
@@ -400,7 +401,8 @@
               "cashregisterId": "KASSE1",
               "companyName": "Café Welt",
               "cashregisterLabel": "Theke 1",
-              "testEnvironment": false
+              "testEnvironment": false,
+              "inherited": null
             }
           }
         },
@@ -426,7 +428,8 @@
               "cashregisterId": "KASSE1",
               "companyName": "Café Welt",
               "cashregisterLabel": "Theke 1",
-              "testEnvironment": false
+              "testEnvironment": false,
+              "inherited": null
             }
           }
         },
@@ -452,7 +455,8 @@
               "cashregisterId": "KASSE1",
               "companyName": "Café Welt",
               "cashregisterLabel": "KASSE1",
-              "testEnvironment": false
+              "testEnvironment": false,
+              "inherited": null
             }
           }
         },
@@ -478,7 +482,8 @@
               "cashregisterId": "KASSE1",
               "companyName": "Café Welt (Test)",
               "cashregisterLabel": "Test-Theke",
-              "testEnvironment": true
+              "testEnvironment": true,
+              "inherited": null
             }
           }
         },
@@ -504,7 +509,8 @@
               "cashregisterId": "KASSE1",
               "companyName": "Café Welt",
               "cashregisterLabel": "Theke 1",
-              "testEnvironment": false
+              "testEnvironment": false,
+              "inherited": null
             }
           }
         },
@@ -532,7 +538,8 @@
               "cashregisterId": "KASSE1",
               "companyName": "Café Welt",
               "cashregisterLabel": "Theke 1",
-              "testEnvironment": false
+              "testEnvironment": false,
+              "inherited": null
             }
           }
         },
@@ -35702,6 +35709,355 @@
             "data": {
               "accepted": 3,
               "dropped": 1
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "reportMyPrinterAddress": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "get",
+          "method": "GET",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "192.168.1.60",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: serial, host, port",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "serial",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "host",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "port",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "device_unknown",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_gibtsnicht",
+            "deviceSecret": "EXAMPLEAE539BF8AAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "192.168.1.60",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "secret_wrong",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLEB3C3E0F5AAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "192.168.1.60",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "device_locked",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_gesperrt",
+            "deviceSecret": "EXAMPLE2E5E4EBAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "192.168.1.60",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "serial_matches_not",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000999",
+            "host": "192.168.1.60",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Seriennummer passt nicht zu diesem Drucker.",
+            "data": {
+              "code": "printer_serial_mismatch"
+            },
+            "code": "printer_serial_mismatch"
+          }
+        },
+        {
+          "case": "without_printer",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "192.168.1.60",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Seriennummer passt nicht zu diesem Drucker.",
+            "data": {
+              "code": "printer_serial_mismatch"
+            },
+            "code": "printer_serial_mismatch"
+          }
+        },
+        {
+          "case": "address_invalid",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "8.8.8.8",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Adresse des Druckers ist ungültig.",
+            "data": {
+              "code": "invalid_printer_address"
+            },
+            "code": "invalid_printer_address"
+          }
+        },
+        {
+          "case": "port_invalid",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "192.168.1.60",
+            "port": 70000
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Adresse des Druckers ist ungültig.",
+            "data": {
+              "code": "invalid_printer_address"
+            },
+            "code": "invalid_printer_address"
+          }
+        },
+        {
+          "case": "too_many_changes",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "192.168.1.60",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Adresse hat sich heute zu oft geändert.",
+            "data": {
+              "code": "too_many_changes"
+            },
+            "code": "too_many_changes"
+          }
+        },
+        {
+          "case": "success_changed",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "x5zt 000123",
+            "host": "192.168.1.60",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "changed": true,
+              "devices": 2
+            }
+          }
+        },
+        {
+          "case": "success_unchanged",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "serial": "X5ZT000123",
+            "host": "192.168.1.50",
+            "port": 9100
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "changed": false,
+              "devices": 0
             }
           }
         },

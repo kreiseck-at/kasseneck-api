@@ -3,7 +3,7 @@
     {
       "datei": "functions-kasse/kasse-settings-core.js",
       "marke": null,
-      "sha256": "af9f34149a9aef58bec3f39a4d7726d319bd71b60a6a4d493ced296211a8f187"
+      "sha256": "e254c9751a8433d3ec94606091931f26a3e0aa5ab6cd0f08486832684b6dbafe"
     },
     {
       "datei": "functions-kasse/rabatt-vorlagen-core.js",
@@ -139,7 +139,7 @@
   "zwilling": {
     "src/stored/bon-layout.ts": "a032c4c58d794fab0cf97cfe0be74ead3842ec6201d4318bbd554e8360561bbe",
     "src/stored/draht.ts": "62f167be17c45b436c77b5583fc950bfc4492ff58e31f24689d372642e95bf15",
-    "src/stored/einstellungen.ts": "dd73073dbb94987d1410fc2659997fed12336a718841d7a5c5fb218ae771b6ef",
+    "src/stored/einstellungen.ts": "b6cf97a09d9ac68cb8d14ef7eb3ade5684028d39a2aa6dd60353bc83d32fce6b",
     "src/stored/index.ts": "949e6ad7d35fbd49c5276598ca0c9ef6edefacc3e58e899b5d8598ebf5bca20c"
   }
 }

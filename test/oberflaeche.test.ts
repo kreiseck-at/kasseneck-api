@@ -161,28 +161,30 @@ const vokabular = JSON.parse(
 ) as { endpoints: Record<string, string[]>; names: Record<string, string> };
 const aussenName = new Map(Object.entries(vokabular.names).map(([aussen, innen]) => [innen, aussen]));
 
-test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 132, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities, seit 1.47.0 mit den acht Lieferungs-Aufrufen)', () => {
+test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 134, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.52.0 mit listStockLosses und getStockLossReport)', () => {
   const erwartet = vokabular.endpoints['public']!.map((innen) => aussenName.get(innen) ?? innen);
   assert.deepEqual([...PUBLIC_CALLS], erwartet);
-  assert.equal(PUBLIC_CALLS.length, 132);
+  assert.equal(PUBLIC_CALLS.length, 134);
   // Unter /v3 geroutet ist genau die oeffentliche Liste.
   assert.deepEqual([...vokabular.endpoints['v3Routed']!].sort(), [...vokabular.endpoints['public']!].sort());
 });
 
-test('v3: POS_CALLS ist deckungsgleich mit endpoints.register (78, seit 1.45.0 mit getCardSdkToken, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.48.0 mit dem Verbindungsprotokoll)', () => {
+test('v3: POS_CALLS ist deckungsgleich mit endpoints.register (79, seit 1.45.0 mit getCardSdkToken, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.48.0 mit dem Verbindungsprotokoll, seit 1.52.0 mit reportMyPrinterAddress)', () => {
   assert.deepEqual([...POS_CALLS], vokabular.endpoints['register']);
-  assert.equal(POS_CALLS.length, 78);
+  assert.equal(POS_CALLS.length, 79);
 });
 
-test('v3: nur ueber den Kassenweg gehen genau die 67 Namen aus endpoints.registerInternal', () => {
+test('v3: nur ueber den Kassenweg gehen genau die 68 Namen aus endpoints.registerInternal', () => {
   const alle = new Set<string>([...PUBLIC_CALLS, ...POS_CALLS, ...vokabular.endpoints['registerInternal']!]);
   const nurKasse = [...alle].filter((name) => isPosOnlyCall(name)).sort();
   assert.deepEqual(nurKasse, [...vokabular.endpoints['registerInternal']!].sort());
-  assert.equal(nurKasse.length, 67);
+  assert.equal(nurKasse.length, 68);
   // Das Verbindungsprotokoll (1.48.0) gibt es nur am Kassenweg.
   assert.ok(isPosOnlyCall('reportRegisterConnectionLog'));
   // Die Terminal-Adresse melden (1.39.0) gibt es nur am Kassenweg.
   assert.ok(isPosOnlyCall('reportMyTerminalAddress'));
+  // Die Drucker-Adresse melden (1.52.0) ebenso.
+  assert.ok(isPosOnlyCall('reportMyPrinterAddress'));
   assert.ok(isPosOnlyCall('reportMyRegisterClient'));
   // Die Kasseninfo fuer die Pruefung (1.23.0) und der Connect-Bestand (1.24.0) gibt es nur am Kassenweg.
   assert.ok(isPosOnlyCall('getRegisterInspectionInfo'));

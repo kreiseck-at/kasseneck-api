@@ -24,7 +24,13 @@ import type {
   StockChangeCause,
   StockCondition,
   StockKind,
+  StockLossActorKind,
   StockLossReason,
+  StockLossReasonWithoutTax,
+  StockLossRecipientKind,
+  StockLossReportFileFormat,
+  StockLossReportNotice,
+  StockLossTaxLineKind,
   StockMovementSource,
   StockMovementType,
   StocktakeActorType,
@@ -37,6 +43,7 @@ import type {
   StocktakeType,
   WebhookDeliveryStatus,
   WithdrawalType,
+  WithdrawalValueSource,
 } from './vertrag.js';
 import type { ListedFullReceipt } from '../client/list-receipts.js';
 
@@ -271,6 +278,47 @@ export interface StockMovement {
   valueDeltaCents?: number | null;
   /** Nur mit dem Recht `costs`. */
   consumedValueCents?: number | null;
+  /** Grund eines Abgangs (`type: 'loss'`), sonst `null`. Seit 1.52.0; ein aelterer Server sendet ihn nicht (`null`). */
+  reason: StockLossReason | (string & {}) | null;
+  /** Art einer Entnahme (`reason: 'withdrawal'`), sonst `null`. Seit 1.52.0. */
+  withdrawalType: WithdrawalType | (string & {}) | null;
+  /** Notiz der Buchung; `null` = keine. Seit 1.52.0. */
+  note: string | null;
+  /** Empfaenger einer Entnahme; `null` = keiner angegeben (oder keine Entnahme). Seit 1.52.0. */
+  recipient: StockMovementRecipient | null;
+  /** Wer gebucht hat, wie der Aufrufer es mit `performedBy` nannte; `null` = nicht angegeben. Seit 1.52.0. */
+  performedBy: StockMovementPerformer | null;
+  /**
+   * `true`: mit `allowNegativeStock` mehr ausgebucht, als im System war
+   * (`missingQuantity` nennt die Fehlmenge). Seit 1.52.0; ein aelterer Server
+   * sendet das Feld nicht, dort konnte ein Abgang nie ueberziehen (`false`).
+   */
+  exceededStock: boolean;
+  /** Fehlmenge in Tausendstel bei `exceededStock`, sonst 0. Seit 1.52.0. */
+  missingQuantity: number;
+  /** Entnahmewert (Einkaufspreis ohne USt) einer Entnahme in Cent; nur mit dem Recht `costs`. Seit 1.52.0. */
+  withdrawalValueCents?: number | null;
+  /** Woher der Entnahmewert kommt; nur mit dem Recht `costs`. Seit 1.52.0. */
+  withdrawalValueSource?: WithdrawalValueSource | (string & {}) | null;
+}
+
+/** Empfaenger an einer Abgangsbewegung (seit 1.52.0); jede Angabe `null`, wenn der Aufrufer sie nicht nannte. */
+export interface StockMovementRecipient {
+  kind: StockLossRecipientKind | (string & {}) | null;
+  registerUserId: string | null;
+  customerId: string | null;
+  externalSystem: string | null;
+  externalId: string | null;
+  /** Name, wie gesendet bzw. aus dem Kundenstamm. */
+  name: string | null;
+}
+
+/** Wer gebucht hat (`performedBy` der Anfrage, vom Aufrufer behauptet, vom Server nicht geprueft). Seit 1.52.0. */
+export interface StockMovementPerformer {
+  externalSystem: string | null;
+  externalId: string | null;
+  name: string | null;
+  registerUserId: string | null;
 }
 
 export interface StockMovementQuery {
@@ -589,6 +637,8 @@ export interface InventoryWarning {
   locationId: string | null;
   /** Fuer Menschen, deutsch; nie darauf verzweigen. */
   message: string;
+  /** Nur an `exceeded_stock` (seit 1.52.0): die Fehlmenge in Tausendstel, die ueber den Bestand hinaus ausgebucht wurde. */
+  missingQuantity?: number;
 }
 
 /**
@@ -700,9 +750,11 @@ export interface TransferStockRequest {
 }
 
 /**
- * Abgang (Bruch, Schwund, Entnahme …). Ueberzieht nie (`exceeds_stock`).
- * `reason: 'other'` braucht `note` (`note_required`), `reason: 'withdrawal'`
- * braucht `withdrawalType` (`withdrawal_type_required`).
+ * Abgang (Bruch, Schwund, Betriebsverbrauch, Entnahme …). Ueberzieht nicht
+ * (`exceeds_stock`, siehe [inventoryStockExcesses]), ausser mit
+ * `allowNegativeStock: true`. `reason: 'other'` braucht `note`
+ * (`note_required`), `reason: 'withdrawal'` braucht `withdrawalType`
+ * (`withdrawal_type_required`).
  */
 export interface RecordStockLossRequest {
   idempotencyKey: string;
@@ -713,6 +765,111 @@ export interface RecordStockLossRequest {
   locationId?: string;
   items: StockItem[];
   note?: string;
+  /**
+   * Wem die Ware gegeben wurde; nur bei einer Entnahme (`recipient_not_allowed`).
+   * Bei `staff` und `gift` erwartet: fehlt er, wird trotzdem gebucht (Hinweis
+   * `recipient_missing`), ein Geschenk ist dann immer steuerpflichtig. Seit 1.52.0.
+   */
+  recipient?: StockLossRecipientInput;
+  /** Wer bucht (Person im eigenen System); steht an der Bewegung und im Monatsbericht. Seit 1.52.0. */
+  performedBy?: StockLossPerformerInput;
+  /**
+   * `true`: mehr ausbuchen als im System ist (nur im Zustand `sellable`); der
+   * Rest wird als Fehlmenge vermerkt (Hinweis `exceeded_stock`). Ohne Angabe
+   * weist der Server das mit `exceeds_stock` ab. Seit 1.52.0.
+   */
+  allowNegativeStock?: boolean;
+}
+
+/**
+ * Empfaenger einer Entnahme (seit 1.52.0). Gleiche Kennung = gleiche Person:
+ * die Geschenkgrenze und die Personal-Liste zaehlen je Kennung.
+ * `externalSystem` und `externalId` nur gemeinsam.
+ */
+export interface StockLossRecipientInput {
+  kind: StockLossRecipientKind;
+  /** Kassenbenutzer des Kontos (`register_user_not_found`); bei `staff`. */
+  registerUserId?: string;
+  /** Kunde des Kontos (`customer_not_found`); bei `customer` und `other`, nicht zusammen mit der externen Kennung. */
+  customerId?: string;
+  /** Eigenes System, 1–40 Zeichen `[a-z0-9_-]`. */
+  externalSystem?: string;
+  /** Kennung im eigenen System, 1–128 Zeichen. */
+  externalId?: string;
+  /** Name, 1–120 Zeichen; erscheint im Monatsbericht. */
+  name?: string;
+}
+
+/** Wer bucht (seit 1.52.0): Kennung im eigenen System, Pflicht beide. */
+export interface StockLossPerformerInput {
+  /** 1–40 Zeichen `[a-z0-9_-]`. */
+  externalSystem: string;
+  /** 1–128 Zeichen. */
+  externalId: string;
+  /** 1–120 Zeichen. */
+  name?: string;
+  registerUserId?: string;
+}
+
+/**
+ * Vorschau eines Abgangs (`recordStockLoss` mit `dryRun: true`, seit 1.52.0):
+ * rechnet wie die Buchung, schreibt nichts; der Schluessel ist freigestellt
+ * (wenn da, wird nur seine Form geprueft), das Schreibrecht braucht sie
+ * trotzdem.
+ */
+export type StockLossPreviewRequest = Omit<RecordStockLossRequest, 'idempotencyKey'> & { idempotencyKey?: string };
+
+/**
+ * Eine Position der Vorschau. Werte (`valueCents` Lagerwert,
+ * `withdrawalValueCents`, `withdrawalValueSource`, `taxBaseCents`, `taxCents`)
+ * nur mit dem Recht `costs`, sonst fehlen sie ganz. Eine Position mit zu wenig
+ * Bestand rechnet der Server, als waere `allowNegativeStock` gesetzt
+ * (`exceedsStock: true`); im Zustand `defective` dann ohne Werte und ohne
+ * Steuer (`taxable: null`).
+ */
+export interface StockLossPreviewLine {
+  articleId: string;
+  /** Tausendstel. */
+  quantity: number;
+  /** Vorhanden am Standort, Tausendstel; darf negativ sein. */
+  availableQuantity: number;
+  exceedsStock: boolean;
+  /** Umsatzsteuerpflichtig; `null` = nicht gerechnet (ueberzogen im Zustand `defective`). */
+  taxable: boolean | null;
+  /** Warum keine Steuer, wenn `taxable: false` bei einer Entnahme; sonst `null`. */
+  reasonWithoutTax: StockLossReasonWithoutTax | (string & {}) | null;
+  /** Steuersatz in Basispunkten (`1000` = 10 %); `null` = kein Satz (kein Entnahme-Abgang oder Satz fehlt am Artikel). */
+  vatRateBp: number | null;
+  valueCents?: number | null;
+  withdrawalValueCents?: number | null;
+  withdrawalValueSource?: WithdrawalValueSource | (string & {}) | null;
+  taxBaseCents?: number | null;
+  taxCents?: number | null;
+}
+
+/**
+ * Stand der Geschenkgrenze eines Geschenks (je Empfaenger und Kalenderjahr).
+ * Die Betraege nur mit dem Recht `costs`; `exceeded` und `retroMonths` immer.
+ */
+export interface StockLossGiftLimit {
+  /** `true`: die Summe nach diesem Geschenk liegt ueber der Grenze. */
+  exceeded: boolean;
+  /** Monate `YYYY-MM` vor dem Buchungsmonat, die sich durch die Nachversteuerung nachtraeglich aendern. */
+  retroMonths: string[];
+  limitCents?: number | null;
+  usedBeforeCents?: number | null;
+  usedAfterCents?: number | null;
+  /** Nachversteuerung frueherer Geschenke durch diesen Vorgang. */
+  retroTaxBaseCents?: number | null;
+  retroTaxCents?: number | null;
+}
+
+/** Ergebnis von [previewStockLoss]. Eine Momentaufnahme; massgeblich ist die Buchung. */
+export interface StockLossPreview {
+  preview: StockLossPreviewLine[];
+  /** Nur bei einem Geschenk mit Empfaenger, sonst `null`. */
+  giftLimit: StockLossGiftLimit | null;
+  warnings: InventoryWarning[];
 }
 
 /** Ware zwischen verkaufbar und defekt umbuchen. Ueberzieht nie (`exceeds_stock`). */
@@ -1855,4 +2012,258 @@ export interface LearnedArticleCode {
 export interface ArticleCodeLearnResult {
   code: LearnedArticleCode;
   positions: InboundDeliveryPosition[];
+}
+
+// ---- Ware ausbuchen: Abgaenge lesen und Monatsbericht (seit 1.52.0) ------------------
+
+/**
+ * Ein Abgang aus `listStockLosses`: die Bewegung wie in `listStockMovements`,
+ * dazu die Umsatzsteuer der Entnahme. Werte (`…Cents`, `withdrawalValueSource`)
+ * nur mit dem Recht `costs`, sonst fehlen sie ganz.
+ *
+ * Ein Abgang, der keine Entnahme ist, hat `taxable: false`, `taxBaseCents: 0`,
+ * `vatRateBp: null`, `taxCents: 0`, `taxMonth: null`. Eine Entnahme vor dem
+ * Start der Steuerrechnung (keine Steuerzeile) hat `taxable`, `taxBaseCents`,
+ * `taxCents` und `taxMonth` `null`: nicht von Kasseneck gerechnet, nie „0“.
+ */
+export interface StockLoss extends StockMovement {
+  /** `owner`, `staff:<registerUserId>`, `customer:<customerId>` oder `external:<system>:<id>`; `null` ohne Empfaenger. */
+  recipientKey: string | null;
+  taxable: boolean | null;
+  reasonWithoutTax: StockLossReasonWithoutTax | (string & {}) | null;
+  /** Bemessungsgrundlage in Cent; nur mit dem Recht `costs`. */
+  taxBaseCents?: number | null;
+  /** Steuersatz in Basispunkten (`1000` = 10 %). */
+  vatRateBp: number | null;
+  /** Steuer in Cent; `null` auch, wenn der Satz fehlt. Nur mit dem Recht `costs`. */
+  taxCents?: number | null;
+  /** Wiener Monat `YYYY-MM`, in dem die Steuer entsteht. */
+  taxMonth: string | null;
+  /** `true`: der Vorgang ist storniert (`reverseStockMovement`). */
+  reversed: boolean;
+}
+
+/** Abfrage von `listStockLosses`: ein Zeitraum von hoechstens [STOCK_LOSS_PERIOD_MAX_DAYS] Tagen, neueste zuerst. */
+export interface StockLossQuery {
+  /** Pflicht; ein `Date` geht als ISO 8601 UTC hinaus. */
+  from: string | Date;
+  /** Pflicht, nicht vor `from`. */
+  to: string | Date;
+  reason?: StockLossReason;
+  withdrawalType?: WithdrawalType;
+  /**
+   * Nur die Abgaenge an diesen Empfaenger (Form wie `StockLoss.recipientKey`,
+   * hoechstens 200 Zeichen). `staff:<id>` findet auch die Abgaenge unter der
+   * damit verknuepften externen Kennung und umgekehrt.
+   */
+  recipientKey?: string;
+  /** 1–200. */
+  limit?: number;
+  cursor?: string;
+}
+
+export interface StockLossPage {
+  losses: StockLoss[];
+  nextCursor: string | null;
+}
+
+/** Monatsbericht als Daten ([getStockLossReport]). */
+export interface StockLossReportOptions {
+  /** Wiener Monat `YYYY-MM`. */
+  month: string;
+  /** Zeitlimit dieses Aufrufs in Millisekunden; Vorgabe [STOCK_LOSS_REPORT_TIMEOUT_MS]. */
+  timeoutMs?: number;
+}
+
+/** Monatsbericht als Datei ([downloadStockLossReport]; auf dem Draht `getStockLossReport` mit `format`). */
+export interface StockLossReportFileOptions extends StockLossReportOptions {
+  format: StockLossReportFileFormat;
+}
+
+/** Der Monatsbericht als Datei, Bytes unveraendert (die CSV beginnt mit BOM). */
+export interface StockLossReportFile {
+  format: StockLossReportFileFormat;
+  bytes: Uint8Array;
+  /** Aus der Antwort; ohne Angabe `stock-losses-<Monat>.<format>`. */
+  fileName: string;
+  /** Aus der Antwort; ohne Angabe `application/pdf` bzw. `text/csv; charset=utf-8`. */
+  contentType: string;
+}
+
+/** Eine Zeile der Voranmeldung (Kennzahl). Die Kennzahl 001 (Eigenverbrauch) hat keinen Satz und keine eigene Steuer (`null`). */
+export interface StockLossVatReturnLine {
+  /** Kennzahl des Formulars U30, z. B. `001`, `029`; `null`, wenn der Satz keine hat (Hinweis `box_missing`). */
+  box: string | null;
+  vatRateBp: number | null;
+  taxBaseCents: number;
+  taxCents: number | null;
+}
+
+/** Abschnitt 1: Voranmeldung des Monats nach heutigem Stand. */
+export interface StockLossVatReturn {
+  lines: StockLossVatReturnLine[];
+  taxCents: number;
+  /** Bemessung ohne Satz (Hinweis `vat_rate_missing`). */
+  withoutRateCents: number;
+  /** Bemessung ohne Kennzahl (Hinweis `box_missing`). */
+  withoutBoxCents: number;
+  /** Berichtigung in Kennzahl 090 (negative Summe eines Satzes). */
+  correctionBox090Cents: number;
+}
+
+/** Empfaenger in der Einzelliste. */
+export interface StockLossReportRecipient {
+  kind: StockLossRecipientKind | (string & {}) | null;
+  name: string | null;
+  recipientKey: string | null;
+}
+
+/** Wer gebucht hat, in der Einzelliste. */
+export interface StockLossReportPerformer {
+  kind: StockLossActorKind | (string & {}) | null;
+  name: string | null;
+  registerUserId: string | null;
+  externalSystem: string | null;
+  externalId: string | null;
+}
+
+/** Abschnitt 2: ein Abgang des Monats. */
+export interface StockLossReportItem {
+  movementId: string;
+  operationId: string | null;
+  time: string | null;
+  viennaDay: string | null;
+  articleId: string | null;
+  articleName: string | null;
+  /** Tausendstel, positiv. */
+  quantity: number | null;
+  condition: StockCondition | (string & {}) | null;
+  reason: StockLossReason | (string & {}) | null;
+  withdrawalType: WithdrawalType | (string & {}) | null;
+  note: string | null;
+  recipient: StockLossReportRecipient | null;
+  performedBy: StockLossReportPerformer | null;
+  /** Lagerwert (Buchwert) in Cent. */
+  stockValueCents: number | null;
+  /** Entnahmewert in Cent; nur bei einer Entnahme. */
+  withdrawalValueCents: number | null;
+  withdrawalValueSource: WithdrawalValueSource | (string & {}) | null;
+  /** `null` = vor dem Start (`beforeStart`), nicht gerechnet. */
+  taxable: boolean | null;
+  reasonWithoutTax: StockLossReasonWithoutTax | (string & {}) | null;
+  vatRateBp: number | null;
+  box: string | null;
+  taxBaseCents: number | null;
+  taxCents: number | null;
+  /** In diesem Monat nachversteuert (Geschenkgrenze spaeter ueberschritten). */
+  retaxed: boolean;
+  /** Entnahmewert aus dem Lagerwert oder keiner („Preis fehlt“). */
+  priceMissing: boolean;
+  /** Mehr ausgebucht als im System (`missingQuantity`). */
+  exceededStock: boolean;
+  missingQuantity: number;
+  /** Entnahme vor dem Start der Steuerrechnung. */
+  beforeStart: boolean;
+  reversed: boolean;
+}
+
+/** Abschnitt 3: Geschenke an einen Empfaenger, aufgelaufen im Jahr bis Monatsende. */
+export interface StockLossGiftRecipient {
+  recipientKey: string | null;
+  name: string | null;
+  monthCents: number;
+  monthCount: number;
+  yearToMonthEndCents: number;
+  yearToMonthEndCount: number;
+  /** Bis Monatsende ueber der Grenze. */
+  overLimit: boolean;
+  /** Stand heute (Lagerwert im Jahr). */
+  currentYearCents: number;
+}
+
+export interface StockLossGiftSummary {
+  year: number;
+  limitCents: number;
+  recipients: StockLossGiftRecipient[];
+  /** Geschenke ohne Empfaenger (immer steuerpflichtig). */
+  withoutRecipient: { count: number; stockValueCents: number };
+}
+
+/** Abschnitt 4: Entnahmen fuer eine Mitarbeiterin bzw. einen Mitarbeiter; `recipientKey: null` = ohne Zuordnung. */
+export interface StockLossStaffMember {
+  recipientKey: string | null;
+  name: string | null;
+  monthSalesValueCents: number;
+  monthStockValueCents: number;
+  monthCount: number;
+  yearSalesValueCents: number;
+  yearStockValueCents: number;
+  yearCount: number;
+  /** Verkaufswert im Jahr ueber dem Freibetrag. */
+  overAllowance: boolean;
+}
+
+export interface StockLossStaffSummary {
+  year: number;
+  allowanceCents: number;
+  people: StockLossStaffMember[];
+}
+
+/** Abschnitt 5: Summe zum Lagerwert (Verbrauch, Bruch, Schwund … und Inventurdifferenzen). */
+export interface StockLossStockValue {
+  byReason: { reason: StockLossReason | (string & {}) | null; count: number; stockValueCents: number }[];
+  stocktake: { count: number; balanceCents: number };
+  reductionCents: number;
+}
+
+/** Abschnitt 6: eine Steuerzeile, die diesen Monat betrifft und nach seinem Ende gebucht wurde. */
+export interface StockLossLaterChange {
+  lineId: string;
+  kind: StockLossTaxLineKind | (string & {}) | null;
+  bookedAt: string | null;
+  movementId: string | null;
+  operationId: string | null;
+  articleId: string | null;
+  articleName: string | null;
+  withdrawalType: WithdrawalType | (string & {}) | null;
+  recipientKey: string | null;
+  vatRateBp: number | null;
+  box: string | null;
+  taxBaseCents: number;
+  taxCents: number | null;
+}
+
+/**
+ * Monatsbericht der Abgaenge (`getStockLossReport`, nur mit dem Recht `costs`).
+ * Quelle der Voranmeldung, der Geschenke, des Personals und der nachtraeglichen
+ * Aenderungen sind die Steuerzeilen; Einzelliste und Lagerwert die Bewegungen.
+ * Ein laufender Monat ist `provisional`.
+ */
+export interface StockLossReport {
+  /** Name des Betriebs; `null` = keiner hinterlegt. */
+  business: string | null;
+  month: string;
+  country: string | null;
+  createdAt: string | null;
+  provisional: boolean;
+  ruleVersions: number[];
+  giftLimitCents: number;
+  vatReturn: StockLossVatReturn;
+  items: StockLossReportItem[];
+  gifts: StockLossGiftSummary;
+  staff: StockLossStaffSummary;
+  stockValue: StockLossStockValue;
+  laterChanges: StockLossLaterChange[];
+  notices: (StockLossReportNotice | (string & {}))[];
+  /** SHA-256 (hex) ueber den Inhalt des Berichts. */
+  checksum: string;
+}
+
+/** Die Mengen an `exceeds_stock` je Position ([inventoryStockExcesses]), in Tausendstel. */
+export interface InventoryStockExcess {
+  articleId: string;
+  locationId: string;
+  requestedQuantity: number;
+  /** Vorhanden; darf negativ sein. */
+  availableQuantity: number;
 }

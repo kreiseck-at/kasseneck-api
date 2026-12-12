@@ -1,11 +1,12 @@
 /**
  * Fassade ueber den Aufrufen der Lager-API (lesen, Webhooks, schreiben,
- * reservieren, Varianten, Inventur): Schluessel einmal binden, dann rufen. Wie [createInvoiceApi] bewusst keine Klasse; die Aufrufe sind freie
+ * reservieren, Varianten, Inventur, Lieferungen, Abgaenge): Schluessel einmal binden, dann rufen. Wie [createInvoiceApi] bewusst keine Klasse; die Aufrufe sind freie
  * Funktionen (endpunkte.ts) und bleiben einzeln importierbar.
  */
 
-import type { InternerPdfOderDatenTransport, InternerTransport } from '../client/aufrufe.js';
-import { createPdfOrDataTransport, createTransport, type FetchLike } from '../client/transport.js';
+import type { InternerDateiOderDatenTransport, InternerPdfOderDatenTransport, InternerTransport } from '../client/aufrufe.js';
+import { createFileOrDataTransport, createPdfOrDataTransport, createTransport, type FetchLike } from '../client/transport.js';
+import { downloadStockLossReport, getStockLossReport, iterateStockLosses, listStockLosses } from './abgang.js';
 import { inventoryKeyAuth } from './auth.js';
 import {
   createWebhook,
@@ -36,6 +37,7 @@ import {
   iterateReservations,
   listReservations,
   previewGoodsReceipt,
+  previewStockLoss,
   receiveGoods,
   recordStockLoss,
   releaseReservation,
@@ -159,6 +161,15 @@ import type {
   StockMovementQuery,
   StockPage,
   StockResult,
+  StockLoss,
+  StockLossPage,
+  StockLossPreview,
+  StockLossPreviewRequest,
+  StockLossQuery,
+  StockLossReport,
+  StockLossReportFile,
+  StockLossReportFileOptions,
+  StockLossReportOptions,
 } from './typen.js';
 import type { InventoryWebhookEventType } from './vertrag.js';
 
@@ -206,7 +217,10 @@ export interface InventoryClient {
   /** `receiveGoods` mit `dryRun: true`: rechnet, schreibt nichts, Schluessel freigestellt. */
   previewGoodsReceipt(request: GoodsReceiptPreviewRequest): Promise<GoodsReceiptPreview>;
   transferStock(request: TransferStockRequest): Promise<StockOperation>;
+  /** Abgang; seit 1.52.0 mit `recipient`, `performedBy`, `allowNegativeStock` und dem Grund `internal_use`. */
   recordStockLoss(request: RecordStockLossRequest): Promise<StockOperation>;
+  /** `recordStockLoss` mit `dryRun: true`: rechnet Steuer und Geschenkgrenze, schreibt nichts, Schluessel freigestellt. Seit 1.52.0. */
+  previewStockLoss(request: StockLossPreviewRequest): Promise<StockLossPreview>;
   changeStockCondition(request: ChangeStockConditionRequest): Promise<StockOperation>;
   reverseStockMovement(request: ReverseStockMovementRequest): Promise<StockOperation>;
 
@@ -269,6 +283,16 @@ export interface InventoryClient {
   /** `complete` kann als `partial` enden (`booking_failed`); die Mengen bleiben dann offen. */
   closeInboundDelivery(request: CloseInboundDeliveryRequest): Promise<InboundDeliveryCloseResult>;
   learnArticleCode(request: LearnArticleCodeRequest): Promise<ArticleCodeLearnResult>;
+
+  // Ware ausbuchen lesen (seit 1.52.0): Abgaenge mit Umsatzsteuer, Monatsbericht
+  // (nur mit dem Recht `costs`). Der Bericht hat ein eigenes Zeitlimit je Aufruf.
+  /** Abgaenge eines Zeitraums (`from`, `to` Pflicht, hoechstens 366 Tage), neueste zuerst. */
+  listStockLosses(query: StockLossQuery): Promise<StockLossPage>;
+  iterateStockLosses(query: StockLossQuery): AsyncGenerator<StockLoss, void, undefined>;
+  /** Der Monatsbericht als Daten. */
+  getStockLossReport(options: StockLossReportOptions): Promise<StockLossReport>;
+  /** Der Monatsbericht als PDF oder CSV (Bytes unveraendert). */
+  downloadStockLossReport(options: StockLossReportFileOptions): Promise<StockLossReportFile>;
 }
 
 export function createInventoryClient(options: InventoryClientOptions): InventoryClient {
@@ -281,6 +305,8 @@ export function createInventoryClient(options: InventoryClientOptions): Inventor
   const rufen = createTransport(transportOptionen) as InternerTransport;
   // Das Inventurprotokoll kommt als Datei oder als Lese-Link (ueber 9 MiB).
   const rufenDatei = createPdfOrDataTransport(transportOptionen) as InternerPdfOderDatenTransport;
+  // Der Monatsbericht der Abgaenge: Daten oder Datei (PDF, CSV), mit eigenem Zeitlimit je Aufruf.
+  const rufenBericht = createFileOrDataTransport(transportOptionen) as InternerDateiOderDatenTransport;
 
   return {
     getArticle: (id) => getArticle(rufen, id),
@@ -310,6 +336,7 @@ export function createInventoryClient(options: InventoryClientOptions): Inventor
     previewGoodsReceipt: (r) => previewGoodsReceipt(rufen, r),
     transferStock: (r) => transferStock(rufen, r),
     recordStockLoss: (r) => recordStockLoss(rufen, r),
+    previewStockLoss: (r) => previewStockLoss(rufen, r),
     changeStockCondition: (r) => changeStockCondition(rufen, r),
     reverseStockMovement: (r) => reverseStockMovement(rufen, r),
 
@@ -353,5 +380,10 @@ export function createInventoryClient(options: InventoryClientOptions): Inventor
     voidInboundDeliveryCount: (r) => voidInboundDeliveryCount(rufen, r),
     closeInboundDelivery: (r) => closeInboundDelivery(rufen, r),
     learnArticleCode: (r) => learnArticleCode(rufen, r),
+
+    listStockLosses: (q) => listStockLosses(rufen, q),
+    iterateStockLosses: (q) => iterateStockLosses(rufen, q),
+    getStockLossReport: (o) => getStockLossReport(rufenBericht, o),
+    downloadStockLossReport: (o) => downloadStockLossReport(rufenBericht, o),
   };
 }

@@ -6,7 +6,7 @@ import { checkDiscountPresets, INVALID_DISCOUNT_PRESET } from './rabatt-vorlagen
 import {
   POS_BUSINESS_DEFAULTS, POS_DEVICE_DEFAULTS, POS_BUSINESS_VALUES, POS_DEVICE_VALUES, POS_SHORTCUT_ACTIONS,
   POS_DEVICE_OPTIONAL_FIELDS, POS_DEVICE_OPTIONAL_SWITCHES, POS_BUSINESS_OPTIONAL_FIELDS, POS_BUSINESS_OPTIONAL_CHOICES, POS_BUSINESS_OPTIONAL_LISTS, POS_DEVICE_OPTIONAL_CHOICES, mergePosSettings, posShortcutConflict, _istAltwert0x, _optionalerWert,
-  POS_BUSINESS_OPTIONAL_IDS, _optionaleBetriebsKennung, posCardTerminalFromWire,
+  POS_BUSINESS_OPTIONAL_IDS, _optionaleBetriebsKennung, posCardTerminalFromWire, POS_DEVICE_OPTIONAL_TEXTS, _druckerKennungstext,
   type PosSettings, type PosBusinessSettings, type PosDeviceSettings,
 } from './settings.js';
 
@@ -161,6 +161,10 @@ function pruefeTeil(
   for (const [schluessel, wert] of gesendet) {
     if (teil === 'device' && (POS_DEVICE_OPTIONAL_FIELDS as readonly string[]).includes(schluessel)) {
       if (!_optionalerWert(wert, true)) throw new KasseneckValidationError(name, `${teil}.${schluessel}: Kennung oder null erwartet`, 'request');
+      continue;
+    }
+    if (teil === 'device' && (POS_DEVICE_OPTIONAL_TEXTS as readonly string[]).includes(schluessel)) {
+      if (!_druckerKennungstext(wert)) throw new KasseneckValidationError(name, `${teil}.${schluessel}: druckbarer ASCII-Text, hoechstens 64 Zeichen, erwartet`, 'request');
       continue;
     }
     if (teil === 'business' && (POS_BUSINESS_OPTIONAL_IDS as readonly string[]).includes(schluessel)) {

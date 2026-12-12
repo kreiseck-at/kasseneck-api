@@ -17,7 +17,7 @@ import { voucherPermsOf } from '../src/register/pairing.js';
 import {
   pairRegisterDevice, listRegisterUsersForDevice, listRegisterSessionsForDevice, registerUserLogin,
   registerPinLogin, renewRegisterSession, endRegisterSession, unpairRegisterDevice, reportMyTerminalAddress, reportMyRegisterClient,
-  REGISTER_ERROR_CODES, isRegisterError, registerErrorDetails, registerErrorCode,
+  reportMyPrinterAddress, PAIRING_INHERITED, REGISTER_ERROR_CODES, isRegisterError, registerErrorDetails, registerErrorCode,
 } from '../src/register/index.js';
 import { createTransport, POS_BASE_URL, type FetchLike, type HttpRequestInit, type HttpResponseLike } from '../src/client/transport.js';
 import { registerUserAuth } from '../src/client/auth.js';
@@ -185,7 +185,7 @@ test('Einstellungen: jedes Feld und jede Tasten-Aktion steht im Schema, in beide
   // Optionale Betriebs-Einstellungen (tipKeptByDefault; Wahlfelder tipKinds, tipStart) ebenso.
   assert.deepEqual([...Object.keys(POS_BUSINESS_DEFAULTS), ...kasse.POS_BUSINESS_OPTIONAL_FIELDS, ...kasse.POS_BUSINESS_OPTIONAL_CHOICES, ...kasse.POS_BUSINESS_OPTIONAL_LISTS, ...kasse.POS_BUSINESS_OPTIONAL_IDS].sort(), aussen(schema.business));
   // Optionale Geraete-Einstellungen (drawerId; Wahlfeld cartWidth) haben keinen Standardwert, stehen aber im Schema.
-  assert.deepEqual([...Object.keys(POS_DEVICE_DEFAULTS), ...kasse.POS_DEVICE_OPTIONAL_FIELDS, ...kasse.POS_DEVICE_OPTIONAL_SWITCHES, ...kasse.POS_DEVICE_OPTIONAL_CHOICES].sort(), aussen(schema.device));
+  assert.deepEqual([...Object.keys(POS_DEVICE_DEFAULTS), ...kasse.POS_DEVICE_OPTIONAL_FIELDS, ...kasse.POS_DEVICE_OPTIONAL_SWITCHES, ...kasse.POS_DEVICE_OPTIONAL_CHOICES, ...kasse.POS_DEVICE_OPTIONAL_TEXTS].sort(), aussen(schema.device));
   assert.deepEqual([...POS_SHORTCUT_ACTIONS], Object.keys(schema.device.shortcuts).filter((k) => k !== '__'));
 });
 
@@ -563,7 +563,47 @@ test('pairRegisterDevice: sendet wie der Fall, liest companyName, cashregisterLa
     assert.deepEqual(aufrufe[0]!.params, f.params, f.case);
     assert.equal(aufrufe[0]!.url, `${POS_BASE_URL}/pairRegisterDevice`);
     assert.deepEqual(geraet, f.response.data, f.case);
+    // Unter /api/v3 steht inherited in jeder Erfolgsantwort; ohne Uebernahme null.
+    assert.ok('inherited' in f.response.data, f.case);
   }
+});
+
+test('pairRegisterDevice: inherited liest printer und all wie im Vokabular, alles andere ohne Uebernahme als null', async () => {
+  const f = fall('pairRegisterDevice', 'success');
+  const werte = Object.values(VOKABULAR.schemas.pairRegisterDevice.werte.inherited as Record<string, string>);
+  assert.deepEqual(werte, ['printer', 'all']);
+  assert.deepEqual([...PAIRING_INHERITED], werte);
+  const lesen = async (data: Json) => {
+    const mit = { ...f, response: { ...f.response, data } } as Fall;
+    return (await pairRegisterDevice({ code: 'EXMPXV29', fetch: holenFuer(mit).holen })).inherited;
+  };
+  for (const w of werte) assert.equal(await lesen({ ...f.response.data, inherited: w }), w);
+  // Ein neuer Wert des Servers bleibt lesbar (offener Text); er bricht die Kopplung nie ab.
+  assert.equal(await lesen({ ...f.response.data, inherited: 'terminal' }), 'terminal');
+  const { inherited: _weg, ...ohne } = f.response.data;
+  for (const data of [ohne, { ...ohne, inherited: null }, { ...ohne, inherited: 7 }, { ...ohne, inherited: '' }, { ...ohne, inherited: { printer: true } }]) {
+    assert.equal(await lesen(data), null, JSON.stringify(data.inherited));
+  }
+});
+
+test('pairRegisterDevice: installationId geht nur mit, wenn sie uebergeben ist, und nie als Geheimnis', async () => {
+  const f = fall('pairRegisterDevice', 'success');
+  const id = '3f6c2a9e-8b1d-4c7a-9e2f-5a0b1c2d3e4f';
+  const mit = holenFuer(f);
+  await pairRegisterDevice({ ...(f.params as { code: string }), installationId: id, fetch: mit.holen });
+  assert.deepEqual(mit.aufrufe[0]!.params, { ...f.params, installationId: id });
+  const ohne = holenFuer(f);
+  await pairRegisterDevice({ ...(f.params as { code: string }), fetch: ohne.holen });
+  assert.equal('installationId' in ohne.aufrufe[0]!.params, false);
+  // Eine Kennung in falscher Form prueft der Server (er uebergeht sie still); das Paket schickt sie wie uebergeben.
+  const schief = holenFuer(f);
+  await pairRegisterDevice({ ...(f.params as { code: string }), installationId: 'keine-uuid', fetch: schief.holen });
+  assert.equal(schief.aufrufe[0]!.params.installationId, 'keine-uuid');
+  // Kein Geheimnis: ein Fehler darf sie nennen, der Kopplungs-Code bleibt geschuetzt.
+  const kaputt = { ...f, response: { status: 'success', message: '', data: { deviceId: 'auto1' } } } as Fall;
+  const e = await wurf(pairRegisterDevice({ code: 'EXMPXV29', installationId: id, fetch: holenFuer(kaputt).holen }));
+  assert.ok(isKasseneckValidationError(e));
+  assert.ok(!String((e as Error).message).includes('EXMPXV29'));
 });
 
 test('listRegisterUsersForDevice: englische Antwort, Einstellungen, Belegkopf, Kassenzustand', async () => {
@@ -689,6 +729,7 @@ const ANMELDE_AUFRUFE: Record<string, (holen: FetchLike) => Promise<unknown>> = 
   unpairRegisterDevice: (holen) => unpairRegisterDevice({ ...GERAET, fetch: holen }),
   reportMyTerminalAddress: (holen) => reportMyTerminalAddress({ ...GERAET, tid: '0012345', host: '192.168.1.60', port: 8080, fetch: holen }),
   reportMyRegisterClient: (holen) => reportMyRegisterClient({ ...GERAET, app: '1.39.0/2026-11-13T18:20Z', fetch: holen }),
+  reportMyPrinterAddress: (holen) => reportMyPrinterAddress({ ...GERAET, serial: 'X5ZT000123', host: '192.168.1.60', port: 9100, fetch: holen }),
   renewRegisterSession: (holen) => renewRegisterSession(createTransport({ auth: registerUserAuth({ getIdToken: () => 'eyJ', getSessionId: () => 's', cashregisterId: 'KASSE1' }), fetch: holen })),
   endRegisterSession: (holen) => endRegisterSession(createTransport({ auth: registerUserAuth({ getIdToken: () => 'eyJ', getSessionId: () => 's', cashregisterId: 'KASSE1' }), fetch: holen })),
 };
@@ -790,6 +831,65 @@ test('reportMyTerminalAddress: eine Antwort ohne changed ist ein Antwortfehler',
   const leer = { ...f, response: { status: 'success', message: '', data: {} } } as Fall;
   const e = await wurf(reportMyTerminalAddress({ ...GERAET, tid: '0012345', host: '192.168.1.60', port: 8080, fetch: holenFuer(leer).holen }));
   assert.ok(isKasseneckValidationError(e));
+});
+
+// --- Drucker-Adresse melden (Ausweis des Geraets) ----------------------------------
+
+test('reportMyPrinterAddress: jeder Erfolgsfall sendet genau Ausweis, Seriennummer und Adresse und liest changed und devices', async () => {
+  let gezaehlt = 0;
+  for (const f of erfolge('reportMyPrinterAddress')) {
+    const { holen, aufrufe } = holenFuer(f);
+    const p = f.params;
+    const ergebnis = await reportMyPrinterAddress({
+      ownerUid: p.ownerUid, deviceId: p.deviceId, deviceSecret: p.deviceSecret, serial: p.serial, host: p.host, port: p.port, fetch: holen,
+    });
+    assert.deepEqual(ergebnis, { changed: f.response.data.changed, devices: f.response.data.devices }, f.case);
+    assert.equal(aufrufe.length, 1, f.case);
+    assert.equal(aufrufe[0]!.url, `${POS_BASE_URL}/reportMyPrinterAddress`, f.case);
+    // Die Seriennummer geht wie uebergeben hinaus (der Server vergleicht ohne Gross/klein und Leerzeichen).
+    assert.deepEqual(aufrufe[0]!.params, p, f.case);
+    gezaehlt += 1;
+  }
+  assert.ok(gezaehlt >= 2, `nur ${gezaehlt} Erfolgsfaelle`);
+  // devices zaehlt das meldende Geraet mit: zwei Geraete an diesem Drucker, beide umgestellt.
+  assert.deepEqual(fall('reportMyPrinterAddress', 'success_changed').response.data, { changed: true, devices: 2 });
+});
+
+test('reportMyPrinterAddress: die drei Fachfehler kommen am Code an', async () => {
+  for (const [fallName, code] of [
+    ['serial_matches_not', 'printer_serial_mismatch'], ['without_printer', 'printer_serial_mismatch'],
+    ['address_invalid', 'invalid_printer_address'], ['port_invalid', 'invalid_printer_address'], ['too_many_changes', 'too_many_changes'],
+  ] as const) {
+    const f = fall('reportMyPrinterAddress', fallName);
+    const e = await wurf(ANMELDE_AUFRUFE.reportMyPrinterAddress!(holenFuer(f).holen));
+    assert.ok(isRegisterError(e, code), fallName);
+    assert.equal(registerErrorCode(e), code, fallName);
+  }
+});
+
+test('reportMyPrinterAddress: Unbrauchbares wird vor dem Senden abgewiesen, ohne Wert in der Meldung', async () => {
+  const gut = { ...GERAET, serial: 'X5ZT000123', host: '192.168.1.60', port: 9100 };
+  for (const kaputt of [
+    { ...gut, ownerUid: '' }, { ...gut, deviceId: ' ' }, { ...gut, deviceSecret: '' }, { ...gut, serial: '' }, { ...gut, serial: '  ' },
+    { ...gut, host: '' }, { ...gut, port: 0 }, { ...gut, port: 65536 }, { ...gut, port: 9100.5 }, { ...gut, port: '9100' as unknown as number },
+  ]) {
+    let gesendet = 0;
+    const holen: FetchLike = async () => { gesendet += 1; throw new Error('darf nicht senden'); };
+    const e = await wurf(reportMyPrinterAddress({ ...kaputt, fetch: holen }));
+    assert.ok(isKasseneckValidationError(e));
+    assert.equal(gesendet, 0);
+    assert.ok(!String((e as Error).message).includes(GERAET.deviceSecret));
+  }
+});
+
+test('reportMyPrinterAddress: eine Antwort ohne changed oder ohne gueltiges devices ist ein Antwortfehler', async () => {
+  const f = fall('reportMyPrinterAddress', 'success_changed');
+  for (const data of [{}, { changed: true }, { devices: 2 }, { changed: 'ja', devices: 2 }, { changed: true, devices: -1 }, { changed: true, devices: 1.5 }, { changed: true, devices: '2' }]) {
+    const leer = { ...f, response: { status: 'success', message: '', data } } as Fall;
+    const e = await wurf(reportMyPrinterAddress({ ...GERAET, serial: 'X5ZT000123', host: '192.168.1.60', port: 9100, fetch: holenFuer(leer).holen }));
+    assert.ok(isKasseneckValidationError(e), JSON.stringify(data));
+    assert.ok(!String((e as Error).message).includes(GERAET.deviceSecret));
+  }
 });
 
 // --- Fassung melden (Ausweis des Geraets) -------------------------------------------
