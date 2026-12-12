@@ -9,7 +9,7 @@ nur der Grund überlebt den nächsten Umbau.
 Texts for "Drucker findet sich" (backend spec 2026-12-12-drucker-findet-sich). Reason: the POS finds a receipt printer on its own, proposes it, and only keeps it after the cashier has typed the number from a check receipt; both surfaces need the same words for the proposal band, the check question and the takeover from the previous device. Additive; every existing text is unchanged. Both surfaces (no `only`).
 
 - **Labels:** `devices.connect_printer` ("Verbinden"), `devices.suggestion_off` ("Nicht mehr fragen"), `devices.manual_setup` ("Von Hand einrichten"), `devices.no_receipt_came` ("Kein Bon gekommen"), `devices.printer_found_at` ("Drucker gefunden · {address}"), `settings.printer_suggestion` ("Drucker vorschlagen") and `printer.check_title` (headline of the check receipt).
-- **Messages:** `print.check_number_question`, `print.check_number_wrong`, `print.printer_connected`, `print.printer_inherited` and `print.printer_new_address` ("Drucker gefunden · neue Adresse?", for the app). `print.printer_connected` and `print.printer_inherited` are short confirmations without a final full stop, like the labels; the sentence test names them as the exception.
+- **Messages:** `print.check_number_question`, `print.check_number_wrong`, `print.printer_connected`, `print.printer_inherited` and `print.printer_new_address` ("Drucker gefunden · neue Adresse?", for the app).
 - **Texts file:** `version` in `fixtures/pos-texts.json` stays the one of `package.json` (`npm run fixtures:texte`); the version bump comes with the release.
 
 ## 1.53.0 - 2026-12-12

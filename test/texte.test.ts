@@ -17,16 +17,12 @@ test('jeder Schluessel hat die Form bereich.name', () => {
   }
 });
 
-// Kurze Rückmeldungen (Hinweiszeile nach dem Drucker-Verbinden), wie die Beschriftungen ohne Schlusspunkt.
-const OHNE_SATZZEICHEN = new Set<string>(['print.printer_connected', 'print.printer_inherited']);
-
 test('ein Text ist ein Satz: beginnt gross, endet mit Satzzeichen, kein Rand-Leerraum', () => {
   // `{` bzw. `}` sind am Rand erlaubt: ein Platzhalter kann den Satz eroeffnen
   // oder beschliessen — der eingesetzte Wert traegt dann seine eigene Grossschreibung/Interpunktion.
   for (const [schluessel, eintrag] of Object.entries(MESSAGES)) {
     assert.equal(eintrag.text, eintrag.text.trim(), schluessel);
     assert.match(eintrag.text, /^[A-ZÄÖÜ„{]/, schluessel);
-    if (OHNE_SATZZEICHEN.has(schluessel)) continue;
     assert.match(eintrag.text, /[.!?…“)}]$/, schluessel);
   }
 });
@@ -973,8 +969,8 @@ test('Drucker findet sich: Vorschlag, Prüfzahl und Übernahme sagen auf beiden 
   const meldungen: Record<string, string> = {
     'print.check_number_question': 'Welche Zahl steht auf dem Bon?',
     'print.check_number_wrong': 'Die Zahl passt nicht.',
-    'print.printer_connected': 'Drucker verbunden',
-    'print.printer_inherited': 'Drucker vom vorigen Gerät übernommen',
+    'print.printer_connected': 'Drucker verbunden.',
+    'print.printer_inherited': 'Drucker vom vorigen Gerät übernommen.',
     'print.printer_new_address': 'Drucker gefunden · neue Adresse?',
   };
   for (const [k, v] of Object.entries(meldungen)) {

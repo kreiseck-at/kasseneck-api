@@ -543,8 +543,8 @@ const MELDUNGEN_ROH = {
   // Drucker findet sich: Prüfzahl auf dem Prüfbon, danach erst gilt der Drucker als verbunden.
   'print.check_number_question': { text: 'Welche Zahl steht auf dem Bon?' },
   'print.check_number_wrong': { text: 'Die Zahl passt nicht.' },
-  'print.printer_connected': { text: 'Drucker verbunden' },
-  'print.printer_inherited': { text: 'Drucker vom vorigen Gerät übernommen' },
+  'print.printer_connected': { text: 'Drucker verbunden.' },
+  'print.printer_inherited': { text: 'Drucker vom vorigen Gerät übernommen.' },
   'print.printer_new_address': { text: 'Drucker gefunden · neue Adresse?' },
   // Zeichensatz-Test im Drucker-Wizard: das Testblatt nennt die Anleitung,
   // der Bildschirm stellt die Frage daneben. Die Regel ist „kein falsches
