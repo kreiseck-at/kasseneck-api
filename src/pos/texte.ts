@@ -540,6 +540,12 @@ const MELDUNGEN_ROH = {
   // Abbrechen an jeder Stelle: nichts gespeichert. Der Satz sagt genau das,
   // damit niemand einen halb eingerichteten Drucker vermutet.
   'print.wizard_cancelled': { text: 'Nichts gespeichert.' },
+  // Drucker findet sich: Prüfzahl auf dem Prüfbon, danach erst gilt der Drucker als verbunden.
+  'print.check_number_question': { text: 'Welche Zahl steht auf dem Bon?' },
+  'print.check_number_wrong': { text: 'Die Zahl passt nicht.' },
+  'print.printer_connected': { text: 'Drucker verbunden' },
+  'print.printer_inherited': { text: 'Drucker vom vorigen Gerät übernommen' },
+  'print.printer_new_address': { text: 'Drucker gefunden · neue Adresse?' },
   // Zeichensatz-Test im Drucker-Wizard: das Testblatt nennt die Anleitung,
   // der Bildschirm stellt die Frage daneben. Die Regel ist „kein falsches
   // Zeichen“, nicht „erste Zeile“ und nicht „Umlaute richtig“: ein Drucker
@@ -2093,6 +2099,14 @@ const BESCHRIFTUNGEN_ROH = {
   'devices.system_printers_none_mac': { text: 'Kein Drucker am Mac gefunden. Ist der Drucker eingeschaltet und unter „Drucker & Scanner“ hinzugefügt?', only: ['web'] },
   'devices.system_printers_update': { text: 'USB-Drucker am Computer gehen ab Kasseneck Connect 1.6.0 – bitte Connect aktualisieren.', only: ['web'] },
   'devices.system_queue': { text: 'Warteschlange', only: ['web'] },
+  // Drucker findet sich: Vorschlag im Band, Prüfzahl auf dem Prüfbon, Übernahme vom vorigen Gerät.
+  'devices.connect_printer': { text: 'Verbinden' },
+  'devices.suggestion_off': { text: 'Nicht mehr fragen' },
+  'devices.manual_setup': { text: 'Von Hand einrichten' },
+  'devices.no_receipt_came': { text: 'Kein Bon gekommen' },
+  'devices.printer_found_at': { text: 'Drucker gefunden · {address}', placeholders: ['address'] },
+  'settings.printer_suggestion': { text: 'Drucker vorschlagen' },
+  'printer.check_title': { text: 'Kasseneck – Drucker verbinden' },
   'terminal.change_in_panel': { text: 'Im Panel ändern' },
   'connect.pair': { text: 'Koppeln', only: ['web'] },
   'connect.unpair': { text: 'Entkoppeln', only: ['web'] },

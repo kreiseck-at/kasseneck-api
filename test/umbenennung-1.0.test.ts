@@ -141,7 +141,9 @@ const NACH_1_0 = {
     // Kasse bei schlechtem Netz (1.48.0): Hinweiszeile, solange die Kasse weiter versucht
     'network.offline_retrying',
     // Drucker am PC (1.51.0, Connect 1.6.0): dieselben Saetze wie in Connect
-    'connect.raw_unsupported', 'connect.system_printer_offline', 'connect.system_printer_offline_mac', 'connect.system_printer_gone'],
+    'connect.raw_unsupported', 'connect.system_printer_offline', 'connect.system_printer_offline_mac', 'connect.system_printer_gone',
+    // Drucker findet sich (Vorschlag, Prüfzahl, Übernahme)
+    'print.check_number_question', 'print.check_number_wrong', 'print.printer_connected', 'print.printer_inherited', 'print.printer_new_address'],
   labels: ['register.device_unnamed', 'login.locked_seconds', 'split.remaining_with_rounding', 'codetable.title', 'codetable.reference', 'codetable.replacement_note', 'codetable.missing', 'codetable.print_again', 'codetable.not_checked', 'codetable.check', 'codetable.current', 'codetable.instruction_title', 'codetable.preview_title', 'codetable.apply', 'codetable.other_row',
     'stock.all_articles', 'stock.location', 'stock.default_location', 'stock.resolved', 'stock.where_to', 'stock.available',
     'stock.return_restock', 'stock.return_defective', 'stock.return_disposed',
@@ -284,7 +286,10 @@ const NACH_1_0 = {
     'devices.system_printer', 'devices.system_printer_mac', 'devices.system_printer_usb', 'devices.system_printer_usb_mac',
     'devices.system_printers_more', 'devices.system_printers_more_mac', 'devices.system_printers_hint',
     'devices.system_printers_none', 'devices.system_printers_none_mac', 'devices.system_printers_update', 'devices.system_queue',
-    'printer.usb_via_connect'],
+    'printer.usb_via_connect',
+    // Drucker findet sich (Vorschlag, Prüfzahl, Übernahme)
+    'devices.connect_printer', 'devices.suggestion_off', 'devices.manual_setup', 'devices.no_receipt_came', 'devices.printer_found_at',
+    'settings.printer_suggestion', 'printer.check_title'],
   // Faelle mit `code` oder `outcome` (seit Version 2 der Datei): die Verfeinerungen.
   caseVersion: 2,
   // Dateischluessel von pos-texts.json: die Verfeinerungen neben errorRules,

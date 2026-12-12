@@ -17,12 +17,16 @@ test('jeder Schluessel hat die Form bereich.name', () => {
   }
 });
 
+// Kurze Rückmeldungen (Hinweiszeile nach dem Drucker-Verbinden), wie die Beschriftungen ohne Schlusspunkt.
+const OHNE_SATZZEICHEN = new Set<string>(['print.printer_connected', 'print.printer_inherited']);
+
 test('ein Text ist ein Satz: beginnt gross, endet mit Satzzeichen, kein Rand-Leerraum', () => {
   // `{` bzw. `}` sind am Rand erlaubt: ein Platzhalter kann den Satz eroeffnen
   // oder beschliessen — der eingesetzte Wert traegt dann seine eigene Grossschreibung/Interpunktion.
   for (const [schluessel, eintrag] of Object.entries(MESSAGES)) {
     assert.equal(eintrag.text, eintrag.text.trim(), schluessel);
     assert.match(eintrag.text, /^[A-ZÄÖÜ„{]/, schluessel);
+    if (OHNE_SATZZEICHEN.has(schluessel)) continue;
     assert.match(eintrag.text, /[.!?…“)}]$/, schluessel);
   }
 });
@@ -948,4 +952,33 @@ test('SumUp Solo: belegt, Rueckbuchung, Storno und Entkoppeln ohne Terminal; die
   assert.equal(messageText('split.card_reversed', { amount: '10,00 €' }), 'Die Kartenzahlung über 10,00 € ist am Terminal zurückgebucht.');
   assert.equal(labelText('split.reversed_on_terminal'), 'Am Terminal zurückgebucht');
   assert.equal(messageText('cancellation.refund_cards'), 'Das Storno ist gebucht – bitte jede Karte unten am Terminal gutschreiben und abhaken.');
+});
+
+test('Drucker findet sich: Vorschlag, Prüfzahl und Übernahme sagen auf beiden Kassen dasselbe', () => {
+  const beschriftungen: Record<string, string> = {
+    'devices.connect_printer': 'Verbinden',
+    'devices.suggestion_off': 'Nicht mehr fragen',
+    'devices.manual_setup': 'Von Hand einrichten',
+    'devices.no_receipt_came': 'Kein Bon gekommen',
+    'settings.printer_suggestion': 'Drucker vorschlagen',
+    'printer.check_title': 'Kasseneck – Drucker verbinden',
+  };
+  for (const [k, v] of Object.entries(beschriftungen)) {
+    assert.equal(labelText(k as LabelKey), v, k);
+    assert.equal(LABELS[k as LabelKey].only, undefined, k);
+  }
+  assert.equal(labelText('devices.printer_found_at', { address: '192.168.0.52' }), 'Drucker gefunden · 192.168.0.52');
+  assert.equal(labelText('devices.printers_found', { n: 2 }), '2 Drucker gefunden');
+  assert.equal(labelText('devices.search_again'), 'Neu suchen');
+  const meldungen: Record<string, string> = {
+    'print.check_number_question': 'Welche Zahl steht auf dem Bon?',
+    'print.check_number_wrong': 'Die Zahl passt nicht.',
+    'print.printer_connected': 'Drucker verbunden',
+    'print.printer_inherited': 'Drucker vom vorigen Gerät übernommen',
+    'print.printer_new_address': 'Drucker gefunden · neue Adresse?',
+  };
+  for (const [k, v] of Object.entries(meldungen)) {
+    assert.equal(messageText(k as MessageKey), v, k);
+    assert.equal(MESSAGES[k as MessageKey].only, undefined, k);
+  }
 });
