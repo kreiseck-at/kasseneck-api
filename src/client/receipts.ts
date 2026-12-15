@@ -7,7 +7,7 @@ import {
   VoucherAction,
   VoucherType,
 } from '../enums/index.js';
-import { istWertVerkauf, type ReturnIssuedVoucher } from '../models/voucher.js';
+import { istWertVerkauf, type IssuedVoucher, type ReturnIssuedVoucher } from '../models/voucher.js';
 import type { ManualReceipt } from '../models/manual-receipt.js';
 import {
   type Receipt,
@@ -286,10 +286,13 @@ export type CancelReceiptOptions = {
   tipRefundSource?: TipRefundSource;
   /**
    * Rueckgabe als Gutschein (Server 2026-11): `voucher` -- statt Geld bekommt der Kunde einen neuen
-   * Mehrzweck-Gutschein der Rueckgabe-Sorte (`getKasseSettings` `vouchers.returnType`). Nur ueber den
-   * Kassenweg mit Kassen-Benutzer, nur ohne `payments` (der Server baut die Rueckzahlung selbst; ein
-   * Mitarbeiter-Trinkgeld geht bar zurueck). Braucht [idempotencyKey]. Den Klartext-Code liefert
-   * [CancelReceiptResult.issuedVouchers] genau einmal.
+   * Mehrzweck-Gutschein der Rueckgabe-Sorte (`vouchers.returnType` aus `getKasseSettings` bzw.
+   * `listVoucherTypes`). Ueber den Kassenweg mit einem Kassen-Benutzer, der Gutscheine verkaufen darf,
+   * und seit dem Server vom Dezember 2026 auch mit dem API-Schluessel des Betriebs. Nur ohne `payments`
+   * (der Server baut die Rueckzahlung selbst; ein Mitarbeiter-Trinkgeld geht bar zurueck). Braucht
+   * [idempotencyKey]. Den Klartext-Code liefert [CancelReceiptResult.issuedVouchers] genau einmal; ist die
+   * Antwort verloren, gibt dieselbe Anfrage mit demselben Schluessel den Beleg ohne Code zurueck, der Code
+   * kommt dann ueber `reprintVoucherLabel`.
    */
   refundAs?: 'voucher';
   /**
@@ -358,6 +361,15 @@ export interface ReceiptWithCompany {
    */
   replayed?: true;
   /**
+   * Nur nach einem Verkauf (`createReceipt`), der Gutscheine ausgibt: je verkauftem Gutschein ein Eintrag mit
+   * dem Klartext-Code fuer das Etikett. Der Code kommt **nur in dieser Antwort**: nicht speichern, nicht
+   * protokollieren, nach dem Druck verwerfen; am Beleg steht er nie. Eine Wiederholung mit demselben
+   * `idempotencyKey` (`replayed`) traegt keine Codes; dann `voucherId` am Beleg und `reprintVoucherLabel`.
+   * Ein unlesbarer Eintrag (ohne `id` oder ohne `code`) faellt weg, der Beleg bleibt. Fehlt das Feld in der
+   * Antwort, fehlt es auch hier.
+   */
+  issuedVouchers?: IssuedVoucher[];
+  /**
    * Nur nach einem Verkauf auf einem veralteten Weg (Server 2026-11: Wertgutschein der Altform mit frei getipptem
    * Code, `type: 'value'`): der Hinweis des Servers (englisch). Der Beleg gilt; kuenftig den Gutschein als
    * Fremdgutschein (`source: 'external'`) bzw. als eigenen ueber eine Sorte senden. Fehlt sonst.
@@ -409,7 +421,24 @@ async function createReceiptWithCompany(
   options: CreateReceiptOptions,
 ): Promise<ReceiptWithCompany> {
   const daten = await createReceiptRufen(rufen, options);
-  return signiertGelesen('createReceipt', () => belegMitFirmaAusHuelle(daten, 'createReceipt'));
+  const ergebnis = signiertGelesen('createReceipt', () => belegMitFirmaAusHuelle(daten, 'createReceipt'));
+  const gutscheine = ausgegebeneGutscheine(daten);
+  return gutscheine !== undefined ? { ...ergebnis, issuedVouchers: gutscheine } : ergebnis;
+}
+
+/**
+ * `issuedVouchers` einer Verkaufsantwort, nur was dasteht: keine Liste, kein Feld. Ein Eintrag ohne
+ * `id` oder ohne `code` als Text faellt weg; nie ein Wurf (der Beleg ist schon signiert). Der Code
+ * steht in keiner Meldung dieses Lesers.
+ */
+function ausgegebeneGutscheine(daten: unknown): IssuedVoucher[] | undefined {
+  const liste = daten !== null && typeof daten === 'object' ? (daten as { issuedVouchers?: unknown }).issuedVouchers : undefined;
+  if (!Array.isArray(liste)) return undefined;
+  return liste.filter((v): v is IssuedVoucher => {
+    if (v === null || typeof v !== 'object' || Array.isArray(v)) return false;
+    const o = v as { id?: unknown; code?: unknown };
+    return typeof o.id === 'string' && o.id !== '' && typeof o.code === 'string' && o.code.trim() !== '';
+  });
 }
 
 /**

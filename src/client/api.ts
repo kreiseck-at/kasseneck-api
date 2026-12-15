@@ -46,6 +46,8 @@ import {
   type TerminalDeviceCredentials,
 } from './terminal.js';
 import { listDepositTypes } from './list-deposit-types.js';
+import { listVoucherTypes } from './list-voucher-types.js';
+import { checkVoucher, reprintVoucherLabel, type PosVoucherSettings, type VoucherCheck } from '../pos/gutschein.js';
 import {
   downloadEwpReport,
   getEwpReport,
@@ -140,6 +142,12 @@ export interface KasseneckApi {
   listAllReceipts<V extends ListReceiptsView = 'summary'>(options: ListReceiptsOptions<V>): AsyncGenerator<ListedReceipt<V>, void, undefined>;
   /** Pfandarten des Betriebs (`listDepositTypes`, nur /v3; braucht kein Kassen-Token); `null` = Pfand aus, dann keine Pfandzeilen senden. */
   listDepositTypes(): Promise<DepositSettings | null>;
+  /** Gutschein-Sorten des Betriebs und die Sorte fuer Rueckgaben (`listVoucherTypes`, nur /v3; braucht kein Kassen-Token). Nur lesen: eingerichtet wird im Kundenbereich. */
+  listVoucherTypes(): Promise<PosVoucherSettings>;
+  /** Gutschein am Code pruefen (`checkVoucher`, /v3): Status, Guthaben, Gueltigkeit. Pruefzeichen vor dem Senden; der Code steht in keinem Fehler. */
+  checkVoucher(code: string): Promise<VoucherCheck>;
+  /** Klartext-Code eines Gutscheins fuer ein neues Etikett (`reprintVoucherLabel`, /v3); jeder Nachdruck steht im Protokoll des Betriebs. */
+  reprintVoucherLabel(id: string): Promise<{ code: string }>;
   /** EWP-Meldung eines Monats (`getEwpReport`, nur /v3, Abfueller-Betrieb, ohne Kassen-Token): Zeilen je GTIN, Warnungen, Zusatzmengen. */
   getEwpReport(options: { month: string }): Promise<EwpReport>;
   /** CSV der EWP-Meldung eines Monats (`getEwpReport` mit `format: 'csv'`); ein abgeschlossener Monat gilt danach als heruntergeladen. */
@@ -231,6 +239,9 @@ export function createKasseneckApi(options: TransportOptions): KasseneckApi {
     listReceipts: (o) => listReceipts(rufen, o),
     listAllReceipts: (o) => listAllReceipts(rufen, o),
     listDepositTypes: () => listDepositTypes(rufen),
+    listVoucherTypes: () => listVoucherTypes(rufen),
+    checkVoucher: (code) => checkVoucher(rufen, code),
+    reprintVoucherLabel: (id) => reprintVoucherLabel(rufen, id),
     getEwpReport: (o) => getEwpReport(rufen, o),
     downloadEwpReport: (o) => downloadEwpReport(rufen, o),
     setEwpExtraQuantities: (o) => setEwpExtraQuantities(rufen, o),

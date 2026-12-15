@@ -795,6 +795,59 @@ await api.revokeDepHandoverLink({ linkId: link.linkId });
   the codes of sign-in and edge; `waitForDepExport` also throws `export_stalled`
   (type `DepExportErrorCode`). Revoking a link twice is no error.
 
+### Vouchers with a code
+
+A cash register of your own that runs with the business's API key can use
+Kasseneck vouchers end to end (since 1.55.0). Kasseneck issues the code, keeps
+the balance and checks every redemption. The voucher types (name, amount,
+validity, label) are set up in the customer area; the API only reads them.
+
+```ts
+const vouchers = await api.listVoucherTypes();          // no cashregisterToken needed
+const type = vouchers.types?.[0];
+if (vouchers.typeSale && type) {
+  const sold = await api.sellReceiptWithCompany({
+    items: [],
+    vouchers: [{ action: 'sell', type: type.kind, typeId: type.id, amountCents: 5000 }],
+    payments: [{ method: 'cash', amountCents: 5000 }],
+    idempotencyKey: 'order-4711',
+  });
+  for (const v of sold.issuedVouchers ?? []) printLabel(v.code); // the code comes once
+}
+const check = await api.checkVoucher('KRNB-7Q4M-XW3Y');  // status, balanceCents, validity
+```
+
+- **`listVoucherTypes()`** returns the `vouchers` block of the register
+  settings, read with `posVoucherSettingsFromWire`: `types` is what can be sold
+  now, `returnType` the type for refunds (without it there is no refund as a
+  voucher). Nothing to sell is not an error (`typeSale: false`). A missing or
+  malformed block throws `KasseneckValidationError` (scope `response`), never an
+  empty result.
+- **Selling** goes through `createReceipt` as before. `sellReceiptWithCompany`
+  now returns `issuedVouchers`: one entry per sold voucher with the plain
+  `code` for the label. `sellReceipt` stays as it was. The code is like cash:
+  print it, then drop it; do not store or log it, and do not persist a
+  `sellReceiptWithCompany` result as a whole. It never appears on the
+  receipt.
+- **`checkVoucher(code)`** and **`reprintVoucherLabel(id)`** are the same
+  functions as at the register (`./pos`), with the same checks: the check
+  character is verified before sending, and the code never appears in an
+  error. With the API key they go to `api.kasseneck.at/v3`, with a register
+  user to `kasse.kasseneck.at/api/v3` as before. Both need the
+  `cashregisterToken`. Every reprint is logged for the business.
+  **Changed host:** called with an `apiKeyAuth` transport, the two functions
+  from `./pos` used to go to `kasse.kasseneck.at/api/v3`; since 1.55.0 they go
+  to the public base (`baseUrl`, by default `api.kasseneck.at/v3`) like every
+  other public call, and `posBaseUrl` no longer applies to them. Both hosts
+  answer the same way.
+- **Answer lost?** Send the same sale with the same `idempotencyKey` again. The
+  receipt comes back with `replayed: true` and without codes; take
+  `voucherId` from `receipt.vouchers[]` and get the code with
+  `reprintVoucherLabel`.
+- **Refund as a voucher:** `cancelReceipt` with `refundAs: 'voucher'` and an
+  `idempotencyKey` also works with the API key (server since December 2026),
+  see [Cancellation](#cancellation-storno).
+
 ## Cancellation (Storno)
 
 A cancellation (*Storno*) refers to the original receipt, in full or in part:
@@ -852,9 +905,24 @@ business itself gets it on both channels (API key on `api.kasseneck.at/v3`,
 `providerData` is the provider's raw data without a promised shape; base logic
 on `provider`, `providerPaymentId` and `id`. The refund payment then carries
 the id of the refund itself. `cancellation_outcome_unknown` means the
-cancellation may have been booked: read the original again, never retry.
+cancellation may have been booked: read the original again, never retry
+without a key. With an `idempotencyKey` (required with `refundAs`), send the
+same request with the same key again: it returns the same cancellation, never
+a second one.
 
 `createCancelReceipt` and cancelling through `createReceipt` are gone in 1.0.
+
+**Refund as a voucher.** With `refundAs: 'voucher'` the customer gets a new
+multi-purpose voucher of the return type (`vouchers.returnType` from
+`listVoucherTypes` or the register settings) instead of money, also for a
+partial cancellation. It needs an `idempotencyKey` and no `payments`; the
+reason must be `customer_cancelled` or `other`. The plain code comes once in
+`issuedVouchers`; a repeat with the same key returns the same cancellation
+with `replayed: true` and `reprintRequired: true` instead of the code, and the
+code then comes from `reprintVoucherLabel`. At the register it takes a user
+who may sell vouchers; since the server of December 2026 the business's API
+key works too. Without a return type the server answers
+`refund_as_voucher_no_type`.
 
 **External vouchers.** Vouchers of another system (merchandise management,
 web shop) are sold, redeemed and paid out with `source: 'external'`:

@@ -4,7 +4,18 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.54.0 - noch nicht veröffentlicht
+## 1.55.0 - noch nicht veröffentlicht
+
+Vouchers with the API key (backend spec 2026-12-15-gutscheine-api-schluessel). Reason: a cash register of a business's own that runs with its API key could sell and redeem Kasseneck vouchers, but not read the voucher types, check a code, print a label again or refund a cancellation as a voucher; it had to know type and balance already. The server now opens these calls under `/v3`; this version gives them to the API-key facade. Additive: every existing call, result shape, golden and text behaves as before.
+
+- **`listVoucherTypes()`** (`createKasseneckApi`, only `/v3`, no `cashregisterToken` needed): the `vouchers` block of the register settings, read with the same `posVoucherSettingsFromWire` as at the register. `types` is what can be sold now, `returnType` the type for refunds as a voucher. Nothing to sell is not an error (`typeSale: false`). Unlike the settings, a missing block or one that is not an object throws `KasseneckValidationError` (scope `response`): this call has no other purpose, and an empty result would wrongly say the business sells no vouchers.
+- **`checkVoucher(code)`** and **`reprintVoucherLabel(id)`** on the facade: the same functions as in `./pos`, with the same checks (check character before sending, the code blanked in every error) and readers; only the transport differs. With the API key they go to `api.kasseneck.at/v3`, with a register user to `kasse.kasseneck.at/api/v3` as before. Both are now in `PUBLIC_CALLS` and no longer register-only.
+- **Changed host for one case:** the two functions from `./pos` called with an `apiKeyAuth` transport went to `kasse.kasseneck.at/api/v3` until 1.54.0; now they go to the public base (`baseUrl`) like every other public call, and a custom `posBaseUrl` no longer applies to them. Both hosts answer the same way; a register user is not affected. The reprint reader still returns only `{ code }` (the answer also carries `voucher` and `label`; reading them would be additive).
+- **Sale:** `sellReceiptWithCompany` returns `issuedVouchers` (`IssuedVoucher[]`) when the answer carries them: the plain code of each sold voucher, once, for the label. An entry without `id` or `code` is dropped and never costs the receipt; without the field in the answer the result has no such key, as before. `sellReceipt` keeps its return type. The codes never sit on the `Receipt`. Do not persist or log a `sellReceiptWithCompany` result as a whole: it now carries the plain codes.
+- **Refund as a voucher:** `cancelReceipt` with `refundAs: 'voucher'` works with the API key too (server since keck#1200); only the documentation changes. `refund_as_voucher_not_available` now only means that voucher sale is switched off for the business.
+- **Contract:** the vendored `/v3` export comes from backend main with keck#1200 (byte-identical to the backend's `functions/vertrag/v3`). It also brings the stored field `tagesFehlversuche` of register devices (keck#1191); the stored vocabulary follows the new hash. `PUBLIC_CALLS` 134 → 137, register-only calls 74 → 72, register calls that are also public 11 → 13.
+
+## 1.54.0 - 2026-12-12
 
 Texts for "Drucker findet sich" (backend spec 2026-12-11-drucker-findet-sich-design). Reason: the POS finds a receipt printer on its own, proposes it, and only keeps it after the cashier has typed the number from a check receipt; both surfaces need the same words for the proposal band, the check question and the takeover from the previous device. Additive; every existing text is unchanged. Both surfaces (no `only`).
 

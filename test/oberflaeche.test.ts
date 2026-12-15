@@ -161,10 +161,10 @@ const vokabular = JSON.parse(
 ) as { endpoints: Record<string, string[]>; names: Record<string, string> };
 const aussenName = new Map(Object.entries(vokabular.names).map(([aussen, innen]) => [innen, aussen]));
 
-test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 134, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.52.0 mit listStockLosses und getStockLossReport)', () => {
+test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.52.0 mit listStockLosses und getStockLossReport, seit 1.55.0 mit listVoucherTypes, checkVoucher und reprintVoucherLabel: 137)', () => {
   const erwartet = vokabular.endpoints['public']!.map((innen) => aussenName.get(innen) ?? innen);
   assert.deepEqual([...PUBLIC_CALLS], erwartet);
-  assert.equal(PUBLIC_CALLS.length, 134);
+  assert.equal(PUBLIC_CALLS.length, 137);
   // Unter /v3 geroutet ist genau die oeffentliche Liste.
   assert.deepEqual([...vokabular.endpoints['v3Routed']!].sort(), [...vokabular.endpoints['public']!].sort());
 });
@@ -174,11 +174,13 @@ test('v3: POS_CALLS ist deckungsgleich mit endpoints.register (85, seit 1.45.0 m
   assert.equal(POS_CALLS.length, 85);
 });
 
-test('v3: nur ueber den Kassenweg gehen genau die 74 Namen aus endpoints.registerInternal', () => {
+test('v3: nur ueber den Kassenweg gehen genau die 72 Namen aus endpoints.registerInternal (seit 1.55.0 ohne Gutschein pruefen und nachdrucken)', () => {
   const alle = new Set<string>([...PUBLIC_CALLS, ...POS_CALLS, ...vokabular.endpoints['registerInternal']!]);
   const nurKasse = [...alle].filter((name) => isPosOnlyCall(name)).sort();
   assert.deepEqual(nurKasse, [...vokabular.endpoints['registerInternal']!].sort());
-  assert.equal(nurKasse.length, 74);
+  assert.equal(nurKasse.length, 72);
+  assert.equal(isPosOnlyCall('checkVoucher'), false);
+  assert.equal(isPosOnlyCall('reprintVoucherLabel'), false);
   // Das Verbindungsprotokoll (1.48.0) gibt es nur am Kassenweg.
   assert.ok(isPosOnlyCall('reportRegisterConnectionLog'));
   // Die Terminal-Adresse melden (1.39.0) gibt es nur am Kassenweg.
