@@ -4,7 +4,7 @@
     "default": {
       "sha256": "34b5d7c42ece55507824720eb438d0a6ce91d04efc24866b3f95be3d83a594c8",
       "head": [],
-      "inputsSha256": "29d88548669b7dca7302d07fcc16391b829a8a0634f370999ef78633a6340cd6",
+      "inputsSha256": "8bb15249cfbd653fd59af604a96405c41e3e7b90a539a27a5c8203fae78ff4d2",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "394d86145c6bbc08059092c596c9b5335674c7c188f0e3bf2417ffc59b700542",
+      "sha256": "a158e57affbed4e15d51178a5a8a222d3d1e81b5e244f1c817ed835739a46def",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "35255ffb73351ce9bd83c08f4e92173a10e602c24329280a3dc064c99a0249b8",
+      "inputsSha256": "81f1072590ecc048303091c43ee6395ebff2ee1426b21e16a77089c3a1fefb96",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -1104,6 +1104,20 @@
       "codebase": "kasse",
       "cases": {
         "pin_wrong": {
+          "users/kw_betrieb1/register_devices/dev_auswahl": {
+            "secretHash": "<geheim>",
+            "label": "Tablet hinten",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "loginMode": "auswahl",
+            "createdAt": 1790323200000,
+            "lastSeenAt": 1790406000000,
+            "lastUserId": null,
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
+            }
+          },
           "users/kw_betrieb1/register_users/ru_kellner": {
             "name": "Ben Kellner",
             "kind": "person",
@@ -1136,6 +1150,20 @@
           }
         },
         "pin_wrong_locks": {
+          "users/kw_betrieb1/register_devices/dev_auswahl": {
+            "secretHash": "<geheim>",
+            "label": "Tablet hinten",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "loginMode": "auswahl",
+            "createdAt": 1790323200000,
+            "lastSeenAt": 1790406000000,
+            "lastUserId": null,
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
+            }
+          },
           "users/kw_betrieb1/register_users/ru_kellner": {
             "name": "Ben Kellner",
             "kind": "person",
@@ -1653,6 +1681,10 @@
             "kasse": {
               "layout": "links",
               "papier": "mm58"
+            },
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
             }
           }
         },
@@ -1671,6 +1703,10 @@
             "kasse": {
               "layout": "links",
               "papier": "mm58"
+            },
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
             }
           }
         },
@@ -1689,6 +1725,10 @@
             "kasse": {
               "layout": "links",
               "papier": "mm58"
+            },
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
             }
           }
         },

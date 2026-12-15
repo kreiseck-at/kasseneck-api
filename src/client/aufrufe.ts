@@ -171,7 +171,7 @@ export const ALL_CALLS = [
   'voidMyInboundDeliveryCount',
   'closeMyInboundDelivery',
   'learnMyArticleCode',
-  // Gutschein pruefen und Etikett nachdrucken (./pos)
+  // Gutschein pruefen und Etikett nachdrucken (./pos; seit 1.55.0 auch mit API-Schluessel unter /v3)
   'checkVoucher',
   'reprintVoucherLabel',
   // Schicht, Kassenstand und Lade-Protokoll an der Kasse (./pos)
@@ -220,6 +220,8 @@ export const ALL_CALLS = [
   'unfixTerminal',
   // Pfandarten des Betriebs lesen, nur unter /v3.
   'listDepositTypes',
+  // Gutschein-Sorten des Betriebs lesen, nur unter /v3 (seit 1.55.0).
+  'listVoucherTypes',
   // EWP-Meldung (Einwegpfand) lesen und Zusatzmengen setzen, nur unter /v3.
   'getEwpReport',
   'setEwpExtraQuantities',
@@ -397,13 +399,18 @@ export const PUBLIC_CALLS = [
   // Lager-API: Abgaenge lesen und Monatsbericht (Ware ausbuchen, seit 1.52.0), im Vertrag am Ende der Liste.
   'listStockLosses',
   'getStockLossReport',
+  // Gutscheine mit API-Schluessel (seit 1.55.0): Sorten lesen, pruefen, Etikett nachdrucken.
+  // Pruefen und Nachdruck sind zugleich Aufrufe des Kassenwegs.
+  'listVoucherTypes',
+  'checkVoucher',
+  'reprintVoucherLabel',
 ] as const;
 
 /**
  * Die Endpunkte des Kassenwegs (`https://kasse.kasseneck.at/api/v3/<name>`,
  * Web-Kasse: gleicher Ursprung `/api/v3`), in der Reihenfolge von
- * `endpoints.register`. Elf davon sind zugleich oeffentlich (sechs Beleg-Aufrufe und
- * die fuenf DEP-Aufrufe); die Kasse ruft sie trotzdem ueber diesen Weg (ein Dialekt
+ * `endpoints.register`. Dreizehn davon sind zugleich oeffentlich (sechs Beleg-Aufrufe,
+ * die fuenf DEP-Aufrufe und seit 1.55.0 Gutschein pruefen und nachdrucken); die Kasse ruft sie trotzdem ueber diesen Weg (ein Dialekt
  * je Client, Nachtrag §5.2).
  */
 export const POS_CALLS = [
@@ -442,7 +449,7 @@ export const POS_CALLS = [
   'listMyStocktakeCounts',
   'recordMyStocktakeCount',
   'voidMyStocktakeCount',
-  // Gutschein pruefen und Etikett nachdrucken: nur ueber den Kassenweg.
+  // Gutschein pruefen und Etikett nachdrucken: seit 1.55.0 zugleich oeffentlich.
   'checkVoucher',
   'reprintVoucherLabel',
   // Schicht, Kassenstand und Lade-Protokoll: nur ueber den Kassenweg.
@@ -761,6 +768,7 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   listPartnerWebhookDeliveries: 'read',
   listPartnerWebhooks: 'read',
   listDepositTypes: 'read',
+  listVoucherTypes: 'read',
   listReceipts: 'read',
   listRegisterSessionsForDevice: 'read',
   listRegisterUsersForDevice: 'read',
@@ -822,7 +830,7 @@ export function isPosCall(name: string): boolean {
 }
 
 /**
- * Nur ueber den Kassenweg erreichbar (66 Namen): unter `api.kasseneck.at/v3`
+ * Nur ueber den Kassenweg erreichbar (72 Namen): unter `api.kasseneck.at/v3`
  * gibt es sie nicht. Der Transport schickt sie darum ohne eigene Basis an
  * [POS_BASE_URL] statt an die oeffentliche Basis.
  */

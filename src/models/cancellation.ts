@@ -97,7 +97,7 @@ export const CANCELLATION_ERROR_CODES = Object.freeze([
   // Rueckgabe als Gutschein (refundAs voucher, Server 2026-11)
   'refund_as_invalid',                      // refundAs ist nicht voucher
   'refund_as_conflict',                     // refundAs zusammen mit payments
-  'refund_as_voucher_not_available',        // ohne Kassen-Benutzer oder Gutscheinverkauf an der Kasse aus
+  'refund_as_voucher_not_available',        // Gutscheinverkauf im Betrieb aus (seit Server 2026-12 nicht mehr: ohne Kassen-Benutzer)
   'refund_as_voucher_reason',               // Grund passt nicht (nur customer_cancelled, other)
   'refund_as_voucher_with_voucher',         // am Original haengt ein Gutschein mit Code
   'refund_as_voucher_no_type',              // keine passende Rueckgabe-Sorte eingestellt

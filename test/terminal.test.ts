@@ -111,8 +111,8 @@ test('Kartenterminal: sieben oeffentliche Aufrufe nur unter /v3, nicht am Kassen
     assert.ok(VOKABULAR.schemas[n], `${n}: kein Schema im Vertrag`);
   }
   // In Vertragsreihenfolge am Ende der oeffentlichen Liste, danach nur unfixTerminal (nur dem Namen nach), listDepositTypes,
-  // die EWP-Meldung und die Abgaenge der Lager-API (1.52.0).
-  assert.deepEqual(PUBLIC_CALLS.slice(-13, -6), NAMEN);
+  // die EWP-Meldung, die Abgaenge der Lager-API (1.52.0) und die drei Gutschein-Aufrufe mit API-Schluessel (1.55.0).
+  assert.deepEqual(PUBLIC_CALLS.slice(-16, -9), NAMEN);
 });
 
 test('Kartenterminal: Ausgang nach Zeitlimit – nur Geraet anmelden und Code holen haben Wirkung, der Rest ist wiederholbar', () => {

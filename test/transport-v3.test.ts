@@ -190,11 +190,11 @@ test('v3: jede Basis muss auf /v3 enden, sonst wirft das Anlegen mit Hinweis auf
   }
 });
 
-test('v3: alle elf oeffentlichen Aufrufe des Kassenwegs gehen mit registerUserAuth an den Kassenweg, mit api_key an die oeffentliche Basis', async () => {
+test('v3: alle dreizehn oeffentlichen Aufrufe des Kassenwegs gehen mit registerUserAuth an den Kassenweg, mit api_key an die oeffentliche Basis (seit 1.55.0 auch Gutschein pruefen und nachdrucken)', async () => {
   const beide = PUBLIC_CALLS.filter((name) => (POS_CALLS as readonly string[]).includes(name));
   assert.deepEqual([...beide].sort(), [
-    'cancelReceipt', 'createDepExport', 'createDepHandoverLink', 'createReceipt', 'generateFullReceiptId', 'getDepExport', 'getDepExportFile',
-    'getReceipt', 'listMyTipRecipients', 'revokeDepHandoverLink', 'sendReceiptEmail',
+    'cancelReceipt', 'checkVoucher', 'createDepExport', 'createDepHandoverLink', 'createReceipt', 'generateFullReceiptId', 'getDepExport', 'getDepExportFile',
+    'getReceipt', 'listMyTipRecipients', 'reprintVoucherLabel', 'revokeDepHandoverLink', 'sendReceiptEmail',
   ]);
   const kasse = aufzeichnen(() => erfolg({}));
   const oeffentlich = aufzeichnen(() => erfolg({}));

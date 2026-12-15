@@ -421,11 +421,12 @@ function createCore(options: TransportOptions) {
   const kopfzeilenSenden = options.omitKasseneckHeaders !== true;
 
   /**
-   * Basis je Aufruf. Die 37 reinen Kassenaufrufe gehen immer an den
-   * Kassenweg (unter der oeffentlichen Basis gibt es sie nicht), und die
-   * Kassen-Anmeldung ruft alle 48 Aufrufe des Kassenwegs dort, auch die elf
-   * oeffentlichen (Kanal `app`, darunter die DEP-Aufrufe). Was der Kassenweg gar nicht fuehrt
-   * (Berichte, Zahlungen, FinanzOnline), geht an die oeffentliche Basis.
+   * Basis je Aufruf. Die reinen Kassenaufrufe ([isPosOnlyCall]) gehen immer an
+   * den Kassenweg (unter der oeffentlichen Basis gibt es sie nicht), und die
+   * Kassen-Anmeldung ruft alle Aufrufe des Kassenwegs dort, auch die zugleich
+   * oeffentlichen (Kanal `app`, darunter die DEP-Aufrufe und Gutschein pruefen und
+   * nachdrucken). Mit API-Schluessel gehen die oeffentlichen an die oeffentliche
+   * Basis; was der Kassenweg gar nicht fuehrt (Berichte, Zahlungen, FinanzOnline), ohnehin.
    */
   const basisFuer = (functionName: string): string =>
     isPosOnlyCall(functionName) || (kassenweg && isPosCall(functionName)) ? kassenBasis : oeffentlicheBasis;

@@ -1,5 +1,5 @@
 {
-  "version": "1.54.0",
+  "version": "1.55.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -118,6 +118,8 @@
       "getStockLossReport",
       "orderSignatureCard",
       "getSignatureCardOrder",
+      "checkVoucher",
+      "reprintVoucherLabel",
       "registerTerminalDevice",
       "getTerminalAccess",
       "claimTerminal",
@@ -127,6 +129,7 @@
       "reportTerminalReady",
       "unfixTerminal",
       "listDepositTypes",
+      "listVoucherTypes",
       "getEwpReport",
       "setEwpExtraQuantities"
     ],
@@ -353,7 +356,10 @@
       "getEwpReport",
       "setEwpExtraQuantities",
       "listStockLosses",
-      "getStockLossReport"
+      "getStockLossReport",
+      "listVoucherTypes",
+      "checkVoucher",
+      "reprintVoucherLabel"
     ],
     "pos": [
       "pairRegisterDevice",

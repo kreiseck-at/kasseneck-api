@@ -133,9 +133,11 @@ test('Lager-API: INVENTORY_ENDPOINTS sind die 52 zusammenhaengenden Endpunkte vo
     'orderSignatureCard', 'getSignatureCardOrder', 'listReceipts', 'createDepExport', 'getDepExport', 'getDepExportFile', 'createDepHandoverLink', 'revokeDepHandoverLink',
     'registerTerminalDevice', 'getTerminalAccess', 'claimTerminal', 'requestTerminalCode', 'getTerminalCode', 'reportTerminalLogin', 'reportTerminalReady', 'unfixTerminal', 'listDepositTypes',
     'getEwpReport', 'setEwpExtraQuantities', 'listStockLosses', 'getStockLossReport',
-  ], 'hinter der Lager-API folgen nur die Signaturkarten-Bestellung, die Belegliste, der DEP-Export, das Kartenterminal, die Pfandarten, die EWP-Meldung und (seit 1.52.0) die Abgaenge der Lager-API');
-  // Seit 1.52.0 (Ware ausbuchen): die zwei Lese-Aufrufe stehen im Vertrag am Ende der Liste, im Paket hinter den Lieferungen.
-  assert.deepEqual(INVENTORY_ENDPOINTS.slice(52), oeffentlich.slice(-2));
+    'listVoucherTypes', 'checkVoucher', 'reprintVoucherLabel',
+  ], 'hinter der Lager-API folgen nur die Signaturkarten-Bestellung, die Belegliste, der DEP-Export, das Kartenterminal, die Pfandarten, die EWP-Meldung, (seit 1.52.0) die Abgaenge der Lager-API und (seit 1.55.0) die Gutscheine mit API-Schluessel');
+  // Seit 1.52.0 (Ware ausbuchen): die zwei Lese-Aufrufe stehen im Vertrag hinter der EWP-Meldung, im Paket hinter den Lieferungen.
+  const abgaenge = oeffentlich.indexOf('listStockLosses');
+  assert.deepEqual(INVENTORY_ENDPOINTS.slice(52), oeffentlich.slice(abgaenge, abgaenge + 2));
   assert.equal(INVENTORY_ENDPOINTS[13], 'listWebhookDeliveries');
   assert.equal(INVENTORY_ENDPOINTS[26], 'listReservations');
   assert.equal(INVENTORY_ENDPOINTS[31], 'addVariant');

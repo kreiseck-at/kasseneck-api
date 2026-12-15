@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "780fcea815cd5bf0767ce96779e105501068f9523dd2454668b1ba9d6cfc45cc",
-    "inputsSha256": "0e5f0e897bdbae99ab23568d873d3db664b6a4af355baf21a4f57bc02082d1c5",
+    "sha256": "9cce24e8fa2dfe48e89bd19e5d03f890951398a9fdf5ca852bbc86c853dff091",
+    "inputsSha256": "b66294d26157f48c0ba348adf7da51491d56861fb78a4632b2156cd3fa6132bc",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -167,7 +167,10 @@
       "getEwpReport",
       "setEwpExtraQuantities",
       "listStockLosses",
-      "getStockLossReport"
+      "getStockLossReport",
+      "listVoucherTypes",
+      "checkVoucher",
+      "reprintVoucherLabel"
     ],
     "v3Routed": [
       "createReceipt",
@@ -303,7 +306,10 @@
       "getEwpReport",
       "setEwpExtraQuantities",
       "listStockLosses",
-      "getStockLossReport"
+      "getStockLossReport",
+      "listVoucherTypes",
+      "checkVoucher",
+      "reprintVoucherLabel"
     ],
     "register": [
       "pairRegisterDevice",
@@ -420,8 +426,6 @@
       "listMyStocktakeCounts",
       "recordMyStocktakeCount",
       "voidMyStocktakeCount",
-      "checkVoucher",
-      "reprintVoucherLabel",
       "getMyDrawerState",
       "openMyShift",
       "recordMyCashMovement",
@@ -614,6 +618,7 @@
       "listStocktakeItems",
       "listStocktakes",
       "listVariantGroups",
+      "listVoucherTypes",
       "listVoucherTypesAdmin",
       "listVouchersAdmin",
       "listWebhookDeliveries",
@@ -8907,6 +8912,109 @@
           }
         ],
         "nextCursor": "weiter"
+      }
+    },
+    "listVoucherTypes": {
+      "data": {
+        "vouchers": {
+          "__": "gutscheine",
+          "sale": "verkauf",
+          "typeSale": "sortenVerkauf",
+          "valueVoucherType": "wertArt",
+          "vatRateBp": "satzBp",
+          "label": {
+            "__": "etikett",
+            "size": "groesse",
+            "rotation": "drehung",
+            "fields": {
+              "__": "felder",
+              "business": "betrieb",
+              "value": "wert",
+              "validity": "gueltigkeit",
+              "checkPage": "pruefseite",
+              "designation": "bezeichnung"
+            },
+            "freeText": "freitext"
+          },
+          "labelDefault": {
+            "__": "etikettStandard",
+            "size": "groesse",
+            "rotation": "drehung",
+            "fields": {
+              "__": "felder",
+              "business": "betrieb",
+              "value": "wert",
+              "validity": "gueltigkeit",
+              "checkPage": "pruefseite",
+              "designation": "bezeichnung"
+            },
+            "freeText": "freitext"
+          },
+          "types": [
+            {
+              "__": "sorten",
+              "kind": "art",
+              "vatRateBp": "satzBp",
+              "amount": {
+                "__": "betrag",
+                "mode": "modus"
+              },
+              "validity": {
+                "__": "gueltigkeit",
+                "pattern": "muster",
+                "years": "jahre"
+              },
+              "payout": "auszahlung",
+              "label": {
+                "__": "etikett",
+                "size": "groesse",
+                "rotation": "drehung",
+                "fields": {
+                  "__": "felder",
+                  "business": "betrieb",
+                  "value": "wert",
+                  "validity": "gueltigkeit",
+                  "checkPage": "pruefseite",
+                  "designation": "bezeichnung"
+                },
+                "freeText": "freitext"
+              },
+              "order": "reihenfolge",
+              "active": "aktiv",
+              "soldCount": "verkauft"
+            }
+          ],
+          "serviceArticles": "leistungsArtikel",
+          "externalVouchers": "fremd",
+          "returnType": {
+            "__": "rueckgabe",
+            "typeId": "sorteId",
+            "typeName": "sorteName"
+          }
+        }
+      },
+      "werte": {
+        "vouchers.valueVoucherType": {
+          "mehrzweck": "multi_purpose",
+          "einzweck": "single_purpose"
+        },
+        "vouchers.types[].kind": {
+          "$catalog": "GUTSCHEIN_ART"
+        },
+        "vouchers.types[].amount.mode": {
+          "$catalog": "GUTSCHEIN_BETRAG_MODUS"
+        },
+        "vouchers.types[].validity.pattern": {
+          "$catalog": "GUTSCHEIN_SORTE_MUSTER"
+        },
+        "vouchers.types[].payout": {
+          "$catalog": "GUTSCHEIN_AUSZAHLUNG"
+        },
+        "vouchers.externalVouchers": {
+          "aus": "off",
+          "wert": "multi_purpose",
+          "beide": "all"
+        }
       }
     },
     "listVoucherTypesAdmin": {

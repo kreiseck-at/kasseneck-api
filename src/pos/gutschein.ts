@@ -3,9 +3,11 @@ import type { InternerTransport } from '../client/aufrufe.js';
 import { KasseneckApiError, KasseneckValidationError } from '../client/errors.js';
 
 /**
- * Gutschein pruefen und Etikett nachdrucken an der Kasse (Backend
- * gutschein-endpoints). Beide Aufrufe gibt es nur ueber den Kassenweg
- * `/api/v3`.
+ * Gutschein pruefen und Etikett nachdrucken (Backend gutschein-endpoints):
+ * an der Kasse ueber den Kassenweg `/api/v3`, seit 1.55.0 auch mit dem
+ * API-Schluessel des Betriebs und Kassen-Token unter `/v3`
+ * (`createKasseneckApi`). Es ist derselbe Kern mit denselben Pruefungen und
+ * Lesern; nur der Transport ist ein anderer.
  *
  * Der Klartext-Code lebt nur im Speicher des Aufrufs: er wird weder
  * protokolliert noch in einer Fehlermeldung genannt. Die Kasse bekommt nach
@@ -397,7 +399,8 @@ function leseCheck(name: string, w: unknown): VoucherCheck {
 }
 
 /**
- * Gutschein am Code pruefen (Gutschein-Recht `voucherRedeem`). Der Code wird
+ * Gutschein am Code pruefen (an der Kasse mit dem Gutschein-Recht `voucherRedeem`,
+ * mit API-Schluessel ohne weiteres Recht). Der Code wird
  * tolerant eingelesen (Gross/klein, Bindestriche, `O`/`0`, `I`/`L`/`1`) und
  * vor dem Senden auf sein Pruefzeichen geprueft: ein Tippfehler geht nie ueber
  * das Netz, sondern endet mit `KasseneckValidationError`. Fachliche Fehler
@@ -426,8 +429,10 @@ export async function checkVoucher(transport: InternerTransport, code: string): 
 }
 
 /**
- * Etikett eines Gutscheins noch einmal drucken (Gutschein-Recht
- * `voucherManage`). Antwort ist der Klartext-Code zum Drucken; er gehoert
+ * Etikett eines Gutscheins noch einmal drucken (an der Kasse mit dem
+ * Gutschein-Recht `voucherManage`, mit API-Schluessel ohne weiteres Recht;
+ * jeder Nachdruck steht im Protokoll des Betriebs). Antwort ist der
+ * Klartext-Code zum Drucken; er gehoert
  * nur in den Speicher bis zum Druck. Aufrufer duerfen ihn nicht protokollieren,
  * speichern oder in Meldungen nennen; Lesefehler dieser Antwort nennen ihn nie.
  */
