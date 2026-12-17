@@ -81,6 +81,11 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * `sale_with_customer` und `sale_with_customer_not_printed` je in `belege` und `kasse-belege`. Alle vorhandenen Digests
  * blieben (reine Ergaenzung).
  *
+ * Marke auf 80 mm (17.12.2026, 1.56.0, Backend-Spec 2026-12-17-marke-80mm-nachtrag): die Marke hat auf 80 mm
+ * jetzt dasselbe Mass wie auf 58 mm (234 x 34 statt 352 x 51 Punkte). Absichtlich neu gezogen sind darum in allen
+ * 158 Eintraegen genau die fuenf Varianten mit Marke auf 80 mm bzw. 48 Zeichen: `escpos.mm80.marke`,
+ * `escpos.mm80.logo`, `epos.48.logo`, `blatt.48`, `html.blatt.48`. Alles fuer 58 mm und alles ohne Marke blieb.
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen
