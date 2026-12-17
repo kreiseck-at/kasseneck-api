@@ -18,10 +18,12 @@ import { fileURLToPath } from 'node:url';
 
 const hierDir = dirname(fileURLToPath(import.meta.url));
 
-// Druckbreiten in Punkten -- am Papier entschieden (352 auf 80 mm, 234 auf
-// 58 mm, je 61 % der Druckbreite; siehe
-// docs/specs/2026-09-21-marke-einheitlich-design.md, § 2).
-const PAPIERE = { mm80: 352, mm58: 234 };
+// Markenbreite in Punkten -- auf jedem Papier dieselbe, weil auch die Schrift
+// auf 58 und 80 mm dasselbe Punktmass hat (Font A, 12 x 24). Bis 1.55.0 waren
+// es 61 % der Druckbreite (352 auf 80 mm); gemessen an der Schrift war die
+// Marke auf 80 mm damit anderthalbmal so gross wie auf 58 mm. Siehe im
+// Backend-Repo docs/specs/2026-12-17-marke-80mm-nachtrag.md.
+const PAPIERE = { mm80: 234, mm58: 234 };
 
 // Harte Schwelle, kein Dithering (Spec § 3.3): ein Flaechenmittel mit
 // Fehlerstreuung ist fuer Fotos richtig und fuer eine Wortmarke falsch -- es

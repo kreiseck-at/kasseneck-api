@@ -4,7 +4,16 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.55.0 - noch nicht veröffentlicht
+## 1.56.0 - noch nicht veröffentlicht
+
+Brand mark on 80 mm as large as on 58 mm (backend spec 2026-12-17-marke-80mm-nachtrag). Reason: the brand mark at the end of the receipt took 61 % of the print width (352 × 51 dots on 80 mm, 234 × 34 on 58 mm), while the text has the same dot size on both papers (font A, 12 × 24). Measured against the text, the mark on 80 mm was one and a half times as large as on 58 mm and looked too big. It now has the same 234 × 34 dots on both papers.
+
+- **Raster:** `BRAND_MARK_RASTERS.mm80` carries the same width, height and bits as `mm58`; `brandMarkImage('mm80')` returns 234 × 34. The shape of the data is unchanged. `scripts/marke-raster.mjs` rasters both papers at 234 dots; the 58 mm raster came out bit-identical to before.
+- **What changes:** only output on 80 mm (48 characters) with the brand mark: the ESC/POS and ePOS bytes, the receipt sheet's `brandMark` block (`width`/`height` 234/34) and its HTML. 58 mm and everything without the mark stay byte-identical.
+- **Contract:** the 96 `fixtures/expected/*.sheet48.json` change only in the `brandMark` block, `fixtures/manifest.json` only in their `sheet48` checksums. In the print goldens exactly the five variants with the mark on 80 mm (`escpos.mm80.marke`, `escpos.mm80.logo`, `epos.48.logo`, `blatt.48`, `html.blatt.48`) are drawn anew in all 158 entries; the twin digest "80 mm mit Marke" is new, the other three stay. The Dart twin takes the same values.
+- **Screens:** the React sheet computes the size from the sheet block and follows on its own.
+
+## 1.55.0 - 2026-12-15
 
 Vouchers with the API key (backend spec 2026-12-15-gutscheine-api-schluessel). Reason: a cash register of a business's own that runs with its API key could sell and redeem Kasseneck vouchers, but not read the voucher types, check a code, print a label again or refund a cancellation as a voucher; it had to know type and balance already. The server now opens these calls under `/v3`; this version gives them to the API-key facade. Additive: every existing call, result shape, golden and text behaves as before.
 

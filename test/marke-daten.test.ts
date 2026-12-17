@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { entpackeRasterBits, brandMarkImage } from '../src/receipt/marke.js';
-import { BRAND_MARK_PATHS } from '../src/receipt/marke-daten.js';
+import { BRAND_MARK_PATHS, BRAND_MARK_RASTERS } from '../src/receipt/marke-daten.js';
 import { rasterRowsBytes, type RasterImage } from '../src/printing/escpos.js';
 
 /**
@@ -10,9 +10,18 @@ import { rasterRowsBytes, type RasterImage } from '../src/printing/escpos.js';
  * Laufzeit -- diese Tests pruefen nur das Ergebnis, nicht den Erzeuger.
  */
 
-test('die Marke hat je Papierbreite genau ein Mass', () => {
-  assert.equal(brandMarkImage('mm80').width, 352);
-  assert.equal(brandMarkImage('mm58').width, 234);
+// Die Marke hat auf jedem Papier dasselbe Punktmass wie die Schrift (Font A
+// 12 x 24 auf 58 und 80 mm): 234 x 34. Bis 1.55.0 waren es auf 80 mm 352 x 51,
+// gemessen an der Schrift anderthalbmal so gross wie auf 58 mm.
+test('die Marke hat auf jedem Papier dasselbe Mass', () => {
+  for (const papier of ['mm58', 'mm80'] as const) {
+    assert.equal(brandMarkImage(papier).width, 234);
+    assert.equal(brandMarkImage(papier).height, 34);
+  }
+});
+
+test('80 mm traegt dieselben Bits wie 58 mm', () => {
+  assert.equal(BRAND_MARK_RASTERS.mm80.bits, BRAND_MARK_RASTERS.mm58.bits);
 });
 
 test('das Raster ist ein Punkt je Byte und traegt Schwarz', () => {
@@ -76,6 +85,6 @@ test('Rundlauf rasterRowsBytes -> entpackeRasterBits: ein bekanntes Bitmuster bl
  */
 test('Golden: das erzeugte Raster der echten Marke aendert sich nicht unbemerkt', () => {
   const hash = (bild: RasterImage): string => createHash('sha256').update(Buffer.from(bild.dots)).digest('hex');
-  assert.equal(hash(brandMarkImage('mm80')), 'ce3a6fb81f86cae93a56870d893c437e07d97bafec16114cf63dfa5368d25e7f');
+  assert.equal(hash(brandMarkImage('mm80')), '7fb8dcf856622eb204e68abab4a66456500ca4cbdaea17bb1592caa499d70210');
   assert.equal(hash(brandMarkImage('mm58')), '7fb8dcf856622eb204e68abab4a66456500ca4cbdaea17bb1592caa499d70210');
 });
