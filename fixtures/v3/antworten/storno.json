@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "9b32410298382023436a5f4df421e6b1bf763bef1e33cc2b2464d59dcfce3dc1",
-    "inputsSha256": "b4e254606d7d84eafc70c79953248ee05738426e036ef4f96d38fc14559fe6e6",
+    "sha256": "998cbe936c2859fd81c8d4fa478adf5604e472bb1aaef1c6b686489bfde6bf5a",
+    "inputsSha256": "204ad04ca1402e5bd53c45549a7c8beca9939b3b08a48f352de3b1a785edf2cd",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -799,7 +799,7 @@
             "creditCardProvider": null,
             "cardPaymentId": null,
             "cardPaymentData": null,
-            "amountRateStandard": -14.899999999999999,
+            "amountRateStandard": -14.9,
             "amountRateReduced1": 0,
             "amountRateReduced2": 0,
             "amountRateZero": 0,
@@ -2066,7 +2066,7 @@
             "creditCardProvider": null,
             "cardPaymentId": null,
             "cardPaymentData": null,
-            "amountRateStandard": -14.899999999999999,
+            "amountRateStandard": -14.9,
             "amountRateReduced1": 0,
             "amountRateReduced2": 0,
             "amountRateZero": 0,

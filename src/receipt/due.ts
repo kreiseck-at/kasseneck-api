@@ -5,6 +5,7 @@ import type { PosExternalVouchers, PosVoucherSettings, VoucherCheck } from '../p
 import { VoucherCode } from '@kreiseck/validator';
 import { toViennaWallClock } from '../vienna-time.js';
 import {
+  centAusEuro,
   centSumme,
   istDeckbar,
   istPfandZeile,
@@ -38,10 +39,9 @@ export { VOUCHER_ZERO_RATE_BUCKET_FROM, type VoucherDueArticle, type VoucherDueI
  * **Bewusst dieselbe Rechnung wie der Server, nicht die exakte.** Das Backend
  * rechnet die RKSV-Toepfe in Euro-Gleitkomma (Einzelpreis `Math.round(cents)/100`,
  * je Topf `priceOne * amount` in Positionsreihenfolge, Trinkgeld-Positionen
- * hinten angehaengt, gerundet mit `Math.round(euro * 100)`, Rabatt-Deckel in
- * Euro). Diese Reihenfolge ist signiert und aendert sich nicht; ein exakter
- * Zwilling wiche bei Bruchmengen auf halbem Cent ab (0,5 x 29 ct: Server 14,
- * exakt 15). Darum steht hier dieselbe Arithmetik, Schritt fuer Schritt.
+ * hinten angehaengt) und rundet jeden Topf genau einmal, halbe Cent weg von der
+ * Null (0,5 x 29 ct = 15, im Storno -15). Darum steht hier dieselbe Arithmetik,
+ * Schritt fuer Schritt.
  * Eingaben und Ergebnis sind ganze Cent; die Gleitkommazahlen leben nur
  * innerhalb dieser Rechnung. Geprueft gegen die 20 Vertragsfaelle aus
  * `fixtures/v3/zahlbetrag-faelle.json` und gegen mehr als 1000 mit dem echten
@@ -315,12 +315,12 @@ function rechne(items: readonly ReceiptItem[], vouchers: readonly Voucher[], rec
       counterDeltaCents: t.zaehlerDeltaCents,
       valueVoucherFlowCents: fluss,
       bucketsCents: {
-        amountRateStandard: euroToCent(t.amountRateStandard),
-        amountRateReduced1: euroToCent(t.amountRateReduced1),
-        amountRateReduced2: euroToCent(t.amountRateReduced2),
-        amountRateZero: euroToCent(t.amountRateZero),
-        amountRateSpecial: euroToCent(t.amountRateSpecial),
-        amountRatOthers: euroToCent(t.amountRatOthers),
+        amountRateStandard: centAusEuro(t.amountRateStandard),
+        amountRateReduced1: centAusEuro(t.amountRateReduced1),
+        amountRateReduced2: centAusEuro(t.amountRateReduced2),
+        amountRateZero: centAusEuro(t.amountRateZero),
+        amountRateSpecial: centAusEuro(t.amountRateSpecial),
+        amountRatOthers: centAusEuro(t.amountRatOthers),
       },
       ...(leergutAuszahlung ? { payout: 'deposit' as const } : {}),
     },
@@ -478,11 +478,6 @@ function belegArt(wert: BelegArt): string {
   return text;
 }
 
-/** `beleg-toepfe.euroToCent`; `+ 0` macht aus einem negativen Null ein Null. */
-function euroToCent(euro: number): number {
-  return Math.round(euro * 100) + 0;
-}
-
 /** Position in die innere Form: Einzelpreis `Math.round(cents) / 100` wie `interneForm`. */
 function innen(item: ReceiptItem, i: number): Innen {
   const satz = typeof item.vat === 'number' ? item.vat : item.vat?.rate;
@@ -627,14 +622,14 @@ function belegToepfe(positionen: readonly Innen[], gutscheine: readonly Gutschei
     else if (istPfandZeile(p)) durchlauf[topfFuerSatz(p.vat)] += p.amount * p.priceOne;
     else t[topfFuerSatz(p.vat)] += p.priceOne * p.amount;
   }
-  const gesamt = t.amountRateStandard + t.amountRateReduced1 + t.amountRateReduced2 + t.amountRateZero + t.amountRateSpecial;
 
   if (gutscheine.length > 0) {
     let rabatt = 0;
     for (const v of gutscheine) if (v.action === VoucherAction.redeem && v.type === VoucherType.promo) rabatt += v.value;
-    const nutzbarCents = euroToCent(rabatt > gesamt ? gesamt : rabatt);
-    const cents = FUENF.map((n) => euroToCent(t[n]));
+    const cents = FUENF.map((n) => centAusEuro(t[n]));
     const basis = cents.reduce((s, c) => s + c, 0);
+    // Deckel auf die gerundeten Toepfe: sonst bliebe bei Bruchmengen ein Cent offen oder ginge unter null.
+    const nutzbarCents = Math.min(centAusEuro(rabatt), basis);
     const anteil = cents.map(() => 0);
     if (basis > 0 && nutzbarCents > 0) {
       cents.forEach((c, i) => {
@@ -654,8 +649,8 @@ function belegToepfe(positionen: readonly Innen[], gutscheine: readonly Gutschei
   }
   for (const n of [...FUENF, 'amountRatOthers'] as const) t[n] += durchlauf[n];
   const zaehlerDeltaCents =
-    euroToCent(t.amountRateStandard) + euroToCent(t.amountRateReduced1) + euroToCent(t.amountRateReduced2) +
-    euroToCent(t.amountRateZero) + euroToCent(t.amountRateSpecial) + euroToCent(t.amountRatOthers);
+    centAusEuro(t.amountRateStandard) + centAusEuro(t.amountRateReduced1) + centAusEuro(t.amountRateReduced2) +
+    centAusEuro(t.amountRateZero) + centAusEuro(t.amountRateSpecial) + centAusEuro(t.amountRatOthers);
   return { ...t, zaehlerDeltaCents };
 }
 
@@ -669,7 +664,7 @@ function wertgutscheinFlussCents(gutscheine: readonly Gutschein[], art: string):
   let cents = 0;
   for (const v of gutscheine) {
     if (v.type !== VoucherType.value || v.imNullTopf === true || !Number.isFinite(v.value)) continue;
-    const c = euroToCent(v.value);
+    const c = centAusEuro(v.value);
     if (v.action === VoucherAction.sell) cents += c;
     else if (v.action === VoucherAction.redeem || v.action === VoucherAction.payout) cents -= c;
   }

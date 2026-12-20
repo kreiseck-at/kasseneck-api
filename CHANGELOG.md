@@ -15,6 +15,7 @@ Discount on a partial cancellation (backend spec 2026-12-20-storno-rabatt). Reas
 - **Reading:** `cancellations[].items[]` carries `discountCents` on a discount line (positive, its `quantity` is 0 while some discount is still open); the discount line on the cancellation receipt names its original in `partialRefundOf`. `./stored` reads the same field from stored receipts.
 - **Texts for registers:** the catalog gains the words for a refund by amount, for the share of a discount and for a cancellation written on paper (`cancellation.scope_amount`, `cancellation.discount_share`, `cancellation.paper_*`, `manual_receipt.*`), so that every register says the same.
 - **Exports:** `ManualReceipt`, `ManualReceiptReason`, `MANUAL_RECEIPT_REASONS`, `MANUAL_RECEIPT_ERROR_CODES`, `ManualReceiptErrorCode` and `isManualReceiptErrorCode` are now exported by the package root; 1.57.0 named them in this file but left them out, so a caller could not check the codes of `manualReceipt`.
+- **Half cents in the amount due:** `receiptDueCents` rounds each VAT rate once and away from zero, as the server does since 2026-12-20 (backend spec 2026-12-20-beleg-rundung), so a full cancellation gives back exactly what was sold. Only fractional quantities can land on half a cent; whole quantities give the same cent as before.
 - **Contract:** the vendored `/v3` export gains the five new cases; the print goldens gain their server layouts, all others stay.
 
 ## 1.57.0 - 2026-12-20
