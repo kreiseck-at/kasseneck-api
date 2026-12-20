@@ -9,11 +9,11 @@ import {
   type ReceiptItemPayloadRead,
   toReceiptItemPayload,
   fromReceiptItemPayload,
-  receiptItemTotalCents,
 } from './receipt-item.js';
 import { type Voucher, type VoucherPayload, toVoucherPayload, fromVoucherPayload } from './voucher.js';
 import { isReturnDisposition, type Cancellation, type CancellationOf, type CancellationReason } from './cancellation.js';
 import { isZeroKind, type ZeroKind } from './receipt-summary.js';
+import { centsJeSatz, rabattwirkung } from './rabattgutschein.js';
 import { type ReceiptPayment, type ReceiptPaymentPayload, fromReceiptPaymentPayload, toReceiptPaymentPayload } from './receipt-payment.js';
 
 /**
@@ -362,15 +362,17 @@ export function receiptValueVoucherSign(receipt: Receipt): 1 | -1 {
  * (Vorfall 16.10.2026: Verkauf ueber 30 € mit „Gesamt 60,00“). Eintraege der
  * Arten `single_purpose`/`service` tragen keinen Fluss (wie
  * gutschein-beleg.zahlbetrag, das nur `value`/`promo` an den Fluss gibt).
+ *
+ * Ein Aktionsgutschein mindert hoechstens das Entgelt des Betriebs, nie Trinkgeld
+ * fuer Mitarbeiter oder Pfand ([rabattwirkung]); jeder Steuersatz zaehlt mit
+ * seinem auf ganze Cent gerundeten Betrag, wie am signierten Beleg.
  */
 export function receiptSubSumCents(receipt: Receipt): number {
   const vz = receiptValueVoucherSign(receipt);
-  let cents = receipt.items.reduce((acc, item) => acc + receiptItemTotalCents(item), 0);
+  let cents = [...centsJeSatz(receipt.items, receipt.vouchers).values()].reduce((acc, c) => acc + c, 0);
+  cents -= rabattwirkung(receipt.items, receipt.vouchers, vz === -1).gesamtCents;
   for (const voucher of receipt.vouchers) {
     if (voucher.zeroRateBucket === true) continue;
-    if (vz === 1 && voucher.action === VoucherAction.redeem && voucher.type === VoucherType.promo) {
-      cents -= voucher.valueCents ?? 0;
-    }
     if (voucher.action === VoucherAction.sell && voucher.type === VoucherType.value) {
       cents += vz * (voucher.valueCents ?? 0);
     }

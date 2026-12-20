@@ -1,4 +1,5 @@
 import { ReceiptType, type ReceiptTypeKey, KeckPaymentMethod, VoucherAction, VoucherType } from '../enums/index.js';
+import { verteileRabatt } from '../models/rabattgutschein.js';
 import type { ReceiptItem } from '../models/receipt-item.js';
 import type { Voucher } from '../models/voucher.js';
 import type { PosExternalVouchers, PosVoucherSettings, VoucherCheck } from '../pos/gutschein.js';
@@ -630,19 +631,7 @@ function belegToepfe(positionen: readonly Innen[], gutscheine: readonly Gutschei
     const basis = cents.reduce((s, c) => s + c, 0);
     // Deckel auf die gerundeten Toepfe: sonst bliebe bei Bruchmengen ein Cent offen oder ginge unter null.
     const nutzbarCents = Math.min(centAusEuro(rabatt), basis);
-    const anteil = cents.map(() => 0);
-    if (basis > 0 && nutzbarCents > 0) {
-      cents.forEach((c, i) => {
-        anteil[i] = Math.floor((nutzbarCents * c) / basis);
-      });
-      const rest = nutzbarCents - anteil.reduce((s, a) => s + a, 0);
-      if (rest > 0) {
-        // Groesster Topf; stabile Sortierung, bei Gleichstand der erste.
-        let groesster = 0;
-        for (let i = 1; i < cents.length; i++) if (cents[i]! > cents[groesster]!) groesster = i;
-        if (cents[groesster]! > 0) anteil[groesster] = anteil[groesster]! + rest;
-      }
-    }
+    const anteil = verteileRabatt(cents, nutzbarCents);
     FUENF.forEach((n, i) => {
       t[n] = (cents[i]! - anteil[i]!) / 100;
     });

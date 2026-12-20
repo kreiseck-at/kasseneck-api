@@ -1,7 +1,7 @@
 {
   "_note": "Erzeugt von scripts/v3-zahlbetrag-generieren.mjs mit dem echten Backend-Code. Nicht von Hand pflegen.",
   "_source": {
-    "beleg-toepfe.js": "6a6efb6568c3e4de2782ff520c78ca10c34440a4cf197c5ef0cdb0aa0e695b87",
+    "beleg-toepfe.js": "5b7b92dcf5de319c633a2dcb733d99ff5fa68b6a1072418e4658a0fb16bd1a50",
     "tip-core.js": "024444c4bd0410c8f04e5ccad9245f259710db6509ab4cc7f4076e01b40d8f8b",
     "zahlungen-core.js": "27e7850c3327378aa9dc4b66b251bab2d310134b96e4865de8dc45c15f3555f1",
     "vat-buckets.js": "92c69632c0120dbb09a22cef5a36b052e81605d99907eeda7289b0d3db78454c"

@@ -21,6 +21,7 @@ import {
   type RegistrationInfo,
   type Voucher,
 } from '../models/index.js';
+import { centsJeSatz, ganzeCent, rabattwirkung } from '../models/rabattgutschein.js';
 import { parseServerTimeStamp, toViennaWallClock } from '../vienna-time.js';
 import { KasseneckValidationError } from '../client/errors.js';
 import type { PosPaperSize } from '../printing/escpos.js';
@@ -225,11 +226,12 @@ function pruefeLayoutOptionen(options: BuildReceiptLayoutOptions): void {
 
 /**
  * Cent-Betrag als Anzeigetext: `1234` -> `"12,34"`. Die **einzige** Stelle, an
- * der aus Cent eine Zeichenkette wird. Erwartet ganze Cent (Geld wird in
- * diesem Paket ausnahmslos ganzzahlig gerechnet).
+ * der aus Cent eine Zeichenkette wird. Geld ist ganzzahlig; nur eine Menge mit
+ * Nachkommastellen (0,5 x 0,35) ergibt einen Bruchteil, gerundet wie am signierten
+ * Beleg: halbe Cent weg von der Null.
  */
 export function formatCents(cents: number): string {
-  return (cents / 100).toFixed(2).replace('.', ',');
+  return (ganzeCent(cents) / 100).toFixed(2).replace('.', ',');
 }
 
 /**
@@ -1544,7 +1546,7 @@ export function buildReceiptLayout(
     }
     if (!isTipItem(item) && !isDiscountItem(item)) {
       const satz = steuersatz(item.vat);
-      gruppeVon(satz).bruttoCents += receiptItemTotalCents(item);
+      gruppeVon(satz);
       const gutschein = gutscheinZuordnung.get(reihe[i]!);
       lines.push(...(gutschein ? gutscheinPositionsZeilen(item, satz, gutschein) : [positionsZeile(item, satz, istGueltigerZusatz(receipt.items, reihe[i]!) || gebundenesPfand.has(reihe[i]!))]));
       i += 1;
@@ -1560,7 +1562,7 @@ export function buildReceiptLayout(
     const teile: Array<{ satz: Steuersatz; cents: number }> = [];
     for (const teil of gruppe) {
       const satz = steuersatz(teil.vat);
-      gruppeVon(satz).bruttoCents += receiptItemTotalCents(teil);
+      gruppeVon(satz);
       const vorhanden = teile.find((t) => t.satz.category === satz.category);
       if (vorhanden) vorhanden.cents += receiptItemTotalCents(teil);
       else teile.push({ satz, cents: receiptItemTotalCents(teil) });
@@ -1584,7 +1586,7 @@ export function buildReceiptLayout(
   //     (receiptValueVoucherSign): der verkaufte wird zurueckgezahlt.
   //     Eintraege mit `zeroRateBucket` stehen schon als Position (0-%-Topf).
   const wgVz = receiptValueVoucherSign(receipt);
-  let promoCents = 0;
+  const rabatt = rabattwirkung(receipt.items, receipt.vouchers, wgVz === -1);
   for (const voucher of receipt.vouchers) {
     // Betrag steht als Position (Einzweck, Leistung, 0-%-Topf): weder Zeile noch 0-%-Zeile aus dem Eintrag.
     if (gutscheinStehtAlsPosition(voucher)) continue;
@@ -1610,18 +1612,19 @@ export function buildReceiptLayout(
     if (voucher.action === VoucherAction.redeem && voucher.type === VoucherType.promo) {
       // Am Storno-Beleg steht der Aktionsgutschein nur als Bezug: den Rabatt
       // nimmt dort die Position „Gutschein-Ausgleich“ zurueck (receiptSubSumCents).
-      if (wgVz === 1) promoCents += wert;
       lines.push({
         kind: 'columns',
         columns: [
           { text: gutscheinText(voucher), width: 7, align: 'left' },
-          { text: wgVz === 1 ? `-${formatCents(wert)} €` : '', width: 5, align: 'right' },
+          { text: wgVz === 1 ? `-${formatCents(rabatt.jeGutschein.get(voucher) ?? 0)} €` : '', width: 5, align: 'right' },
         ],
       });
     }
   }
 
-  verteilePromoGutschein(gruppen, promoCents);
+  // Rechnungszahlungen stehen nicht in der Steuertabelle; die Gruppen tragen bis hierher nur verkaufte Wertgutscheine.
+  const satzCents = centsJeSatz(receipt.items.filter((it) => !isInvoicePaymentItem(it)), receipt.vouchers);
+  for (const [satz, gruppe] of gruppen) gruppe.bruttoCents += (satzCents.get(satz) ?? 0) - (rabatt.jeSatz.get(satz) ?? 0);
 
   // --- USt-Aufteilung; ein Zahlungsbeleg hat keine (seine Umsatzsteuer steht auf der Rechnung).
   const nurRechnungszahlung = istNurRechnungszahlung(receipt);
@@ -1758,41 +1761,4 @@ export function buildReceiptLayout(
   }
 
   return { lines, paperSize, ruleset };
-}
-
-/**
- * Verteilt einen eingeloesten Aktionsgutschein anteilig auf die
- * Steuergruppen — Zwilling von `print_paper.dart` (Zeilen 296-325).
- *
- * Der Gutschein mindert keinen einzelnen Artikel, sondern den Umsatz: jede
- * Gruppe gibt ihren Anteil am Brutto ab. Der durch die ganzzahlige Teilung
- * uebrig bleibende Cent geht an die groesste Gruppe, damit die Tabelle in
- * Summe wieder die Zwischensumme ergibt.
- */
-function verteilePromoGutschein(gruppen: Map<number, Steuergruppe>, promoCents: number): void {
-  const gesamtCents = [...gruppen.values()].reduce((summe, g) => summe + g.bruttoCents, 0);
-  const nutzbarCents = promoCents > gesamtCents ? gesamtCents : promoCents;
-  if (nutzbarCents <= 0 || gesamtCents <= 0) {
-    return;
-  }
-
-  const anteile = new Map<number, number>();
-  let verteiltCents = 0;
-  for (const [satz, gruppe] of gruppen) {
-    const anteil = Math.trunc((nutzbarCents * gruppe.bruttoCents) / gesamtCents);
-    anteile.set(satz, anteil);
-    verteiltCents += anteil;
-  }
-
-  const restCents = nutzbarCents - verteiltCents;
-  if (restCents > 0) {
-    const groesste = [...gruppen.entries()].sort((a, b) => b[1].bruttoCents - a[1].bruttoCents)[0];
-    if (groesste !== undefined && groesste[1].bruttoCents > 0) {
-      anteile.set(groesste[0], (anteile.get(groesste[0]) ?? 0) + restCents);
-    }
-  }
-
-  for (const [satz, gruppe] of gruppen) {
-    gruppe.bruttoCents -= anteile.get(satz) ?? 0;
-  }
 }

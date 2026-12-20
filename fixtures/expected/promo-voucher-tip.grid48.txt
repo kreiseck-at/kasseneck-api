@@ -1,0 +1,26 @@
+                Bäckerei Muster                 
+                  Hauptplatz 1                  
+                 4830 Hallstatt                 
+                  ATU12345675                   
+                 +43 6134 12345                 
+                                                
+Datum:                       13.08.2026 10:15:30
+Kassen-ID:                                KASSE1
+Beleg-ID:                          AT0-KASSE1-95
+                                                
+1  x Geschenkkorb                        40,00 A
+Trinkgeld Personal                        5,00 D
+Aktionsgutschein - Aktion                -4,00 €
+Dezember                                        
+                                                
+MwSt%       MwSt            Netto         Brutto
+A 20%       6,00            30,00          36,00
+D 0%        0,00            5,00            5,00
+------------------------------------------------
+Gesamt:                                  41,00 €
+Zahlungsart:                          Barzahlung
+                                                
+                   [QR-Code]                    
+                                                
+         Vielen Dank für Ihren Einkauf          
+            www.baeckerei-muster.at             
