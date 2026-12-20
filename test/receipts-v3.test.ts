@@ -544,7 +544,15 @@ for (const fall of nichtLeer(STORNO, 'cancelReceipt')) {
       reason: p.reason,
       ...(p.items ? { items: p.items } : {}),
       ...(p.payments ? { payments: p.payments } : {}),
+      ...(p.idempotencyKey ? { idempotencyKey: p.idempotencyKey } : {}),
     });
+    if (fall.name === 'error_amount_without_idempotency_key') {
+      // Ein Betrag ohne Schluessel geht nicht hinaus (der Server antwortet idempotency_key_required).
+      assert.ok(isKasseneckValidationError(await fehlerVon(aufruf)));
+      assert.equal(aufrufe.length, 0);
+      assert.ok(isCancellationErrorCode(fall.response.code), fall.response.code);
+      return;
+    }
     if (fall.name === 'error_german_reason' || fall.name === 'error_unknown_reason') {
       // Ein Grund ausserhalb des Katalogs (auch der alte deutsche) geht nicht hinaus.
       assert.ok(isKasseneckValidationError(await fehlerVon(aufruf)));
@@ -564,6 +572,8 @@ for (const fall of nichtLeer(STORNO, 'cancelReceipt')) {
     assert.deepEqual(gesendet(aufrufe, fall, kasse), p);
     assert.deepEqual(ergebnis.cancellationOf, fall.response.data.cancellationOf);
     assert.deepEqual(ergebnis.remaining, fall.response.data.remaining);
+    assert.deepEqual(ergebnis.remainingCents, fall.response.data.remainingCents);
+    assert.equal(ergebnis.replayed, fall.response.data.replayed);
     assert.equal(ergebnis.receipt.cancellationReason, p.reason);
     const zahlungen = (ergebnis.receipt.payments ?? []).map((z) => ({ ...z, method: typeof z.method === 'object' ? z.method.value : z.method }));
     assert.deepEqual(zahlungen, fall.response.data.receipt.payments);
@@ -693,7 +703,7 @@ test('Kataloge und Codes sind die des /v3-Vokabulars', () => {
   const listen: Record<string, readonly string[]> = {
     createReceipt: [...RECEIPT_ERROR_CODES, ...PAYMENT_ERROR_CODES, ...MANUAL_RECEIPT_ERROR_CODES],
     getReceipt: RECEIPT_ERROR_CODES,
-    cancelReceipt: [...CANCELLATION_ERROR_CODES, ...PAYMENT_ERROR_CODES],
+    cancelReceipt: [...CANCELLATION_ERROR_CODES, ...PAYMENT_ERROR_CODES, ...MANUAL_RECEIPT_ERROR_CODES],
     sendReceiptEmail: RECEIPT_EMAIL_ERROR_CODES,
   };
   for (const fall of [...BELEGE, ...KASSE_BELEGE, ...STORNO, ...BELEGMAIL]) {

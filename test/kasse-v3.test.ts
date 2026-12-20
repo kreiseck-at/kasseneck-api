@@ -557,7 +557,10 @@ test('Kartenleser: Auswahl und belegter Leser kommen aus den Fehlerdetails', asy
 // --- Anmeldung ------------------------------------------------------------------
 
 test('pairRegisterDevice: sendet wie der Fall, liest companyName, cashregisterLabel, testEnvironment', async () => {
-  for (const f of erfolge('pairRegisterDevice')) {
+  // Das Koppeln der Taxi-App (`deviceKind: 'taxi'`) gibt es nur im Dart-Paket.
+  const faelle = erfolge('pairRegisterDevice').filter((f) => (f.params as Json).deviceKind === undefined);
+  assert.ok(faelle.length >= 1);
+  for (const f of faelle) {
     const { holen, aufrufe } = holenFuer(f);
     const geraet = await pairRegisterDevice({ ...(f.params as { code: string }), fetch: holen });
     assert.deepEqual(aufrufe[0]!.params, f.params, f.case);

@@ -4,7 +4,19 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.56.0 - noch nicht veröffentlicht
+## 1.57.0 - noch nicht veröffentlicht
+
+Refund of a free amount and cancellations written on paper (backend specs 2026-12-19-storno-teilbetrag and the addendum in 2026-10-30-nacherfassung-handbeleg). Reason: a business that sells a service as one line could only refund whole quantities, so giving back part of a price meant booking the sale in cents from the start; and a cancellation handwritten during an outage could not be recorded, only the sale. Additive: every existing call, result and golden behaves as before.
+
+- **`cancelReceipt`, `items[]`:** a line takes either `quantity` or the new `amountCents` (`CancellationAmountItem`). An amount needs `idempotencyKey`, because unlike a quantity a repeated amount would go through twice. Amounts that are not whole cents from 1, an amount next to `quantity` or `returnDisposition`, and a missing key throw `KasseneckValidationError` before anything is sent.
+- **Result:** `remainingCents` (what can still be refunded per line), only when an amount has been refunded on the original.
+- **`cancelReceipt`, `manualReceipt`:** the paper of the cancellation, passed on as it is; the server checks it (`MANUAL_RECEIPT_ERROR_CODES`).
+- **Error codes:** `CANCELLATION_ERROR_CODES` adds `invalid_refund_amount`, `amount_exceeds_remaining` and `amount_not_allowed`.
+- **Reading:** `cancellations[].items[]` is now `CancellationEntryItem` with `amountCents` and `alreadyRefundedCents`; the entry carries the `idempotencyKey` it was sent with, so after an unclear outcome the original shows whether the cancellation was booked; `ReceiptItem.partialRefundOf` names the original line on the cancellation receipt and is never sent. `remainingQuantities` returns 0 for a line whose value has been refunded completely by amounts. `./stored` reads the same fields from stored receipts.
+- **Webhook `receipt.cancelled`:** `cancelledItems[]` carries `amountCents` on lines of such a refund; their `quantity` is 0.
+- **Contract:** the vendored `/v3` export also brings the six calls of the taxi app (`checkTaxiPin`, `openTaxiSession`, `activateTaxiSession`, `getTaxiContext`, `unpairTaxiDevice`, `reportTaxiDuty`). They are left out here on purpose: the taxi app is a Flutter app, only the Dart package calls them. The contract tests name them as the exception. The print goldens gain the six server layouts of the new cases; all others stay.
+
+## 1.56.0 - 2026-12-17
 
 Brand mark on 80 mm as large as on 58 mm (backend spec 2026-12-17-marke-80mm-nachtrag). Reason: the brand mark at the end of the receipt took 61 % of the print width (352 × 51 dots on 80 mm, 234 × 34 on 58 mm), while the text has the same dot size on both papers (font A, 12 × 24). Measured against the text, the mark on 80 mm was one and a half times as large as on 58 mm and looked too big. It now has the same 234 × 34 dots on both papers.
 

@@ -480,7 +480,13 @@ export interface ReceiptCreatedEventData {
 export interface ReceiptCancelledItem {
   /** Index der Position im Original; `null`, wenn der Storno-Beleg ihn nicht traegt (Positionen ohne Artikel). */
   index: number | null;
+  /** Menge; 0 an einer Zeile mit `amountCents` (sie bewegt keine Ware). */
   quantity: number | null;
+  /**
+   * Nur an den Zeilen einer Teilerstattung (Server 2026-12): positiv = erstatteter Betrag in Cent; negativ = schon
+   * frueher Erstattetes, das ein spaeterer Storno der Position abzieht.
+   */
+  amountCents?: number;
 }
 
 /** Eine Rueckzahlung des Storno-Belegs (`refunds[]`): Betrag positiv in Cent. */

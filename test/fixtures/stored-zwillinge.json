@@ -78,17 +78,17 @@
     {
       "datei": "functions/gemeinsam/api-vokabular-v3.js",
       "marke": "function ohneStornoMarke(",
-      "sha256": "013be828b0a60dc7cf85feea556540a638ce9814d414b5820ecc5fe24bf1f29d"
+      "sha256": "72e92b6f574844b4c2e5ab3d61329d29a36c3ab34c6ad10bd0d36be15d84236c"
     },
     {
       "datei": "functions/gemeinsam/api-vokabular-v3.js",
-      "marke": "function rueckgabeUmbenennen(",
-      "sha256": "3900077d689f6a208074679631bc763681501b37a91d494e8c1501f9b9c94d64"
+      "marke": "function stornoFelderUmbenennen(",
+      "sha256": "9bed3dd0f1ab0e84e39007a49a7a7cb6a39053e9bef1e84664f3434b0ed57dfe"
     },
     {
       "datei": "functions/gemeinsam/api-vokabular-v3.js",
       "marke": "function zeilenMitRueckgabe(",
-      "sha256": "cd547357c77c610f758225a2ceada932920ce10828e54f9657a7f644bea129fe"
+      "sha256": "e40266d25278f19db9a2cf77d121000b151201016d08d2cec373701592073d64"
     },
     {
       "datei": "functions/gemeinsam/api-vokabular-v3.js",
@@ -138,7 +138,7 @@
   ],
   "zwilling": {
     "src/stored/bon-layout.ts": "a032c4c58d794fab0cf97cfe0be74ead3842ec6201d4318bbd554e8360561bbe",
-    "src/stored/draht.ts": "62f167be17c45b436c77b5583fc950bfc4492ff58e31f24689d372642e95bf15",
+    "src/stored/draht.ts": "fdbc30b0dc7206e851bfb3131bd89107a934fcae9308ff0c48144110f3abec7f",
     "src/stored/einstellungen.ts": "b6cf97a09d9ac68cb8d14ef7eb3ade5684028d39a2aa6dd60353bc83d32fce6b",
     "src/stored/index.ts": "949e6ad7d35fbd49c5276598ca0c9ef6edefacc3e58e899b5d8598ebf5bca20c"
   }

@@ -57,7 +57,7 @@ export function readManualReceipt(roh: unknown): ManualReceipt | undefined {
 }
 
 /**
- * Fehlercodes von `createReceipt` zur Nacherfassung (Vertrag `errorCodes.manualReceipt`).
+ * Fehlercodes von `createReceipt` und `cancelReceipt` zur Nacherfassung (Vertrag `errorCodes.manualReceipt`).
  * `manual_receipt_duplicate` traegt in `details.receiptId` den Beleg, der den Handbeleg
  * schon nacherfasst hat: nicht erneut senden, sondern diesen Beleg nehmen.
  */
