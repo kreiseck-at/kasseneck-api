@@ -4,7 +4,7 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.58.1 - noch nicht veröffentlicht
+## 1.58.1 - 2026-12-20
 
 Discount voucher on the receipt as signed (backend spec 2026-12-20-rabattgutschein-verteilung). Reason: the server takes staff tips, deposits and invoice payments out before it applies a discount voucher (`promo`) and caps it at what is left; the receipt calculated with the whole total. The tax table differed from the QR code, and a voucher above the value of the goods printed a wrong, sometimes negative total. What was signed was always right. Carried over from 0.44.0.
 
