@@ -304,6 +304,8 @@ function leseStorno(eintrag: Cancellation): Cancellation {
       // Teilerstattung: nur ganze Cent ab 1.
       ...(istBetrag(p.amountCents) ? { amountCents: p.amountCents } : {}),
       ...(istBetrag(p.alreadyRefundedCents) ? { alreadyRefundedCents: p.alreadyRefundedCents } : {}),
+      // Auch 0: die Rabattzeile ist zu, dieser Storno nahm nichts mehr von ihr zurueck.
+      ...(istBetrag(p.discountCents) || p.discountCents === 0 ? { discountCents: p.discountCents } : {}),
     })),
     ...(eintrag.promoAdjustmentCents && typeof eintrag.promoAdjustmentCents === 'object'
       ? { promoAdjustmentCents: Object.fromEntries(Object.entries(eintrag.promoAdjustmentCents).map(([k, v]) => [k, Number(v)])) }

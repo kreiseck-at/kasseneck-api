@@ -249,6 +249,13 @@ export type CancelReceiptOptions = {
    */
   items?: (CancellationItem | CancellationAmountItem)[];
   /**
+   * `true`: die Rabattzeilen des Belegs gehen anteilig mit der stornierten Ware zurueck (Server 2026-12). 3 x 10,00 mit 6,00
+   * Rabatt: ein Stueck bringt 8,00 statt 10,00. Rabattzeilen in `items` zaehlen dann nicht. Wer [payments] selbst nennt,
+   * rechnet den Anteil mit [proratedDiscountCents]. Ohne das Feld gilt genau, was in `items` steht; ginge damit mehr
+   * zurueck als bezahlt, lehnt der Server ab (`cancellation_refund_exceeds_payment`).
+   */
+  prorateDiscount?: boolean;
+  /**
    * Storno, der waehrend eines Ausfalls auf Papier geschrieben wurde (Server 2026-12): der Zettel des Stornos mit
    * eigener Nummer, immer einzeln (ohne `numberTo` und `count`), nicht zusammen mit [refundAs]. Zuerst den Verkauf
    * nacherfassen, dann seinen Storno. Die Regeln prueft der Server ([MANUAL_RECEIPT_ERROR_CODES]).
@@ -759,6 +766,9 @@ export async function cancelReceipt(transport: InternerTransport, options: Cance
   if (options.refundTip !== undefined && typeof options.refundTip !== 'boolean') {
     throw new KasseneckValidationError('cancelReceipt', 'refundTip muss true oder false sein (oder weglassen)', 'request');
   }
+  if (options.prorateDiscount !== undefined && typeof options.prorateDiscount !== 'boolean') {
+    throw new KasseneckValidationError('cancelReceipt', 'prorateDiscount muss true oder false sein (oder weglassen)', 'request');
+  }
   if (options.tipRefundSource !== undefined && !isTipRefundSource(options.tipRefundSource)) {
     throw new KasseneckValidationError('cancelReceipt', `tipRefundSource: erlaubt sind ${TIP_REFUND_SOURCES.join(', ')}`, 'request');
   }
@@ -795,6 +805,7 @@ export async function cancelReceipt(transport: InternerTransport, options: Cance
   if (zahlungen !== undefined) params.payments = zahlungen;
   if (options.drawerId !== undefined) params.drawerId = ladeKennung('cancelReceipt', options.drawerId);
   if (options.refundTip !== undefined) params.refundTip = options.refundTip;
+  if (options.prorateDiscount !== undefined) params.prorateDiscount = options.prorateDiscount;
   if (options.tipRefundSource !== undefined) params.tipRefundSource = options.tipRefundSource;
   if (options.refundAs !== undefined) params.refundAs = options.refundAs;
   if (options.idempotencyKey !== undefined) params.idempotencyKey = options.idempotencyKey;

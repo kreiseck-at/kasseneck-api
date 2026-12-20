@@ -138,7 +138,7 @@
   ],
   "zwilling": {
     "src/stored/bon-layout.ts": "a032c4c58d794fab0cf97cfe0be74ead3842ec6201d4318bbd554e8360561bbe",
-    "src/stored/draht.ts": "fdbc30b0dc7206e851bfb3131bd89107a934fcae9308ff0c48144110f3abec7f",
+    "src/stored/draht.ts": "05ce07c6ebf1935f80f146dccd01a8a0a45c8193bc9b04e8a6b58c4b0a9ddbfb",
     "src/stored/einstellungen.ts": "b6cf97a09d9ac68cb8d14ef7eb3ade5684028d39a2aa6dd60353bc83d32fce6b",
     "src/stored/index.ts": "949e6ad7d35fbd49c5276598ca0c9ef6edefacc3e58e899b5d8598ebf5bca20c"
   }

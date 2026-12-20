@@ -874,6 +874,21 @@ fully cancelled receipt cannot be cancelled again. On a receipt you have read,
 `remainingQuantities(receipt)` gives the remaining quantities up front (for the
 cancellation dialog); the server has the final word.
 
+**Discounts.** A discount is a line of its own (`kind: 'discount'`, negative).
+With `prorateDiscount: true` the server takes back the share that belongs to the
+cancelled goods: of 3 x 10.00 with 6.00 off, one item returns 8.00. Discount
+lines need not be in `items`. Without the field exactly the named lines go back,
+and the server refuses with `cancellation_refund_exceeds_payment` when that is
+more than was paid.
+
+```ts
+await api.cancelReceipt({ receipt: original, reason: 'customer_cancelled', items: [{ index: 0, quantity: 1 }], prorateDiscount: true });
+```
+
+Sending `payments` yourself? `cancellationRefund(receipt, items).totalCents` is
+what the server pays back (`lineCents` per line, vouchers not included).
+`proratedDiscountCents(receipt, items)` gives only the share of the discount.
+
 Every business error of `cancelReceipt` carries `KasseneckApiError.code` from
 `CANCELLATION_ERROR_CODES` (for example `already_cancelled`,
 `quantity_exceeds_remaining`, `own_receipts_only`):
@@ -928,6 +943,7 @@ result.remainingCents;  // [1490]: what can still be refunded per line
 
 The amount moves no stock and never exceeds what is still open on the line
 (`amount_exceeds_remaining`, the rest per line in `error.details.remainingCents`).
+`refundableAmountsCents(receipt)` gives the same numbers before the first call.
 One line takes either `quantity` or `amountCents`; different lines may mix them.
 Tips, discounts, deposits and receipts with vouchers cannot be refunded by amount
 (`amount_not_allowed`). On the original, `cancellations[].items[]` carries the
