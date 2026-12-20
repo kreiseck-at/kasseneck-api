@@ -109,3 +109,11 @@ test('gespeicherter Beleg: rabattCents wird discountCents', () => {
   const b = fromStoredReceipt(roh as never) as Json;
   assert.deepEqual((b.cancellations ?? b.receipt?.cancellations)[0].items, [{ index: 1, quantity: 0, discountCents: 200 }]);
 });
+
+test('Papierbeleg: Gruende und Codes kommen aus dem Paket selbst', async () => {
+  const paket = await import('../src/index.js');
+  assert.deepEqual([...paket.MANUAL_RECEIPT_REASONS], ['network_outage', 'power_outage', 'device_failure', 'system_outage', 'other', 'outside_premises']);
+  assert.equal(paket.isManualReceiptErrorCode('manual_receipt_duplicate'), true);
+  assert.equal(paket.isManualReceiptErrorCode('receipt_not_found'), false);
+  assert.equal(paket.MANUAL_RECEIPT_ERROR_CODES.length, 5);
+});
