@@ -30,6 +30,7 @@ import {
   type ReceiptSummary,
   type ReceiptSummaryPayload,
   type ReportMonth,
+  type CancellationAmountItem,
   type CancellationItem,
   type CancellationOf,
   type CancellationReason,
@@ -240,8 +241,19 @@ export interface SellReceiptOptions extends ReceiptCommonOptions {
 export type CancelReceiptOptions = {
   /** Grund aus dem Katalog — Pflicht, nur der Anzeigetext landet am Bon. */
   reason: CancellationReason;
-  /** Teilstorno: Positionen (Index im Original) und Mengen. Fehlt = Vollstorno der Restmengen. */
-  items?: CancellationItem[];
+  /**
+   * Teilstorno: Positionen (Index im Original) mit einer Menge (`quantity`) oder einem freien Betrag
+   * (`amountCents`, ganze Cent brutto; Server 2026-12). Verschiedene Positionen duerfen beides mischen, eine
+   * Position nie. Ein Betrag braucht [idempotencyKey]: anders als eine Menge ginge er bei einer Wiederholung
+   * sonst ein zweites Mal durch. Fehlt = Vollstorno der Restmengen.
+   */
+  items?: (CancellationItem | CancellationAmountItem)[];
+  /**
+   * Storno, der waehrend eines Ausfalls auf Papier geschrieben wurde (Server 2026-12): der Zettel des Stornos mit
+   * eigener Nummer, immer einzeln (ohne `numberTo` und `count`), nicht zusammen mit [refundAs]. Zuerst den Verkauf
+   * nacherfassen, dann seinen Storno. Die Regeln prueft der Server ([MANUAL_RECEIPT_ERROR_CODES]).
+   */
+  manualReceipt?: ManualReceipt;
   /** Interne Anmerkung (≤ 200 Zeichen), wird gespeichert, nie gedruckt. */
   note?: string;
   /**
@@ -296,7 +308,7 @@ export type CancelReceiptOptions = {
    */
   refundAs?: 'voucher';
   /**
-   * Schluessel der Wiederholung (1 bis 120 Zeichen), Pflicht mit [refundAs]: die Kasse erzeugt ihn beim
+   * Schluessel der Wiederholung (1 bis 120 Zeichen), Pflicht mit [refundAs] und mit einem Betrag in [items]: die Kasse erzeugt ihn beim
    * Oeffnen der Bestaetigung und schickt ihn bei jedem erneuten Senden mit. Gleicher Schluessel, gleicher
    * Inhalt = derselbe Beleg (`replayed`), nie ein zweiter Gutschein; anderer Inhalt = `idempotency_conflict`.
    */
@@ -308,6 +320,8 @@ export interface CancelReceiptResult {
   receipt: Receipt;
   cancellationOf: CancellationOf;
   remaining: number[];
+  /** Nur, wenn am Original schon ein Betrag erstattet wurde: was je Position noch erstattbar ist, in Cent. */
+  remainingCents?: number[];
   /** Nur mit `refundAs: 'voucher'`: der ausgegebene Gutschein (Klartext-Code nur beim ersten Mal). */
   issuedVouchers?: ReturnIssuedVoucher[];
   /** Nur bei einer Wiederholung mit demselben `idempotencyKey`: `true`, es entstand kein neuer Beleg. */
@@ -675,6 +689,20 @@ function pruefeRueckgabeWahl(wert: unknown, pfad: string): void {
   }
 }
 
+/** Nennt die Storno-Position einen Betrag (Teilerstattung) statt einer Menge? */
+const istBetragsPosition = (pos: CancellationItem | CancellationAmountItem): pos is CancellationAmountItem =>
+  (pos as { amountCents?: unknown } | null)?.amountCents != null;
+
+/** Form einer Betrags-Position; wie viel noch offen ist, weiss nur der Server. */
+function pruefeBetragsPosition(pos: CancellationAmountItem, i: number): void {
+  if (!Number.isInteger(pos.index) || pos.index < 0 || !Number.isSafeInteger(pos.amountCents) || pos.amountCents < 1) {
+    throw new KasseneckValidationError('cancelReceipt', `items[${i}].amountCents muss eine ganze Zahl ab 1 Cent sein`, 'request');
+  }
+  if (pos.quantity != null || pos.returnDisposition != null) {
+    throw new KasseneckValidationError('cancelReceipt', `items[${i}]: entweder amountCents oder quantity; returnDisposition nur mit einer Menge`, 'request');
+  }
+}
+
 /**
  * Storno einer Gutschein-Auszahlung: genau eine positive Barzahlung ohne `refundOf`
  * (das Geld kommt in die Lade zurueck). Alles andere bleibt Rueckzahlung mit negativem Betrag;
@@ -715,6 +743,10 @@ export async function cancelReceipt(transport: InternerTransport, options: Cance
       throw new KasseneckValidationError('cancelReceipt', 'items muss eine nicht leere Liste sein', 'request');
     }
     for (const [i, pos] of options.items.entries()) {
+      if (istBetragsPosition(pos)) {
+        pruefeBetragsPosition(pos, i);
+        continue;
+      }
       if (!Number.isInteger(pos.index) || pos.index < 0 || !Number.isInteger(pos.quantity) || pos.quantity < 1) {
         throw new KasseneckValidationError('cancelReceipt', 'Storno-Menge muss eine ganze Zahl >= 1 sein', 'request');
       }
@@ -737,10 +769,10 @@ export async function cancelReceipt(transport: InternerTransport, options: Cance
     if (options.refundAs !== 'voucher') throw new KasseneckValidationError('cancelReceipt', 'refundAs: erlaubt ist nur voucher (oder weglassen)', 'request');
     if (options.payments != null) throw new KasseneckValidationError('cancelReceipt', 'refundAs und payments gehen nicht zusammen: die Rueckzahlung baut der Server', 'request');
   }
-  if (options.refundAs !== undefined || options.idempotencyKey !== undefined) {
+  if (options.refundAs !== undefined || options.idempotencyKey !== undefined || options.items?.some(istBetragsPosition)) {
     const k = options.idempotencyKey;
     if (typeof k !== 'string' || k.trim() === '' || k.length > BELEG_SCHLUESSEL_MAX) {
-      throw new KasseneckValidationError('cancelReceipt', `idempotencyKey muss ein Text mit 1 bis ${BELEG_SCHLUESSEL_MAX} Zeichen sein (Pflicht mit refundAs)`, 'request');
+      throw new KasseneckValidationError('cancelReceipt', `idempotencyKey muss ein Text mit 1 bis ${BELEG_SCHLUESSEL_MAX} Zeichen sein (Pflicht mit refundAs und mit amountCents)`, 'request');
     }
   }
   const altfeld = ALTE_ZAHLFELDER.find((feld) => (options as unknown as Record<string, unknown>)[feld] != null);
@@ -752,7 +784,7 @@ export async function cancelReceipt(transport: InternerTransport, options: Cance
   if (zahlungen !== undefined) pruefeKartenRueckbuchung(zahlungen, options.receipt);
   const params: Record<string, unknown> = { cashregisterId, originalReceiptId, reason: options.reason };
   if (options.items !== undefined) {
-    params.items = options.items.map((p) => ({
+    params.items = options.items.map((p) => (istBetragsPosition(p) ? { index: p.index, amountCents: p.amountCents } : {
       index: p.index,
       quantity: p.quantity,
       ...(p.returnDisposition !== undefined ? { returnDisposition: p.returnDisposition } : {}),
@@ -766,6 +798,7 @@ export async function cancelReceipt(transport: InternerTransport, options: Cance
   if (options.tipRefundSource !== undefined) params.tipRefundSource = options.tipRefundSource;
   if (options.refundAs !== undefined) params.refundAs = options.refundAs;
   if (options.idempotencyKey !== undefined) params.idempotencyKey = options.idempotencyKey;
+  if (options.manualReceipt != null) params.manualReceipt = options.manualReceipt;
 
   const daten = await transport('cancelReceipt', params);
   return signiertGelesen('cancelReceipt', () => stornoAusHuelle(daten));
@@ -774,7 +807,7 @@ export async function cancelReceipt(transport: InternerTransport, options: Cance
 /** Liest die Storno-Antwort `{ receipt, cancellationOf, remaining }`. */
 function stornoAusHuelle(daten: unknown): CancelReceiptResult {
   const receipt = belegAusHuelle(daten, 'cancelReceipt');
-  const huelle = daten as { cancellationOf?: unknown; remaining?: unknown };
+  const huelle = daten as { cancellationOf?: unknown; remaining?: unknown; remainingCents?: unknown };
   const bezug = huelle.cancellationOf as { receiptId?: unknown; fullReceiptId?: unknown; timeStamp?: unknown } | undefined;
   if (bezug == null || typeof bezug.receiptId !== 'string') {
     throw antwortfehler('cancelReceipt', 'Antwort enthaelt keinen Bezug (data.cancellationOf fehlt)');
@@ -790,6 +823,8 @@ function stornoAusHuelle(daten: unknown): CancelReceiptResult {
       ...(typeof bezug.timeStamp === 'string' && bezug.timeStamp !== '' ? { timeStamp: bezug.timeStamp } : {}),
     },
     remaining: huelle.remaining as number[],
+    ...(Array.isArray(huelle.remainingCents) && huelle.remainingCents.every((n) => Number.isInteger(n))
+      ? { remainingCents: huelle.remainingCents as number[] } : {}),
     ...rueckgabeGutscheine(daten),
   };
 }

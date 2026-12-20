@@ -159,7 +159,10 @@ function stornoDaten(data: Record<string, unknown>): ReceiptCancelledEventData {
   return {
     ...belegDaten(data),
     cancellationOf: cancellationOf === '' ? null : cancellationOf,
-    cancelledItems: (cancelledItems as Record<string, unknown>[]).map((p) => ({ index: ganzOderNull(p['index']), quantity: ganzOderNull(p['quantity']) })),
+    cancelledItems: (cancelledItems as Record<string, unknown>[]).map((p) => ({
+      index: ganzOderNull(p['index']), quantity: ganzOderNull(p['quantity']),
+      ...(ganzOderNull(p['amountCents']) !== null ? { amountCents: p['amountCents'] as number } : {}),
+    })),
     refunds: (refunds as Record<string, unknown>[]).map((r) => ({
       refundOf: textOderNull(r['refundOf']), amountCents: ganzOderNull(r['amountCents']), method: textOderNull(r['method']),
     })),

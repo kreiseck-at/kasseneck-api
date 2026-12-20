@@ -288,6 +288,8 @@ export function readRegistrationInfo(roh: { cardRegisteredAt?: unknown; cashregi
   return { cardRegisteredAt: zeit(roh.cardRegisteredAt), cashregisterRegisteredAt: zeit(roh.cashregisterRegisteredAt) };
 }
 
+const istBetrag = (w: unknown): w is number => typeof w === 'number' && Number.isSafeInteger(w) && w > 0;
+
 function leseStorno(eintrag: Cancellation): Cancellation {
   return {
     ...(eintrag.receiptId !== undefined ? { receiptId: eintrag.receiptId } : {}),
@@ -299,6 +301,9 @@ function leseStorno(eintrag: Cancellation): Cancellation {
       index: Number(p.index),
       quantity: Number(p.quantity),
       ...(isReturnDisposition(p.returnDisposition) ? { returnDisposition: p.returnDisposition } : {}),
+      // Teilerstattung: nur ganze Cent ab 1.
+      ...(istBetrag(p.amountCents) ? { amountCents: p.amountCents } : {}),
+      ...(istBetrag(p.alreadyRefundedCents) ? { alreadyRefundedCents: p.alreadyRefundedCents } : {}),
     })),
     ...(eintrag.promoAdjustmentCents && typeof eintrag.promoAdjustmentCents === 'object'
       ? { promoAdjustmentCents: Object.fromEntries(Object.entries(eintrag.promoAdjustmentCents).map(([k, v]) => [k, Number(v)])) }
@@ -306,6 +311,7 @@ function leseStorno(eintrag: Cancellation): Cancellation {
     ...(eintrag.refundedByPayment && typeof eintrag.refundedByPayment === 'object' && !Array.isArray(eintrag.refundedByPayment)
       ? { refundedByPayment: gueltigeRueckzahlungen(eintrag.refundedByPayment) }
       : {}),
+    ...(typeof eintrag.idempotencyKey === 'string' && eintrag.idempotencyKey !== '' ? { idempotencyKey: eintrag.idempotencyKey } : {}),
   };
 }
 

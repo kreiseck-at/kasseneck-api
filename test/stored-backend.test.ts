@@ -191,6 +191,10 @@ test('stored-backend: Belege mit Firma und Layout wie belegAntwort und Rand des 
     { ...storno, lagerStandortId: 'van-1', items: storno.items.map((it: Json, i: number) => (i === 0 ? { ...it, articleId: 'rye-bread', originalIndex: 0, rueckgabe: 'defekt' } : it)) },
     { ...storno, items: storno.items.map((it: Json) => ({ ...it, articleId: 'rye-bread', rueckgabe: 'verloren' })) },
     { ...docs[2], lagerStandortId: 'store-1', cancellations: [{ receiptId: 'X-2', at: 1, by: null, note: null, items: [{ index: 0, quantity: 1, rueckgabe: 'entsorgt' }] }] },
+    // Teilerstattung: Betraege an den Eintraegen des Originals und der Bezug an der Zeile des Storno-Belegs.
+    { ...docs[2], cancellations: [{ receiptId: 'X-3', at: 1, by: null, note: null, items: [{ index: 0, quantity: 0, betragCents: 3510 }, { index: 1, quantity: 1, ausgleichCents: 100, rueckgabe: 'defekt' }], idempotencyKey: 'k-1', idemPruefsumme: 'p-1', marke: 'm3' }] },
+    { ...docs[2], ewpVorOrt: true },
+    { ...storno, items: storno.items.map((it: Json, i: number) => (i === 0 ? { ...it, teilbetragZu: 0 } : it)) },
     // Alter Kartenbeleg ohne payments[]: die Kartenfelder gehen an die Kasse hinaus wie die Anbieterdaten in payments[].
     (() => { const { payments: _p, ...alt } = docs[1]; return { ...alt, cardPaymentId: 'cp-1', cardPaymentData: { terminal: 'T1' }, creditCardProvider: 'sumup' }; })(),
   ];

@@ -66,6 +66,11 @@ export interface ReceiptItem {
   /** Nur an Storno-Zeilen mit `articleId`: wohin die Ware ging (Lager-Kern Stufe 2). */
   returnDisposition?: ReturnDisposition;
   /**
+   * Nur an den Zeilen einer Teilerstattung im Storno-Beleg („Teilerstattung“, „Bereits erstattet“): Index der
+   * Position im Original. Setzt der Server; geht nie hinaus.
+   */
+  partialRefundOf?: number;
+  /**
    * Zusatz-Kacheln (1.27.0): Index der Hauptposition im selben Beleg; nur an
    * Zusatzpositionen. Der Server prueft: ganze Zahl, zeigt nach vorne auf eine
    * Warenposition, die selbst kein Zusatz ist (`invalid_add_on_reference`).
@@ -219,6 +224,8 @@ export interface ReceiptItemPayloadRead {
   originalIndex?: number | null;
   /** Storno-Zeile mit `articleId`: Rueckgabe-Wahl, siehe [ReceiptItem.returnDisposition]. */
   returnDisposition?: string | null;
+  /** Zeile einer Teilerstattung, siehe [ReceiptItem.partialRefundOf]. */
+  partialRefundOf?: number | null;
   /** Hauptposition eines Zusatzes, siehe [ReceiptItem.addOnOf]. */
   addOnOf?: number | null;
   /** Pfandzeile, siehe [ReceiptItem.depositTypeId] und die folgenden Felder. */
@@ -344,6 +351,7 @@ export function fromReceiptItemPayload(payload: ReceiptItemPayloadRead): Receipt
     // unbekannter Wert faellt weg wie am Rand des Servers).
     ...(Number.isInteger(payload.originalIndex) && (payload.originalIndex as number) >= 0 ? { originalIndex: payload.originalIndex as number } : {}),
     ...(isReturnDisposition(payload.returnDisposition) ? { returnDisposition: payload.returnDisposition } : {}),
+    ...(istIndex(payload.partialRefundOf) ? { partialRefundOf: payload.partialRefundOf } : {}),
     // Zusatz-Kacheln: Verweis auf die Hauptposition (nur eine ganze Zahl >= 0).
     ...(istIndex(payload.addOnOf) ? { addOnOf: payload.addOnOf } : {}),
   };

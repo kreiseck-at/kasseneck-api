@@ -169,15 +169,28 @@ test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 
   assert.deepEqual([...vokabular.endpoints['v3Routed']!].sort(), [...vokabular.endpoints['public']!].sort());
 });
 
+// Anmeldung der Taxi-App (Server 2026-12): nur das Dart-Paket ruft sie, die Taxi-App ist eine Flutter-App. Bewusst nicht
+// in diesem Paket; wer einen davon aufnimmt, streicht ihn hier.
+const NUR_TAXI_APP = ['checkTaxiPin', 'openTaxiSession', 'activateTaxiSession', 'getTaxiContext', 'unpairTaxiDevice', 'reportTaxiDuty'];
+const ohneTaxiApp = (namen: readonly string[]): string[] => namen.filter((name) => !NUR_TAXI_APP.includes(name));
+
+test('v3: die ausgenommenen Aufrufe der Taxi-App stehen im Vertrag und nicht im Paket', () => {
+  for (const name of NUR_TAXI_APP) {
+    assert.ok(vokabular.endpoints['register']!.includes(name) && vokabular.endpoints['registerInternal']!.includes(name), name);
+    assert.ok(!(POS_CALLS as readonly string[]).includes(name) && !(PUBLIC_CALLS as readonly string[]).includes(name), name);
+  }
+});
+
 test('v3: POS_CALLS ist deckungsgleich mit endpoints.register (85, seit 1.45.0 mit getCardSdkToken, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.48.0 mit dem Verbindungsprotokoll, seit 1.52.0 mit reportMyPrinterAddress, seit 1.53.0 mit den sechs Kunden-Aufrufen)', () => {
-  assert.deepEqual([...POS_CALLS], vokabular.endpoints['register']);
+  assert.deepEqual([...POS_CALLS], ohneTaxiApp(vokabular.endpoints['register']!));
   assert.equal(POS_CALLS.length, 85);
 });
 
 test('v3: nur ueber den Kassenweg gehen genau die 72 Namen aus endpoints.registerInternal (seit 1.55.0 ohne Gutschein pruefen und nachdrucken)', () => {
-  const alle = new Set<string>([...PUBLIC_CALLS, ...POS_CALLS, ...vokabular.endpoints['registerInternal']!]);
+  const intern = ohneTaxiApp(vokabular.endpoints['registerInternal']!);
+  const alle = new Set<string>([...PUBLIC_CALLS, ...POS_CALLS, ...intern]);
   const nurKasse = [...alle].filter((name) => isPosOnlyCall(name)).sort();
-  assert.deepEqual(nurKasse, [...vokabular.endpoints['registerInternal']!].sort());
+  assert.deepEqual(nurKasse, intern.sort());
   assert.equal(nurKasse.length, 72);
   assert.equal(isPosOnlyCall('checkVoucher'), false);
   assert.equal(isPosOnlyCall('reprintVoucherLabel'), false);

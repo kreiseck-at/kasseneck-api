@@ -114,27 +114,35 @@ const ohneMarke = (o: unknown): unknown => {
   return rest;
 };
 
+/** Interne Felder eines Eintrags in `cancellations[]` (Zwilling von `EINTRAG_INTERN`): Marke und Pruefsumme des Wiederholungsschluessels. */
+const EINTRAG_INTERN = [MARKE, 'idemPruefsumme'] as const;
+const eintragOhneInternes = (o: unknown): unknown =>
+  (istObjekt(o) ? Object.fromEntries(Object.entries(o).filter(([k]) => !(EINTRAG_INTERN as readonly string[]).includes(k))) : o);
+
 /**
  * Interne Dokumentfelder eines Belegs, die keine Antwort traegt (Zwilling von
  * storno-core.INTERNE_BELEG_FELDER): der Lager-Standort der Kasse, den
- * createReceipt fuer die Lagerbuchung an den Beleg kopiert, sowie Lade und
- * Schicht, in deren Kassenstand der Beleg zaehlt.
+ * createReceipt fuer die Lagerbuchung an den Beleg kopiert, Lade und Schicht,
+ * in deren Kassenstand der Beleg zaehlt, sowie die EWP-Vormerkung.
  */
-const INTERNE_BELEG_FELDER = ['lagerStandortId', 'ladeId', 'schichtId', 'ausserhalbSchicht'] as const;
+const INTERNE_BELEG_FELDER = ['lagerStandortId', 'ladeId', 'schichtId', 'ausserhalbSchicht', 'ewpVorOrt'] as const;
 
 /** Rueckgabe-Wahl innen -> aussen (Katalog RUECKGABE; stored.test.ts vergleicht mit dem Vertrag). */
 export const _RUECKGABE_NACH_AUSSEN: Readonly<Record<string, string>> = Object.freeze({ lager: 'restock', defekt: 'defective', entsorgt: 'disposed' });
 
+/** Betraege einer Teilerstattung in `cancellations[].items[]`, innen -> aussen (Zwilling von `STORNO_ZEILE`). */
+const STORNO_ZEILE: Readonly<Record<string, string>> = Object.freeze({ betragCents: 'amountCents', ausgleichCents: 'alreadyRefundedCents' });
+
 /**
  * Zwilling von `rueckgabeUmbenennen` (Rand): `rueckgabe` heisst aussen
- * `returnDisposition`, an Ort und Stelle; ein Wert ausserhalb des Katalogs
- * faellt weg (der Server schreibt dafuer eine Warnzeile).
+ * `returnDisposition`, an Ort und Stelle, ebenso die Betraege aus [STORNO_ZEILE];
+ * ein Wert ausserhalb des Katalogs faellt weg (der Server schreibt dafuer eine Warnzeile).
  */
 function rueckgabeUmbenennen(o: unknown): unknown {
-  if (!istObjekt(o) || !hat(o, 'rueckgabe')) return o;
+  if (!istObjekt(o) || !(hat(o, 'rueckgabe') || Object.keys(STORNO_ZEILE).some((k) => hat(o, k)))) return o;
   const raus: Objekt = {};
   for (const [k, w] of Object.entries(o)) {
-    if (k !== 'rueckgabe') { raus[k] = w; continue; }
+    if (k !== 'rueckgabe') { raus[hat(STORNO_ZEILE, k) ? STORNO_ZEILE[k]! : k] = w; continue; }
     if (typeof w === 'string' && hat(_RUECKGABE_NACH_AUSSEN, w)) raus.returnDisposition = _RUECKGABE_NACH_AUSSEN[w];
   }
   return raus;
@@ -228,7 +236,7 @@ export function _storedReceiptInner(doc: unknown, functionName: string): Objekt 
   const { [STORNO_MARKE]: _s, ...beleg } = doc;
   for (const feld of INTERNE_BELEG_FELDER) delete beleg[feld];
   if (hat(beleg, 'cancellationOf')) beleg.cancellationOf = ohneMarke(beleg.cancellationOf);
-  if (Array.isArray(beleg.cancellations)) beleg.cancellations = beleg.cancellations.map(ohneMarke);
+  if (Array.isArray(beleg.cancellations)) beleg.cancellations = beleg.cancellations.map(eintragOhneInternes);
   return beleg;
 }
 

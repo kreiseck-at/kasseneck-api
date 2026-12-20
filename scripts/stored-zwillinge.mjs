@@ -36,7 +36,7 @@ export const BACKEND_STELLEN = [
   ['functions/gemeinsam/api-vokabular-v3.js', 'function werteAbbilden('],
   ['functions/gemeinsam/api-vokabular-v3.js', 'function bezugOhneMarke('],
   ['functions/gemeinsam/api-vokabular-v3.js', 'function ohneStornoMarke('],
-  ['functions/gemeinsam/api-vokabular-v3.js', 'function rueckgabeUmbenennen('],
+  ['functions/gemeinsam/api-vokabular-v3.js', 'function stornoFelderUmbenennen('],
   ['functions/gemeinsam/api-vokabular-v3.js', 'function zeilenMitRueckgabe('],
   ['functions/gemeinsam/api-vokabular-v3.js', 'function belegRueckgabeNachAussen('],
   ['functions/gemeinsam/api-vokabular-v3.js', 'function belegNachAussen('],

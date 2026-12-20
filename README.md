@@ -912,6 +912,34 @@ a second one.
 
 `createCancelReceipt` and cancelling through `createReceipt` are gone in 1.0.
 
+**Refund of a free amount** (since 1.57.0, server of December 2026). When a line
+was sold once and only part of its price goes back, name the amount instead of a
+quantity:
+
+```ts
+const result = await api.cancelReceipt({
+  receipt: original,
+  reason: 'other',
+  items: [{ index: 0, amountCents: 3510 }],  // 35.10 of 50.00, gross
+  idempotencyKey: 'refund-4711',             // required with amountCents
+});
+result.remainingCents;  // [1490]: what can still be refunded per line
+```
+
+The amount moves no stock and never exceeds what is still open on the line
+(`amount_exceeds_remaining`, the rest per line in `error.details.remainingCents`).
+One line takes either `quantity` or `amountCents`; different lines may mix them.
+Tips, discounts, deposits and receipts with vouchers cannot be refunded by amount
+(`amount_not_allowed`). On the original, `cancellations[].items[]` carries the
+refunded `amountCents` with `quantity: 0`.
+
+**Cancellation written on paper** (since 1.57.0). A cancellation handwritten during
+an outage is recorded like a paper sale, with `manualReceipt` and the paper's own
+number: record the sale first, then
+`cancelReceipt({ …, manualReceipt: { number, date, time, reason } })`. Always one
+at a time, without `numberTo`. The same paper twice is `manual_receipt_duplicate`
+(`MANUAL_RECEIPT_ERROR_CODES`).
+
 **Refund as a voucher.** With `refundAs: 'voucher'` the customer gets a new
 multi-purpose voucher of the return type (`vouchers.returnType` from
 `listVoucherTypes` or the register settings) instead of money, also for a

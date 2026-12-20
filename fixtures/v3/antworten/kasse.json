@@ -4,7 +4,7 @@
     "default": {
       "sha256": "6ee09344ab4e5961f9f5cd75015e3b0c83a53348d7a62d58c34c5306dc8ccb33",
       "head": [],
-      "inputsSha256": "8bb15249cfbd653fd59af604a96405c41e3e7b90a539a27a5c8203fae78ff4d2",
+      "inputsSha256": "13c46ed78f670be4ee0b8b0f6b33bef8c6bf4c04b6593227797131583b598a68",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "ac140f063a4e54d9f4f45227438b2fe87123c04f3a5b9231aae75d668284f29c",
+      "sha256": "54ac5cda98462469a5ef5679d1d699fb761fa172ffb7f63aad82fb1bb0c383a7",
       "head": [
         "channel",
         "note"
       ],
-      "inputsSha256": "81f1072590ecc048303091c43ee6395ebff2ee1426b21e16a77089c3a1fefb96",
+      "inputsSha256": "6891fdc323fe7073fd180720a0604def8b7ed288cdf352b5a3d808f7be546bd9",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -589,6 +589,37 @@
               "code": "method_not_allowed"
             },
             "code": "method_not_allowed"
+          }
+        },
+        {
+          "case": "taxi_success",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "code": "EXMPXV29",
+            "label": "Handy",
+            "deviceKind": "taxi"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "deviceId": "auto1",
+              "deviceSecret": "EXAMPLEB59E65C4AAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "ownerUid": "kw_betrieb1",
+              "cashregisterId": "KASSE1",
+              "companyName": "Café Welt",
+              "cashregisterLabel": "Theke 1",
+              "testEnvironment": false,
+              "inherited": null,
+              "deviceKind": "taxi",
+              "driverName": "Ben Kellner"
+            }
           }
         }
       ]
@@ -35661,6 +35692,58 @@
           }
         },
         {
+          "case": "success_printer",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "appVersion": "1.0.28",
+            "platform": "ios",
+            "osVersion": "14",
+            "model": "Tab A9",
+            "events": [
+              {
+                "at": 1790409597000,
+                "kind": "printer",
+                "step": "search",
+                "code": "ok",
+                "way": "mfi",
+                "count": 1,
+                "device": "SM-S230i / 3_0 / jp.star-m.starpro"
+              },
+              {
+                "at": 1790409598000,
+                "kind": "printer",
+                "step": "send",
+                "code": "no_reply",
+                "way": "network",
+                "bytes": 900,
+                "sentBytes": 640,
+                "reply": "30",
+                "durationMs": 1800
+              },
+              {
+                "at": 1790409599000,
+                "kind": "printer",
+                "step": "print",
+                "code": "ok"
+              }
+            ]
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "accepted": 2,
+              "dropped": 1
+            }
+          }
+        },
+        {
           "case": "success_cashier",
           "method": "POST",
           "caller": "register_user_cashier",
@@ -37043,6 +37126,1505 @@
               "address": null,
               "addressText": null,
               "vatId": "ATU12345675"
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "checkTaxiPin": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "get",
+          "method": "GET",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "pin": ""
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: deviceId, deviceSecret, pin",
+            "data": {
+              "errors": [
+                {
+                  "field": "deviceId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "deviceSecret",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "pin",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "device_unknown",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "device_cashregister",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "device_locked",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "pin_wrong",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0006"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Anmeldung fehlgeschlagen.",
+            "data": {
+              "code": "login_failed"
+            },
+            "code": "login_failed"
+          }
+        },
+        {
+          "case": "lock",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zu viele Fehlversuche. Bitte in 25 Sekunden erneut.",
+            "data": {
+              "retryAfterSec": 25,
+              "code": "too_many_attempts"
+            },
+            "code": "too_many_attempts"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "driverName": "Anna Chef"
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "openTaxiSession": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "get",
+          "method": "GET",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "pin": ""
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: deviceId, deviceSecret, pin",
+            "data": {
+              "errors": [
+                {
+                  "field": "deviceId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "deviceSecret",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "pin",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "device_unknown",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "device_cashregister",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "device_locked",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "pin_wrong",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0006"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Anmeldung fehlgeschlagen.",
+            "data": {
+              "code": "login_failed"
+            },
+            "code": "login_failed"
+          }
+        },
+        {
+          "case": "lock",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zu viele Fehlversuche. Bitte in 25 Sekunden erneut.",
+            "data": {
+              "retryAfterSec": 25,
+              "code": "too_many_attempts"
+            },
+            "code": "too_many_attempts"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "customToken": "EXAMPLE-custom-token-EDD9CF49",
+              "sessionId": "11111111-2222-4333-8444-555555555555",
+              "expiresAt": 1790409720000,
+              "driver": {
+                "id": "ru_chef",
+                "name": "Anna Chef",
+                "manager": true
+              }
+            }
+          }
+        },
+        {
+          "case": "pin_missing",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte die PIN eingeben.",
+            "data": {
+              "code": "pin_required"
+            },
+            "code": "pin_required"
+          }
+        },
+        {
+          "case": "code_success",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "customToken": "EXAMPLE-custom-token-AC4B000A",
+              "sessionId": "11111111-2222-4333-8444-555555555555",
+              "expiresAt": 1790409720000,
+              "driver": {
+                "id": "ru_kellner",
+                "name": "Ben Kellner",
+                "manager": false
+              }
+            }
+          }
+        },
+        {
+          "case": "credential_failed",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Anmeldung derzeit nicht möglich – bitte den Betreiber verständigen.",
+            "data": {
+              "code": "login_unavailable"
+            },
+            "code": "login_unavailable"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "activateTaxiSession": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE3"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung gehört zu einer anderen Kasse – bitte dort neu anmelden.",
+            "data": {
+              "code": "session_other_cashregister"
+            },
+            "code": "session_other_cashregister"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "driver": {
+                "id": "ru_chef",
+                "name": "Anna Chef",
+                "manager": true
+              },
+              "cashregisterId": "KASSE1"
+            }
+          }
+        },
+        {
+          "case": "success_already",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "driver": {
+                "id": "ru_kellner",
+                "name": "Ben Kellner",
+                "manager": false
+              },
+              "cashregisterId": "KASSE1"
+            }
+          }
+        },
+        {
+          "case": "session_old",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung beendet – bitte neu anmelden.",
+            "data": {
+              "code": "session_ended"
+            },
+            "code": "session_ended"
+          }
+        },
+        {
+          "case": "device_locked",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "getTaxiContext": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE3"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung gehört zu einer anderen Kasse – bitte dort neu anmelden.",
+            "data": {
+              "code": "session_other_cashregister"
+            },
+            "code": "session_other_cashregister"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "ownerUid": "kw_betrieb1",
+              "company": "Café Welt",
+              "cashregisterId": "KASSE1",
+              "deviceId": "dev_taxi",
+              "driver": {
+                "id": "ru_chef",
+                "name": "Anna Chef",
+                "manager": true
+              },
+              "severalDrivers": true
+            }
+          }
+        },
+        {
+          "case": "success_already",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "ownerUid": "kw_betrieb1",
+              "company": "Café Welt",
+              "cashregisterId": "KASSE1",
+              "deviceId": "dev_taxi",
+              "driver": {
+                "id": "ru_kellner",
+                "name": "Ben Kellner",
+                "manager": false
+              },
+              "severalDrivers": true
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "unpairTaxiDevice": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "get",
+          "method": "GET",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "pin": ""
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: deviceId, deviceSecret, pin",
+            "data": {
+              "errors": [
+                {
+                  "field": "deviceId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "deviceSecret",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "pin",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "device_unknown",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "device_cashregister",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "device_locked",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "pin_wrong",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0006"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Anmeldung fehlgeschlagen.",
+            "data": {
+              "code": "login_failed"
+            },
+            "code": "login_failed"
+          }
+        },
+        {
+          "case": "lock",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zu viele Fehlversuche. Bitte in 25 Sekunden erneut.",
+            "data": {
+              "retryAfterSec": 25,
+              "code": "too_many_attempts"
+            },
+            "code": "too_many_attempts"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "id": "dev_taxi"
+            }
+          }
+        },
+        {
+          "case": "no_manager",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_taxi",
+            "deviceSecret": "EXAMPLEF4B2146DAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "pin": "0002"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Dafür braucht es die PIN eines Chefs.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "reportTaxiDuty": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxi_driver_prepared",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "plate_invalid",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "plate": "SL/1234"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte Eingaben prüfen.",
+            "data": {
+              "errors": [
+                {
+                  "field": "plate",
+                  "message": "Das ist kein Kennzeichen (Buchstaben, Ziffern, höchstens 12 Zeichen)."
+                }
+              ],
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "plate": "SL-5678TX",
+            "app": "taxi-app/2.0.0+1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "driver": {
+                "id": "ru_kellner",
+                "name": "Ben Kellner",
+                "manager": false
+              },
+              "severalDrivers": true,
+              "bookedCars": 2,
+              "activeCars": 1
+            }
+          }
+        },
+        {
+          "case": "success_empty",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "driver": {
+                "id": "ru_kellner",
+                "name": "Ben Kellner",
+                "manager": false
+              },
+              "severalDrivers": true,
+              "bookedCars": 2,
+              "activeCars": 1
             }
           }
         },

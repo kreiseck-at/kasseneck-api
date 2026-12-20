@@ -105,6 +105,10 @@ export const CANCELLATION_ERROR_CODES = Object.freeze([
   'idempotency_key_required',               // refundAs ohne idempotencyKey
   // Zahlung auf Rechnung (Server 2026-11): ein Zahlungsbeleg wird nur im Kundenbereich bei der Rechnung storniert
   'invoice_payment_not_cancellable',        // Original ist ein Zahlungsbeleg (Positionen invoice_payment)
+  // Teilerstattung ueber einen Betrag (items[].amountCents, Server 2026-12)
+  'invalid_refund_amount',                  // kein ganzer Betrag ab 1 Cent, oder zusammen mit Menge bzw. Rueckgabe-Wahl
+  'amount_exceeds_remaining',               // mehr, als noch offen ist (details.remainingCents je Position)
+  'amount_not_allowed',                     // Trinkgeld, Rabatt, Pfand, Beleg mit Gutschein, Position ohne Preis
   // Anmeldung und Rand (errorCodes.auth ohne Partner-Zugang, errorCodes.edge)
   'account_not_found',
   'action_confirmation_required',
@@ -187,6 +191,27 @@ export interface CancellationItem {
 }
 
 /**
+ * Eine Position, von der ein freier Betrag statt einer Menge zurueckgeht (`cancelReceipt`, Server 2026-12): ganze
+ * Cent brutto, hoechstens, was von der Position noch offen ist. Bewegt keine Ware, darum ohne Rueckgabe-Wahl.
+ */
+export interface CancellationAmountItem {
+  index: number;
+  amountCents: number;
+  quantity?: undefined;
+  returnDisposition?: undefined;
+}
+
+/**
+ * Position in einem Eintrag von `cancellations[]`. Nach einer Teilerstattung ist `quantity` 0 und `amountCents` der
+ * erstattete Betrag. Nimmt ein spaeterer Storno den Rest der Position, nennt `alreadyRefundedCents`, was er deshalb
+ * weniger zurueckgab.
+ */
+export interface CancellationEntryItem extends CancellationItem {
+  amountCents?: number;
+  alreadyRefundedCents?: number;
+}
+
+/**
  * Eintrag in `cancellations[]` am Original. `pending` = Reservierung, die
  * das Backend vor der Buchung setzt und danach ersetzt; sie zaehlt fuer die
  * Restmengen nur, solange sie frisch ist (siehe [remainingQuantities]).
@@ -197,7 +222,7 @@ export interface Cancellation {
   at: number;
   by: string | null;
   note: string | null;
-  items: CancellationItem[];
+  items: CancellationEntryItem[];
   /**
    * Rabattgutschein-Ausgleich, den DIESER Storno gewaehrt hat — Cent je
    * Steuertopf des Backends (`amountRateStandard`, `amountRateReduced1`, …).
@@ -217,6 +242,8 @@ export interface Cancellation {
    * `pending`-Eintrag vorhanden, sobald reserviert wird.
    */
   refundedByPayment?: Record<string, number>;
+  /** Schluessel der Wiederholung, mit dem dieser Storno gesendet wurde; fehlt ohne Schluessel. */
+  idempotencyKey?: string;
 }
 
 /** Ab wann eine liegengebliebene Reservierung nicht mehr zaehlt (wie im Backend). */
@@ -226,16 +253,26 @@ export const CANCELLATION_RESERVATION_MS = 120_000;
  * Restmenge je Position eines Belegs — Belegmenge minus alles, was storniert
  * oder frisch reserviert ist; nie unter null. Fuer den Storno-Dialog der Kasse
  * (Reste anzeigen, bevor der Server gefragt wird). Die Wahrheit hat der Server.
+ *
+ * Eine Teilerstattung ueber einen Betrag nimmt keine Menge; ist der Wert einer Position damit ganz erstattet, ist
+ * auch ihre Restmenge 0. Was an einem Beleg mit Rabatt darueber hinaus gilt, weiss nur der Server.
  */
 export function remainingQuantities(receipt: Receipt, nowMs: number = Date.now()): number[] {
   const rest = receipt.items.map((item) => item.quantity);
+  const erstattet = receipt.items.map(() => 0);
+  const mitBetrag = new Set<number>();
   for (const eintrag of receipt.cancellations ?? []) {
     if (eintrag.pending === true && eintrag.at < nowMs - CANCELLATION_RESERVATION_MS) continue;
     for (const pos of eintrag.items) {
       if (Number.isInteger(pos.index) && pos.index >= 0 && pos.index < rest.length) {
         rest[pos.index] = Math.max(0, (rest[pos.index] ?? 0) - pos.quantity);
+        erstattet[pos.index]! += pos.quantity * receipt.items[pos.index]!.priceCents + (pos.amountCents ?? 0) - (pos.alreadyRefundedCents ?? 0);
+        if ((pos.amountCents ?? 0) > 0) mitBetrag.add(pos.index);
       }
     }
+  }
+  for (const i of mitBetrag) {
+    if (Math.round(receipt.items[i]!.quantity * receipt.items[i]!.priceCents - erstattet[i]!) <= 0) rest[i] = 0;
   }
   return rest;
 }

@@ -30,6 +30,8 @@ export {
 export {
   type CancellationOf,
   type CancellationItem,
+  type CancellationAmountItem,
+  type CancellationEntryItem,
   type Cancellation,
   type CancellationReason,
   type CancellationErrorCode,
