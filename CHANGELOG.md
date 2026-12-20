@@ -4,7 +4,21 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 0.43.0 (unveröffentlicht)
+## 0.44.0 (unveröffentlicht)
+
+Rabattgutschein (`promo`) am Bon wie am signierten Beleg. Der Server nimmt Trinkgeld für Mitarbeiter, Pfand und Zahlungen auf
+Rechnungen vor dem Abzug heraus und deckelt den Gutschein auf den Rest; der Bon rechnete mit dem ganzen Beleg. Steuertabelle und
+QR-Code zeigten deshalb verschiedene Beträge, und ein Gutschein über dem Warenwert ergab ein falsches, teils negatives „Gesamt“.
+
+- **Eine Rechnung:** `rabattwirkung` (`src/models/rabattgutschein.ts`) liefert den Abzug für Zwischensumme, „Gesamt“, Steuertabelle
+  und Gutscheinzeile. Die Gutscheinzeile zeigt, was der Gutschein wirklich mindert (Gutschein 15,00 auf Ware um 10,00: `-10,00 €`).
+- **Rest-Cent:** Er geht an den größten Satz, aber nur, bis dieser null ist, dann an den nächstgrößten; vorher konnte ein Satz auf
+  -0,01 fallen. Bei gleich großen Sätzen entscheidet die feste Reihenfolge 20, 10, 13, 0 %, Sondersatz statt der Reihenfolge der Positionen.
+- **Halbe Cent:** Mengen mit Nachkommastellen (0,5 x 0,35) werden je Satz auf ganze Cent gerundet, halbe weg von der Null, wie der
+  Server sie signiert. `receiptSumCents` und `receiptSubSumCents` liefern damit immer ganze Cent.
+- **Fixtures:** `rabattgutschein-trinkgeld`, `-ueber-ware`, `-pfand`, `-rest-cent`; alle bestehenden Goldens unverändert.
+
+## 0.43.0 (veröffentlicht)
 
 Geschäftsname (Fantasiename) im Belegkopf. Manche Betriebe treten unter einem anderen Namen auf als ihrem rechtlichen
 („Massage am Bach“ statt „Mirela Weinzierl“); der Beleg muss den Unternehmer aber weiter mit Namen und Adresse bezeichnen
