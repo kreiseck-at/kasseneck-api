@@ -4,7 +4,7 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.58.0 - noch nicht veröffentlicht
+## 1.58.0 - 2026-12-20
 
 Discount on a partial cancellation (backend spec 2026-12-20-storno-rabatt). Reason: a discount is a line of its own on the receipt, so cancelling one of three items gave back its full price and left the whole discount on the rest; taken to the end, more went back than had been paid. Additive: every existing call, result and golden behaves as before.
 

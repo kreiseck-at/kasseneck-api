@@ -24,7 +24,7 @@
         "note",
         "baseline"
       ],
-      "inputsSha256": "6f4c05132b928903a59c907a3c0da4d64a5601dee3c1348b898f086897fa09b6",
+      "inputsSha256": "975905001559ea7beb241424b4c5f0ab80abd34693dbad17c5b6c9410c66f16d",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
