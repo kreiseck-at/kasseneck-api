@@ -4,6 +4,15 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.58.1 - 2026-12-20
+
+Discount voucher on the receipt as signed (backend spec 2026-12-20-rabattgutschein-verteilung). Reason: the server takes staff tips, deposits and invoice payments out before it applies a discount voucher (`promo`) and caps it at what is left; the receipt calculated with the whole total. The tax table differed from the QR code, and a voucher above the value of the goods printed a wrong, sometimes negative total. What was signed was always right. Carried over from 0.44.0.
+
+- **Receipt, `receiptSubSumCents`, `receiptSumCents`:** a discount voucher reduces goods, services and the tip of the owner, never a staff tip, a deposit or an invoice payment, and never more than that sum. 40.00 plus 5.00 staff tip with 4.00 off: 36.00 at 20 % and 5.00 at 0 % (was 36.44 and 4.56).
+- **Voucher line:** shows what the voucher really takes off. 40.00 of goods with a voucher of 45.00 prints -40.00.
+- **Remaining cent:** goes to the largest VAT rate only until that rate is zero, then to the next largest; `receiptDueBreakdown` follows the same rule, as the server does. No rate drops below zero because of it. The amount due never changes.
+- **Fixtures:** four new golden receipts `promo-voucher-tip`, `-over-goods`, `-deposit`, `-remainder`; all existing goldens stay. One generated due case (`gen_voucher_134`) changes: it had a rate at -0.01.
+
 ## 1.58.0 - 2026-12-20
 
 Discount on a partial cancellation (backend spec 2026-12-20-storno-rabatt). Reason: a discount is a line of its own on the receipt, so cancelling one of three items gave back its full price and left the whole discount on the rest; taken to the end, more went back than had been paid. Additive: every existing call, result and golden behaves as before.

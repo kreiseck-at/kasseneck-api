@@ -94,6 +94,10 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * `sale_with_discount`, `get_receipt_with_prorated_discount` und `sale_with_half_price` je in `belege` und
  * `kasse-belege`. Alle vorhandenen Digests blieben (reine Ergaenzung).
  *
+ * Rabattgutschein wie am signierten Beleg (20.12.2026, Backend-Spec 2026-12-20-rabattgutschein-verteilung): neu
+ * aufgenommen die Golden-Belege `promo-voucher-deposit`, `promo-voucher-over-goods`, `promo-voucher-remainder` und
+ * `promo-voucher-tip`. Alle vorhandenen Digests blieben (reine Ergaenzung).
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen
