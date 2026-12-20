@@ -86,6 +86,10 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * 158 Eintraegen genau die fuenf Varianten mit Marke auf 80 mm bzw. 48 Zeichen: `escpos.mm80.marke`,
  * `escpos.mm80.logo`, `epos.48.logo`, `blatt.48`, `html.blatt.48`. Alles fuer 58 mm und alles ohne Marke blieb.
  *
+ * Teilerstattung (20.12.2026, 1.57.0, Backend-Spec 2026-12-19-storno-teilbetrag): neu aufgenommen die Server-Layouts
+ * `sale_for_partial_refund`, `get_partial_refund_receipt` und `get_receipt_with_partial_refund` je in `belege` und
+ * `kasse-belege`. Alle vorhandenen Digests blieben (reine Ergaenzung).
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen

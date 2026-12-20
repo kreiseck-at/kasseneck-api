@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "9cce24e8fa2dfe48e89bd19e5d03f890951398a9fdf5ca852bbc86c853dff091",
-    "inputsSha256": "b66294d26157f48c0ba348adf7da51491d56861fb78a4632b2156cd3fa6132bc",
+    "sha256": "06c3a92dc29f8cb8cbb1de4a51ee497a0daebad555c840082166e01e33853a33",
+    "inputsSha256": "af638e4bccbbe1509277dc4944f153ff12b1cc69afec138896d2f9f13157d118",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -396,7 +396,13 @@
       "listMyCustomerNotes",
       "addMyCustomerNote",
       "deleteMyCustomerNote",
-      "lookupMyCustomerVatId"
+      "lookupMyCustomerVatId",
+      "checkTaxiPin",
+      "openTaxiSession",
+      "activateTaxiSession",
+      "getTaxiContext",
+      "unpairTaxiDevice",
+      "reportTaxiDuty"
     ],
     "registerInternal": [
       "pairRegisterDevice",
@@ -470,10 +476,17 @@
       "listMyCustomerNotes",
       "addMyCustomerNote",
       "deleteMyCustomerNote",
-      "lookupMyCustomerVatId"
+      "lookupMyCustomerVatId",
+      "checkTaxiPin",
+      "openTaxiSession",
+      "activateTaxiSession",
+      "getTaxiContext",
+      "unpairTaxiDevice",
+      "reportTaxiDuty"
     ],
     "withSchema": [
       "activateCashregister",
+      "activateTaxiSession",
       "addMyCustomerNote",
       "addVariant",
       "blockMyVoucher",
@@ -483,6 +496,7 @@
       "cancelStocktake",
       "changeStockCondition",
       "checkPartnerCustomerEmail",
+      "checkTaxiPin",
       "checkVoucher",
       "claimTerminal",
       "closeInboundDelivery",
@@ -567,6 +581,7 @@
       "getStockLossReport",
       "getStocktake",
       "getStocktakePdf",
+      "getTaxiContext",
       "getTerminalAccess",
       "getTerminalCode",
       "getVariantGroup",
@@ -628,6 +643,7 @@
       "lookupArticleByCode",
       "lookupMyCustomerVatId",
       "openMyShift",
+      "openTaxiSession",
       "orderSignatureCard",
       "pairCardReader",
       "pairRegisterDevice",
@@ -655,6 +671,7 @@
       "reportMyRegisterClient",
       "reportMyTerminalAddress",
       "reportRegisterConnectionLog",
+      "reportTaxiDuty",
       "reportTerminalLogin",
       "reportTerminalReady",
       "reprintMyVoucherLabel",
@@ -699,6 +716,7 @@
       "unblockMyVoucher",
       "unfixTerminal",
       "unpairRegisterDevice",
+      "unpairTaxiDevice",
       "updateArticle",
       "updateCustomer",
       "updateInvoiceItem",
@@ -1556,6 +1574,8 @@
       "already_accepted",
       "already_cancelled",
       "already_reversed",
+      "amount_exceeds_remaining",
+      "amount_not_allowed",
       "amount_too_large",
       "api_not_approved",
       "app_check_invalid",
@@ -1672,6 +1692,7 @@
       "final_receipt_expired",
       "final_receipt_not_allowed",
       "finanzonline_error",
+      "finanzonline_registration_number_mismatch",
       "fon_missing",
       "foreign_vat_kind_not_supported",
       "gift_limit_entries",
@@ -1740,6 +1761,7 @@
       "invalid_range",
       "invalid_reason",
       "invalid_recipient",
+      "invalid_refund_amount",
       "invalid_return_disposition",
       "invalid_room",
       "invalid_selection",
@@ -1849,6 +1871,7 @@
       "payroll_already_booked",
       "period_in_future",
       "period_not_closed",
+      "pin_required",
       "position_not_found",
       "power_of_attorney_missing",
       "price_required",
@@ -2056,6 +2079,7 @@
       "kunde_nicht_erlaubt": "customer_not_allowed",
       "unvollstaendig": "incomplete",
       "fon_fehler": "finanzonline_error",
+      "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
       "beleg_nicht_gefunden": "receipt_not_found",
       "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
       "trainingsbeleg": "training_receipt",
@@ -2082,6 +2106,9 @@
       "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
       "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
       "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+      "teilbetrag_ungueltig": "invalid_refund_amount",
+      "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+      "teilbetrag_nicht_moeglich": "amount_not_allowed",
       "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
       "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
       "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",
@@ -2250,6 +2277,8 @@
     "registerHandlers": [
       "after_count_not_permitted",
       "already_cancelled",
+      "amount_exceeds_remaining",
+      "amount_not_allowed",
       "article_not_found",
       "article_not_in_scope",
       "article_not_tracked",
@@ -2338,6 +2367,7 @@
       "invalid_period",
       "invalid_printer_address",
       "invalid_quantity",
+      "invalid_refund_amount",
       "invalid_return_disposition",
       "invalid_serial",
       "invalid_terminal_address",
@@ -2354,6 +2384,7 @@
       "location_required",
       "login_failed",
       "login_mode_select_user",
+      "login_unavailable",
       "logo_invalid",
       "logo_invalid_type",
       "logo_too_large",
@@ -2390,6 +2421,7 @@
       "payments_not_allowed",
       "payments_required",
       "payments_sum_mismatch",
+      "pin_required",
       "position_not_found",
       "print_job_not_found",
       "print_layout_failed",
@@ -2503,7 +2535,10 @@
       "refund_as_voucher_no_type",
       "refund_as_voucher_amount",
       "idempotency_key_required",
-      "invoice_payment_not_cancellable"
+      "invoice_payment_not_cancellable",
+      "invalid_refund_amount",
+      "amount_exceeds_remaining",
+      "amount_not_allowed"
     ],
     "payments": [
       "payments_invalid",
@@ -2933,6 +2968,7 @@
       "logo_invalid",
       "logo_invalid_type",
       "logo_too_large",
+      "manager_only",
       "method_not_allowed",
       "module_inactive",
       "not_a_person_login",
@@ -2944,6 +2980,7 @@
       "pairing_code_unknown",
       "pairing_code_used",
       "payment_method_not_supported",
+      "pin_required",
       "position_not_found",
       "print_job_not_found",
       "print_layout_failed",
@@ -2953,7 +2990,9 @@
       "receipt_not_found",
       "receipt_type_not_cancellable",
       "recount_exhausted",
+      "register_user_not_allowed",
       "register_user_only",
+      "session_ended",
       "session_expired",
       "session_not_running",
       "session_other_cashregister",
@@ -3001,6 +3040,7 @@
       "customer_not_allowed",
       "incomplete",
       "finanzonline_error",
+      "finanzonline_registration_number_mismatch",
       "receipt_not_found",
       "receipt_type_not_cancellable",
       "training_receipt",
@@ -3027,6 +3067,9 @@
       "invalid_tip_refund_source",
       "tip_refund_source_requires_cash",
       "tip_keep_not_possible_with_voucher",
+      "invalid_refund_amount",
+      "amount_exceeds_remaining",
+      "amount_not_allowed",
       "cancellation_payments_required",
       "cancellation_refund_exceeds_payment",
       "cancellation_refund_reference_required",
@@ -3151,6 +3194,9 @@
         "validation",
         "voucher_balance_changed"
       ],
+      "generateFullReceiptId": [
+        "receipt_not_found"
+      ],
       "getReceipt": [
         "receipt_not_found"
       ],
@@ -3174,6 +3220,7 @@
         "pairing_code_unknown",
         "pairing_code_used",
         "pairing_failed",
+        "too_many_attempts",
         "validation"
       ],
       "listRegisterUsersForDevice": [
@@ -3297,6 +3344,8 @@
       "generateFullReceiptId": [],
       "cancelReceipt": [
         "already_cancelled",
+        "amount_exceeds_remaining",
+        "amount_not_allowed",
         "cancellation_failed",
         "cancellation_outcome_unknown",
         "cancellation_refund_exceeds_payment",
@@ -3309,10 +3358,15 @@
         "idempotency_key_required",
         "invalid_items",
         "invalid_line",
+        "invalid_manual_receipt",
+        "invalid_refund_amount",
         "invalid_return_disposition",
         "invalid_tip_refund_source",
         "invoice_payment_not_cancellable",
+        "manual_receipt_date_in_future",
+        "manual_receipt_duplicate",
         "manual_receipt_not_allowed",
+        "manual_receipt_range_not_allowed",
         "not_permitted",
         "note_too_long",
         "own_receipts_only",
@@ -4012,6 +4066,49 @@
         "server_error",
         "validation",
         "vat_lookup_limit"
+      ],
+      "checkTaxiPin": [
+        "device_not_paired",
+        "login_failed",
+        "method_not_allowed",
+        "server_error",
+        "too_many_attempts",
+        "validation"
+      ],
+      "openTaxiSession": [
+        "device_not_paired",
+        "login_failed",
+        "login_unavailable",
+        "method_not_allowed",
+        "pin_required",
+        "server_error",
+        "too_many_attempts",
+        "validation"
+      ],
+      "activateTaxiSession": [
+        "device_not_paired",
+        "register_user_only",
+        "server_error",
+        "session_ended"
+      ],
+      "getTaxiContext": [
+        "register_user_only",
+        "server_error"
+      ],
+      "unpairTaxiDevice": [
+        "device_not_paired",
+        "login_failed",
+        "manager_only",
+        "method_not_allowed",
+        "server_error",
+        "too_many_attempts",
+        "validation"
+      ],
+      "reportTaxiDuty": [
+        "register_user_only",
+        "server_error",
+        "session_ended",
+        "validation"
       ]
     }
   },
@@ -4051,6 +4148,7 @@
         }
       }
     },
+    "activateTaxiSession": {},
     "addMyCustomerNote": {
       "data": {
         "note": {
@@ -4171,14 +4269,25 @@
         "items": [
           {
             "__": "items",
-            "returnDisposition": "rueckgabe"
+            "returnDisposition": "rueckgabe",
+            "amountCents": "betragCents"
           }
         ],
         "drawerId": "ladeId",
         "refundTip": "trinkgeldZurueck",
         "tipRefundSource": "trinkgeldQuelle",
         "refundAs": "refundAs",
-        "idempotencyKey": "idempotencyKey"
+        "idempotencyKey": "idempotencyKey",
+        "manualReceipt": {
+          "__": "handbeleg",
+          "number": "nummer",
+          "numberTo": "nummerBis",
+          "count": "anzahl",
+          "date": "datum",
+          "time": "uhrzeit",
+          "reason": "grund",
+          "note": "grundText"
+        }
       },
       "paramWerte": {
         "reason": {
@@ -4196,6 +4305,9 @@
         },
         "refundAs": {
           "gutschein": "voucher"
+        },
+        "manualReceipt.reason": {
+          "$catalog": "HANDBELEG_GRUND"
         }
       },
       "data": {
@@ -4214,6 +4326,7 @@
               "receivedImmediately": "sofortErhalten",
               "keptByEmployee": "direkt",
               "addOnOf": "zusatzZu",
+              "partialRefundOf": "teilbetragZu",
               "depositTypeId": "pfandartId",
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
@@ -4359,6 +4472,7 @@
       }
     },
     "checkPartnerCustomerEmail": {},
+    "checkTaxiPin": {},
     "checkVoucher": {
       "data": {
         "balanceCents": "saldoCents",
@@ -4633,6 +4747,7 @@
             "kunde_nicht_erlaubt": "customer_not_allowed",
             "unvollstaendig": "incomplete",
             "fon_fehler": "finanzonline_error",
+            "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
             "beleg_nicht_gefunden": "receipt_not_found",
             "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
             "trainingsbeleg": "training_receipt",
@@ -4659,6 +4774,9 @@
             "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
             "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
             "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+            "teilbetrag_ungueltig": "invalid_refund_amount",
+            "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+            "teilbetrag_nicht_moeglich": "amount_not_allowed",
             "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
             "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
             "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",
@@ -4977,6 +5095,7 @@
               "receivedImmediately": "sofortErhalten",
               "keptByEmployee": "direkt",
               "addOnOf": "zusatzZu",
+              "partialRefundOf": "teilbetragZu",
               "depositTypeId": "pfandartId",
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
@@ -5397,7 +5516,16 @@
         "$function": "startbelegNachAussen"
       }
     },
-    "generateFullReceiptId": {},
+    "generateFullReceiptId": {
+      "fehler": {
+        "meldungen": [
+          {
+            "text": "Die angegebene receiptId existiert nicht.",
+            "code": "receipt_not_found"
+          }
+        ]
+      }
+    },
     "getArticle": {
       "data": {
         "article": {
@@ -5478,6 +5606,7 @@
           "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
+          "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
           "beleg_nicht_gefunden": "receipt_not_found",
           "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
           "trainingsbeleg": "training_receipt",
@@ -5504,6 +5633,9 @@
           "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
           "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
           "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+          "teilbetrag_ungueltig": "invalid_refund_amount",
+          "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+          "teilbetrag_nicht_moeglich": "amount_not_allowed",
           "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
           "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
           "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",
@@ -5626,6 +5758,7 @@
           "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
+          "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
           "beleg_nicht_gefunden": "receipt_not_found",
           "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
           "trainingsbeleg": "training_receipt",
@@ -5652,6 +5785,9 @@
           "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
           "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
           "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+          "teilbetrag_ungueltig": "invalid_refund_amount",
+          "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+          "teilbetrag_nicht_moeglich": "amount_not_allowed",
           "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
           "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
           "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",
@@ -6807,6 +6943,7 @@
               "receivedImmediately": "sofortErhalten",
               "keptByEmployee": "direkt",
               "addOnOf": "zusatzZu",
+              "partialRefundOf": "teilbetragZu",
               "depositTypeId": "pfandartId",
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
@@ -6960,6 +7097,7 @@
                 "receivedImmediately": "sofortErhalten",
                 "keptByEmployee": "direkt",
                 "addOnOf": "zusatzZu",
+                "partialRefundOf": "teilbetragZu",
                 "depositTypeId": "pfandartId",
                 "depositFor": "pfandZu",
                 "depositKind": "pfandArt",
@@ -7281,6 +7419,7 @@
         }
       }
     },
+    "getTaxiContext": {},
     "getTerminalAccess": {},
     "getTerminalCode": {},
     "getVariantGroup": {
@@ -7437,6 +7576,7 @@
           "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
+          "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
           "beleg_nicht_gefunden": "receipt_not_found",
           "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
           "trainingsbeleg": "training_receipt",
@@ -7463,6 +7603,9 @@
           "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
           "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
           "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+          "teilbetrag_ungueltig": "invalid_refund_amount",
+          "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+          "teilbetrag_nicht_moeglich": "amount_not_allowed",
           "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
           "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
           "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",
@@ -8246,6 +8389,7 @@
                 "receivedImmediately": "sofortErhalten",
                 "keptByEmployee": "direkt",
                 "addOnOf": "zusatzZu",
+                "partialRefundOf": "teilbetragZu",
                 "depositTypeId": "pfandartId",
                 "depositFor": "pfandZu",
                 "depositKind": "pfandArt",
@@ -9320,14 +9464,20 @@
         }
       }
     },
+    "openTaxiSession": {},
     "orderSignatureCard": {},
     "pairCardReader": {},
     "pairRegisterDevice": {
+      "params": {
+        "deviceKind": "geraetArt"
+      },
       "data": {
         "companyName": "betrieb",
         "cashregisterLabel": "kasse",
         "testEnvironment": "testUmgebung",
-        "inherited": "uebernommen"
+        "inherited": "uebernommen",
+        "deviceKind": "geraetArt",
+        "driverName": "fahrerName"
       },
       "werte": {
         "inherited": {
@@ -9711,7 +9861,13 @@
             "total": "gesamt",
             "failed": "gescheitert",
             "maxMs": "hoechstMs",
-            "afterMs": "nachMs"
+            "afterMs": "nachMs",
+            "step": "schritt",
+            "way": "weg",
+            "device": "geraet",
+            "reply": "antwort",
+            "sentBytes": "gesendet",
+            "count": "anzahl"
           }
         ]
       },
@@ -9724,7 +9880,8 @@
           "netz_weg": "offline",
           "netz_da": "online",
           "sitzung_fortgesetzt": "session_resumed",
-          "sitzung_beendet": "session_ended"
+          "sitzung_beendet": "session_ended",
+          "drucker": "printer"
         },
         "events[].errorClass": {
           "timeout": "timeout",
@@ -9734,6 +9891,20 @@
           "token": "token",
           "rand": "edge",
           "andere": "other"
+        },
+        "events[].step": {
+          "suche": "search",
+          "koppeln": "pair",
+          "angemeldet": "connected",
+          "verbinden": "connect",
+          "senden": "send",
+          "abgemeldet": "disconnected"
+        },
+        "events[].way": {
+          "mfi": "mfi",
+          "spp": "spp",
+          "ble": "ble",
+          "netz": "network"
         }
       },
       "ergaenze": {
@@ -9749,6 +9920,7 @@
         }
       }
     },
+    "reportTaxiDuty": {},
     "reportTerminalLogin": {},
     "reportTerminalReady": {},
     "reprintMyVoucherLabel": {
@@ -9950,6 +10122,7 @@
           "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
+          "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
           "beleg_nicht_gefunden": "receipt_not_found",
           "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
           "trainingsbeleg": "training_receipt",
@@ -9976,6 +10149,9 @@
           "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
           "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
           "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+          "teilbetrag_ungueltig": "invalid_refund_amount",
+          "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+          "teilbetrag_nicht_moeglich": "amount_not_allowed",
           "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
           "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
           "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",
@@ -11414,6 +11590,7 @@
     },
     "unfixTerminal": {},
     "unpairRegisterDevice": {},
+    "unpairTaxiDevice": {},
     "updateArticle": {
       "data": {
         "article": {
@@ -11568,6 +11745,7 @@
           "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
+          "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
           "beleg_nicht_gefunden": "receipt_not_found",
           "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
           "trainingsbeleg": "training_receipt",
@@ -11594,6 +11772,9 @@
           "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
           "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
           "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+          "teilbetrag_ungueltig": "invalid_refund_amount",
+          "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+          "teilbetrag_nicht_moeglich": "amount_not_allowed",
           "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
           "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
           "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",
@@ -11720,6 +11901,7 @@
           "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
+          "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
           "beleg_nicht_gefunden": "receipt_not_found",
           "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
           "trainingsbeleg": "training_receipt",
@@ -11746,6 +11928,9 @@
           "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
           "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
           "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+          "teilbetrag_ungueltig": "invalid_refund_amount",
+          "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+          "teilbetrag_nicht_moeglich": "amount_not_allowed",
           "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
           "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
           "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",
@@ -11884,6 +12069,7 @@
               "receivedImmediately": "sofortErhalten",
               "keptByEmployee": "direkt",
               "addOnOf": "zusatzZu",
+              "partialRefundOf": "teilbetragZu",
               "depositTypeId": "pfandartId",
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
@@ -11966,6 +12152,7 @@
               "receivedImmediately": "sofortErhalten",
               "keptByEmployee": "direkt",
               "addOnOf": "zusatzZu",
+              "partialRefundOf": "teilbetragZu",
               "depositTypeId": "pfandartId",
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
@@ -12119,6 +12306,7 @@
           "kunde_nicht_erlaubt": "customer_not_allowed",
           "unvollstaendig": "incomplete",
           "fon_fehler": "finanzonline_error",
+          "fon_ordnungsbegriff_passt_nicht": "finanzonline_registration_number_mismatch",
           "beleg_nicht_gefunden": "receipt_not_found",
           "belegart_nicht_stornierbar": "receipt_type_not_cancellable",
           "trainingsbeleg": "training_receipt",
@@ -12145,6 +12333,9 @@
           "trinkgeld_quelle_ungueltig": "invalid_tip_refund_source",
           "trinkgeld_quelle_nur_bar": "tip_refund_source_requires_cash",
           "trinkgeld_gutschein": "tip_keep_not_possible_with_voucher",
+          "teilbetrag_ungueltig": "invalid_refund_amount",
+          "teilbetrag_ueber_rest": "amount_exceeds_remaining",
+          "teilbetrag_nicht_moeglich": "amount_not_allowed",
           "STORNO_PAYMENTS_REQUIRED": "cancellation_payments_required",
           "STORNO_REFUND_EXCEEDS_PAYMENT": "cancellation_refund_exceeds_payment",
           "STORNO_REFUND_REFERENCE_REQUIRED": "cancellation_refund_reference_required",

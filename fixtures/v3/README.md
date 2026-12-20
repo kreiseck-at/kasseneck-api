@@ -104,7 +104,8 @@ Code-Änderung zusammen einchecken.
   `payments_sum_mismatch` mit `expectedCents`, …).
 - **`antworten/kasse-belege.json`**: derselbe Ablauf unter `/api/v3` (Kanal `app`):
   mit `payments[].providerData`/`providerPaymentId`.
-- **`antworten/storno.json`**: `cancelReceipt` in beiden Kanälen (Voll-, Teilstorno, Fehler).
+- **`antworten/storno.json`**: `cancelReceipt` in beiden Kanälen (Voll-, Teilstorno, Teilerstattung
+  über einen Betrag, Fehler).
 - **`antworten/belegmail.json`**: `sendReceiptEmail` (Wege `own`, `platform`,
   `platform_fallback`, Fehler).
 - **`antworten/rechnungen.json`**: Rechnungs-API (Probelauf, Festschreiben, Lesen,

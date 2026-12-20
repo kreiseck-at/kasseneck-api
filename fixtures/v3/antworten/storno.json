@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "8bb98fa0b29d3df127306dcd1f58c622ac72e01648cc397b9be5187d4c9613c5",
-    "inputsSha256": "b66294d26157f48c0ba348adf7da51491d56861fb78a4632b2156cd3fa6132bc",
+    "sha256": "5866c6ce8c4b40878f50ccaffd50614f8567d270153fa4ce730c4c4beea08c5a",
+    "inputsSha256": "af638e4bccbbe1509277dc4944f153ff12b1cc69afec138896d2f9f13157d118",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -491,6 +491,365 @@
               "country": "AT",
               "vatId": "ATU12345675"
             }
+          }
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "cancel_amount",
+      "endpoint": "cancelReceipt",
+      "path": "/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other",
+        "items": [
+          {
+            "index": 0,
+            "amountCents": 3510
+          }
+        ],
+        "idempotencyKey": "refund-1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-14",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            1
+          ],
+          "remainingCents": [
+            1490
+          ],
+          "receipt": {
+            "counter": 15,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-15",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-14 – Sonstiges",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -35.1,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
+            "signaturePreviousReceipt": "wmU6U0sgrjY=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -3510,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTVfMjAyNi0wOS0yNlQxMDowMDowMF8tMzUsMTBfMCwwMF8wLDAwXzAsMDBfMCwwMF9VMVJQX0FCQzEyM193bVU2VTBzZ3JqWT0.__Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-14",
+              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "other",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Teilerstattung: Behandlung",
+                "quantity": 1,
+                "unitPriceCents": -3510,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -3510,
+                "priceOne": -35.1,
+                "partialRefundOf": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "cancel_amount_replayed",
+      "endpoint": "cancelReceipt",
+      "path": "/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other",
+        "items": [
+          {
+            "index": 0,
+            "amountCents": 3510
+          }
+        ],
+        "idempotencyKey": "refund-1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-14",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            1
+          ],
+          "remainingCents": [
+            1490
+          ],
+          "receipt": {
+            "counter": 15,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-15",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-14 – Sonstiges",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -35.1,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
+            "signaturePreviousReceipt": "wmU6U0sgrjY=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -3510,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTVfMjAyNi0wOS0yNlQxMDowMDowMF8tMzUsMTBfMCwwMF8wLDAwXzAsMDBfMCwwMF9VMVJQX0FCQzEyM193bVU2VTBzZ3JqWT0.__Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-14",
+              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "other",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Teilerstattung: Behandlung",
+                "quantity": 1,
+                "unitPriceCents": -3510,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -3510,
+                "priceOne": -35.1,
+                "partialRefundOf": 0
+              }
+            ]
+          },
+          "replayed": true
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_amount_exceeds_remaining",
+      "endpoint": "cancelReceipt",
+      "path": "/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other",
+        "items": [
+          {
+            "index": 0,
+            "amountCents": 2000
+          }
+        ],
+        "idempotencyKey": "refund-2"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Erstattung übersteigt den offenen Betrag (Position 1: noch 14,90 €).",
+        "data": {
+          "code": "amount_exceeds_remaining",
+          "remainingCents": [
+            1490
+          ]
+        },
+        "code": "amount_exceeds_remaining"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "error_amount_without_idempotency_key",
+      "endpoint": "cancelReceipt",
+      "path": "/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other",
+        "items": [
+          {
+            "index": 0,
+            "amountCents": 100
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Für eine Teilerstattung fehlt idempotencyKey (1 bis 120 Zeichen).",
+        "data": {
+          "code": "idempotency_key_required"
+        },
+        "code": "idempotency_key_required"
+      }
+    },
+    {
+      "channel": "api",
+      "name": "cancel_rest_after_amount",
+      "endpoint": "cancelReceipt",
+      "path": "/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-14",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            0
+          ],
+          "remainingCents": [
+            0
+          ],
+          "receipt": {
+            "counter": 16,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-16",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-14 – Sonstiges",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -14.899999999999999,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "sPM0s2USH9Gkx/YDhtPhlg==",
+            "signaturePreviousReceipt": "iYlchx6FMK8=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000062331bcc",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -1490,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTZfMjAyNi0wOS0yNlQxMDowMDowMF8tMTQsOTBfMCwwMF8wLDAwXzAsMDBfMCwwMF9VMVJQX0FCQzEyM19pWWxjaHg2Rk1LOD0.Mvs6QdedvVewbXXHGY9f2NBjugBAn6faxLmm3uT1c7TX_rVd2e_zbyJnyOS3laVDUBe0LFJQp9KgX-8E9M-zCg",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-16_2026-09-26T10:00:00_-14,90_0,00_0,00_0,00_0,00_U1RP_ABC123_iYlchx6FMK8=_Mvs6QdedvVewbXXHGY9f2NBjugBAn6faxLmm3uT1c7TX/rVd2e/zbyJnyOS3laVDUBe0LFJQp9KgX+8E9M+zCg==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-14",
+              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "other",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Behandlung",
+                "quantity": 1,
+                "unitPriceCents": -5000,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -5000,
+                "priceOne": -50
+              },
+              {
+                "name": "Bereits erstattet: Behandlung",
+                "quantity": 1,
+                "unitPriceCents": 3510,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": 3510,
+                "priceOne": 35.1,
+                "partialRefundOf": 0
+              }
+            ]
           }
         }
       }
@@ -1163,6 +1522,365 @@
               "country": "AT",
               "vatId": "ATU12345675"
             }
+          }
+        }
+      }
+    },
+    {
+      "channel": "app",
+      "name": "cancel_amount",
+      "endpoint": "cancelReceipt",
+      "path": "/api/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other",
+        "items": [
+          {
+            "index": 0,
+            "amountCents": 3510
+          }
+        ],
+        "idempotencyKey": "refund-1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-14",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            1
+          ],
+          "remainingCents": [
+            1490
+          ],
+          "receipt": {
+            "counter": 15,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-15",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-14 – Sonstiges",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -35.1,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
+            "signaturePreviousReceipt": "wmU6U0sgrjY=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -3510,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTVfMjAyNi0wOS0yNlQxMDowMDowMF8tMzUsMTBfMCwwMF8wLDAwXzAsMDBfMCwwMF9VMVJQX0FCQzEyM193bVU2VTBzZ3JqWT0.__Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-14",
+              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "other",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Teilerstattung: Behandlung",
+                "quantity": 1,
+                "unitPriceCents": -3510,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -3510,
+                "priceOne": -35.1,
+                "partialRefundOf": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "channel": "app",
+      "name": "cancel_amount_replayed",
+      "endpoint": "cancelReceipt",
+      "path": "/api/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other",
+        "items": [
+          {
+            "index": 0,
+            "amountCents": 3510
+          }
+        ],
+        "idempotencyKey": "refund-1"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-14",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            1
+          ],
+          "remainingCents": [
+            1490
+          ],
+          "receipt": {
+            "counter": 15,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-15",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-14 – Sonstiges",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -35.1,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
+            "signaturePreviousReceipt": "wmU6U0sgrjY=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -3510,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTVfMjAyNi0wOS0yNlQxMDowMDowMF8tMzUsMTBfMCwwMF8wLDAwXzAsMDBfMCwwMF9VMVJQX0FCQzEyM193bVU2VTBzZ3JqWT0.__Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-14",
+              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "other",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Teilerstattung: Behandlung",
+                "quantity": 1,
+                "unitPriceCents": -3510,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -3510,
+                "priceOne": -35.1,
+                "partialRefundOf": 0
+              }
+            ]
+          },
+          "replayed": true
+        }
+      }
+    },
+    {
+      "channel": "app",
+      "name": "error_amount_exceeds_remaining",
+      "endpoint": "cancelReceipt",
+      "path": "/api/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other",
+        "items": [
+          {
+            "index": 0,
+            "amountCents": 2000
+          }
+        ],
+        "idempotencyKey": "refund-2"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Erstattung übersteigt den offenen Betrag (Position 1: noch 14,90 €).",
+        "data": {
+          "code": "amount_exceeds_remaining",
+          "remainingCents": [
+            1490
+          ]
+        },
+        "code": "amount_exceeds_remaining"
+      }
+    },
+    {
+      "channel": "app",
+      "name": "error_amount_without_idempotency_key",
+      "endpoint": "cancelReceipt",
+      "path": "/api/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other",
+        "items": [
+          {
+            "index": 0,
+            "amountCents": 100
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Für eine Teilerstattung fehlt idempotencyKey (1 bis 120 Zeichen).",
+        "data": {
+          "code": "idempotency_key_required"
+        },
+        "code": "idempotency_key_required"
+      }
+    },
+    {
+      "channel": "app",
+      "name": "cancel_rest_after_amount",
+      "endpoint": "cancelReceipt",
+      "path": "/api/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-14",
+        "reason": "other"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-14",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            0
+          ],
+          "remainingCents": [
+            0
+          ],
+          "receipt": {
+            "counter": 16,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-16",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-14 – Sonstiges",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -14.899999999999999,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "sPM0s2USH9Gkx/YDhtPhlg==",
+            "signaturePreviousReceipt": "iYlchx6FMK8=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000062331bcc",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -1490,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTZfMjAyNi0wOS0yNlQxMDowMDowMF8tMTQsOTBfMCwwMF8wLDAwXzAsMDBfMCwwMF9VMVJQX0FCQzEyM19pWWxjaHg2Rk1LOD0.Mvs6QdedvVewbXXHGY9f2NBjugBAn6faxLmm3uT1c7TX_rVd2e_zbyJnyOS3laVDUBe0LFJQp9KgX-8E9M-zCg",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-16_2026-09-26T10:00:00_-14,90_0,00_0,00_0,00_0,00_U1RP_ABC123_iYlchx6FMK8=_Mvs6QdedvVewbXXHGY9f2NBjugBAn6faxLmm3uT1c7TX/rVd2e/zbyJnyOS3laVDUBe0LFJQp9KgX+8E9M+zCg==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-14",
+              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "other",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Behandlung",
+                "quantity": 1,
+                "unitPriceCents": -5000,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -5000,
+                "priceOne": -50
+              },
+              {
+                "name": "Bereits erstattet: Behandlung",
+                "quantity": 1,
+                "unitPriceCents": 3510,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": 3510,
+                "priceOne": 35.1,
+                "partialRefundOf": 0
+              }
+            ]
           }
         }
       }

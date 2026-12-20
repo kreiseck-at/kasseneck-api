@@ -2,7 +2,7 @@
 // Nicht von Hand aendern: test/stored.test.ts vergleicht mit dem Vertrag.
 
 /** Fingerabdruck des Vertrags-Exports, aus dem diese Datei stammt (`_quelle.sha256`). */
-export const VOKABULAR_QUELLE = "9cce24e8fa2dfe48e89bd19e5d03f890951398a9fdf5ca852bbc86c853dff091";
+export const VOKABULAR_QUELLE = "06c3a92dc29f8cb8cbb1de4a51ee497a0daebad555c840082166e01e33853a33";
 
 /** Schema-Notation des Vertrags: Blatt 'aussen': 'innen', Objekt { __: 'innen', ... }, Liste [ { __: 'innen', ... } ]. */
 export type SchemaEintrag = string | SchemaObjekt | readonly [SchemaObjekt];
@@ -33,6 +33,7 @@ export const SCHEMAS: Readonly<Record<'getReceipt' | 'getKasseSettings' | 'listM
             "receivedImmediately": "sofortErhalten",
             "keptByEmployee": "direkt",
             "addOnOf": "zusatzZu",
+            "partialRefundOf": "teilbetragZu",
             "depositTypeId": "pfandartId",
             "depositFor": "pfandZu",
             "depositKind": "pfandArt",

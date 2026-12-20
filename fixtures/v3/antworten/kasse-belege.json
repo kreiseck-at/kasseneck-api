@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "997a252701200d5adee65273596f57b3858d8daa6e62ebfe8fbb9a323e0a5014",
-    "inputsSha256": "b66294d26157f48c0ba348adf7da51491d56861fb78a4632b2156cd3fa6132bc",
+    "sha256": "4c14e5b2db3afdea37be301dbf51d867995afaaaf0081f17e81af5aff8f32a01",
+    "inputsSha256": "af638e4bccbbe1509277dc4944f153ff12b1cc69afec138896d2f9f13157d118",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -6636,6 +6636,1068 @@
           "code": "customer_details_conflict"
         },
         "code": "customer_details_conflict"
+      }
+    },
+    {
+      "name": "sale_for_partial_refund",
+      "endpoint": "createReceipt",
+      "path": "/api/v3/createReceipt",
+      "params": {
+        "receiptType": "standard",
+        "items": [
+          {
+            "name": "Behandlung",
+            "quantity": 1,
+            "unitPriceCents": 5000,
+            "vatRate": 20
+          }
+        ],
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": 5000
+          }
+        ]
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "is_small_business": false,
+          "company": "Bäckerei Kornblum",
+          "phone": "+43 1 234",
+          "street": "Hauptplatz 1",
+          "zip": "1010",
+          "city": "Wien",
+          "footer1": "Danke",
+          "footer2": null,
+          "footer3": null,
+          "footer4": null,
+          "logo_url": null,
+          "kreiseck_logo": false,
+          "thanks_message": "Bis bald",
+          "receipt": {
+            "counter": 14,
+            "receiptType": "standard",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-14",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": null,
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": 50,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "5H7RyqQKJoGx090t9IKYEg==",
+            "signaturePreviousReceipt": "1lvDRTbQctM=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": 5000
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTRfMjAyNi0wOS0yNlQxMDowMDowMF81MCwwMF8wLDAwXzAsMDBfMCwwMF8wLDAwXzVIN1J5cVFLX0FCQzEyM18xbHZEUlRiUWN0TT0.sUJTyTBNMzrDw3axgOGm3DQS7EDwByTYJzPz2xcLoSr5M7p2O2VAws5tW_wni3dYx-ohRt6fx5cl6Rk5WWHgUQ",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-14_2026-09-26T10:00:00_50,00_0,00_0,00_0,00_0,00_5H7RyqQK_ABC123_1lvDRTbQctM=_sUJTyTBNMzrDw3axgOGm3DQS7EDwByTYJzPz2xcLoSr5M7p2O2VAws5tW/wni3dYx+ohRt6fx5cl6Rk5WWHgUQ==",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Behandlung",
+                "quantity": 1,
+                "unitPriceCents": 5000,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": 5000,
+                "priceOne": 50
+              }
+            ]
+          },
+          "taxNumber": "91-123/4565",
+          "vatId": "ATU12345675",
+          "headerVersionId": "auto3",
+          "registrationInfo": null,
+          "testCashregister": true,
+          "testSignature": false,
+          "logo_scale": "M",
+          "layout": {
+            "paperSize": "mm80",
+            "ruleset": 2,
+            "lines": [
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              },
+              {
+                "kind": "text",
+                "text": "Bäckerei Kornblum",
+                "align": "center",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "text": "Hauptplatz 1",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "1010 Wien",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "ATU12345675",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "+43 1 234",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Datum:",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "26.09.2026 10:00:00",
+                    "width": 8,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Kassen-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Beleg-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1-ID-14",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "1  x Behandlung",
+                    "width": 7,
+                    "align": "left"
+                  },
+                  {
+                    "text": "50,00 A",
+                    "width": 5,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "MwSt%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "MwSt",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Netto",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Brutto",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "A 20%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "8,33",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "41,67",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "50,00",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "char": "-"
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Gesamt:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "50,00 €",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Zahlungsart:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Barzahlung",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "qr",
+                "data": "_R1-AT100_KECK-1_KECK-1-ID-14_2026-09-26T10:00:00_50,00_0,00_0,00_0,00_0,00_5H7RyqQK_ABC123_1lvDRTbQctM=_sUJTyTBNMzrDw3axgOGm3DQS7EDwByTYJzPz2xcLoSr5M7p2O2VAws5tW/wni3dYx+ohRt6fx5cl6Rk5WWHgUQ=="
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "text",
+                "text": "Bis bald",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "Danke",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "get_partial_refund_receipt",
+      "endpoint": "getReceipt",
+      "path": "/api/v3/getReceipt",
+      "params": {
+        "receiptId": "KECK-1-ID-15"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "company": "Bäckerei Kornblum",
+          "street": "Hauptplatz 1",
+          "zip": "1010",
+          "city": "Wien",
+          "phone": "+43 1 234",
+          "is_small_business": false,
+          "footer1": "Danke",
+          "footer2": null,
+          "footer3": null,
+          "footer4": null,
+          "thanks_message": "Bis bald",
+          "kreiseck_logo": false,
+          "logo_url": null,
+          "receipt": {
+            "counter": 15,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-15",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-14 – Sonstiges",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": -35.1,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
+            "signaturePreviousReceipt": "wmU6U0sgrjY=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -3510,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTVfMjAyNi0wOS0yNlQxMDowMDowMF8tMzUsMTBfMCwwMF8wLDAwXzAsMDBfMCwwMF9VMVJQX0FCQzEyM193bVU2VTBzZ3JqWT0.__Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-14",
+              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "other",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Teilerstattung: Behandlung",
+                "quantity": 1,
+                "unitPriceCents": -3510,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": -3510,
+                "priceOne": -35.1,
+                "partialRefundOf": 0
+              }
+            ]
+          },
+          "taxNumber": "91-123/4565",
+          "vatId": "ATU12345675",
+          "headerVersionId": "auto3",
+          "registrationInfo": null,
+          "testCashregister": true,
+          "testSignature": false,
+          "logo_scale": "M",
+          "layout": {
+            "paperSize": "mm80",
+            "ruleset": 2,
+            "lines": [
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              },
+              {
+                "kind": "text",
+                "text": "Bäckerei Kornblum",
+                "align": "center",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "text": "Hauptplatz 1",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "1010 Wien",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "ATU12345675",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "+43 1 234",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "banner",
+                "text": "STORNOBELEG",
+                "tone": "receipt_type"
+              },
+              {
+                "kind": "text",
+                "text": "Stornobuchung zu Beleg KECK-1-ID-14",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "vom 26.09.2026, 10:00 Uhr",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "Grund: Sonstiges",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Datum:",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "26.09.2026 10:00:00",
+                    "width": 8,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Kassen-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Beleg-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1-ID-15",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "1  x Teilerstattung: Behandlung",
+                    "width": 7,
+                    "align": "left"
+                  },
+                  {
+                    "text": "-35,10 A",
+                    "width": 5,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "MwSt%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "MwSt",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Netto",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Brutto",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "A 20%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "-5,85",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "-29,25",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "-35,10",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "char": "-"
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Gesamt:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "-35,10 €",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Zahlungsart:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Barzahlung",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "text",
+                "text": "STORNO zu KECK-1-ID-14 – Sonstiges",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "qr",
+                "data": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw=="
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "text",
+                "text": "Bis bald",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "Danke",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              }
+            ]
+          },
+          "outputs": []
+        }
+      }
+    },
+    {
+      "name": "get_receipt_with_partial_refund",
+      "endpoint": "getReceipt",
+      "path": "/api/v3/getReceipt",
+      "params": {
+        "receiptId": "KECK-1-ID-14"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "company": "Bäckerei Kornblum",
+          "street": "Hauptplatz 1",
+          "zip": "1010",
+          "city": "Wien",
+          "phone": "+43 1 234",
+          "is_small_business": false,
+          "footer1": "Danke",
+          "footer2": null,
+          "footer3": null,
+          "footer4": null,
+          "thanks_message": "Bis bald",
+          "kreiseck_logo": false,
+          "logo_url": null,
+          "receipt": {
+            "counter": 14,
+            "receiptType": "standard",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-14",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": null,
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": 50,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "5H7RyqQKJoGx090t9IKYEg==",
+            "signaturePreviousReceipt": "1lvDRTbQctM=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": 5000
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMTRfMjAyNi0wOS0yNlQxMDowMDowMF81MCwwMF8wLDAwXzAsMDBfMCwwMF8wLDAwXzVIN1J5cVFLX0FCQzEyM18xbHZEUlRiUWN0TT0.sUJTyTBNMzrDw3axgOGm3DQS7EDwByTYJzPz2xcLoSr5M7p2O2VAws5tW_wni3dYx-ohRt6fx5cl6Rk5WWHgUQ",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-14_2026-09-26T10:00:00_50,00_0,00_0,00_0,00_0,00_5H7RyqQK_ABC123_1lvDRTbQctM=_sUJTyTBNMzrDw3axgOGm3DQS7EDwByTYJzPz2xcLoSr5M7p2O2VAws5tW/wni3dYx+ohRt6fx5cl6Rk5WWHgUQ==",
+            "cancellations": [
+              {
+                "receiptId": "KECK-1-ID-15",
+                "at": 1790409600000,
+                "by": null,
+                "note": null,
+                "items": [
+                  {
+                    "index": 0,
+                    "quantity": 0,
+                    "amountCents": 3510
+                  }
+                ],
+                "refundedByPayment": {
+                  "p1": 3510
+                },
+                "idempotencyKey": "refund-1"
+              },
+              {
+                "receiptId": "KECK-1-ID-16",
+                "at": 1790409600000,
+                "by": null,
+                "note": null,
+                "items": [
+                  {
+                    "index": 0,
+                    "quantity": 1,
+                    "alreadyRefundedCents": 3510
+                  }
+                ],
+                "refundedByPayment": {
+                  "p1": 1490
+                }
+              }
+            ],
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Behandlung",
+                "quantity": 1,
+                "unitPriceCents": 5000,
+                "vatRate": 20,
+                "amount": 1,
+                "vat": 20,
+                "priceOneCents": 5000,
+                "priceOne": 50
+              }
+            ]
+          },
+          "taxNumber": "91-123/4565",
+          "vatId": "ATU12345675",
+          "headerVersionId": "auto3",
+          "registrationInfo": null,
+          "testCashregister": true,
+          "testSignature": false,
+          "logo_scale": "M",
+          "layout": {
+            "paperSize": "mm80",
+            "ruleset": 2,
+            "lines": [
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              },
+              {
+                "kind": "text",
+                "text": "Bäckerei Kornblum",
+                "align": "center",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "text": "Hauptplatz 1",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "1010 Wien",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "ATU12345675",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "+43 1 234",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Datum:",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "26.09.2026 10:00:00",
+                    "width": 8,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Kassen-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Beleg-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1-ID-14",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "1  x Behandlung",
+                    "width": 7,
+                    "align": "left"
+                  },
+                  {
+                    "text": "50,00 A",
+                    "width": 5,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "MwSt%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "MwSt",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Netto",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Brutto",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "A 20%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "8,33",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "41,67",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "50,00",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "char": "-"
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Gesamt:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "50,00 €",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Zahlungsart:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Barzahlung",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "qr",
+                "data": "_R1-AT100_KECK-1_KECK-1-ID-14_2026-09-26T10:00:00_50,00_0,00_0,00_0,00_0,00_5H7RyqQK_ABC123_1lvDRTbQctM=_sUJTyTBNMzrDw3axgOGm3DQS7EDwByTYJzPz2xcLoSr5M7p2O2VAws5tW/wni3dYx+ohRt6fx5cl6Rk5WWHgUQ=="
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "text",
+                "text": "Bis bald",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "Danke",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              }
+            ]
+          },
+          "outputs": []
+        }
       }
     },
     {
