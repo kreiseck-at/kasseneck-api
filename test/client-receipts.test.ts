@@ -922,7 +922,8 @@ test('ein fremd erzeugter Beleg wird gedruckt, wie er signiert wurde', async () 
   // Die Menge kommt herein, wie sie signiert wurde — nicht abgeschnitten.
   assert.equal(receipt.items[0]?.quantity, MENGE);
 
-  const signiertCents = MENGE * EINZELPREIS_CENT;
+  // 0,35 x 19,90 = 6,965: der Server signiert je Steuersatz ganze Cent, halbe weg von der Null.
+  const signiertCents = 697;
   assert.equal(receiptSumCents(receipt), signiertCents);
 
   const layout = buildReceiptLayout(receipt, company);

@@ -497,6 +497,38 @@
       "blatt32": "3aa7499a696925fd2b449be7deff2f1ee96c1faafcef52c677689eeeaa8a0309",
       "blatt48": "2738b7b02106901c92aa6a1443760c12fb87fd06fc7e07a8eef5bfc6aebe2d6e"
     },
+    "rabattgutschein-pfand": {
+      "eingabe": "c3f81671e416f0857616ed7a7e93ccaac23a8b1da5cb23f8414829f1afba1332",
+      "erwartet": "61ca5d488394b6e3aa6eeffa0e408ed560276a5c3f75cf4c10b7c260ad0058c2",
+      "grid32": "9fe94ede0b37c515a21aaa4179d53bcbab8730aa103d97f0daec8a5817777a64",
+      "grid48": "d5a8df32eca0b3d83b4eb73ad24523225b67d020d376cf386fa59271fc23653a",
+      "blatt32": "92cf085bdc7e456715ce8df219ae57ba6802c095497d7e9879394e8559177850",
+      "blatt48": "b6198b09660ad0ed3ee06b3244a417c40f3ec4c0dabb0184853bbe4490ffc7b4"
+    },
+    "rabattgutschein-rest-cent": {
+      "eingabe": "babb810348624345345c064008732c7353df9c8e33de0bbe6c8d086d7c3d77a2",
+      "erwartet": "cbb0f5bd062cc56d77c76069e67c150b40b6f28c79458a99e1c70967245808f4",
+      "grid32": "524f705a16a8b47afcc679b5a52ea5f87f5d0826bbd5b1f769b83e94b474f672",
+      "grid48": "501a53953f54a9c9935426ed465af75b7c95820dd047b45e7b8480d703089896",
+      "blatt32": "49b148e2ddb1dee65403f8acdb0ae13d433205c00785ac4e33c5fe9ae5e2d6f5",
+      "blatt48": "e9462f5cc80ebadc7d8b40332fbad5f13ee520d3dfddc575ddf02c94e413f26d"
+    },
+    "rabattgutschein-trinkgeld": {
+      "eingabe": "59849383e8e09c72c970b16a6c6ed1aa647aa044c198f43cd4d81a5a70b9e4d9",
+      "erwartet": "07d7292bd28be9c16f8130703f972f79ddf2c040018eecde38d0cdca620ceef0",
+      "grid32": "7a5bb309858e5340788ebfc27e0b39042469411896b08448e5e8bda42dfcf129",
+      "grid48": "451568e7f3f2ab753577903a0f750135261eced28ce3a2170f9925a279ae92b8",
+      "blatt32": "3b42b72f28f34804b201cb8bad49a28ff9e024628e3af71b4439619d4c7eae1f",
+      "blatt48": "d0600cbbcc6d9954750d45aa481df66e34156fccd96717d6840a5aee51af3b62"
+    },
+    "rabattgutschein-ueber-ware": {
+      "eingabe": "2f49707675001ea88bb0cc023c08a72acb9b4d5d3fba5d0c0e04f881d9f51f2e",
+      "erwartet": "bc93ab87164cf2396bc8446a67ef0151b9d80eecd753ab92d93cc70095b4e934",
+      "grid32": "f86d04631f6800b2a297f2f712c028d3600fa45812f35e41c28d7d3f58626896",
+      "grid48": "b5d3af5efb878fc1fbada0b398770cc0772a87fc1ce159c4bfd8eeee6f68b7e0",
+      "blatt32": "aa6d452ea1f467bf8c535bcfde377645be2e3be45f03f6a959c4a07f46642958",
+      "blatt48": "631e7d0ef9a46c495750da22851f51002e3ad5f738726f278d3231588b4d44c4"
+    },
     "rabattzeilen": {
       "eingabe": "66dedc40495b9e998c4da4a13ae96ec1e3d1351dca1a7841cb815c697d40b3f6",
       "erwartet": "e0aba5cc8b3a3311e7893cbae0acff7060237b5fdb7fca993dfdde0e4c8b996b",
