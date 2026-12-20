@@ -2,7 +2,7 @@ import { KasseneckApiError } from '../client/errors.js';
 import { bekannterCode, feldfehlerVon } from '../client/fehlercodes.js';
 import type { Receipt } from './receipt.js';
 import type { ReceiptPaymentInput } from './receipt-payment.js';
-import { isTipItem, type ReceiptItem } from './receipt-item.js';
+import { isDepositItem, isTipItem, type ReceiptItem } from './receipt-item.js';
 
 /**
  * Storno-Metadaten — Zwilling von `functions/storno-core.js`.
@@ -204,11 +204,13 @@ export interface CancellationAmountItem {
 /**
  * Position in einem Eintrag von `cancellations[]`. Nach einer Teilerstattung ist `quantity` 0 und `amountCents` der
  * erstattete Betrag. Nimmt ein spaeterer Storno den Rest der Position, nennt `alreadyRefundedCents`, was er deshalb
- * weniger zurueckgab.
+ * weniger zurueckgab. An einer Rabattzeile nennt `discountCents` den zurueckgenommenen Anteil (`prorateDiscount`); fehlt
+ * er, folgt der Betrag aus `quantity`.
  */
 export interface CancellationEntryItem extends CancellationItem {
   amountCents?: number;
   alreadyRefundedCents?: number;
+  discountCents?: number;
 }
 
 /**
@@ -249,32 +251,190 @@ export interface Cancellation {
 /** Ab wann eine liegengebliebene Reservierung nicht mehr zaehlt (wie im Backend). */
 export const CANCELLATION_RESERVATION_MS = 120_000;
 
+/** Storno-Eintraege, die zaehlen: abgeschlossene immer, Reservierungen nur solange sie frisch sind. */
+const gueltigeEintraege = (receipt: Receipt, nowMs: number): Cancellation[] => (receipt.cancellations ?? [])
+  .filter((e) => e.pending !== true || e.at >= nowMs - CANCELLATION_RESERVATION_MS);
+
+const summe = (zahlen: Iterable<number>): number => [...zahlen].reduce((s, z) => s + z, 0);
+
+/** Halbe Cent weg von der Null, entschieden am Dezimalwert (wie `centAusEuro`, Rundung `dezimal`, im Backend). */
+const ganzeCent = (cent: number): number => Math.sign(cent) * Math.round(Math.abs(cent) + 1e-6);
+
+const satzVon = (z: ReceiptItem): number => (typeof z.vat === 'number' ? z.vat : z.vat.rate);
+
+/**
+ * Woraus die Erstattung einer Position kommt: aus dem ganzen Beleg und aus ihrem Steuersatz; ein Rabatt mindert beide.
+ * Pfand wird nie rabattiert und zaehlt nur zum Beleg, Trinkgeld ist kein Teil des Preises.
+ */
+const toepfeVon = (z: ReceiptItem): Array<number | 'beleg'> => (z.kind === 'tip' ? [] : isDepositItem(z) ? ['beleg'] : ['beleg', satzVon(z)]);
+
+/** Ganze Cent je Topf aus dem Wert je Position; wie am Beleg rundet jeder Steuersatz einmal. */
+function jeTopf(zeilen: readonly ReceiptItem[], wert: readonly number[]): Map<number | 'beleg', number> {
+  const jeSatz = new Map<number | 'beleg', Map<number, number>>();
+  zeilen.forEach((z, i) => {
+    for (const t of toepfeVon(z)) {
+      if (!jeSatz.has(t)) jeSatz.set(t, new Map());
+      jeSatz.get(t)!.set(satzVon(z), (jeSatz.get(t)!.get(satzVon(z)) ?? 0) + wert[i]!);
+    }
+  });
+  return new Map([...jeSatz].map(([t, saetze]) => [t, summe([...saetze.values()].map(ganzeCent))]));
+}
+
+/**
+ * Was am Beleg noch offen ist: Menge und Wert je Position (bei gebrochenen Mengen mit Nachkommastellen) und ganze Cent je
+ * Topf. Zwilling von `stand` und `ohneErstattete` in functions/gemeinsam/storno-teilbetrag.js.
+ */
+function offenes(receipt: Receipt, nowMs: number): { rest: number[]; wert: number[]; toepfe: Map<number | 'beleg', number>; mitBetrag: Set<number> } {
+  const zeilen = receipt.items;
+  const rest = zeilen.map((z) => z.quantity);
+  const wert = zeilen.map((z) => z.quantity * z.priceCents);
+  const toepfe = jeTopf(zeilen, wert);
+  const mitBetrag = new Set<number>();
+  for (const eintrag of gueltigeEintraege(receipt, nowMs)) {
+    const zurueck = zeilen.map(() => 0);
+    for (const p of eintrag.items) {
+      const zeile = zeilen[p.index];
+      if (zeile === undefined) continue;
+      rest[p.index] = Math.max(0, rest[p.index]! - p.quantity);
+      zurueck[p.index]! += p.discountCents !== undefined ? -p.discountCents : p.quantity * zeile.priceCents + (p.amountCents ?? 0) - (p.alreadyRefundedCents ?? 0);
+      if ((p.amountCents ?? 0) > 0) mitBetrag.add(p.index);
+    }
+    zurueck.forEach((cents, i) => { wert[i]! -= cents; });
+    for (const [t, cents] of jeTopf(zeilen, zurueck)) toepfe.set(t, toepfe.get(t)! - cents);
+  }
+  // Was ueber Betraege ganz erstattet ist, zaehlt als storniert: die Position selbst und jeder Topf, aus dem sie kam.
+  const leer = new Set([...mitBetrag].flatMap((i) => toepfeVon(zeilen[i]!)).filter((t) => toepfe.get(t)! <= 0));
+  zeilen.forEach((z, i) => {
+    if ((mitBetrag.has(i) && Math.round(wert[i]!) <= 0) || toepfeVon(z).some((t) => leer.has(t))) rest[i] = 0;
+  });
+  return { rest, wert, toepfe, mitBetrag };
+}
+
 /**
  * Restmenge je Position eines Belegs — Belegmenge minus alles, was storniert
  * oder frisch reserviert ist; nie unter null. Fuer den Storno-Dialog der Kasse
  * (Reste anzeigen, bevor der Server gefragt wird). Die Wahrheit hat der Server.
  *
- * Eine Teilerstattung ueber einen Betrag nimmt keine Menge; ist der Wert einer Position damit ganz erstattet, ist
- * auch ihre Restmenge 0. Was an einem Beleg mit Rabatt darueber hinaus gilt, weiss nur der Server.
+ * Eine Teilerstattung ueber einen Betrag nimmt keine Menge; was ueber Betraege ganz erstattet ist, hat die Restmenge 0.
  */
 export function remainingQuantities(receipt: Receipt, nowMs: number = Date.now()): number[] {
-  const rest = receipt.items.map((item) => item.quantity);
-  const erstattet = receipt.items.map(() => 0);
-  const mitBetrag = new Set<number>();
-  for (const eintrag of receipt.cancellations ?? []) {
-    if (eintrag.pending === true && eintrag.at < nowMs - CANCELLATION_RESERVATION_MS) continue;
-    for (const pos of eintrag.items) {
-      if (Number.isInteger(pos.index) && pos.index >= 0 && pos.index < rest.length) {
-        rest[pos.index] = Math.max(0, (rest[pos.index] ?? 0) - pos.quantity);
-        erstattet[pos.index]! += pos.quantity * receipt.items[pos.index]!.priceCents + (pos.amountCents ?? 0) - (pos.alreadyRefundedCents ?? 0);
-        if ((pos.amountCents ?? 0) > 0) mitBetrag.add(pos.index);
-      }
+  return offenes(receipt, nowMs).rest;
+}
+
+/** Zeilen, fuer die es keinen Betrag gibt (der Server antwortet `amount_not_allowed`), dazu Pfand. */
+const NIE_MIT_BETRAG: readonly (string | undefined)[] = ['tip', 'discount', 'voucher', 'voucher_float', 'invoice_payment'];
+
+/**
+ * Wie viel je Position noch als Betrag erstattet werden kann (`items[].amountCents` an `cancelReceipt`), in Cent: ihr
+ * offener Wert, hoechstens was von ihrem Steuersatz und vom ganzen Beleg offen ist (ein Rabatt mindert beides). 0, wo es
+ * keinen Betrag gibt: Trinkgeld, Rabatt, Pfand, Gutschein, Zahlung auf Rechnung und jeder Beleg mit Gutschein.
+ *
+ * Dieselben Zahlen wie `remainingCents` in der Antwort, nur vor dem ersten Aufruf. Mehrere Betraege zusammen duerfen den
+ * Steuersatz und den Beleg trotzdem nicht ueberziehen; das prueft der Server (`amount_exceeds_remaining`).
+ */
+export function refundableAmountsCents(receipt: Receipt, nowMs: number = Date.now()): number[] {
+  if ((receipt.vouchers ?? []).length > 0) return receipt.items.map(() => 0);
+  const { wert, toepfe } = offenes(receipt, nowMs);
+  return receipt.items.map((z, i) => (NIE_MIT_BETRAG.includes(z.kind) || isDepositItem(z) || z.priceCents <= 0 || z.quantity <= 0
+    ? 0
+    : Math.max(0, Math.min(Math.round(wert[i]!), ...toepfeVon(z).map((t) => toepfe.get(t)!)))));
+}
+
+type StornoWunsch = readonly (CancellationItem | CancellationAmountItem)[];
+const gewuenscht = (items: StornoWunsch | undefined, index: number, feld: 'quantity' | 'amountCents'): number => summe(
+  (items ?? []).filter((p) => p.index === index).map((p) => (p as { quantity?: number; amountCents?: number })[feld] ?? 0),
+);
+
+/**
+ * Was `cancelReceipt` mit `prorateDiscount: true` an den Rabattzeilen zuruecknimmt: je Position Cent, positiv, an jeder
+ * anderen Zeile 0. Der offene Rabatt verteilt sich je Steuersatz nach Wert auf die offene Ware, die letzte Ware nimmt den
+ * Rest; ist in einem Satz mehr Rabatt offen als Ware, traegt ihn die ganze Ware des Belegs. Trinkgeld und Pfand zaehlen nicht.
+ *
+ * Fuer die Kasse: sie zeigt den Betrag und bucht eine Karte zurueck, bevor der Storno-Beleg entsteht, und braucht darum
+ * denselben Betrag wie der Server. Zwilling von `functions/gemeinsam/storno-rabatt.js`, gemeinsame Faelle:
+ * fixtures/cancellation-discount-cases.json. `items` wie an `cancelReceipt`, fehlt = alles, was offen ist; eine dort
+ * genannte Rabattzeile zaehlt nicht.
+ */
+export function proratedDiscountCents(
+  receipt: Receipt,
+  items?: StornoWunsch,
+  nowMs: number = Date.now(),
+): number[] {
+  const zeilen = receipt.items;
+  const raus = zeilen.map(() => 0);
+  const alle = zeilen.map((_, i) => i);
+  const rabatte = alle.filter((i) => zeilen[i]!.kind === 'discount' && zeilen[i]!.priceCents < 0 && zeilen[i]!.quantity > 0);
+  if (rabatte.length === 0) return raus;
+  const ware = alle.filter((i) => !['tip', 'deposit', 'deposit_return'].includes(zeilen[i]!.kind ?? '') && zeilen[i]!.priceCents > 0 && zeilen[i]!.quantity > 0);
+
+  const { rest, wert: offen } = offenes(receipt, nowMs);
+  const wunsch = (i: number, feld: 'quantity' | 'amountCents'): number => gewuenscht(items, i, feld);
+  const offenerRabatt = alle.map((i) => (rabatte.includes(i) && rest[i]! > 0 ? Math.max(0, Math.round(-offen[i]!)) : 0));
+  const offeneWare = alle.map((i) => (ware.includes(i) && rest[i]! > 0 ? Math.max(0, offen[i]! - wunsch(i, 'amountCents')) : 0));
+  const jetzt = alle.map((i) => (offeneWare[i]! > 0 ? (offeneWare[i]! * (items === undefined ? rest[i]! : wunsch(i, 'quantity'))) / rest[i]! : 0));
+
+  const werte = (liste: readonly number[], w: readonly number[]): number => summe(liste.map((i) => w[i]!));
+  /** Anteil einer Gruppe; auf ihre Zeilen nach dem offenen Betrag verteilt, in Summe genau. */
+  const verteile = (liste: readonly number[], offeneCents: number, zurueckCents: number): number => {
+    const gesamt = werte(liste, offenerRabatt);
+    const cents = offeneCents > 0 ? Math.min(Math.round((gesamt * zurueckCents) / offeneCents), Math.floor(zurueckCents)) : 0;
+    let bisher = 0; let vergeben = 0;
+    for (const i of liste) {
+      bisher += offenerRabatt[i]!;
+      raus[i] = (gesamt > 0 ? Math.round((cents * bisher) / gesamt) : 0) - vergeben;
+      vergeben += raus[i]!;
     }
+    return cents;
+  };
+  const uebrig: number[] = []; let gedeckterRabatt = 0; let vergeben = 0;
+  for (const satz of new Set(rabatte.map((i) => satzVon(zeilen[i]!)))) {
+    const imSatz = (liste: readonly number[]): number[] => liste.filter((i) => satzVon(zeilen[i]!) === satz);
+    const rabattCents = werte(imSatz(rabatte), offenerRabatt); const wareCents = werte(imSatz(ware), offeneWare);
+    if (rabattCents > wareCents) { uebrig.push(...imSatz(rabatte)); continue; }
+    gedeckterRabatt += rabattCents;
+    vergeben += verteile(imSatz(rabatte), wareCents, werte(imSatz(ware), jetzt));
   }
-  for (const i of mitBetrag) {
-    if (Math.round(receipt.items[i]!.quantity * receipt.items[i]!.priceCents - erstattet[i]!) <= 0) rest[i] = 0;
+  verteile(uebrig, werte(ware, offeneWare) - gedeckterRabatt, werte(ware, jetzt) - vergeben);
+  return raus;
+}
+
+/** Was ein Storno zurueckzahlt, in Cent: je Position (ein Rabattanteil negativ) und zusammen. */
+export interface CancellationRefund {
+  lineCents: number[];
+  totalCents: number;
+}
+
+/**
+ * Was `cancelReceipt` mit `prorateDiscount: true` zurueckzahlt. Fuer die Kasse: sie zeigt den Betrag und bucht eine Karte
+ * zurueck, bevor der Storno-Beleg entsteht. `items` wie an `cancelReceipt`, fehlt = alles, was offen ist. Nach einer
+ * Teilerstattung bringt eine Menge nur noch ihren Anteil am offenen Wert.
+ *
+ * Nicht enthalten sind Gutscheine: ein Wertgutschein fliesst beim Vollstorno zurueck, den Ausgleich eines
+ * Rabattgutscheins rechnet nur der Server. Bei gebrochenen Mengen rundet jeder Steuersatz einmal, die Summe der
+ * Positionen kann dann um Cent von `totalCents` abweichen.
+ */
+export function cancellationRefund(receipt: Receipt, items?: StornoWunsch, nowMs: number = Date.now()): CancellationRefund {
+  const zeilen = receipt.items;
+  const { rest, wert, toepfe, mitBetrag } = offenes(receipt, nowMs);
+  const rabatt = proratedDiscountCents(receipt, items, nowMs);
+  const roh = zeilen.map((z, i) => {
+    if (z.kind === 'discount' && z.priceCents < 0) return -rabatt[i]!;
+    const menge = items === undefined ? rest[i]! : gewuenscht(items, i, 'quantity');
+    const voll = menge * z.priceCents;
+    const schonErstattet = menge > 0 && mitBetrag.has(i) ? Math.round(voll) - Math.round(menge >= rest[i]! ? wert[i]! : (wert[i]! * menge) / rest[i]!) : 0;
+    return voll - schonErstattet + gewuenscht(items, i, 'amountCents');
+  });
+  const saetze = new Map<number, number>();
+  zeilen.forEach((z, i) => { saetze.set(satzVon(z), (saetze.get(satzVon(z)) ?? 0) + roh[i]!); });
+  let totalCents = summe([...saetze.values()].map(ganzeCent));
+  if (mitBetrag.size > 0 || (items ?? []).some((p) => 'amountCents' in p)) {
+    // Mit Betraegen nie mehr, als offen ist: bei gebrochenen Mengen ginge allein das Runden um Cent darueber hinaus.
+    const ueber = (zurueck: number, t: number | 'beleg'): number => Math.max(0, zurueck - Math.max(0, toepfe.get(t) ?? 0));
+    const zurueck = jeTopf(zeilen, roh);
+    const jeSatz = summe([...zurueck].filter(([t]) => t !== 'beleg').map(([t, cents]) => ueber(cents, t)));
+    totalCents -= jeSatz + ueber((zurueck.get('beleg') ?? 0) - jeSatz, 'beleg');
   }
-  return rest;
+  return { lineCents: roh.map(ganzeCent), totalCents };
 }
 
 /** Ein Feldfehler aus `data.errors[]` einer `validation`-Antwort von `cancelReceipt`. */

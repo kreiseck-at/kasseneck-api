@@ -130,8 +130,8 @@ const INTERNE_BELEG_FELDER = ['lagerStandortId', 'ladeId', 'schichtId', 'ausserh
 /** Rueckgabe-Wahl innen -> aussen (Katalog RUECKGABE; stored.test.ts vergleicht mit dem Vertrag). */
 export const _RUECKGABE_NACH_AUSSEN: Readonly<Record<string, string>> = Object.freeze({ lager: 'restock', defekt: 'defective', entsorgt: 'disposed' });
 
-/** Betraege einer Teilerstattung in `cancellations[].items[]`, innen -> aussen (Zwilling von `STORNO_ZEILE`). */
-const STORNO_ZEILE: Readonly<Record<string, string>> = Object.freeze({ betragCents: 'amountCents', ausgleichCents: 'alreadyRefundedCents' });
+/** Betraege einer Teilerstattung und Rabattanteil in `cancellations[].items[]`, innen -> aussen (Zwilling von `STORNO_ZEILE`). */
+const STORNO_ZEILE: Readonly<Record<string, string>> = Object.freeze({ betragCents: 'amountCents', ausgleichCents: 'alreadyRefundedCents', rabattCents: 'discountCents' });
 
 /**
  * Zwilling von `rueckgabeUmbenennen` (Rand): `rueckgabe` heisst aussen

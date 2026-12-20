@@ -383,12 +383,12 @@ test('Vorbelegung: Mehrzweck hoechstens der offene Betrag, Leistung und Aktion k
   assert.equal(voucherRedeemMaxCents([pos('Rabatt', -500, 20)], mehrzweck(5000)), 0);
 });
 
-test('Vorbelegung an halben Cent: 1478 x 0,25 zu 4,9 % deckt 369, nicht 370 (der Topf liefe auf -1 Cent)', () => {
+test('Vorbelegung an halben Cent: 1478 x 0,25 zu 4,9 % deckt 369, ein Cent bleibt offen (370 liefe auf -1 Cent)', () => {
   const items = [pos('Brot', 1478, 4.9, { quantity: 0.25 })];
   const check = einzweck(5000, 490);
   assert.equal(voucherRedeemMaxCents(items, check), 369);
   const mit = (cents: number) => receiptDueCents(items, [{ action: 'redeem', type: 'single_purpose', code: CODE_E, amountCents: cents }], 'standard', { voucherInfo: [{ code: CODE_E, check }] });
-  assert.equal(mit(369), 0);
+  assert.equal(mit(369), 1);
   wirft(() => mit(370), 'voucher_exceeds_total');
 });
 

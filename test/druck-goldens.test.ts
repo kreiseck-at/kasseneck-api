@@ -90,6 +90,10 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * `sale_for_partial_refund`, `get_partial_refund_receipt` und `get_receipt_with_partial_refund` je in `belege` und
  * `kasse-belege`. Alle vorhandenen Digests blieben (reine Ergaenzung).
  *
+ * Anteiliger Rabatt (20.12.2026, 1.58.0, Backend-Spec 2026-12-20-storno-rabatt): neu aufgenommen die Server-Layouts
+ * `sale_with_discount`, `get_receipt_with_prorated_discount` und `sale_with_half_price` je in `belege` und
+ * `kasse-belege`. Alle vorhandenen Digests blieben (reine Ergaenzung).
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen

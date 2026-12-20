@@ -4,7 +4,21 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.57.0 - noch nicht veröffentlicht
+## 1.58.0 - 2026-12-20
+
+Discount on a partial cancellation (backend spec 2026-12-20-storno-rabatt). Reason: a discount is a line of its own on the receipt, so cancelling one of three items gave back its full price and left the whole discount on the rest; taken to the end, more went back than had been paid. Additive: every existing call, result and golden behaves as before.
+
+- **`cancelReceipt`, `prorateDiscount: true`:** the server takes back the share of the discount lines that belongs to the cancelled goods. 3 x 10.00 with 6.00 off: one item returns 8.00. Discount lines in `items` do not count then. Anything but a boolean throws `KasseneckValidationError` before sending. Without the field exactly what `items` names goes back; the server now refuses (`cancellation_refund_exceeds_payment`) when that would be more than was paid for the receipt.
+- **`proratedDiscountCents(receipt, items?, nowMs?)`:** the same share, per line in cents, for a register that shows the amount and refunds a card before the cancellation receipt exists. Same rule as the server, shared cases in `fixtures/cancellation-discount-cases.json`.
+- **`cancellationRefund(receipt, items?, nowMs?)`:** what the cancellation pays back with `prorateDiscount: true`, per line and in total, also after refunds by amount. Vouchers are not included.
+- **`refundableAmountsCents(receipt, nowMs?)`:** per line, the highest amount `items[].amountCents` can still refund; the same numbers as `remainingCents`, before the first call. A register needs it to refund a card before the cancellation receipt exists. `remainingQuantities` now follows the same rule and returns 0 for every line of a VAT rate that amounts have used up.
+- **Reading:** `cancellations[].items[]` carries `discountCents` on a discount line (positive, its `quantity` is 0 while some discount is still open); the discount line on the cancellation receipt names its original in `partialRefundOf`. `./stored` reads the same field from stored receipts.
+- **Texts for registers:** the catalog gains the words for a refund by amount, for the share of a discount and for a cancellation written on paper (`cancellation.scope_amount`, `cancellation.discount_share`, `cancellation.paper_*`, `manual_receipt.*`), so that every register says the same.
+- **Exports:** `ManualReceipt`, `ManualReceiptReason`, `MANUAL_RECEIPT_REASONS`, `MANUAL_RECEIPT_ERROR_CODES`, `ManualReceiptErrorCode` and `isManualReceiptErrorCode` are now exported by the package root; 1.57.0 named them in this file but left them out, so a caller could not check the codes of `manualReceipt`.
+- **Half cents in the amount due:** `receiptDueCents` rounds each VAT rate once and away from zero, as the server does since 2026-12-20 (backend spec 2026-12-20-beleg-rundung), so a full cancellation gives back exactly what was sold. Only fractional quantities can land on half a cent; whole quantities give the same cent as before.
+- **Contract:** the vendored `/v3` export gains the five new cases; the print goldens gain their server layouts, all others stay.
+
+## 1.57.0 - 2026-12-20
 
 Refund of a free amount and cancellations written on paper (backend specs 2026-12-19-storno-teilbetrag and the addendum in 2026-10-30-nacherfassung-handbeleg). Reason: a business that sells a service as one line could only refund whole quantities, so giving back part of a price meant booking the sale in cents from the start; and a cancellation handwritten during an outage could not be recorded, only the sale. Additive: every existing call, result and golden behaves as before.
 

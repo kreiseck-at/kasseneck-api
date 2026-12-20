@@ -167,7 +167,14 @@ export function trinkgeldCents(kunde: readonly Innen[]): number {
 }
 /** Wie beleg-toepfe: Euro in Positionsreihenfolge aufsummieren, erst die Summe auf Cent runden. */
 export function centSumme(liste: readonly Innen[]): number {
-  return Math.round(liste.reduce((s, it) => s + it.priceOne * it.amount, 0) * 100);
+  return centAusEuro(liste.reduce((s, it) => s + it.priceOne * it.amount, 0));
+}
+/** Darstellung, nicht Bruchteil: 2.175 * 100 ist in Gleitkomma 217.49999999999997 und zaehlt als halber Cent. */
+const CENT_TOLERANZ = 1e-6;
+/** `geld.centAusEuro` mit `rundung: 'dezimal'`: halbe Cent weg von der Null, damit sich Verkauf und Storno aufheben. Nie -0. */
+export function centAusEuro(euro: number): number {
+  const cent = Math.round(Math.abs(euro) * 100 + CENT_TOLERANZ);
+  return euro < 0 && cent !== 0 ? -cent : cent;
 }
 /** `gutschein-core.satzBpAusVat`. */
 function satzBp(vat: number): number {

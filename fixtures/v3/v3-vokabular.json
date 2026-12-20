@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "06c3a92dc29f8cb8cbb1de4a51ee497a0daebad555c840082166e01e33853a33",
-    "inputsSha256": "af638e4bccbbe1509277dc4944f153ff12b1cc69afec138896d2f9f13157d118",
+    "sha256": "a46ec5edf737a830dd0cb906227e5c753cbf92cd878b1efd562eb3188c0cc4ac",
+    "inputsSha256": "482da09132788a2c75bf88cc61034c8bf230841fe42a0e32a791b1f19ed638f9",
     "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -4276,6 +4276,7 @@
         "drawerId": "ladeId",
         "refundTip": "trinkgeldZurueck",
         "tipRefundSource": "trinkgeldQuelle",
+        "prorateDiscount": "rabattAnteilig",
         "refundAs": "refundAs",
         "idempotencyKey": "idempotencyKey",
         "manualReceipt": {

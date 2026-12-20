@@ -545,6 +545,7 @@ for (const fall of nichtLeer(STORNO, 'cancelReceipt')) {
       ...(p.items ? { items: p.items } : {}),
       ...(p.payments ? { payments: p.payments } : {}),
       ...(p.idempotencyKey ? { idempotencyKey: p.idempotencyKey } : {}),
+      ...(p.prorateDiscount !== undefined ? { prorateDiscount: p.prorateDiscount } : {}),
     });
     if (fall.name === 'error_amount_without_idempotency_key') {
       // Ein Betrag ohne Schluessel geht nicht hinaus (der Server antwortet idempotency_key_required).

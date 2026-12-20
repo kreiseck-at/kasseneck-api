@@ -4,7 +4,7 @@
     "default": {
       "sha256": "6ee09344ab4e5961f9f5cd75015e3b0c83a53348d7a62d58c34c5306dc8ccb33",
       "head": [],
-      "inputsSha256": "13c46ed78f670be4ee0b8b0f6b33bef8c6bf4c04b6593227797131583b598a68",
+      "inputsSha256": "94806e21cfafdf19537e66146dc1fd0f5370faa3c0adfce75166ed8fff9b4703",
       "backendPackage": "@kreiseck/kasseneck-api@0.43.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "54ac5cda98462469a5ef5679d1d699fb761fa172ffb7f63aad82fb1bb0c383a7",
+      "sha256": "43065fce3312452a21c491cbbc515aa6da5d6e9b66404960b744b5d47feb6343",
       "head": [
         "channel",
         "note"
       ],
-      "inputsSha256": "6891fdc323fe7073fd180720a0604def8b7ed288cdf352b5a3d808f7be546bd9",
+      "inputsSha256": "975905001559ea7beb241424b4c5f0ab80abd34693dbad17c5b6c9410c66f16d",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -28630,6 +28630,28 @@
             "data": {
               "deviceReader": null
             }
+          }
+        },
+        {
+          "case": "foreign_device",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "deviceId": "dev_pin",
+            "readerId": "bluetooth"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gefunden.",
+            "data": {
+              "code": "device_not_found"
+            },
+            "code": "device_not_found"
           }
         },
         {

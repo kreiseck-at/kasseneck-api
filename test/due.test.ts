@@ -322,10 +322,19 @@ test('Generierte Faelle: jeder stimmt exakt mit dem Backend ueberein', () => {
   assert.deepEqual(abweichend.slice(0, 5), [], `${abweichend.length} Abweichungen`);
 });
 
-test('Review-Faelle: 0,5 x 29 ct ist 14, der Mischfall ist 464, die Inhaber-Aufteilung 48/96', () => {
+test('Review-Faelle: 0,5 x 29 ct ist 15, der Mischfall ist 465, die Inhaber-Aufteilung 48/96', () => {
   const nach = (name: string) => genRechnen(generiert.cases.find((f) => f.name === name)!);
-  assert.equal(nach('half_cent_single').dueCents, 14);
-  assert.equal(nach('half_cent_promo_value_staff_tip').dueCents, 464);
+  assert.equal(nach('half_cent_single').dueCents, 15);
+  assert.equal(nach('half_cent_promo_value_staff_tip').dueCents, 465);
   assert.deepEqual([nach('half_cent_owner_split').bucketsCents?.amountRateStandard, nach('half_cent_owner_split').bucketsCents?.amountRateReduced1], [48, 96]);
   assert.equal(nach('owner_login_promo_exceeds').dueCents, 0);
+});
+
+test('halbe Cent gehen weg von der Null: ein Vollstorno hebt seinen Verkauf auf den Cent auf', () => {
+  // 1,5 x 1,45 = 2,175 ist in Gleitkomma 2,17499... und zaehlt trotzdem als halber Cent.
+  for (const [quantity, priceCents, cents] of [[0.5, 29, 15], [0.5, 35, 18], [1.5, 145, 218]] as const) {
+    const zeile = (menge: number) => [{ name: 'A', quantity: menge, priceCents, vat: VatRate.vat20 }];
+    assert.equal(receiptDueCents(zeile(quantity), [], 'standard'), cents);
+    assert.equal(receiptDueCents(zeile(-quantity), [], 'cancellation'), -cents);
+  }
 });
