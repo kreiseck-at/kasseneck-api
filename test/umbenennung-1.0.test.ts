@@ -124,6 +124,9 @@ const NACH_1_0 = {
     'split.card_already_reversed_hps', 'split.clarify_busy', 'split.clarify_no_answer',
     // Zahlung auf Rechnung (1.38.0)
     'cancellation.invoice_payment_not_cancellable',
+    // Teilerstattung, anteiliger Rabatt und Storno vom Papier (1.58.0).
+    'cancellation.amount_too_high', 'cancellation.paper_number_missing', 'cancellation.paper_date_missing', 'cancellation.paper_in_future',
+    'cancellation.paper_reason_missing', 'cancellation.paper_note_missing',
     // Geraete im Betrieb (1.39.0)
     'printer.paper_out', 'printer.cover_open', 'printer.not_ready', 'printer.paper_near_end', 'printer.unreachable', 'printer.none', 'printer.no_status_answer', 'manager.ask', 'terminal.unreachable', 'terminal.tid_mismatch', 'terminal.tid_hint', 'lock_screen.card_payment_unclear', 'lock_screen.receipt_unclear', 'lock_screen.payout_unclear', 'lock_screen.reversal_unclear', 'lock_screen.split_open', 'print.test_ruler_hint', 'connect.browser_blocks', 'connect.updating', 'connect.other_installation', 'connect.other_installation_hint', 'connect.pair_invalid', 'connect.pair_request_throttled', 'connect.print_in_progress', 'connect.printer_timeout', 'connect.printer_refused', 'connect.bad_request', 'connect.unreadable_answer', 'connect.error_generic', 'connect.unpaired_done', 'connect.switched_over',
     // SumUp in der Kassen-App (1.40.0)
@@ -181,6 +184,10 @@ const NACH_1_0 = {
     'cancellation.tip_source_drawer', 'cancellation.tip_source_employee', 'cancellation.tip_stays', 'shift_receipt.tip_refunded_by_employee', 'shift_receipt.tip_carried_over',
     // Rueckgabe als Gutschein (1.25.0)
     'cancellation.as_voucher', 'cancellation.voucher_confirm',
+    'cancellation.scope_amount', 'cancellation.amount_max', 'cancellation.discount_share', 'cancellation.paper_open', 'cancellation.paper_title',
+    'cancellation.paper_remove', 'cancellation.paper_number', 'cancellation.paper_date', 'cancellation.paper_time', 'cancellation.paper_reason',
+    'cancellation.paper_reason_choose', 'cancellation.paper_note', 'cancellation.already_refunded', 'manual_receipt.network_outage',
+    'manual_receipt.power_outage', 'manual_receipt.device_failure', 'manual_receipt.system_outage', 'manual_receipt.outside_premises', 'manual_receipt.other',
     // Zeile unter „wie bezahlt“, Trinkgeld beim Gutschein (1.25.1)
     'cancellation.refund_cash', 'cancellation.refund_card', 'cancellation.refund_other', 'cancellation.refund_line', 'cancellation.refund_line_estimated',
     'cancellation.voucher_tip_cash',

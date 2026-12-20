@@ -116,4 +116,7 @@ test('Papierbeleg: Gruende und Codes kommen aus dem Paket selbst', async () => {
   assert.equal(paket.isManualReceiptErrorCode('manual_receipt_duplicate'), true);
   assert.equal(paket.isManualReceiptErrorCode('receipt_not_found'), false);
   assert.equal(paket.MANUAL_RECEIPT_ERROR_CODES.length, 5);
+  // Jeder Grund hat sein Wort fuer die Wahl an der Kasse.
+  const { LABELS } = await import('../src/pos/index.js');
+  for (const grund of paket.MANUAL_RECEIPT_REASONS) assert.ok(`manual_receipt.${grund}` in LABELS, grund);
 });

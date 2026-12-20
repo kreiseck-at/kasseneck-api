@@ -302,6 +302,15 @@ const MELDUNGEN_ROH = {
   'cancellation.failed': { text: 'Das Storno ist fehlgeschlagen.' },
   'cancellation.reason_missing': { text: 'Bitte einen Grund wählen.' },
   'cancellation.item_missing': { text: 'Bitte mindestens eine Position wählen.' },
+  // Teilerstattung („Betrag“): ein Teil des Preises einer Position, `{amount}` ist das Hoechste, was noch geht.
+  // Fehlt der Betrag, steht `item.amount_missing`.
+  'cancellation.amount_too_high': { text: 'Höchstens {amount} möglich.', placeholders: ['amount'] },
+  // Storno vom Papier (`manualReceipt`): was an den Angaben des Zettels noch fehlt, das Erste zuerst.
+  'cancellation.paper_number_missing': { text: 'Bitte die Nummer vom Zettel eingeben.' },
+  'cancellation.paper_date_missing': { text: 'Bitte das Datum vom Zettel eingeben.' },
+  'cancellation.paper_in_future': { text: 'Datum und Uhrzeit liegen in der Zukunft.' },
+  'cancellation.paper_reason_missing': { text: 'Bitte wählen, warum auf Papier storniert wurde.' },
+  'cancellation.paper_note_missing': { text: 'Bitte kurz schreiben, was los war.' },
   // Storno eines Belegs mit mehreren Zahlungen: je Zahlung wird zurückgegeben,
   // und der Server prueft jede Rueckgabe gegen den Rest ihrer Zahlung. Welcher
   // Code welchen Satz bekommt, steht in CANCELLATION_PAYMENT_ERROR_MESSAGES.
@@ -1314,6 +1323,31 @@ const BESCHRIFTUNGEN_ROH = {
 
   // --- Storno ----------------------------------------------------------------
   'cancellation.title': { text: 'Storno zu {receipt}', placeholders: ['receipt'] },
+  // Dritte Wahl im Umfang neben „Ganzer Beleg“ und „Einzelne Positionen“: ein Teil des Preises einer Position.
+  'cancellation.scope_amount': { text: 'Betrag' },
+  'cancellation.amount_max': { text: 'höchstens {amount}', placeholders: ['amount'] },
+  // Rabattzeile beim Teilstorno: nicht waehlbar, rechts steht ihr Anteil, `{amount}` ist der ganze Rabatt.
+  'cancellation.discount_share': { text: 'von {amount} · geht anteilig mit', placeholders: ['amount'] },
+
+  // --- Storno vom Papier nachtragen (`manualReceipt`) ------------------------
+  // Waehrend eines Ausfalls handschriftlich storniert: das Geld ist schon zurueck, die Kasse fordert nie ein zweites Mal auf.
+  'cancellation.paper_open': { text: 'Vom Papier …' },
+  'cancellation.paper_title': { text: 'Storno vom Papier' },
+  'cancellation.paper_remove': { text: 'Entfernen' },
+  'cancellation.paper_number': { text: 'Nummer' },
+  'cancellation.paper_date': { text: 'Datum' },
+  'cancellation.paper_time': { text: 'Uhrzeit' },
+  'cancellation.paper_reason': { text: 'Warum auf Papier?' },
+  'cancellation.paper_reason_choose': { text: 'Bitte wählen' },
+  'cancellation.paper_note': { text: 'Was war los?' },
+  'cancellation.already_refunded': { text: '{amount} schon zurückgegeben', placeholders: ['amount'] },
+  // Gruende des Zettels (`MANUAL_RECEIPT_REASONS`), Woerter wie auf dem Bon der Nacherfassung.
+  'manual_receipt.network_outage': { text: 'Internet' },
+  'manual_receipt.power_outage': { text: 'Strom' },
+  'manual_receipt.device_failure': { text: 'Gerät defekt' },
+  'manual_receipt.system_outage': { text: 'Störung' },
+  'manual_receipt.outside_premises': { text: 'Leistung außer Haus' },
+  'manual_receipt.other': { text: 'Sonstiger Ausfall' },
 
   // --- Storno eines Belegs mit mehreren Zahlungen --------------------------
   'cancellation.how_to_refund': { text: 'Wie zurückgeben?' },
