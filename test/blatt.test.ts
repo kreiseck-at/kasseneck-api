@@ -89,10 +89,10 @@ test('logoRasterSize: gerundete Druckpunkte aus dem Mass', () => {
 });
 
 test('qrSheetWidthFraction: die Breite, die der Drucker fuer diese Nutzlast druckt, geteilt durch die Kopfbreite', () => {
-  // 109 Byte -> Version 7 = 45 Module + 8 Ruhezone = 53; 80 mm auto: min(floor(576/53)=10, Deckel 6) = 6 -> 318/576
-  // Ruling 11: auto deckelt wie im Dart-Zwilling bei 6 (vorher 4 -> 212/576).
+  // 109 Byte -> Version 7 = 45 Module + 8 Ruhezone = 53; 80 mm auto: min(floor(576/53)=10, Deckel 4) = 4 -> 212/576
+  // auto deckelt wie im Dart-Zwilling bei 4 (seit Dezember 2026; davor 6 -> 318/576, das gibt heute medium).
   const anteil80 = qrSheetWidthFraction(QR, 'mm80');
-  assert.equal(anteil80, (53 * 6) / 576);
+  assert.equal(anteil80, (53 * 4) / 576);
   assert.equal(qrSheetWidthFraction(QR, 'mm80', 'medium'), (53 * 6) / 576);
   assert.equal(qrSheetWidthFraction('', 'mm58'), 0);
   assert.equal(paperSizeForChars(32, 'mm80'), 'mm58');

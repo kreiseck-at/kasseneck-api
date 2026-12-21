@@ -117,7 +117,7 @@ export interface EscPosLayoutOptions {
   qrSize?: QrSize;
   /** Fehlerkorrekturstufe des QR-Codes; Vorgabe `M` (wie ePOS, Bildweg und Blatt). */
   qrCorrection?: QrCorrection;
-  /** Deckel fuer die gerechnete Modulgroesse; Vorgabe `auto` (hoechstens 6 Punkte je Modul). */
+  /** Deckel fuer die gerechnete Modulgroesse; Vorgabe `auto` (hoechstens 4 Punkte je Modul). */
   qrModuleSize?: QrModuleSize;
   /** Druckweg des QR; Vorgabe `native` (der Bestandsweg). */
   qrMode?: QrPrintMode;

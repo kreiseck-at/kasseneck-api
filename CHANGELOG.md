@@ -4,6 +4,14 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## Unreleased
+
+Smaller receipt QR (owner's decision 2026-12-21); twin of the same change in Dart. Reason: karteck has printed its receipt QR on 58 mm with 4 dots per module since October 2026 and it scans well; a larger code brings nothing on a receipt. The BMF specification sets no size, only that the code must still read under real conditions (Detailfragen RKSV, 4.2).
+
+- **`QR_MODULE_SIZE_CAP.auto`:** 4 dots per module instead of 6, the same as `small`, on 58 and 80 mm. A receipt QR with 57 modules is about 33 mm wide with its quiet zone, before about 41 mm on 58 mm and 49 mm on 80 mm. Every print path that takes its width from this cap follows: native ESC/POS command, image, ePOS, the receipt sheet and HTML.
+- **Back to the old size:** `qrModuleSize: 'medium'` prints byte for byte what the default printed before; `large` stays 8.
+- **Fixtures:** all goldens with a QR are drawn anew; only the module size of the QR command, the QR image and the QR width on the sheet change. Checked receipt by receipt against a build with the old cap: 3,360 outputs differ only in the QR, 816 are unchanged, none differs elsewhere.
+
 ## 1.58.1 - 2026-12-20
 
 Discount voucher on the receipt as signed (backend spec 2026-12-20-rabattgutschein-verteilung). Reason: the server takes staff tips, deposits and invoice payments out before it applies a discount voucher (`promo`) and caps it at what is left; the receipt calculated with the whole total. The tax table differed from the QR code, and a voucher above the value of the goods printed a wrong, sometimes negative total. What was signed was always right. Carried over from 0.44.0.
