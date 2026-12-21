@@ -4,7 +4,7 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## Unreleased
+## 1.59.0 - 2026-12-21
 
 Smaller receipt QR (owner's decision 2026-12-21); twin of the same change in Dart. Reason: karteck has printed its receipt QR on 58 mm with 4 dots per module since October 2026 and it scans well; a larger code brings nothing on a receipt. The BMF specification sets no size, only that the code must still read under real conditions (Detailfragen RKSV, 4.2).
 
