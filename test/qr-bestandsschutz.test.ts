@@ -62,6 +62,12 @@ import { createEscPosDocument, escPosBytes, escPosQrCode } from '../src/printing
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen
  * Ausgaben -- sonst hat sich nichts verschoben.
+ *
+ * Kleiner Beleg-QR (Dezember 2026, Entscheidung des Inhabers): `auto` deckelt bei 4 statt 6,
+ * auf 58 wie auf 80 mm. Wieder eine bewusste Aenderung am Bestand. Die bisherigen Digests
+ * bleiben als Beweis stehen: mit `medium` kommt Byte fuer Byte der Strom von vorher heraus.
+ * Ohne Wahl unterscheidet sich der ganze Beleg in genau einem Byte, dem `n` der
+ * Modulgroesse (`GS ( k 03 00 31 43 n`, 6 -> 4).
  */
 
 const wurzel = new URL('../../fixtures/', import.meta.url);
@@ -70,10 +76,12 @@ const erwartet = (name: string): ReceiptLayout =>
 
 const digest = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 
-test('Bestandsschutz: Beleg auf 58 mm ist byteidentisch zum zugesagten Stand', () => {
+test('Bestandsschutz: Beleg auf 58 mm ist mit medium byteidentisch zum zugesagten Stand', () => {
   const layout = { ...erwartet('sale-cash'), paperSize: 'mm58' as const };
+  // Ohne Wahl (kleiner QR, Dezember 2026): nur die Modulgroesse anders, siehe Kopfkommentar.
+  assert.equal(digest(escPosLayoutBytes(layout)), '9f0d9a570d0b6ac0235c5171555e5632e07f70cccae93891372710e7a1e08fa7');
   assert.equal(
-    digest(escPosLayoutBytes(layout)),
+    digest(escPosLayoutBytes(layout, { qrModuleSize: 'medium' })),
     // Rueckweg-Entfernung (vorher 08c1d6f7…): Ausrichtung-Trias nach dem QR
     // verschiebt sich zum naechsten Element, siehe Kopfkommentar. Belegt:
     // tokenisierter Vorher/Nachher-Vergleich, einzige Abweichung ist genau
@@ -88,10 +96,12 @@ test('Bestandsschutz: Beleg auf 58 mm ist byteidentisch zum zugesagten Stand', (
   );
 });
 
-test('Bestandsschutz: Beleg auf 80 mm ist byteidentisch zum zugesagten Stand', () => {
+test('Bestandsschutz: Beleg auf 80 mm ist mit medium byteidentisch zum zugesagten Stand', () => {
   const layout = { ...erwartet('sale-cash'), paperSize: 'mm80' as const };
+  // Ohne Wahl (kleiner QR, Dezember 2026): nur die Modulgroesse anders, siehe Kopfkommentar.
+  assert.equal(digest(escPosLayoutBytes(layout)), 'e8c56b3c95c2148d534bd117576f9696dee717f0e5b90668813539d1aca6734f');
   assert.equal(
-    digest(escPosLayoutBytes(layout)),
+    digest(escPosLayoutBytes(layout, { qrModuleSize: 'medium' })),
     // Rueckweg-Entfernung (vorher 49c45fd8…), gleiche Gegenprobe wie oben.
     'b62ab3a13df22fd6e507c4f685cb634c58933abf912d37188fa345001bacb287',
   );
@@ -106,11 +116,11 @@ test('Bestandsschutz: Beleg auf 80 mm ist byteidentisch zum zugesagten Stand', (
 /**
  * Der schaerfere der beiden Faelle: hier passt rechnerisch mehr, als `auto`
  * zulaesst. Auf 80 mm liesse die Rechnung fuer diesen QR 9 Punkte je Modul zu
- * — gedruckt werden 6, weil `auto` in diesem Paket dasselbe heisst wie im
- * Dart-Zwilling: hoechstens 6 (Ruling 11; bis 0.13 hier 4). Faellt der Deckel
- * oder weicht er vom Zwilling ab, faellt dieser Test.
+ * — gedruckt werden 4, weil `auto` in diesem Paket dasselbe heisst wie im
+ * Dart-Zwilling: hoechstens 4 (seit Dezember 2026; davor 6, bis 0.13 schon
+ * einmal 4). Faellt der Deckel oder weicht er vom Zwilling ab, faellt dieser Test.
  */
-test('Bestandsschutz: auto heisst wie im Dart-Zwilling hoechstens 6 -- der nackte QR-Befehl druckt auf beiden Papierbreiten Groesse 6', () => {
+test('Bestandsschutz: auto heisst wie im Dart-Zwilling hoechstens 4 -- der nackte QR-Befehl druckt auf beiden Papierbreiten Groesse 4', () => {
   for (const paperSize of ['mm58', 'mm80'] as const) {
     const doc = createEscPosDocument({ paperSize });
     escPosQrCode(doc, '_R1-AT1_KASSE1_AT0-KASSE1-42_2026-08-13T10:15:30_5,00');
@@ -122,7 +132,7 @@ test('Bestandsschutz: auto heisst wie im Dart-Zwilling hoechstens 6 -- der nackt
         bytes[k + 5] === 0x31 && bytes[k + 6] === 0x43,
     );
     assert.ok(i >= 0, `${paperSize}: Funktion 167 nicht gefunden`);
-    // Ruling 11: auto = 6 wie im Dart-Zwilling (vorher 4).
-    assert.equal(bytes[i + 7], 6, `${paperSize}: Modulgroesse abgewichen`);
+    // auto = 4 wie im Dart-Zwilling (seit Dezember 2026, davor 6).
+    assert.equal(bytes[i + 7], 4, `${paperSize}: Modulgroesse abgewichen`);
   }
 });

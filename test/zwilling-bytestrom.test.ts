@@ -45,6 +45,11 @@ import { escPosLayoutBytes, type ReceiptLayout } from '../src/receipt/index.js';
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen
  * Ausgaben -- sonst hat sich nichts verschoben.
+ *
+ * Kleiner Beleg-QR (Dezember 2026): `auto` deckelt bei 4 statt 6; die vier Digests sind neu
+ * gezogen. Gegenprobe: jeder Strom unterscheidet sich vom vorherigen in genau einem Byte, der
+ * Modulgroesse (`GS ( k 03 00 31 43 n`, 6 -> 4); mit `medium` kommen die alten Digests heraus.
+ * Dieselben Werte stehen in `test/printing/zwilling_bytestrom_test.dart`.
  */
 
 const layout = (paperSize: 'mm58' | 'mm80'): ReceiptLayout => ({
@@ -58,21 +63,21 @@ const digest = (paperSize: 'mm58' | 'mm80', marke: boolean): string =>
   createHash('sha256').update(escPosLayoutBytes(layout(paperSize), { brandMark: marke })).digest('hex');
 
 test('58 mm ohne Marke: Byte fuer Byte wie das Dart-Paket', () => {
-  assert.equal(digest('mm58', false), 'a805e7a09063c9b8cf781d3dc03d5028a23b785c15a8101f0d589328ac6424fd');
+  assert.equal(digest('mm58', false), '9f0d9a570d0b6ac0235c5171555e5632e07f70cccae93891372710e7a1e08fa7');
 });
 
 test('80 mm ohne Marke: Byte fuer Byte wie das Dart-Paket', () => {
-  assert.equal(digest('mm80', false), 'b62ab3a13df22fd6e507c4f685cb634c58933abf912d37188fa345001bacb287');
+  assert.equal(digest('mm80', false), 'e8c56b3c95c2148d534bd117576f9696dee717f0e5b90668813539d1aca6734f');
 });
 
 test('58 mm mit Marke: Byte fuer Byte wie das Dart-Paket', () => {
-  assert.equal(digest('mm58', true), 'c70419bd79bed9a860f9f506bf72b4954b57050346ab344467f20c27d1edc9c3');
+  assert.equal(digest('mm58', true), '04cc0d3a12b5490a8c889ffb62f9c1a5b8bfd1d378f1593a3423147eac17c9a1');
 });
 
 // Marke auf 80 mm (1.56.0): dasselbe Mass wie auf 58 mm, 234 x 34 statt 352 x 51; nur dieser
 // Digest ist neu gezogen. Derselbe Wert steht in `test/printing/zwilling_bytestrom_test.dart`.
 test('80 mm mit Marke: Byte fuer Byte wie das Dart-Paket', () => {
-  assert.equal(digest('mm80', true), '22f6b74deae08f23010302c9ef65d900870b3e57118a00407fab443e3af7cd14');
+  assert.equal(digest('mm80', true), '710c9dc18958cad4566bfde148c6eeec32213dc751c23e5fb96038b2cb8511ad');
 });
 
 /*

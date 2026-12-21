@@ -14,10 +14,11 @@ import { qrModuleCount } from '../src/printing/index.js';
  * hat 384; der Drucker laesst das Symbol dann weg. Genau daran fehlte am
  * echten Beleg der QR.
  *
- * Der Bestandswert dieses Wegs ist 6. Die Vorgabe ist seit 0.14.0 `auto`, das
- * jetzt ueberall hoechstens 6 heisst (bis 0.13 stand hier `mittel`, weil `auto`
- * damals 4 war) -- derselbe Wert, also kein Byte anders. Ohne ausdrueckliche
- * Wahl aendert sich damit nur dort etwas, wo heute gar nichts herauskommt.
+ * Der Bestandswert dieses Wegs ist 6. Die Vorgabe ist seit 0.14.0 `auto` (bis
+ * 0.13 stand hier `mittel`, weil `auto` damals 4 war). Seit Dezember 2026 ist
+ * der Beleg-QR auf jedem Papier klein: `auto` heisst hoechstens 4. Den frueheren
+ * Bestand druckt `medium` Byte fuer Byte -- die Digests unten pruefen genau das,
+ * und dass ohne Wahl nur die Breite des QR-Symbols anders ist.
  *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
@@ -55,28 +56,44 @@ const RKSV =
 
 // Ersatzdaten (23.10.2026, R12): der Golden-Beleg traegt `ATU12345675` statt `ATU12345678`; beide Digests sind darum neu gezogen.
 
-test('ePOS-Bestandsschutz: das XML eines Belegs auf 58 mm ist byteidentisch', () => {
+test('ePOS-Bestandsschutz: das XML eines Belegs auf 58 mm ist mit medium byteidentisch', () => {
   assert.equal(
-    digest(eposPrintXml(basis)),
+    digest(eposPrintXml(basis, { qrModuleSize: 'medium' })),
     'ea332f6dd4d01c475b6687d638e04d7e92c9ee7d1e4a63145522f5c228424344',
   );
 });
 
-test('ePOS-Bestandsschutz: das XML eines Belegs auf 80 mm ist byteidentisch', () => {
+test('ePOS: ohne Wahl auf 58 mm derselbe Beleg, nur das QR-Symbol schmaler', () => {
+  const xml = eposPrintXml(basis);
+  assert.equal(digest(xml), '2f2de3d3fe5bb7f175640ebbdf4f0a40b77cd42a8d32250a0b1f63312f26f667');
+  const ohneBreite = (x: string): string => x.replace(/(<symbol\b[^>]*\bwidth=")\d+"/, '$1?"');
+  assert.equal(ohneBreite(xml), ohneBreite(eposPrintXml(basis, { qrModuleSize: 'medium' })));
+});
+
+test('ePOS-Bestandsschutz: das XML eines Belegs auf 80 mm ist mit medium byteidentisch', () => {
   assert.equal(
-    digest(eposPrintXml({ ...roh, paperSize: 'mm80' })),
+    digest(eposPrintXml({ ...roh, paperSize: 'mm80' }, { qrModuleSize: 'medium' })),
     '363bbc9b8a8cc0a1765c8fa32c02869398514ff04f3f6bcc105663277149dc0a',
   );
 });
 
-test('ePOS-Bestandsschutz: wo der Bestandswert passt, bleibt es bei 6', () => {
-  // 45 Module: (45 + 8) * 6 = 318 <= 384. Auf 58 mm rechnerisch bis 7 moeglich,
-  // gedruckt werden 6 — der Deckel ist der Bestandswert dieses Wegs.
-  assert.equal(symbolBreite(eposPrintXml(basis)), 6);
-  assert.equal(symbolBreite(eposPrintXml({ ...roh, paperSize: 'mm80' })), 6);
-  // Die Vorgabe `auto` ist derselbe Wert wie die alte Vorgabe `mittel` (Ruling 11): kein Byte anders.
+test('ePOS: ohne Wahl auf 80 mm derselbe Beleg, nur das QR-Symbol schmaler', () => {
+  assert.equal(
+    digest(eposPrintXml({ ...roh, paperSize: 'mm80' })),
+    'd2056feb9517b9a548e81b8787c647a6e06ee686d7f713c2df740685a53e464e',
+  );
+});
+
+test('ePOS: ohne Wahl 4, mit medium der Bestandswert 6', () => {
+  // 45 Module: (45 + 8) * 6 = 318 <= 384. Auf 58 mm rechnerisch bis 7 moeglich;
+  // ohne Wahl gedruckt werden 4, mit `medium` wie frueher 6.
+  assert.equal(symbolBreite(eposPrintXml(basis)), 4);
+  assert.equal(symbolBreite(eposPrintXml({ ...roh, paperSize: 'mm80' })), 4);
+  assert.equal(symbolBreite(eposPrintXml(basis, { qrModuleSize: 'medium' })), 6);
+  assert.equal(symbolBreite(eposPrintXml({ ...roh, paperSize: 'mm80' }, { qrModuleSize: 'medium' })), 6);
+  // Die Vorgabe `auto` ist derselbe Wert wie `small`: kein Byte anders.
   for (const layout of [basis, { ...roh, paperSize: 'mm80' as const }, mitQr(RKSV)]) {
-    assert.equal(eposPrintXml(layout), eposPrintXml(layout, { qrModuleSize: 'medium' }));
+    assert.equal(eposPrintXml(layout), eposPrintXml(layout, { qrModuleSize: 'small' }));
     assert.equal(eposPrintXml(layout), eposPrintXml(layout, { qrModuleSize: 'auto' }));
   }
 });
@@ -85,11 +102,14 @@ test('ePOS-Bestandsschutz: wo der Bestandswert passt, bleibt es bei 6', () => {
 
 test('ePOS: der reale Beleg-QR wird auf 58 mm heruntergerechnet — heute faellt er aus', () => {
   assert.equal(qrModuleCount(RKSV), 57);
-  // (57 + 8) * 6 = 390 > 384 -> der Drucker laesst das Symbol weg.
+  // Mit `medium`: (57 + 8) * 6 = 390 > 384 -> der Drucker liesse das Symbol weg;
   // (57 + 8) * 5 = 325 <= 384.
-  assert.equal(symbolBreite(eposPrintXml(mitQr(RKSV))), 5);
+  assert.equal(symbolBreite(eposPrintXml(mitQr(RKSV), { qrModuleSize: 'medium' })), 5);
   // Auf 80 mm (576 Punkte) passt der Bestandswert weiterhin.
-  assert.equal(symbolBreite(eposPrintXml(mitQr(RKSV, 'mm80'))), 6);
+  assert.equal(symbolBreite(eposPrintXml(mitQr(RKSV, 'mm80'), { qrModuleSize: 'medium' })), 6);
+  // Ohne Wahl auf beiden Papieren 4: (57 + 8) * 4 = 260.
+  assert.equal(symbolBreite(eposPrintXml(mitQr(RKSV))), 4);
+  assert.equal(symbolBreite(eposPrintXml(mitQr(RKSV, 'mm80'))), 4);
 });
 
 test('ePOS: der Deckel waehlt, das Papier begrenzt', () => {
@@ -124,8 +144,9 @@ test('ePOS: was nicht aufs Papier passt, wird nicht als Symbol vorgetaeuscht', (
 });
 
 test('ePOS: leere Nutzlast geht unveraendert den Bestandsweg', () => {
+  // Ohne Rechnung gilt der Deckel selbst, ohne Wahl also 4.
   const ergebnis = eposPrintXmlResult(mitQr(''));
-  assert.equal(symbolBreite(ergebnis.xml), 6);
+  assert.equal(symbolBreite(ergebnis.xml), 4);
   assert.deepEqual([ergebnis.qrError, ergebnis.qrFallback], [null, null]);
 });
 
