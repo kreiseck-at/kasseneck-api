@@ -19,7 +19,8 @@ import {
  * Die Rechenregel — dieselbe Tabelle wie im Flutter-Zwilling
  * (`test/printing/qr_groesse_test.dart`). Beide Pakete pinnen die gleichen
  * Modulzahlen und die gleichen Ergebnisse -- seit 0.14.0 auch denselben Deckel
- * von `auto` (6; bis 0.13 hier 4, dort 6).
+ * von `auto` (bis 0.13 hier 4, dort 6; danach in beiden 6; seit Dezember 2026
+ * in beiden 4).
  */
 
 // ------------------------------------------------------------- Modulanzahl
@@ -87,6 +88,8 @@ test('Regel: die gemeinsame Ergebnis-Tabelle', () => {
     [77, 384, 'medium', 4, 340],
     [93, 384, 'medium', 3, 303],
     [121, 384, 'medium', null, 0],
+    [57, 384, 'auto', 4, 260],
+    [57, 576, 'auto', 4, 260],
   ];
   for (const [moduleAnzahl, papierbreitePunkte, groesse, punkte, breite] of faelle) {
     const mass = computeQrSizing({ paperWidthDots: papierbreitePunkte, moduleCount: moduleAnzahl, moduleSize: groesse });
@@ -128,12 +131,13 @@ test('Regel: der Deckel hebt nie an, er begrenzt nur', () => {
   }
 });
 
-// Ruling 11: `auto` heisst in npm und Dart dasselbe -- hoechstens 6 Punkte je
-// Modul. Bis 0.13 pinnte dieser Test hier den abweichenden Wert 4.
-test('Regel: auto deckelt wie im Dart-Zwilling bei 6; small bleibt 4', () => {
-  assert.equal(QR_MODULE_SIZE_CAP.auto, 6);
-  assert.deepEqual(QR_MODULE_SIZE_CAP, { auto: 6, small: 4, medium: 6, large: 8 });
-  assert.equal(computeQrSizing({ paperWidthDots: 576, moduleCount: 21 }).moduleDots, 6);
+// `auto` heisst in npm und Dart dasselbe. Seit Dezember 2026 hoechstens 4
+// Punkte je Modul (der Beleg-QR soll klein sein, auf 58 wie auf 80 mm);
+// davor 6, das ist jetzt `medium`.
+test('Regel: auto deckelt wie im Dart-Zwilling bei 4; medium bleibt 6', () => {
+  assert.equal(QR_MODULE_SIZE_CAP.auto, 4);
+  assert.deepEqual(QR_MODULE_SIZE_CAP, { auto: 4, small: 4, medium: 6, large: 8 });
+  assert.equal(computeQrSizing({ paperWidthDots: 576, moduleCount: 21 }).moduleDots, 4);
 });
 
 test('Regel: unter der Mindestgroesse wird gedruckt, aber gemeldet', () => {

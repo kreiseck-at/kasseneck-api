@@ -86,7 +86,7 @@ export interface ReceiptSheetOptions {
   logo?: SheetLogo | null;
   /** Das Kasseneck-Logo am Ende (Konto-Flag `kreiseck_logo`). */
   brandMark?: boolean;
-  /** Geraete-Einstellung fuer die QR-Modulgroesse; Vorgabe `auto` (hoechstens 6 Punkte je Modul) — wie die Druckwege. */
+  /** Geraete-Einstellung fuer die QR-Modulgroesse; Vorgabe `auto` (hoechstens 4 Punkte je Modul) — wie die Druckwege. */
   qrModuleSize?: QrModuleSize;
 }
 

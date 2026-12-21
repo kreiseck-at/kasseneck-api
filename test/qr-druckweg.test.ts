@@ -52,9 +52,9 @@ function qrBytes(text: string, optionen: Parameters<typeof escPosQrCode>[2], pap
 
 // -------------------------------------------------- gerechnete Modulgroesse
 
-test('nativ: ohne Wahl gilt auto (hoechstens 6, wie im Dart-Zwilling), mit Wahl rechnet die Regel', () => {
-  // Ruling 11: auto deckelt einheitlich bei 6 (bis 0.13 hier 4).
-  assert.equal(modulgroesse(qrBytes(kurz, {}).bytes), 6);
+test('nativ: ohne Wahl gilt auto (hoechstens 4, wie im Dart-Zwilling), mit Wahl rechnet die Regel', () => {
+  // auto deckelt einheitlich bei 4 (seit Dezember 2026; davor 6, bis 0.13 schon einmal 4).
+  assert.equal(modulgroesse(qrBytes(kurz, {}).bytes), 4);
   assert.equal(modulgroesse(qrBytes(kurz, { moduleSize: 'small' }).bytes), 4);
   assert.equal(modulgroesse(qrBytes(kurz, { moduleSize: 'medium' }).bytes), 6);
   assert.equal(modulgroesse(qrBytes(kurz, { moduleSize: 'large' }).bytes), 8);
@@ -186,8 +186,32 @@ test('Belegweg: ohne Optionen ist das Ergebnis Byte fuer Byte der Bestand', () =
   const ergebnis = escPosLayoutResult(basis);
   assert.deepEqual(ergebnis.bytes, escPosLayoutBytes(basis));
   assert.deepEqual([ergebnis.qrError, ergebnis.qrFallback], [null, null]);
-  // Ruling 11: 45 Module auf 58 mm, (45 + 8) * 7 passte -- auto deckelt bei 6 wie im Dart-Zwilling (vorher 4).
-  assert.equal(modulgroesse(ergebnis.bytes), 6);
+  // 45 Module auf 58 mm, (45 + 8) * 7 passte -- auto deckelt bei 4 wie im Dart-Zwilling (seit Dezember 2026, davor 6).
+  assert.equal(modulgroesse(ergebnis.bytes), 4);
+});
+
+test('Belegweg: ohne Wahl druckt auto Byte fuer Byte wie small -- nativ und als Bild, auf 58 und 80 mm', () => {
+  // Der kleine Beleg-QR (Dezember 2026) ist small; die Kassen bieten small als
+  // Probedruck an, darum muss die Vorgabe genau dieselben Bytes ergeben.
+  const rksv = lang(193);
+  assert.equal(qrModuleCount(rksv), 57);
+  for (const paperSize of ['mm58', 'mm80'] as const) {
+    const layout: ReceiptLayout = { ...mitQr(rksv), paperSize };
+    for (const qrMode of ['native', 'imageRaster'] as const) {
+      assert.deepEqual(
+        escPosLayoutBytes(layout, { qrMode, qrMatrix: rasterFuer }),
+        escPosLayoutBytes(layout, { qrMode, qrMatrix: rasterFuer, qrModuleSize: 'small' }),
+        `${paperSize} ${qrMode}`,
+      );
+    }
+    assert.equal(modulgroesse(escPosLayoutBytes(layout, { qrMode: 'native' })), 4, paperSize);
+    // Als Bild ganze 4 Punkte je Modul: (57 + 8) * 4 = 260, kein krummer Massstab.
+    const bild = escPosLayoutBytes(layout, { qrMode: 'imageRaster', qrMatrix: rasterFuer });
+    const i = findeFolge(bild, [0x1d, 0x76, 0x30, 0x00]);
+    assert.ok(i >= 0, `${paperSize}: GS v 0 fehlt`);
+    assert.equal((bild[i + 6] as number) + ((bild[i + 7] as number) << 8), 260, `${paperSize}: Bildhoehe`);
+    assert.equal(bild[i + 4], Math.ceil(260 / 8), `${paperSize}: Bildbreite in Byte`);
+  }
 });
 
 test('Belegweg: qrGroesse waehlt den Deckel, qrModus waehlt Modell 1', () => {

@@ -36,12 +36,12 @@ export interface EposPrintXmlOptions {
    */
   qrWidth?: number;
   /**
-   * Deckel fuer die gerechnete QR-Modulgroesse; Vorgabe `auto` (hoechstens 6
+   * Deckel fuer die gerechnete QR-Modulgroesse; Vorgabe `auto` (hoechstens 4
    * Punkte je Modul) -- wie ESC/POS, Blatt und der Flutter-Zwilling.
    *
    * Bis 0.13 stand hier `mittel` (heute `medium`), weil `auto` damals beim ESC/POS-Wert 4
-   * deckelte und dieser Weg seit jeher mit 6 druckt. Seit `auto` ueberall 6
-   * heisst, ist das derselbe Wert: ohne Wahl kommt kein Byte anders heraus.
+   * deckelte und dieser Weg seit jeher mit 6 druckt. Seit Dezember 2026 ist der
+   * Beleg-QR auch hier klein (`auto` = 4); den frueheren Wert gibt `medium`.
    */
   qrModuleSize?: QrModuleSize;
   /** Papierschnitt am Ende, Vorgabe true. */

@@ -40,7 +40,8 @@ test('eposPrintXml: Namensraum, lang de, eine <text> je Rasterzeile mit exakt N 
   // Linie, Leerraum, QR, Schnitt
   assert.ok(xml.includes(`<text>${'-'.repeat(48)}&#10;</text>`));
   assert.ok((xml.match(/<feed line="1"\/>/g) ?? []).length >= 2);
-  assert.ok(xml.includes(`<symbol type="qrcode_model_2" level="level_m" width="6" height="0" size="0">${QR}</symbol>`));
+  // Ohne Wahl hoechstens 4 Punkte je Modul (seit Dezember 2026, davor 6).
+  assert.ok(xml.includes(`<symbol type="qrcode_model_2" level="level_m" width="4" height="0" size="0">${QR}</symbol>`));
   assert.ok(/<cut type="feed"\/>\s*<\/epos-print>\s*$/.test(xml));
   // 58 mm: 32 Zeichen
   const xml58 = eposPrintXml({ ...LAYOUT, paperSize: 'mm58' });

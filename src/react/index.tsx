@@ -300,7 +300,7 @@ export interface ReceiptSheetViewProps extends Omit<ReceiptSheetLinesProps, 'she
   /** Firmenlogo und Stufe (`logoSkala`); das Pixelmass liest die Ansicht selbst. */
   logo?: { url: string; size: SheetLogoSize } | null;
   brandMark?: boolean;
-  /** Geraete-Einstellung fuer die QR-Modulgroesse; Vorgabe `auto` (hoechstens 6 Punkte je Modul) — wie die Druckwege. */
+  /** Geraete-Einstellung fuer die QR-Modulgroesse; Vorgabe `auto` (hoechstens 4 Punkte je Modul) — wie die Druckwege. */
   qrModuleSize?: QrModuleSize;
 }
 

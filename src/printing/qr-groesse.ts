@@ -22,19 +22,20 @@ import type { PosPaperSize, QrSize } from './escpos.js';
  * Vorgabe: gedruckt wird immer die groesste Groesse, die noch aufs Papier
  * passt, hoechstens aber diese hier.
  *
- * `auto` heisst "gerechnet, hoechstens 6 Punkte je Modul" — in diesem Paket
- * und im Flutter-Zwilling dasselbe. Bis 0.13 deckelte `auto` hier bei 4 (dem
- * alten Wert des nativen ESC/POS-Wegs), in Dart bei 6; derselbe Beleg kam
- * dadurch je nach Paket verschieden gross aus dem Drucker. Einheitlich gilt
- * jetzt 6: der Wert von Dart und vom Epson-Weg, und ein groesseres Modul
- * liest sich besser. `small` (4) druckt den QR so gross wie frueher `auto`;
- * `medium` (6) und `large` (8) waehlt ein Mensch.
+ * `auto` heisst "gerechnet, hoechstens 4 Punkte je Modul" — in diesem Paket
+ * und im Flutter-Zwilling dasselbe. Seit Dezember 2026 ist der Beleg-QR auf
+ * jedem Papier klein (rund 33 mm samt Ruhezone): so druckt karteck auf 58 mm
+ * seit Oktober 2026, gut lesbar, und ein grosser QR bringt am Bon nichts.
+ * Vorher deckelte `auto` bei 6 (bis 0.13 hier bei 4, in Dart bei 6, dann in
+ * beiden 6). `small` (4) ist damit dasselbe wie `auto`; wer den QR groesser
+ * will, waehlt `medium` (6, der fruehere Wert) oder `large` (8) — das
+ * entscheidet ein Mensch, nie die Vorgabe.
  */
 export type QrModuleSize = 'auto' | 'small' | 'medium' | 'large';
 
 /** Groesste Modulgroesse in Druckpunkten, die der jeweilige Deckel zulaesst. */
 export const QR_MODULE_SIZE_CAP: Readonly<Record<QrModuleSize, number>> = {
-  auto: 6,
+  auto: 4,
   small: 4,
   medium: 6,
   large: 8,
