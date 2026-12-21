@@ -190,6 +190,30 @@ test('Belegweg: ohne Optionen ist das Ergebnis Byte fuer Byte der Bestand', () =
   assert.equal(modulgroesse(ergebnis.bytes), 4);
 });
 
+test('Belegweg: ohne Wahl druckt auto Byte fuer Byte wie small -- nativ und als Bild, auf 58 und 80 mm', () => {
+  // Der kleine Beleg-QR (Dezember 2026) ist small; die Kassen bieten small als
+  // Probedruck an, darum muss die Vorgabe genau dieselben Bytes ergeben.
+  const rksv = lang(193);
+  assert.equal(qrModuleCount(rksv), 57);
+  for (const paperSize of ['mm58', 'mm80'] as const) {
+    const layout: ReceiptLayout = { ...mitQr(rksv), paperSize };
+    for (const qrMode of ['native', 'imageRaster'] as const) {
+      assert.deepEqual(
+        escPosLayoutBytes(layout, { qrMode, qrMatrix: rasterFuer }),
+        escPosLayoutBytes(layout, { qrMode, qrMatrix: rasterFuer, qrModuleSize: 'small' }),
+        `${paperSize} ${qrMode}`,
+      );
+    }
+    assert.equal(modulgroesse(escPosLayoutBytes(layout, { qrMode: 'native' })), 4, paperSize);
+    // Als Bild ganze 4 Punkte je Modul: (57 + 8) * 4 = 260, kein krummer Massstab.
+    const bild = escPosLayoutBytes(layout, { qrMode: 'imageRaster', qrMatrix: rasterFuer });
+    const i = findeFolge(bild, [0x1d, 0x76, 0x30, 0x00]);
+    assert.ok(i >= 0, `${paperSize}: GS v 0 fehlt`);
+    assert.equal((bild[i + 6] as number) + ((bild[i + 7] as number) << 8), 260, `${paperSize}: Bildhoehe`);
+    assert.equal(bild[i + 4], Math.ceil(260 / 8), `${paperSize}: Bildbreite in Byte`);
+  }
+});
+
 test('Belegweg: qrGroesse waehlt den Deckel, qrModus waehlt Modell 1', () => {
   // 45 Module auf 58 mm: (45 + 8) * 7 = 371 <= 384, mit 8 waeren es 424 --
   // der Deckel 'large' erlaubt 8, das Papier gibt nur 7 her.
