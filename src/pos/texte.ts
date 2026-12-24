@@ -1487,7 +1487,6 @@ const BESCHRIFTUNGEN_ROH = {
   'parking.title': { text: 'Geparkt' },
   'parking.more': { text: '+{count} weitere', placeholders: ['count'] },
   'parking.less': { text: 'Weniger' },
-  'parking.from_phone': { text: 'vom Handy' },
   'parking.continue': { text: 'Weitermachen' },
   'parking.discard': { text: 'Verwerfen' },
   'parking.held_by': { text: 'in Arbeit bei {name}', placeholders: ['name'] },

@@ -166,7 +166,7 @@ const NACH_1_0 = {
     'customer.name', 'customer.phone', 'customer.address', 'customer.street', 'customer.house_number', 'customer.zip', 'customer.city',
     'customer.edit', 'customer.use_existing', 'customer.delete_note', 'settings.customers',
     // Warenkorb parken (1.60.0)
-    'parking.park', 'parking.title', 'parking.more', 'parking.less', 'parking.from_phone', 'parking.continue', 'parking.discard', 'parking.not_sent', 'parking.held_by', 'parking.held',
+    'parking.park', 'parking.title', 'parking.more', 'parking.less', 'parking.continue', 'parking.discard', 'parking.not_sent', 'parking.held_by', 'parking.held',
     'settings.park_carts', 'settings.park_carts_hint',
     'delivery.title', 'delivery.list_title', 'delivery.start_without_invoice', 'delivery.expected', 'delivery.counted', 'delivery.open',
     'delivery.not_expected', 'delivery.unknown_codes', 'delivery.batch', 'delivery.expires_on', 'delivery.close_partial', 'delivery.close_complete',
