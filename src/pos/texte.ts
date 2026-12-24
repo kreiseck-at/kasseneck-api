@@ -683,6 +683,7 @@ const MELDUNGEN_ROH = {
   'parking.taken_over': { text: 'Dieser Verkauf wird an einem anderen Gerät weitergeführt.' },
   'parking.maybe_sold': { text: 'Zu diesem Verkauf gibt es vielleicht schon einen Beleg. Bitte zuerst unter „Belege“ nachsehen.' },
   'parking.locked': { text: 'Zuerst den offenen Beleg klären, dann parken.' },
+  'parking.external_voucher': { text: 'Mit einem fremden Gutschein geht Parken nicht. Bitte diesen Verkauf gleich kassieren.' },
   'parking.shift_close': { text: 'Es sind noch Verkäufe geparkt: {count}. Trotzdem schließen?', placeholders: ['count'] },
   // --- Wareneingang (Lieferungen) -------------------------------------------
   // Gezählt wird gegen die erwartete Lieferung, im Stapel und nur online; bei

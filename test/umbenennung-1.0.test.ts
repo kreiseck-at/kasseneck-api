@@ -59,7 +59,7 @@ const NACH_1_0 = {
     'receipt.mail_own_address_only', 'receipt.mail_confirm_address', 'receipt.mail_trial_quota',
     // Warenkorb parken (1.60.0)
     'parking.in_use', 'parking.in_use_unnamed', 'parking.discard_question', 'parking.gone', 'parking.limit', 'parking.offline_fetch',
-    'parking.taken_over', 'parking.maybe_sold', 'parking.locked', 'parking.shift_close',
+    'parking.taken_over', 'parking.maybe_sold', 'parking.locked', 'parking.external_voucher', 'parking.shift_close',
     'delivery.none_open', 'delivery.scan_or_search', 'delivery.counted', 'delivery.not_expected', 'delivery.unknown_code', 'delivery.count_failed',
     'delivery.outcome_unknown', 'delivery.reason_missing', 'delivery.without_invoice_hint', 'delivery.close_complete_confirm', 'delivery.closed_partial',
     'delivery.closed_complete', 'delivery.booking_failed', 'delivery.code_learned',

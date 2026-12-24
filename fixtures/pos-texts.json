@@ -1724,6 +1724,9 @@
     "parking.locked": {
       "text": "Zuerst den offenen Beleg klären, dann parken."
     },
+    "parking.external_voucher": {
+      "text": "Mit einem fremden Gutschein geht Parken nicht. Bitte diesen Verkauf gleich kassieren."
+    },
     "parking.shift_close": {
       "text": "Es sind noch Verkäufe geparkt: {count}. Trotzdem schließen?",
       "placeholders": [
