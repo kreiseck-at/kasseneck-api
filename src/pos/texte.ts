@@ -680,6 +680,10 @@ const MELDUNGEN_ROH = {
   'parking.gone': { text: 'Diesen geparkten Verkauf gibt es nicht mehr.' },
   'parking.limit': { text: 'Es sind schon zu viele Verkäufe geparkt. Bitte zuerst einen abschließen.' },
   'parking.offline_fetch': { text: 'Ohne Internet geht das gerade nicht. Bitte gleich noch einmal versuchen.' },
+  'parking.taken_over': { text: 'Dieser Verkauf wird an einem anderen Gerät weitergeführt.' },
+  'parking.maybe_sold': { text: 'Zu diesem Verkauf gibt es vielleicht schon einen Beleg. Bitte zuerst unter „Belege“ nachsehen.' },
+  'parking.locked': { text: 'Zuerst den offenen Beleg klären, dann parken.' },
+  'parking.shift_close': { text: 'Es sind noch Verkäufe geparkt: {count}. Trotzdem schließen?', placeholders: ['count'] },
   // --- Wareneingang (Lieferungen) -------------------------------------------
   // Gezählt wird gegen die erwartete Lieferung, im Stapel und nur online; bei
   // unklarem Ausgang schickt „Erneut senden“ dieselben Zählungen mit denselben
@@ -1486,6 +1490,8 @@ const BESCHRIFTUNGEN_ROH = {
   'parking.from_phone': { text: 'vom Handy' },
   'parking.continue': { text: 'Weitermachen' },
   'parking.discard': { text: 'Verwerfen' },
+  'parking.held_by': { text: 'in Arbeit bei {name}', placeholders: ['name'] },
+  'parking.held': { text: 'in Arbeit' },
   'parking.not_sent': { text: 'Noch nicht übertragen' },
   'settings.park_carts': { text: 'Warenkorb parken' },
   'settings.park_carts_hint': { text: 'Verkauf weglegen, den Nächsten kassieren, später weitermachen' },

@@ -2,9 +2,9 @@
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
     "default": {
-      "sha256": "bf92f18f445accc9b3f56bb91e877541a3aa8928a2f98ecee0bde7030f958d28",
+      "sha256": "fa108cd4ee0a060b55413159ff87748e4a2c44c79ab662cec51d31a84b1adeb8",
       "head": [],
-      "inputsSha256": "5419ab3127d14041f4bcdbec516844bdc10a93c67ead8a3f01082a3ba7880c44",
+      "inputsSha256": "6fd20d73d241ede59d6887d777aa3120cf283b23c8beacaffe9b67a802bc303e",
       "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "e96a7df8131a4cdfef48f4fcfc080c8806cf716ed828669ac32524c462045255",
+      "sha256": "342f2d565defe17049d7a06e325a815254fc1138b8d2811fd2b9945e17fb59e2",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "4e5d7b58a30df5a50a7fe748302521f99728f4e61f1d919fece0c8a168e7dc97",
+      "inputsSha256": "b526ffef5d1eb6722d25424d6fbbc9c3b1632e36f4c87874cc95732a550317c3",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -4554,7 +4554,7 @@
             }
           }
         },
-        "success_returned": {
+        "success_reset": {
           "users/kw_betrieb1/cashregisters/KASSE1": {
             "label": "Theke 1",
             "token": "<geheim>",
@@ -12973,7 +12973,7 @@
             "version": 5
           }
         },
-        "success_returned": {
+        "success_again": {
           "users/kw_betrieb1/geparkte_koerbe/i333333333333333333333333333": {
             "kasse": "KASSE1",
             "offen": true,

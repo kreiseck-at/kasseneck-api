@@ -59,6 +59,7 @@ const NACH_1_0 = {
     'receipt.mail_own_address_only', 'receipt.mail_confirm_address', 'receipt.mail_trial_quota',
     // Warenkorb parken (1.60.0)
     'parking.in_use', 'parking.in_use_unnamed', 'parking.discard_question', 'parking.gone', 'parking.limit', 'parking.offline_fetch',
+    'parking.taken_over', 'parking.maybe_sold', 'parking.locked', 'parking.shift_close',
     'delivery.none_open', 'delivery.scan_or_search', 'delivery.counted', 'delivery.not_expected', 'delivery.unknown_code', 'delivery.count_failed',
     'delivery.outcome_unknown', 'delivery.reason_missing', 'delivery.without_invoice_hint', 'delivery.close_complete_confirm', 'delivery.closed_partial',
     'delivery.closed_complete', 'delivery.booking_failed', 'delivery.code_learned',
@@ -165,7 +166,7 @@ const NACH_1_0 = {
     'customer.name', 'customer.phone', 'customer.address', 'customer.street', 'customer.house_number', 'customer.zip', 'customer.city',
     'customer.edit', 'customer.use_existing', 'customer.delete_note', 'settings.customers',
     // Warenkorb parken (1.60.0)
-    'parking.park', 'parking.title', 'parking.more', 'parking.less', 'parking.from_phone', 'parking.continue', 'parking.discard', 'parking.not_sent',
+    'parking.park', 'parking.title', 'parking.more', 'parking.less', 'parking.from_phone', 'parking.continue', 'parking.discard', 'parking.not_sent', 'parking.held_by', 'parking.held',
     'settings.park_carts', 'settings.park_carts_hint',
     'delivery.title', 'delivery.list_title', 'delivery.start_without_invoice', 'delivery.expected', 'delivery.counted', 'delivery.open',
     'delivery.not_expected', 'delivery.unknown_codes', 'delivery.batch', 'delivery.expires_on', 'delivery.close_partial', 'delivery.close_complete',

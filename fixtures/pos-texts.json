@@ -1715,6 +1715,21 @@
     "parking.offline_fetch": {
       "text": "Ohne Internet geht das gerade nicht. Bitte gleich noch einmal versuchen."
     },
+    "parking.taken_over": {
+      "text": "Dieser Verkauf wird an einem anderen Gerät weitergeführt."
+    },
+    "parking.maybe_sold": {
+      "text": "Zu diesem Verkauf gibt es vielleicht schon einen Beleg. Bitte zuerst unter „Belege“ nachsehen."
+    },
+    "parking.locked": {
+      "text": "Zuerst den offenen Beleg klären, dann parken."
+    },
+    "parking.shift_close": {
+      "text": "Es sind noch Verkäufe geparkt: {count}. Trotzdem schließen?",
+      "placeholders": [
+        "count"
+      ]
+    },
     "delivery.none_open": {
       "text": "Gerade ist keine Lieferung offen. Lieferungen aus Rechnungen legt der Inhaber im Panel an."
     },
@@ -3113,6 +3128,15 @@
     },
     "parking.discard": {
       "text": "Verwerfen"
+    },
+    "parking.held_by": {
+      "text": "in Arbeit bei {name}",
+      "placeholders": [
+        "name"
+      ]
+    },
+    "parking.held": {
+      "text": "in Arbeit"
     },
     "parking.not_sent": {
       "text": "Noch nicht übertragen"

@@ -2,9 +2,9 @@
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
     "default": {
-      "sha256": "d620f4eac5be1de71afa1784c0fca59e252082deb5afe0366c7abb55f1f7a789",
+      "sha256": "d5af95341c3bad584f16e4e9d61995be26c5b85cbf102de6f7c884009c24f271",
       "head": [],
-      "inputsSha256": "5419ab3127d14041f4bcdbec516844bdc10a93c67ead8a3f01082a3ba7880c44",
+      "inputsSha256": "6fd20d73d241ede59d6887d777aa3120cf283b23c8beacaffe9b67a802bc303e",
       "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "e1d27b08841753e064e97dc1e24aa22bc7e60c19f7bae6aca9e1dae38284d810",
+      "sha256": "80f5d87969bbf014bdc4a1016b0dee6a64e50f406ef08872c6e7b7fa35a1f3b7",
       "head": [
         "channel",
         "note"
       ],
-      "inputsSha256": "4e5d7b58a30df5a50a7fe748302521f99728f4e61f1d919fece0c8a168e7dc97",
+      "inputsSha256": "b526ffef5d1eb6722d25424d6fbbc9c3b1632e36f4c87874cc95732a550317c3",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -14805,7 +14805,7 @@
           }
         },
         {
-          "case": "success_returned",
+          "case": "success_reset",
           "method": "POST",
           "caller": "owner",
           "params": {
@@ -37616,7 +37616,7 @@
           }
         },
         {
-          "case": "success_returned",
+          "case": "success_again",
           "method": "POST",
           "caller": "register_user_manager",
           "params": {
