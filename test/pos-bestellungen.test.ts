@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
-  listPlatformOrders, getPlatformOrder, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip, platformOrderFromError,
+  listPlatformOrders, getPlatformOrder, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip,
   platformOrderClock, platformOrderGroups, platformOrderIsNew, platformOrderTimeProposal, platformOrderTimes, PLATFORM_ORDER_KITCHEN_CHOICES,
   isPosError, type PlatformOrder, type PlatformOrderLocation,
 } from '../src/pos/index.js';
@@ -126,14 +126,6 @@ test('Vor dem Senden: ohne id oder Vorgangsschluessel geht nichts hinaus', async
     assert.ok(isKasseneckValidationError(fehler) && fehler.scope === 'request', endpunkt);
     assert.equal(gesendet.length, 0);
   }
-});
-
-test('Schon entschieden: die Bestellung steht am Fehler; sonst null', async () => {
-  const f = fall('decidePlatformOrder', 'already_decided');
-  const { fehler } = await rufe('decidePlatformOrder', { id: 'po_x', decision: 'accept', idempotencyKey: 'v1' }, f);
-  assert.equal(platformOrderFromError(fehler)?.status, f.response.data?.order?.status ?? f.response.order?.status);
-  assert.ok(platformOrderFromError(fehler));
-  assert.equal(platformOrderFromError(new Error('x')), null);
 });
 
 test('server_error beim Entscheiden, Weitermelden und Bon ist unklar, beim Lesen nicht', async () => {

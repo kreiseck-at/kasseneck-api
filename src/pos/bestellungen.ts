@@ -2,7 +2,6 @@ import type { ApiCall, InternerTransport } from '../client/aufrufe.js';
 import { KasseneckValidationError } from '../client/errors.js';
 import { antwortfehler, liste, objekt } from '../inventory/lesen.js';
 import { anfrage, schluessel } from '../inventory/schreiben.js';
-import { isPosError } from './errors.js';
 
 /**
  * Bestellungen der Lieferplattformen (Backend lieferplattform-endpoints.js): lesen, annehmen oder ablehnen, weitermelden und
@@ -243,7 +242,8 @@ export async function getPlatformOrder(transport: InternerTransport, options: Or
 
 /**
  * Annehmen oder ablehnen. `report` der Antwort sagt, ob die Plattform es uebernommen hat (`pending`: noch unterwegs). Hat schon
- * jemand entschieden, kommt `platform_order_already_decided`; die Bestellung dazu liest [platformOrderFromError].
+ * jemand entschieden, kommt `platform_order_already_decided`: dann [getPlatformOrder] lesen. Die Bestellung am Fehler ist gesiebt
+ * (`details`, ohne Extras und lange Notizen) und taugt nicht zum Anzeigen.
  */
 export async function decidePlatformOrder(transport: InternerTransport, options: DecidePlatformOrderOptions): Promise<PlatformOrder> {
   const name = 'decidePlatformOrder';
@@ -273,12 +273,6 @@ export async function claimPlatformOrderSlip(transport: InternerTransport, optio
     scheduledFor: text(s.scheduledFor), readyBy: text(s.readyBy), items: objekte(s.items).map((p) => bonZeile(name, p)),
     kitchenNote: text(s.kitchenNote), otherNotes: Array.isArray(s.otherNotes) ? texte(s.otherNotes) : null, reprint: s.reprint === true,
   };
-}
-
-/** Die Bestellung, wie sie schon entschieden ist, aus einem Fehler `platform_order_already_decided`; sonst `null`. */
-export function platformOrderFromError(error: unknown): PlatformOrder | null {
-  if (!isPosError(error, 'platform_order_already_decided') || !objekt(error.details['order'])) return null;
-  try { return bestellung('decidePlatformOrder', error.details['order']); } catch { return null; }
 }
 
 // ---- Rechnung fuer das Kaestchen --------------------------------------------------

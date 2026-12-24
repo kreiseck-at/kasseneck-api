@@ -167,7 +167,7 @@ export {
   type PlatformOrderStatus, type PlatformOrderStep, type PlatformOrderFulfillment, type PlatformOrderReport,
   type KitchenSlip, type KitchenSlipItem, type PlatformOrderTimes, type DecidePlatformOrderOptions, type AdvancePlatformOrderOptions,
   type ClaimPlatformOrderSlipOptions, type PlatformOrderClock, type PlatformOrderGroups, type PlatformOrderTimeProposal,
-  listPlatformOrders, getPlatformOrder, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip, platformOrderFromError,
+  listPlatformOrders, getPlatformOrder, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip,
   platformOrderIsNew, platformOrderLateMinutes, platformOrderClock, platformOrderGroups, platformOrderTimeProposal, platformOrderTimes,
 } from './bestellungen.js';
 

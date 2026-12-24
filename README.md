@@ -1404,7 +1404,7 @@ list, on the register path. Needs the module (otherwise `module_inactive`).
 ```ts
 import {
   listPlatformOrders, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip,
-  platformOrderGroups, platformOrderTimeProposal, platformOrderTimes, platformOrderFromError,
+  platformOrderGroups, platformOrderTimeProposal, platformOrderTimes, getPlatformOrder, isPosError,
 } from '@kreiseck/kasseneck-api/pos';
 
 const list = await listPlatformOrders(transport, { since: version });      // about every 10 seconds
@@ -1417,7 +1417,7 @@ const times = platformOrderTimes(order, { kitchenMinutes: kitchenMinutes ?? 30, 
 try {
   await decidePlatformOrder(transport, { id: order.id, decision: 'accept', idempotencyKey, ...times });
 } catch (e) {
-  show(platformOrderFromError(e));                                         // somebody else was faster
+  if (isPosError(e, 'platform_order_already_decided')) show(await getPlatformOrder(transport, { id: order.id })); // somebody else was faster
 }
 ```
 
