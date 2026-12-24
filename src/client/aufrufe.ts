@@ -208,6 +208,12 @@ export const ALL_CALLS = [
   'addMyCustomerNote',
   'deleteMyCustomerNote',
   'lookupMyCustomerVatId',
+  // Warenkorb parken (./pos): nur ueber den Kassenweg.
+  'listParkedCarts',
+  'parkCart',
+  'fetchParkedCart',
+  'completeParkedCart',
+  'discardParkedCart',
   // Kartenterminal am Handy: Geraet, Zugang, TID und Code (nur /v3).
   'registerTerminalDevice',
   'getTerminalAccess',
@@ -517,6 +523,12 @@ export const POS_CALLS = [
   'addMyCustomerNote',
   'deleteMyCustomerNote',
   'lookupMyCustomerVatId',
+  // Warenkorb parken: nur ueber den Kassenweg, Kassen-Sitzung.
+  'listParkedCarts',
+  'parkCart',
+  'fetchParkedCart',
+  'completeParkedCart',
+  'discardParkedCart',
 ] as const;
 
 export type PublicCall = typeof PUBLIC_CALLS[number];
@@ -557,6 +569,7 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'closeMyInboundDelivery',
   'closeMyShift',
   'closeStocktake',
+  'completeParkedCart',
   'createArticle',
   'createCreditNote',
   'createCustomer',
@@ -574,8 +587,10 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'deleteMyCustomerNote',
   'deletePartnerWebhook',
   'deleteWebhook',
+  'discardParkedCart',
   'disconnectCardAccount',
   'extendReservation',
+  'fetchParkedCart',
   'financeWebService',
   // Auf Android verbraucht die Antwort den Code: nach einem Zeitlimit kann er zugestellt und weg sein.
   'getTerminalCode',
@@ -591,6 +606,7 @@ export const UNKNOWN_OUTCOME_CALLS = [
   'orderSignatureCard',
   'pairCardReader',
   'pairRegisterDevice',
+  'parkCart',
   'receiveGoods',
   'recordInboundDeliveryCounts',
   'recordInvoicePayment',
@@ -764,6 +780,7 @@ export const CALLS_WITHOUT_EFFECT: Readonly<Record<string, CallWithoutEffectReas
   listMyStocktakeItems: 'read',
   listMyStocktakes: 'read',
   listMyTipRecipients: 'read',
+  listParkedCarts: 'read',
   listPartnerCustomers: 'read',
   listPartnerWebhookDeliveries: 'read',
   listPartnerWebhooks: 'read',

@@ -7,6 +7,10 @@ export const RECEIPT_EMAIL_SEND_ERROR_CODES = Object.freeze([
   'receipt_not_found', // Beleg gibt es nicht ODER er gehoert einer anderen Kasse
   'too_many_requests', // Schleuse: 5 Mails je Beleg (24 h), 30 je Kasse und Stunde
   'send_failed',       // die Mail selbst ging nicht hinaus
+  // Noch nicht freigeschaltetes Konto (Test-Umgebung), seit 1.60.0:
+  'own_address_only',            // nur an die eigene Adresse
+  'email_confirmation_required', // eigene Adresse noch nicht bestaetigt
+  'trial_quota_reached',         // Tageskontingent aufgebraucht
 ] as const);
 export type ReceiptEmailSendErrorCode = (typeof RECEIPT_EMAIL_SEND_ERROR_CODES)[number];
 

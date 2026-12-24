@@ -1,5 +1,5 @@
 {
-  "version": "1.59.0",
+  "version": "1.60.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -205,6 +205,11 @@
       "addMyCustomerNote",
       "deleteMyCustomerNote",
       "lookupMyCustomerVatId",
+      "listParkedCarts",
+      "parkCart",
+      "fetchParkedCart",
+      "completeParkedCart",
+      "discardParkedCart",
       "getCardReaderSetup",
       "startCardAccountConnection",
       "disconnectCardAccount",
@@ -446,7 +451,12 @@
       "listMyCustomerNotes",
       "addMyCustomerNote",
       "deleteMyCustomerNote",
-      "lookupMyCustomerVatId"
+      "lookupMyCustomerVatId",
+      "listParkedCarts",
+      "parkCart",
+      "fetchParkedCart",
+      "completeParkedCart",
+      "discardParkedCart"
     ]
   },
   "unknownOutcomeCalls": [
@@ -462,6 +472,7 @@
     "closeMyInboundDelivery",
     "closeMyShift",
     "closeStocktake",
+    "completeParkedCart",
     "createArticle",
     "createCreditNote",
     "createCustomer",
@@ -479,8 +490,10 @@
     "deleteMyCustomerNote",
     "deletePartnerWebhook",
     "deleteWebhook",
+    "discardParkedCart",
     "disconnectCardAccount",
     "extendReservation",
+    "fetchParkedCart",
     "financeWebService",
     "getTerminalCode",
     "hobexPayApi",
@@ -495,6 +508,7 @@
     "orderSignatureCard",
     "pairCardReader",
     "pairRegisterDevice",
+    "parkCart",
     "receiveGoods",
     "recordInboundDeliveryCounts",
     "recordInvoicePayment",
@@ -1042,6 +1056,14 @@
       "length",
       "none"
     ],
+    "parkedCartSources": [
+      "register",
+      "phone"
+    ],
+    "parkedCartStatuses": [
+      "waiting",
+      "in_progress"
+    ],
     "posBusinessOptionalChoices": [
       "tipKinds",
       "tipStart",
@@ -1054,7 +1076,8 @@
       "tipCardKeptByDefault",
       "tipSelfPayout",
       "printerSuggestionOff",
-      "customers"
+      "customers",
+      "parkCarts"
     ],
     "posBusinessOptionalIds": [
       "sumupMerchantCode"
@@ -1161,6 +1184,11 @@
       "not_permitted",
       "note_not_found",
       "note_required",
+      "parked_cart_done",
+      "parked_cart_in_use",
+      "parked_cart_not_found",
+      "parked_carts_disabled",
+      "parked_carts_limit",
       "password_change_required",
       "position_not_found",
       "print_job_not_found",

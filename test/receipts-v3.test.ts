@@ -654,10 +654,10 @@ for (const fall of nichtLeer(BELEGMAIL, 'sendReceiptEmail')) {
 // --- listMyReceipts (Kassenweg) -----------------------------------------------
 
 test('listMyReceipts: Parameter cashregisterId, cancellationStatus und revenue englisch', async () => {
-  const faelle = KASSE.listMyReceipts!.cases.filter((f) => f.response.status === 'success' && f.response.data.receipts.length > 0 && f.params.limit === undefined && f.params.from === undefined);
-  const fall = { ...faelle[0]!, endpoint: 'listMyReceipts', path: '/api/v3/listMyReceipts' };
+  // Die Auswertung bekommt nur, wer sie sehen darf (Chef); ein Kassier bekommt sie nicht.
+  const fall = { ...KASSE.listMyReceipts!.cases.find((f) => (f as unknown as { case: string }).case === 'success_manager')!, endpoint: 'listMyReceipts', path: '/api/v3/listMyReceipts' };
   const { rufen, aufrufe, kasse } = wegFuer(fall, 'KASSE1');
-  const liste = await listMyReceipts(rufen, { cashregisterId: 'KASSE1' });
+  const liste = await listMyReceipts(rufen, { cashregisterId: 'KASSE1', limit: fall.params.limit });
   assert.deepEqual(gesendet(aufrufe, fall, kasse), fall.params);
   const erster = fall.response.data.receipts[0];
   assert.equal(liste.receipts[0]!.receiptId, erster.receiptId);

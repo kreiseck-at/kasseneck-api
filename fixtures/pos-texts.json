@@ -1,5 +1,5 @@
 {
-  "version": "1.59.0",
+  "version": "1.60.0",
   "messages": {
     "network.no_connection": {
       "text": "Keine Verbindung zum Server. Bitte die Internetverbindung prüfen und erneut versuchen."
@@ -1217,6 +1217,15 @@
     "receipt.mail_failed": {
       "text": "Der Beleg konnte nicht gesendet werden. Bitte noch einmal versuchen."
     },
+    "receipt.mail_own_address_only": {
+      "text": "Vor der Freischaltung gehen Mails nur an Ihre eigene Adresse."
+    },
+    "receipt.mail_confirm_address": {
+      "text": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse."
+    },
+    "receipt.mail_trial_quota": {
+      "text": "Für heute ist das Kontingent der Test-Umgebung aufgebraucht. Morgen geht es weiter."
+    },
     "receipt.mail_not_found": {
       "text": "Dieser Beleg wurde nicht gefunden – er konnte nicht gesendet werden."
     },
@@ -1680,6 +1689,49 @@
     },
     "customer.locked": {
       "text": "Zuerst den offenen Beleg klären, dann den Kunden ändern."
+    },
+    "parking.in_use": {
+      "text": "{name} hat diesen Verkauf seit {time} offen. Trotzdem hier weitermachen?",
+      "placeholders": [
+        "name",
+        "time"
+      ]
+    },
+    "parking.in_use_unnamed": {
+      "text": "Dieser Verkauf ist seit {time} an einem anderen Gerät offen. Trotzdem hier weitermachen?",
+      "placeholders": [
+        "time"
+      ]
+    },
+    "parking.discard_question": {
+      "text": "Diesen geparkten Verkauf verwerfen?"
+    },
+    "parking.gone": {
+      "text": "Diesen geparkten Verkauf gibt es nicht mehr."
+    },
+    "parking.limit": {
+      "text": "Es sind schon zu viele Verkäufe geparkt. Bitte zuerst einen abschließen."
+    },
+    "parking.offline_fetch": {
+      "text": "Ohne Internet geht das gerade nicht. Bitte gleich noch einmal versuchen."
+    },
+    "parking.taken_over": {
+      "text": "Dieser Verkauf wird an einem anderen Gerät weitergeführt."
+    },
+    "parking.maybe_sold": {
+      "text": "Zu diesem Verkauf gibt es vielleicht schon einen Beleg. Bitte zuerst unter „Belege“ nachsehen."
+    },
+    "parking.locked": {
+      "text": "Zuerst den offenen Beleg klären, dann parken."
+    },
+    "parking.external_voucher": {
+      "text": "Mit einem fremden Gutschein geht Parken nicht. Bitte diesen Verkauf gleich kassieren."
+    },
+    "parking.shift_close": {
+      "text": "Es sind noch Verkäufe geparkt: {count}. Trotzdem schließen?",
+      "placeholders": [
+        "count"
+      ]
     },
     "delivery.none_open": {
       "text": "Gerade ist keine Lieferung offen. Lieferungen aus Rechnungen legt der Inhaber im Panel an."
@@ -2265,7 +2317,10 @@
     "invalid_address": "receipt.mail_address_invalid",
     "too_many_requests": "receipt.mail_too_often",
     "send_failed": "receipt.mail_failed",
-    "receipt_not_found": "receipt.mail_not_found"
+    "receipt_not_found": "receipt.mail_not_found",
+    "own_address_only": "receipt.mail_own_address_only",
+    "email_confirmation_required": "receipt.mail_confirm_address",
+    "trial_quota_reached": "receipt.mail_trial_quota"
   },
   "cancellationPaymentErrors": {
     "cancellation_payments_required": "cancellation.payments_missing",
@@ -3052,6 +3107,45 @@
     },
     "settings.customers": {
       "text": "Kunden an der Kasse"
+    },
+    "parking.park": {
+      "text": "Parken"
+    },
+    "parking.title": {
+      "text": "Geparkt"
+    },
+    "parking.more": {
+      "text": "+{count} weitere",
+      "placeholders": [
+        "count"
+      ]
+    },
+    "parking.less": {
+      "text": "Weniger"
+    },
+    "parking.continue": {
+      "text": "Weitermachen"
+    },
+    "parking.discard": {
+      "text": "Verwerfen"
+    },
+    "parking.held_by": {
+      "text": "in Arbeit bei {name}",
+      "placeholders": [
+        "name"
+      ]
+    },
+    "parking.held": {
+      "text": "in Arbeit"
+    },
+    "parking.not_sent": {
+      "text": "Noch nicht übertragen"
+    },
+    "settings.park_carts": {
+      "text": "Warenkorb parken"
+    },
+    "settings.park_carts_hint": {
+      "text": "Verkauf weglegen, den Nächsten kassieren, später weitermachen"
     },
     "delivery.title": {
       "text": "Wareneingang"

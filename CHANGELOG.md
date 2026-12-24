@@ -4,6 +4,16 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.60.0 - 2026-12-24
+
+Parked carts (backend spec 2026-12-24-warenkorb-parken). Reason: a customer goes back for one more thing while the next one waits, or a colleague collects the goods with a phone and pays at the main register; so far a cart lived in one device only. Additive: every existing call, result and golden behaves as before.
+
+- **`listParkedCarts`, `parkCart`, `fetchParkedCart`, `completeParkedCart`, `discardParkedCart` (`./pos`, register route `/api/v3` only):** put a cart aside and go on with it on any device of the same cash register. `fetchParkedCart` with `park` swaps the current cart in the same step. A parked cart is not a receipt: no number, no signature.
+- **`parkedCartHolder(error)`:** who has the cart open when the server answers `parked_cart_in_use`. **`parkedCartTotalCents`, `parkedCartItemCount`:** the same figures as on the server, shared cases in `fixtures/parked-cart-cases.json`.
+- **`business.parkCarts`, `posParkCartsEnabled`:** the switch, off unless set. Labels and sentences `parking.*`, `settings.park_carts`.
+- **Receipt e-mail:** three more codes (`own_address_only`, `email_confirmation_required`, `trial_quota_reached`) with their sentences, for accounts that are not live yet. Before, the register showed the general sentence.
+- **Contract:** `fixtures/v3` follows the server. Without the right `costs` a stock loss preview no longer says whether tax applies (`taxable`, `reasonWithoutTax`, `giftLimit` are `null`).
+
 ## 1.59.0 - 2026-12-21
 
 Smaller receipt QR (owner's decision 2026-12-21); twin of the same change in Dart. Reason: karteck has printed its receipt QR on 58 mm with 4 dots per module since October 2026 and it scans well; a larger code brings nothing on a receipt. The BMF specification sets no size, only that the code must still read under real conditions (Detailfragen RKSV, 4.2).

@@ -298,6 +298,11 @@ export interface PosBusinessSettings {
    */
   customers?: boolean;
   /**
+   * Warenkorb parken: Verkaeufe weglegen und spaeter weiterfuehren. Optional: der Server sendet das Feld nur, wenn es
+   * gespeichert ist; fehlt es, gilt `false`. Lesen ueber [posParkCartsEnabled]. Siehe [POS_BUSINESS_OPTIONAL_FIELDS].
+   */
+  parkCarts?: boolean;
+  /**
    * Angebotene Trinkgeld-Arten (nichtleere Teilmenge von [TIP_KINDS], Reihenfolge wie
    * gespeichert). Optional: der Server sendet das Feld nur, wenn es gespeichert ist; fehlt es,
    * gelten alle drei. Lesen ueber [posTipKinds]. `tipMode` folgt den Arten (der Server leitet ihn ab).
@@ -540,7 +545,7 @@ const OPTIONALE_GERAETE_TEXTE: ReadonlySet<string> = new Set(POS_DEVICE_OPTIONAL
  * [mergePosSettings] uebernimmt sie nur als Wahrheitswert; der Schreibweg
  * nimmt nur `true`/`false`.
  */
-export const POS_BUSINESS_OPTIONAL_FIELDS = Object.freeze(['tipKeptByDefault', 'customDiscountAllowed', 'tipCardKeptByDefault', 'tipSelfPayout', 'printerSuggestionOff', 'customers'] as const);
+export const POS_BUSINESS_OPTIONAL_FIELDS = Object.freeze(['tipKeptByDefault', 'customDiscountAllowed', 'tipCardKeptByDefault', 'tipSelfPayout', 'printerSuggestionOff', 'customers', 'parkCarts'] as const);
 
 const OPTIONALE_SCHALTER: ReadonlySet<string> = new Set(POS_BUSINESS_OPTIONAL_FIELDS);
 

@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "a46ec5edf737a830dd0cb906227e5c753cbf92cd878b1efd562eb3188c0cc4ac",
-    "inputsSha256": "dfd1667e522ea2900adbcc35124c57eb73facfa3480a35575b04652485626f63",
+    "sha256": "8584fb8f0de5e92569b3dcac5d1499467ec5886d22e75a4fc3ec53f22a894d28",
+    "inputsSha256": "8936b314a8d625c286ca885aadcd4a8aec04ae2a8904eb2d8277ba27b5a17953",
     "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -397,12 +397,22 @@
       "addMyCustomerNote",
       "deleteMyCustomerNote",
       "lookupMyCustomerVatId",
+      "listParkedCarts",
+      "parkCart",
+      "fetchParkedCart",
+      "completeParkedCart",
+      "discardParkedCart",
       "checkTaxiPin",
       "openTaxiSession",
       "activateTaxiSession",
       "getTaxiContext",
       "unpairTaxiDevice",
-      "reportTaxiDuty"
+      "reportTaxiDuty",
+      "closeTaxiSession",
+      "changeTaxiPin",
+      "listPlatformOrders",
+      "getPlatformOrder",
+      "decidePlatformOrder"
     ],
     "registerInternal": [
       "pairRegisterDevice",
@@ -477,12 +487,22 @@
       "addMyCustomerNote",
       "deleteMyCustomerNote",
       "lookupMyCustomerVatId",
+      "listParkedCarts",
+      "parkCart",
+      "fetchParkedCart",
+      "completeParkedCart",
+      "discardParkedCart",
       "checkTaxiPin",
       "openTaxiSession",
       "activateTaxiSession",
       "getTaxiContext",
       "unpairTaxiDevice",
-      "reportTaxiDuty"
+      "reportTaxiDuty",
+      "closeTaxiSession",
+      "changeTaxiPin",
+      "listPlatformOrders",
+      "getPlatformOrder",
+      "decidePlatformOrder"
     ],
     "withSchema": [
       "activateCashregister",
@@ -495,6 +515,7 @@
       "cancelReceipt",
       "cancelStocktake",
       "changeStockCondition",
+      "changeTaxiPin",
       "checkPartnerCustomerEmail",
       "checkTaxiPin",
       "checkVoucher",
@@ -503,6 +524,8 @@
       "closeMyInboundDelivery",
       "closeMyShift",
       "closeStocktake",
+      "closeTaxiSession",
+      "completeParkedCart",
       "correctMyVoucher",
       "createArticle",
       "createCreditNote",
@@ -522,18 +545,21 @@
       "createVariantGroup",
       "createWebhook",
       "deactivateArticle",
+      "decidePlatformOrder",
       "deleteMyCustomerNote",
       "deleteMyPfandart",
       "deleteMyVoucherLabelTemplate",
       "deleteMyVoucherType",
       "deletePartnerWebhook",
       "deleteWebhook",
+      "discardParkedCart",
       "disconnectCardAccount",
       "downloadDailyReport",
       "downloadReceipt",
       "downloadReport",
       "endRegisterSession",
       "extendReservation",
+      "fetchParkedCart",
       "financeWebService",
       "generateFullReceiptId",
       "getArticle",
@@ -571,6 +597,7 @@
       "getPartnerBillingMonth",
       "getPartnerCustomer",
       "getPartnerInfo",
+      "getPlatformOrder",
       "getPrintJob",
       "getReceipt",
       "getRegisterInspectionInfo",
@@ -619,9 +646,11 @@
       "listMyVoucherLabelTemplates",
       "listMyVoucherTypes",
       "listMyVouchers",
+      "listParkedCarts",
       "listPartnerCustomers",
       "listPartnerWebhookDeliveries",
       "listPartnerWebhooks",
+      "listPlatformOrders",
       "listReceipts",
       "listRegisterSessionsForDevice",
       "listRegisterUsersForDevice",
@@ -647,6 +676,7 @@
       "orderSignatureCard",
       "pairCardReader",
       "pairRegisterDevice",
+      "parkCart",
       "receiveGoods",
       "recordInboundDeliveryCounts",
       "recordInvoicePayment",
@@ -1674,6 +1704,7 @@
       "drawer_not_found",
       "einvoice_incomplete",
       "einvoice_unavailable",
+      "email_confirmation_required",
       "email_taken",
       "event_not_subscribed",
       "exceeds_stock",
@@ -1842,11 +1873,17 @@
       "order_open",
       "oss_not_enabled",
       "output_time_out_of_range",
+      "own_address_only",
       "own_receipts_only",
       "pairing_code_expired",
       "pairing_code_unknown",
       "pairing_code_used",
       "pairing_failed",
+      "parked_cart_done",
+      "parked_cart_in_use",
+      "parked_cart_not_found",
+      "parked_carts_disabled",
+      "parked_carts_limit",
       "partial_credit_exists",
       "partner_account_not_allowed",
       "partner_locked",
@@ -1871,7 +1908,14 @@
       "payroll_already_booked",
       "period_in_future",
       "period_not_closed",
+      "pin_not_available",
       "pin_required",
+      "platform_order_already_decided",
+      "platform_order_expired",
+      "platform_order_not_found",
+      "platform_step_not_allowed",
+      "platform_time_invalid",
+      "platform_unavailable",
       "position_not_found",
       "power_of_attorney_missing",
       "price_required",
@@ -2008,6 +2052,7 @@
       "too_many_voucher_checks",
       "training_receipt",
       "transfer_same_drawer",
+      "trial_quota_reached",
       "unauthorized",
       "unknown_reason",
       "unknown_version",
@@ -2140,6 +2185,9 @@
       "adresse_ungueltig": "invalid_address",
       "zu_oft": "too_many_requests",
       "versand_fehlgeschlagen": "send_failed",
+      "probe_eigene_adresse": "own_address_only",
+      "probe_adresse_bestaetigen": "email_confirmation_required",
+      "probe_budget": "trial_quota_reached",
       "uid_ungueltig": "vat_id_invalid",
       "uid_pruefung_offen": "vat_id_check_pending",
       "kleinunternehmer_ust": "small_business_vat",
@@ -2331,6 +2379,7 @@
       "device_takeover_required",
       "drawer_inactive",
       "drawer_not_found",
+      "email_confirmation_required",
       "export_failed",
       "export_not_found",
       "export_not_ready",
@@ -2402,11 +2451,17 @@
       "note_required",
       "note_too_long",
       "output_time_out_of_range",
+      "own_address_only",
       "own_receipts_only",
       "pairing_code_expired",
       "pairing_code_unknown",
       "pairing_code_used",
       "pairing_failed",
+      "parked_cart_done",
+      "parked_cart_in_use",
+      "parked_cart_not_found",
+      "parked_carts_disabled",
+      "parked_carts_limit",
       "payment_amount_invalid",
       "payment_method_invalid",
       "payment_method_not_supported",
@@ -2421,7 +2476,14 @@
       "payments_not_allowed",
       "payments_required",
       "payments_sum_mismatch",
+      "pin_not_available",
       "pin_required",
+      "platform_order_already_decided",
+      "platform_order_expired",
+      "platform_order_not_found",
+      "platform_step_not_allowed",
+      "platform_time_invalid",
+      "platform_unavailable",
       "position_not_found",
       "print_job_not_found",
       "print_layout_failed",
@@ -2477,6 +2539,7 @@
       "too_many_voucher_checks",
       "training_receipt",
       "transfer_same_drawer",
+      "trial_quota_reached",
       "unknown_reason",
       "user_disabled",
       "validation",
@@ -2576,7 +2639,10 @@
       "invalid_address",
       "receipt_not_found",
       "too_many_requests",
-      "send_failed"
+      "send_failed",
+      "own_address_only",
+      "email_confirmation_required",
+      "trial_quota_reached"
     ],
     "invoice": [
       "validation",
@@ -2898,6 +2964,17 @@
       "not_permitted",
       "vat_lookup_limit"
     ],
+    "parkedCart": [
+      "cashregister_not_assigned",
+      "not_permitted",
+      "validation",
+      "server_error",
+      "parked_carts_disabled",
+      "parked_carts_limit",
+      "parked_cart_not_found",
+      "parked_cart_in_use",
+      "parked_cart_done"
+    ],
     "registerCases": [
       "after_count_not_permitted",
       "already_cancelled",
@@ -2980,7 +3057,10 @@
       "pairing_code_unknown",
       "pairing_code_used",
       "payment_method_not_supported",
+      "pin_not_available",
       "pin_required",
+      "platform_order_already_decided",
+      "platform_order_not_found",
       "position_not_found",
       "print_job_not_found",
       "print_layout_failed",
@@ -3101,6 +3181,9 @@
       "invalid_address",
       "too_many_requests",
       "send_failed",
+      "own_address_only",
+      "email_confirmation_required",
+      "trial_quota_reached",
       "vat_id_invalid",
       "vat_id_check_pending",
       "small_business_vat",
@@ -3411,10 +3494,13 @@
         "voucher_type_not_found"
       ],
       "sendReceiptEmail": [
+        "email_confirmation_required",
         "invalid_address",
+        "own_address_only",
         "receipt_not_found",
         "send_failed",
-        "too_many_requests"
+        "too_many_requests",
+        "trial_quota_reached"
       ],
       "listMyArticleGroups": [
         "module_inactive"
@@ -4067,6 +4153,51 @@
         "validation",
         "vat_lookup_limit"
       ],
+      "listParkedCarts": [
+        "cashregister_not_assigned",
+        "not_permitted",
+        "server_error",
+        "validation"
+      ],
+      "parkCart": [
+        "cashregister_not_assigned",
+        "not_permitted",
+        "parked_cart_done",
+        "parked_cart_in_use",
+        "parked_cart_not_found",
+        "parked_carts_disabled",
+        "parked_carts_limit",
+        "server_error",
+        "validation"
+      ],
+      "fetchParkedCart": [
+        "cashregister_not_assigned",
+        "not_permitted",
+        "parked_cart_done",
+        "parked_cart_in_use",
+        "parked_cart_not_found",
+        "parked_carts_disabled",
+        "parked_carts_limit",
+        "server_error",
+        "validation"
+      ],
+      "completeParkedCart": [
+        "cashregister_not_assigned",
+        "not_permitted",
+        "parked_cart_done",
+        "parked_cart_not_found",
+        "server_error",
+        "validation"
+      ],
+      "discardParkedCart": [
+        "cashregister_not_assigned",
+        "not_permitted",
+        "parked_cart_done",
+        "parked_cart_in_use",
+        "parked_cart_not_found",
+        "server_error",
+        "validation"
+      ],
       "checkTaxiPin": [
         "device_not_paired",
         "login_failed",
@@ -4108,6 +4239,49 @@
         "register_user_only",
         "server_error",
         "session_ended",
+        "validation"
+      ],
+      "closeTaxiSession": [
+        "register_user_only",
+        "server_error",
+        "session_ended"
+      ],
+      "changeTaxiPin": [
+        "device_not_paired",
+        "login_failed",
+        "pin_not_available",
+        "register_user_only",
+        "server_error",
+        "session_ended",
+        "too_many_attempts",
+        "validation"
+      ],
+      "listPlatformOrders": [
+        "cashregister_not_assigned",
+        "module_inactive",
+        "not_permitted",
+        "server_error",
+        "validation"
+      ],
+      "getPlatformOrder": [
+        "cashregister_not_assigned",
+        "module_inactive",
+        "not_permitted",
+        "platform_order_not_found",
+        "server_error",
+        "validation"
+      ],
+      "decidePlatformOrder": [
+        "cashregister_not_assigned",
+        "module_inactive",
+        "not_permitted",
+        "platform_order_already_decided",
+        "platform_order_expired",
+        "platform_order_not_found",
+        "platform_step_not_allowed",
+        "platform_time_invalid",
+        "platform_unavailable",
+        "server_error",
         "validation"
       ]
     }
@@ -4472,6 +4646,7 @@
         }
       }
     },
+    "changeTaxiPin": {},
     "checkPartnerCustomerEmail": {},
     "checkTaxiPin": {},
     "checkVoucher": {
@@ -4609,6 +4784,8 @@
         }
       }
     },
+    "closeTaxiSession": {},
+    "completeParkedCart": {},
     "correctMyVoucher": {
       "params": {
         "reason": "grund",
@@ -4809,6 +4986,9 @@
             "adresse_ungueltig": "invalid_address",
             "zu_oft": "too_many_requests",
             "versand_fehlgeschlagen": "send_failed",
+            "probe_eigene_adresse": "own_address_only",
+            "probe_adresse_bestaetigen": "email_confirmation_required",
+            "probe_budget": "trial_quota_reached",
             "uid_ungueltig": "vat_id_invalid",
             "uid_pruefung_offen": "vat_id_check_pending",
             "kleinunternehmer_ust": "small_business_vat",
@@ -5230,6 +5410,10 @@
             "code": "not_permitted"
           },
           {
+            "text": "Ein Verkauf mit negativer Summe ist nicht möglich. Bitte den Beleg stornieren.",
+            "code": "not_permitted"
+          },
+          {
             "text": "Die Trinkgeld-Voreinstellung des Betriebs zu übersteuern ist für diese Anmeldung nicht freigegeben.",
             "code": "not_permitted"
           },
@@ -5462,6 +5646,7 @@
         }
       }
     },
+    "decidePlatformOrder": {},
     "deleteMyCustomerNote": {
       "data": {
         "lastNote": {
@@ -5483,6 +5668,7 @@
         "deleted": "geloescht"
       }
     },
+    "discardParkedCart": {},
     "disconnectCardAccount": {},
     "downloadDailyReport": {},
     "downloadReceipt": {},
@@ -5509,6 +5695,19 @@
       "werte": {
         "reservation.status": {
           "$catalog": "RESERVIERUNG_STATUS"
+        }
+      }
+    },
+    "fetchParkedCart": {
+      "data": {
+        "customer": {
+          "__": "customer",
+          "vatId": "uid",
+          "printOnReceipt": "amBeleg",
+          "lastNote": {
+            "__": "letzteNotiz",
+            "date": "tag"
+          }
         }
       }
     },
@@ -5668,6 +5867,9 @@
           "adresse_ungueltig": "invalid_address",
           "zu_oft": "too_many_requests",
           "versand_fehlgeschlagen": "send_failed",
+          "probe_eigene_adresse": "own_address_only",
+          "probe_adresse_bestaetigen": "email_confirmation_required",
+          "probe_budget": "trial_quota_reached",
           "uid_ungueltig": "vat_id_invalid",
           "uid_pruefung_offen": "vat_id_check_pending",
           "kleinunternehmer_ust": "small_business_vat",
@@ -5820,6 +6022,9 @@
           "adresse_ungueltig": "invalid_address",
           "zu_oft": "too_many_requests",
           "versand_fehlgeschlagen": "send_failed",
+          "probe_eigene_adresse": "own_address_only",
+          "probe_adresse_bestaetigen": "email_confirmation_required",
+          "probe_budget": "trial_quota_reached",
           "uid_ungueltig": "vat_id_invalid",
           "uid_pruefung_offen": "vat_id_check_pending",
           "kleinunternehmer_ust": "small_business_vat",
@@ -6074,7 +6279,8 @@
           ],
           "customDiscountAllowed": "rabattFrei",
           "printerSuggestionOff": "druckerVorschlagAus",
-          "customers": "kunden"
+          "customers": "kunden",
+          "parkCarts": "parken"
         },
         "device": {
           "__": "geraet",
@@ -6897,6 +7103,7 @@
       }
     },
     "getPartnerInfo": {},
+    "getPlatformOrder": {},
     "getPrintJob": {
       "params": {
         "printerId": "druckerId"
@@ -7638,6 +7845,9 @@
           "adresse_ungueltig": "invalid_address",
           "zu_oft": "too_many_requests",
           "versand_fehlgeschlagen": "send_failed",
+          "probe_eigene_adresse": "own_address_only",
+          "probe_adresse_bestaetigen": "email_confirmation_required",
+          "probe_budget": "trial_quota_reached",
           "uid_ungueltig": "vat_id_invalid",
           "uid_pruefung_offen": "vat_id_check_pending",
           "kleinunternehmer_ust": "small_business_vat",
@@ -8348,6 +8558,7 @@
         }
       }
     },
+    "listParkedCarts": {},
     "listPartnerCustomers": {
       "werte": {
         "customers[].avv.mode": {
@@ -8372,6 +8583,7 @@
         "$function": "ergaenze"
       }
     },
+    "listPlatformOrders": {},
     "listReceipts": {
       "data": {
         "receipts": [
@@ -8566,7 +8778,8 @@
             ],
             "customDiscountAllowed": "rabattFrei",
             "printerSuggestionOff": "druckerVorschlagAus",
-            "customers": "kunden"
+            "customers": "kunden",
+            "parkCarts": "parken"
           },
           "device": {
             "__": "geraet",
@@ -9487,6 +9700,7 @@
         }
       }
     },
+    "parkCart": {},
     "receiveGoods": {
       "paramWerte": {
         "allocation": {
@@ -10184,6 +10398,9 @@
           "adresse_ungueltig": "invalid_address",
           "zu_oft": "too_many_requests",
           "versand_fehlgeschlagen": "send_failed",
+          "probe_eigene_adresse": "own_address_only",
+          "probe_adresse_bestaetigen": "email_confirmation_required",
+          "probe_budget": "trial_quota_reached",
           "uid_ungueltig": "vat_id_invalid",
           "uid_pruefung_offen": "vat_id_check_pending",
           "kleinunternehmer_ust": "small_business_vat",
@@ -10911,7 +11128,8 @@
           ],
           "customDiscountAllowed": "rabattFrei",
           "printerSuggestionOff": "druckerVorschlagAus",
-          "customers": "kunden"
+          "customers": "kunden",
+          "parkCarts": "parken"
         }
       },
       "paramWerte": {
@@ -11031,7 +11249,8 @@
           ],
           "customDiscountAllowed": "rabattFrei",
           "printerSuggestionOff": "druckerVorschlagAus",
-          "customers": "kunden"
+          "customers": "kunden",
+          "parkCarts": "parken"
         },
         "cardTerminal": {
           "__": "kartenterminal",
@@ -11807,6 +12026,9 @@
           "adresse_ungueltig": "invalid_address",
           "zu_oft": "too_many_requests",
           "versand_fehlgeschlagen": "send_failed",
+          "probe_eigene_adresse": "own_address_only",
+          "probe_adresse_bestaetigen": "email_confirmation_required",
+          "probe_budget": "trial_quota_reached",
           "uid_ungueltig": "vat_id_invalid",
           "uid_pruefung_offen": "vat_id_check_pending",
           "kleinunternehmer_ust": "small_business_vat",
@@ -11963,6 +12185,9 @@
           "adresse_ungueltig": "invalid_address",
           "zu_oft": "too_many_requests",
           "versand_fehlgeschlagen": "send_failed",
+          "probe_eigene_adresse": "own_address_only",
+          "probe_adresse_bestaetigen": "email_confirmation_required",
+          "probe_budget": "trial_quota_reached",
           "uid_ungueltig": "vat_id_invalid",
           "uid_pruefung_offen": "vat_id_check_pending",
           "kleinunternehmer_ust": "small_business_vat",
@@ -12368,6 +12593,9 @@
           "adresse_ungueltig": "invalid_address",
           "zu_oft": "too_many_requests",
           "versand_fehlgeschlagen": "send_failed",
+          "probe_eigene_adresse": "own_address_only",
+          "probe_adresse_bestaetigen": "email_confirmation_required",
+          "probe_budget": "trial_quota_reached",
           "uid_ungueltig": "vat_id_invalid",
           "uid_pruefung_offen": "vat_id_check_pending",
           "kleinunternehmer_ust": "small_business_vat",

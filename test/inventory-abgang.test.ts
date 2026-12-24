@@ -208,13 +208,14 @@ test('previewStockLoss: dryRun true an recordStockLoss, ohne Schluessel; Werte n
   assert.equal(anfragen[0]!.url, 'https://api.kasseneck.at/v3/recordStockLoss');
   assert.deepEqual(params(anfragen[0]), ohne.params);
   traegt(v1, ohne.response.data, 'ohne');
-  assert.equal(v1.preview[0]!.taxable, false);
-  assert.equal(v1.preview[0]!.reasonWithoutTax, 'below_gift_limit');
+  // Ohne das Recht costs sagt der Server auch nicht, ob Steuer anfaellt: daraus liesse sich auf den Einkaufswert schliessen.
+  assert.equal(v1.preview[0]!.taxable, null);
+  assert.equal(v1.preview[0]!.reasonWithoutTax, null);
   assert.equal(v1.preview[0]!.vatRateBp, 1000);
   for (const k of ['valueCents', 'withdrawalValueCents', 'withdrawalValueSource', 'taxBaseCents', 'taxCents']) {
     assert.equal(k in v1.preview[0]!, false, `ohne Recht costs fehlt ${k} ganz`);
   }
-  assert.deepEqual(v1.giftLimit, { exceeded: false, retroMonths: [] });
+  assert.equal(v1.giftLimit, null);
   const v2 = await lager.previewStockLoss(anfrage as never);
   traegt(v2, mit.response.data, 'mit');
   assert.equal(v2.preview[0]!.withdrawalValueCents, 83);

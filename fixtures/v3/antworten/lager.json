@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "c0afe2a518e48bc88e468ad81824d8c4cef0ffd251a21df90a1473f6a8153e45",
-    "inputsSha256": "d0001de54fdcf419a8365327925c2acda026cf928f5b4b48a3672a0eb60ac847",
+    "sha256": "a481b6f3c929136ba1675646cee2bb3e7dd90d31ca06089812f41a1ac0c0bc7e",
+    "inputsSha256": "57d0fd191300dca9ff5a1f581fb47c743f90e423e6950a14087f92f0c024cef8",
     "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
     "inputs": [
       "functions-kasse/article-endpoints.js",
@@ -3028,15 +3028,9 @@
               "quantity": 2000,
               "availableQuantity": 74000,
               "exceedsStock": false,
-              "taxable": false,
-              "reasonWithoutTax": "below_gift_limit",
               "vatRateBp": 1000
             }
-          ],
-          "giftLimit": {
-            "exceeded": false,
-            "retroMonths": []
-          }
+          ]
         }
       }
     },

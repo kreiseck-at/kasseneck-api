@@ -1019,6 +1019,7 @@ test('Fehlercode-Listen: deckungsgleich mit dem Vertrag (Faelle + Handler-Codes 
     'listMyInboundDeliveries', 'getMyInboundDelivery', 'listMyInboundDeliveryCounts', 'startMyInboundDelivery',
     'recordMyInboundDeliveryCounts', 'voidMyInboundDeliveryCount', 'closeMyInboundDelivery', 'learnMyArticleCode',
     'searchMyCustomers', 'saveMyCustomer', 'listMyCustomerNotes', 'addMyCustomerNote', 'deleteMyCustomerNote', 'lookupMyCustomerVatId',
+    'listParkedCarts', 'parkCart', 'fetchParkedCart', 'completeParkedCart', 'discardParkedCart',
   ]));
   for (const c of ['register_user_not_found', 'not_found', 'dialect_mismatch', 'response_translation_failed', 'validation', 'route_missing']) {
     assert.ok((REGISTER_ERROR_CODES as readonly string[]).includes(c) && (POS_ERROR_CODES as readonly string[]).includes(c), c);

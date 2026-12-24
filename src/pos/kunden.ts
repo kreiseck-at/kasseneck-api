@@ -175,6 +175,9 @@ function notiz(name: string, pfad: string, w: unknown): CustomerNote {
   return { id: o.id, text: text(o.text) ?? '', date: text(o.date), author: text(o.author), deletable: o.deletable === true };
 }
 
+/** Paketintern: derselbe Kunde an einem geparkten Korb (`parken.ts`). */
+export const _kunde = kunde;
+
 /** Kunden suchen, zuletzt gewaehlte zuerst; ohne Suchwort die zuletzt gewaehlten. Hoechstens 20 Treffer. */
 export async function searchMyCustomers(transport: InternerTransport, options: SearchMyCustomersOptions = {}): Promise<PosCustomer[]> {
   const name = 'searchMyCustomers';

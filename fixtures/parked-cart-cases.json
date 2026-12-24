@@ -1,0 +1,382 @@
+{
+  "_purpose": "Warenkorb parken: gemeinsames Korbformat. Vertrag zwischen Server (functions/parken-core.js), npm-Paket und Dart-Paket; beide Seiten ändern.",
+  "valid": [
+    {
+      "name": "eine Position",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13
+          }
+        ]
+      },
+      "totalCents": 3500,
+      "itemCount": 1
+    },
+    {
+      "name": "Artikel mit Höchstmenge und Zusatz",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 2,
+            "unitPriceCents": 3500,
+            "vatRate": 13,
+            "articleId": "a1",
+            "maxQuantity": 5
+          },
+          {
+            "name": "Schleife",
+            "quantity": 2,
+            "unitPriceCents": 250,
+            "vatRate": 20,
+            "addOnOf": 0
+          }
+        ]
+      },
+      "totalCents": 7500,
+      "itemCount": 4
+    },
+    {
+      "name": "freie Position zum Preis 0",
+      "cart": {
+        "items": [
+          {
+            "name": "Karte dazu",
+            "quantity": 1,
+            "unitPriceCents": 0,
+            "vatRate": 20
+          }
+        ]
+      },
+      "totalCents": 0,
+      "itemCount": 1
+    },
+    {
+      "name": "Leergut mit gescannten Codes, abgeleitetes Pfand nur als Summe",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13
+          },
+          {
+            "name": "Leergut Kiste",
+            "quantity": 2,
+            "unitPriceCents": -300,
+            "vatRate": 20,
+            "kind": "deposit_return",
+            "depositTypeId": "kiste",
+            "depositKind": "reusable",
+            "ean": "9001234567894",
+            "codes": {
+              "9001234567894": 1,
+              "9001234567900": 1
+            }
+          }
+        ],
+        "depositCents": 25
+      },
+      "totalCents": 2925,
+      "itemCount": 1
+    },
+    {
+      "name": "nur Leergut",
+      "cart": {
+        "items": [
+          {
+            "name": "Leergut Kiste",
+            "quantity": 2,
+            "unitPriceCents": -300,
+            "vatRate": 20,
+            "kind": "deposit_return",
+            "depositTypeId": "kiste",
+            "depositKind": "reusable"
+          }
+        ]
+      },
+      "totalCents": -600,
+      "itemCount": 0
+    },
+    {
+      "name": "Wertgutschein im Verkauf",
+      "cart": {
+        "items": [
+          {
+            "name": "Geschenkgutschein (Mehrzweckgutschein)",
+            "quantity": 1,
+            "unitPriceCents": 5000,
+            "vatRate": 0,
+            "maxQuantity": 1,
+            "voucherSale": {
+              "type": "multi_purpose",
+              "typeId": "sorte1",
+              "amountCents": 5000
+            }
+          }
+        ]
+      },
+      "totalCents": 5000,
+      "itemCount": 1
+    },
+    {
+      "name": "Leistungsgutschein im Verkauf",
+      "cart": {
+        "items": [
+          {
+            "name": "Gutschein verkaufen · Leistungsgutschein · 2× Frühstück",
+            "quantity": 1,
+            "unitPriceCents": 2580,
+            "vatRate": 10,
+            "maxQuantity": 1,
+            "voucherSale": {
+              "type": "service",
+              "articleId": "fruehstueck",
+              "quantity": 2
+            }
+          }
+        ]
+      },
+      "totalCents": 2580,
+      "itemCount": 1
+    },
+    {
+      "name": "mit Kunde",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13
+          }
+        ],
+        "customer": {
+          "id": "k1",
+          "print": true
+        }
+      },
+      "totalCents": 3500,
+      "itemCount": 1
+    }
+  ],
+  "invalid": [
+    {
+      "name": "leerer Korb",
+      "cart": {
+        "items": []
+      },
+      "field": "cart.items"
+    },
+    {
+      "name": "ohne Bezeichnung",
+      "cart": {
+        "items": [
+          {
+            "name": " ",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13
+          }
+        ]
+      },
+      "field": "cart.items[0].name"
+    },
+    {
+      "name": "halbe Menge",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 0.5,
+            "unitPriceCents": 3500,
+            "vatRate": 13
+          }
+        ]
+      },
+      "field": "cart.items[0].quantity"
+    },
+    {
+      "name": "Preis in Euro",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 35.5,
+            "vatRate": 13
+          }
+        ]
+      },
+      "field": "cart.items[0].unitPriceCents"
+    },
+    {
+      "name": "negativer Preis an Ware",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": -100,
+            "vatRate": 13
+          }
+        ]
+      },
+      "field": "cart.items[0].unitPriceCents"
+    },
+    {
+      "name": "abgeleitete Pfandzeile",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13,
+            "kind": "deposit"
+          }
+        ]
+      },
+      "field": "cart.items[0].kind"
+    },
+    {
+      "name": "Zusatz ohne Hauptposition davor",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13,
+            "addOnOf": 0
+          }
+        ]
+      },
+      "field": "cart.items[0].addOnOf"
+    },
+    {
+      "name": "Zusatz an einem Zusatz",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13
+          },
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13,
+            "addOnOf": 0
+          },
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13,
+            "addOnOf": 1
+          }
+        ]
+      },
+      "field": "cart.items[2].addOnOf"
+    },
+    {
+      "name": "Codes ergeben nicht die Menge",
+      "cart": {
+        "items": [
+          {
+            "name": "Leergut Kiste",
+            "quantity": 2,
+            "unitPriceCents": -300,
+            "vatRate": 20,
+            "kind": "deposit_return",
+            "depositTypeId": "kiste",
+            "depositKind": "reusable",
+            "codes": {
+              "9001234567894": 1
+            }
+          }
+        ]
+      },
+      "field": "cart.items[0].codes"
+    },
+    {
+      "name": "Gutschein ohne Sorte",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13,
+            "voucherSale": {
+              "type": "multi_purpose",
+              "amountCents": 5000
+            }
+          }
+        ]
+      },
+      "field": "cart.items[0].voucherSale.typeId"
+    },
+    {
+      "name": "Gutschein-Einlösung",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13,
+            "voucherSale": {
+              "type": "redeem",
+              "code": "X"
+            }
+          }
+        ]
+      },
+      "field": "cart.items[0].voucherSale.type"
+    },
+    {
+      "name": "Kunde ohne Wahl für den Beleg",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13
+          }
+        ],
+        "customer": {
+          "id": "k1"
+        }
+      },
+      "field": "cart.customer.print"
+    },
+    {
+      "name": "Kunde mit Pfad",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 13
+          }
+        ],
+        "customer": {
+          "id": "k1/x",
+          "print": true
+        }
+      },
+      "field": "cart.customer.id"
+    }
+  ]
+}

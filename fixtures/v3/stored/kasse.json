@@ -2,9 +2,9 @@
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
     "default": {
-      "sha256": "34b5d7c42ece55507824720eb438d0a6ce91d04efc24866b3f95be3d83a594c8",
+      "sha256": "fa108cd4ee0a060b55413159ff87748e4a2c44c79ab662cec51d31a84b1adeb8",
       "head": [],
-      "inputsSha256": "c936c4b52e838772f1b0222f7b91fcd0784dcfa62178b6e6bdf5d27d65f5776e",
+      "inputsSha256": "6fd20d73d241ede59d6887d777aa3120cf283b23c8beacaffe9b67a802bc303e",
       "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "a5bbd584c7ab7b199d62bed8fb4f36c836855c4b9f1628f10d7b9c0f6ca042e3",
+      "sha256": "342f2d565defe17049d7a06e325a815254fc1138b8d2811fd2b9945e17fb59e2",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "975905001559ea7beb241424b4c5f0ab80abd34693dbad17c5b6c9410c66f16d",
+      "inputsSha256": "b526ffef5d1eb6722d25424d6fbbc9c3b1632e36f4c87874cc95732a550317c3",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -1438,7 +1438,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_frei",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           },
@@ -1533,7 +1534,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_frei",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           },
@@ -1642,7 +1644,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_auswahl",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           }
@@ -1713,7 +1716,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_alt",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           }
@@ -1879,7 +1883,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_pin",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           }
@@ -1992,7 +1997,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_frei",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           },
@@ -2112,7 +2118,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_pin",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           }
@@ -2218,7 +2225,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_pin",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           }
@@ -2313,7 +2321,8 @@
               "id": "auto1",
               "cashregisterId": "KASSE1",
               "deviceId": "dev_pin",
-              "expiresAt": 1790409690000
+              "expiresAt": 1790409690000,
+              "mitClaim": true
             },
             "lastLoginAt": 1790409600000
           }
@@ -12783,6 +12792,18 @@
               "weinzier",
               "weinzierl"
             ],
+            "kasseGeaendert": {
+              "von": {
+                "id": "ru_kellner",
+                "name": "Ben Kellner"
+              },
+              "am": 1790409600000,
+              "felder": [
+                "country",
+                "name",
+                "type"
+              ]
+            },
             "created_at": 1790409600000,
             "updated_at": 1790409600000
           }
@@ -12831,6 +12852,17 @@
             "nameSearch": "max hollerer gmbh",
             "emailSearch": null,
             "vatIdSearch": "ATU12345675",
+            "kasseGeaendert": {
+              "von": {
+                "id": "ru_chef",
+                "name": "Anna Chef"
+              },
+              "am": 1790409600000,
+              "felder": [
+                "city",
+                "zip"
+              ]
+            },
             "updated_at": 1790409600000
           }
         }
@@ -12903,6 +12935,338 @@
           "users/kw_betrieb1/kasse_kunden_status/uid_suche": {
             "tag": "2026-09-26",
             "anzahl": 1
+          }
+        }
+      }
+    },
+    "parkCart": {
+      "codebase": "default",
+      "cases": {
+        "success_new": {
+          "users/kw_betrieb1/geparkte_koerbe/ibbb02f575eadccc4757be5a02f8": {
+            "kasse": "KASSE1",
+            "platz": 1790409600000,
+            "korb": {
+              "items": [
+                {
+                  "name": "Rosen",
+                  "quantity": 1,
+                  "unitPriceCents": 1200,
+                  "vatRate": 13
+                }
+              ]
+            },
+            "artikel": 1,
+            "summeCents": 1200,
+            "quelle": "phone",
+            "vorgang": "parken-0001",
+            "stand": "wartet",
+            "offen": true,
+            "halter": null,
+            "geparktMs": 1790409600000,
+            "geparktVon": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            }
+          },
+          "users/kw_betrieb1/geparkte_koerbe_stand/KASSE1": {
+            "version": 5
+          }
+        },
+        "success_again": {
+          "users/kw_betrieb1/geparkte_koerbe/i333333333333333333333333333": {
+            "kasse": "KASSE1",
+            "offen": true,
+            "stand": "wartet",
+            "korb": {
+              "items": [
+                {
+                  "name": "Rosen",
+                  "quantity": 1,
+                  "unitPriceCents": 1200,
+                  "vatRate": 13
+                }
+              ]
+            },
+            "artikel": 1,
+            "summeCents": 1200,
+            "quelle": "register",
+            "vorgang": "parken-0001",
+            "halter": null,
+            "geparktMs": 1790409600000,
+            "geparktVon": {
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "platz": 1790409540000
+          },
+          "users/kw_betrieb1/geparkte_koerbe_stand/KASSE1": {
+            "version": 5
+          }
+        }
+      }
+    },
+    "fetchParkedCart": {
+      "codebase": "default",
+      "cases": {
+        "success_customer": {
+          "users/kw_betrieb1/geparkte_koerbe/i111111111111111111111111111": {
+            "kasse": "KASSE1",
+            "offen": true,
+            "stand": "in_arbeit",
+            "korb": {
+              "items": [
+                {
+                  "name": "Strauß groß",
+                  "quantity": 1,
+                  "unitPriceCents": 3500,
+                  "vatRate": 13
+                }
+              ],
+              "customer": {
+                "id": "k_livia",
+                "print": true
+              }
+            },
+            "artikel": 1,
+            "summeCents": 3500,
+            "quelle": "register",
+            "vorgang": "vorgang-1",
+            "halter": {
+              "schluessel": "geraet-hauptkasse-01",
+              "id": "ru_kellner",
+              "name": "Ben Kellner",
+              "seitMs": 1790409600000
+            },
+            "geparktMs": 1790409540000,
+            "geparktVon": {
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "platz": 1790409540000
+          },
+          "users/kw_betrieb1/geparkte_koerbe_stand/KASSE1": {
+            "version": 5
+          }
+        },
+        "success_swap": {
+          "users/kw_betrieb1/geparkte_koerbe/i111111111111111111111111111": {
+            "kasse": "KASSE1",
+            "offen": true,
+            "stand": "in_arbeit",
+            "korb": {
+              "items": [
+                {
+                  "name": "Strauß groß",
+                  "quantity": 1,
+                  "unitPriceCents": 3500,
+                  "vatRate": 13
+                }
+              ],
+              "customer": {
+                "id": "k_livia",
+                "print": true
+              }
+            },
+            "artikel": 1,
+            "summeCents": 3500,
+            "quelle": "register",
+            "vorgang": "vorgang-1",
+            "halter": {
+              "schluessel": "geraet-hauptkasse-01",
+              "id": "ru_kellner",
+              "name": "Ben Kellner",
+              "seitMs": 1790409600000
+            },
+            "geparktMs": 1790409540000,
+            "geparktVon": {
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "platz": 1790409540000
+          },
+          "users/kw_betrieb1/geparkte_koerbe/ibbb02f575eadccc4757be5a02f8": {
+            "kasse": "KASSE1",
+            "platz": 1790409540000,
+            "korb": {
+              "items": [
+                {
+                  "name": "Rosen",
+                  "quantity": 1,
+                  "unitPriceCents": 1200,
+                  "vatRate": 13
+                }
+              ]
+            },
+            "artikel": 1,
+            "summeCents": 1200,
+            "quelle": "register",
+            "vorgang": "parken-0001",
+            "stand": "wartet",
+            "offen": true,
+            "halter": null,
+            "geparktMs": 1790409600000,
+            "geparktVon": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            }
+          },
+          "users/kw_betrieb1/geparkte_koerbe_stand/KASSE1": {
+            "version": 5
+          }
+        },
+        "success_taken_over": {
+          "users/kw_betrieb1/geparkte_koerbe/i222222222222222222222222222": {
+            "kasse": "KASSE1",
+            "offen": true,
+            "stand": "in_arbeit",
+            "korb": {
+              "items": [
+                {
+                  "name": "Strauß groß",
+                  "quantity": 1,
+                  "unitPriceCents": 3500,
+                  "vatRate": 13
+                }
+              ]
+            },
+            "artikel": 1,
+            "summeCents": 3500,
+            "quelle": "register",
+            "vorgang": "vorgang-2",
+            "halter": {
+              "schluessel": "geraet-hauptkasse-01",
+              "id": "ru_kellner",
+              "name": "Ben Kellner",
+              "seitMs": 1790409600000
+            },
+            "geparktMs": 1790409540000,
+            "geparktVon": {
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "platz": 1790409540000
+          },
+          "users/kw_betrieb1/geparkte_koerbe_stand/KASSE1": {
+            "version": 5
+          }
+        }
+      }
+    },
+    "completeParkedCart": {
+      "codebase": "default",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/geparkte_koerbe/i333333333333333333333333333": {
+            "kasse": "KASSE1",
+            "offen": false,
+            "stand": "kassiert",
+            "korb": {
+              "items": [
+                {
+                  "name": "Strauß groß",
+                  "quantity": 1,
+                  "unitPriceCents": 3500,
+                  "vatRate": 13
+                }
+              ]
+            },
+            "artikel": 1,
+            "summeCents": 3500,
+            "quelle": "register",
+            "vorgang": "vorgang-3",
+            "halter": null,
+            "geparktMs": 1790409540000,
+            "geparktVon": {
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "platz": 1790409540000,
+            "erledigtMs": 1790409600000,
+            "erledigtVon": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            },
+            "loeschenAb": "2026-10-26T08:00:00.000Z"
+          },
+          "users/kw_betrieb1/geparkte_koerbe_stand/KASSE1": {
+            "version": 5
+          }
+        }
+      }
+    },
+    "discardParkedCart": {
+      "codebase": "default",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/geparkte_koerbe/i333333333333333333333333333": {
+            "kasse": "KASSE1",
+            "offen": false,
+            "stand": "verworfen",
+            "korb": {
+              "items": [
+                {
+                  "name": "Strauß groß",
+                  "quantity": 1,
+                  "unitPriceCents": 3500,
+                  "vatRate": 13
+                }
+              ]
+            },
+            "artikel": 1,
+            "summeCents": 3500,
+            "quelle": "register",
+            "vorgang": "vorgang-3",
+            "halter": null,
+            "geparktMs": 1790409540000,
+            "geparktVon": {
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "platz": 1790409540000,
+            "erledigtMs": 1790409600000,
+            "erledigtVon": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            },
+            "loeschenAb": "2026-10-26T08:00:00.000Z"
+          },
+          "users/kw_betrieb1/geparkte_koerbe_stand/KASSE1": {
+            "version": 5
+          },
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "kasse",
+            "aktion": "korb_verworfen",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_kellner",
+              "rolle": "kassenbenutzer",
+              "name": "Ben Kellner"
+            },
+            "geraetId": null,
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "artikel",
+                "alt": 1,
+                "neu": 0
+              },
+              {
+                "feld": "summeCents",
+                "alt": 3500,
+                "neu": 0
+              },
+              {
+                "feld": "geparktMs",
+                "alt": 1790409540000,
+                "neu": null
+              }
+            ],
+            "kasse": {
+              "id": "KASSE1",
+              "name": "Theke 1"
+            }
           }
         }
       }
@@ -12986,7 +13350,8 @@
             "pinPolicy": {
               "stellen": 4,
               "zeichen": "ziffern",
-              "uniqueGeprueft": true
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
             },
             "failedAttempts": 0,
             "lockedUntil": 0,
@@ -13001,7 +13366,8 @@
                 "id": "11111111-2222-4333-8444-555555555555",
                 "cashregisterId": "KASSE1",
                 "bisMs": 1790409720000,
-                "vorher": "taxi_kellner"
+                "vorher": "taxi_kellner",
+                "mitClaim": true
               }
             }
           }
@@ -13036,6 +13402,12 @@
               "deviceId": "dev_auswahl",
               "expiresAt": 1790409660000
             },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
+            },
             "taxiSitzungen": {
               "dev_taxi": {
                 "id": "taxi_kellner",
@@ -13049,9 +13421,34 @@
                 "id": "11111111-2222-4333-8444-555555555555",
                 "cashregisterId": "KASSE1",
                 "bisMs": 1790409720000,
-                "vorher": null
+                "vorher": null,
+                "mitClaim": true
               }
             }
+          }
+        },
+        "without_driver_success": {
+          "users/kw_betrieb1/register_devices/dev_taxi": {
+            "secretHash": "<geheim>",
+            "label": "Handy",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "art": "taxi",
+            "taxi": {
+              "fahrerId": "ru_kellner",
+              "sitzungId": "taxi_kellner",
+              "erstanmeldung": null,
+              "ohneVorbereitet": {
+                "id": "11111111-2222-4333-8444-555555555555",
+                "cashregisterId": "KASSE1",
+                "bisMs": 1790409720000,
+                "vorher": "taxi_kellner",
+                "mitClaim": true
+              }
+            },
+            "createdAt": 1790323200000,
+            "failedAttempts": 5,
+            "lockedUntil": 1790409625000
           }
         }
       }
@@ -13060,6 +13457,44 @@
       "codebase": "kasse",
       "cases": {
         "success": {
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "anmeldung",
+            "aktion": "gewechselt",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_chef",
+              "rolle": "kassenbenutzer",
+              "name": "Anna Chef"
+            },
+            "geraetId": "dev_taxi",
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "fahrer",
+                "alt": "Ben Kellner",
+                "neu": "Anna Chef"
+              },
+              {
+                "feld": "kennzeichen",
+                "alt": null,
+                "neu": "SL-1234TX"
+              }
+            ],
+            "geraet": {
+              "id": "dev_taxi",
+              "name": "Handy"
+            },
+            "benutzer": {
+              "id": "ru_chef",
+              "name": "Anna Chef"
+            },
+            "kasse": {
+              "id": "KASSE1",
+              "name": "Theke 1"
+            },
+            "loeschenAb": "2027-09-26T08:00:00.000Z"
+          },
           "users/kw_betrieb1/register_devices/dev_taxi": {
             "secretHash": "<geheim>",
             "label": "Handy",
@@ -13072,9 +13507,9 @@
               "erstanmeldung": null
             },
             "createdAt": 1790323200000,
+            "lastUserId": "ru_chef",
             "lastLoginAt": 1790409600000,
-            "lastSeenAt": 1790409600000,
-            "lastUserId": "ru_chef"
+            "lastSeenAt": 1790409600000
           },
           "users/kw_betrieb1/register_users/ru_chef": {
             "name": "Anna Chef",
@@ -13104,7 +13539,8 @@
             "pinPolicy": {
               "stellen": 4,
               "zeichen": "ziffern",
-              "uniqueGeprueft": true
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
             },
             "failedAttempts": 0,
             "lockedUntil": 0,
@@ -13153,6 +13589,12 @@
               "cashregisterId": "KASSE1",
               "deviceId": "dev_auswahl",
               "expiresAt": 1790409660000
+            },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
             },
             "taxiSitzungen": {}
           }
@@ -13247,7 +13689,8 @@
             "pinPolicy": {
               "stellen": 4,
               "zeichen": "ziffern",
-              "uniqueGeprueft": true
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
             },
             "failedAttempts": 0,
             "lockedUntil": 0,
@@ -13287,6 +13730,12 @@
               "cashregisterId": "KASSE1",
               "deviceId": "dev_auswahl",
               "expiresAt": 1790409660000
+            },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
             },
             "taxiSitzungen": {}
           }
@@ -13357,12 +13806,99 @@
               "deviceId": "dev_auswahl",
               "expiresAt": 1790409660000
             },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
+            },
             "taxiSitzungen": {
               "dev_taxi": {
                 "id": "taxi_kellner",
                 "cashregisterId": "KASSE1",
                 "seit": 1790406000000,
                 "kennzeichen": "SL-5678TX"
+              }
+            }
+          }
+        },
+        "success_interchangeable_plate": {
+          "users/kw_betrieb1/cashregisters/KASSE1/taxi_dienst/2026-09-26": {
+            "geraete": {
+              "dev_taxi": {
+                "kennzeichen": "SL-5678TX",
+                "bisMs": 1790411400000
+              }
+            },
+            "hoechststand": 1,
+            "kennzeichen": [
+              "SL-5678TX"
+            ],
+            "loeschenAb": "2027-01-04T08:00:00.000Z"
+          },
+          "users/kw_betrieb1/register_devices/dev_taxi": {
+            "secretHash": "<geheim>",
+            "label": "Handy",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "art": "taxi",
+            "taxi": {
+              "fahrerId": "ru_kellner",
+              "sitzungId": "taxi_kellner",
+              "erstanmeldung": null
+            },
+            "createdAt": 1790323200000,
+            "lastSeenAt": 1790409600000,
+            "client": {
+              "app": "taxi-app/2.0.0+1",
+              "gemeldetAt": 1790409600000
+            }
+          },
+          "users/kw_betrieb1/register_users/ru_kellner": {
+            "name": "Ben Kellner",
+            "kind": "person",
+            "perms": {
+              "sell": true,
+              "cancel": true,
+              "cancelScope": "own",
+              "articles": false,
+              "layout": false,
+              "reports": false,
+              "takeover": false,
+              "drawer": false,
+              "discount": true,
+              "tipAssign": false,
+              "receiptsScope": "own"
+            },
+            "registers": [
+              "KASSE1"
+            ],
+            "pinHash": "<geheim>",
+            "pinSalt": "<geheim>",
+            "failedAttempts": 2,
+            "lockedUntil": 0,
+            "currentSession": {
+              "id": "sess_kellner",
+              "cashregisterId": "KASSE1",
+              "deviceId": "dev_auswahl",
+              "expiresAt": 1790409660000
+            },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
+            },
+            "taxiSitzungen": {
+              "dev_taxi": {
+                "id": "taxi_kellner",
+                "cashregisterId": "KASSE1",
+                "seit": 1790406000000,
+                "kennzeichen": "SL-5678TX",
+                "auto": {
+                  "id": "auto_bus",
+                  "name": "Bus"
+                }
               }
             }
           }
@@ -13422,6 +13958,12 @@
               "deviceId": "dev_auswahl",
               "expiresAt": 1790409660000
             },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
+            },
             "taxiSitzungen": {
               "dev_taxi": {
                 "id": "taxi_kellner",
@@ -13429,6 +13971,219 @@
                 "seit": 1790406000000,
                 "kennzeichen": null
               }
+            }
+          }
+        }
+      }
+    },
+    "closeTaxiSession": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "anmeldung",
+            "aktion": "abgemeldet",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_kellner",
+              "rolle": "kassenbenutzer",
+              "name": "Ben Kellner"
+            },
+            "geraetId": "dev_taxi",
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "kennzeichen",
+                "alt": null,
+                "neu": "SL-1234TX"
+              }
+            ],
+            "geraet": {
+              "id": "dev_taxi",
+              "name": "Handy"
+            },
+            "benutzer": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            },
+            "kasse": {
+              "id": "KASSE1",
+              "name": "Theke 1"
+            },
+            "loeschenAb": "2027-09-26T08:00:00.000Z"
+          },
+          "users/kw_betrieb1/register_devices/dev_taxi": {
+            "secretHash": "<geheim>",
+            "label": "Handy",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "art": "taxi",
+            "taxi": {
+              "fahrerId": "ru_kellner",
+              "sitzungId": null,
+              "erstanmeldung": null,
+              "kennzeichen": "SL-1234TX"
+            },
+            "createdAt": 1790323200000,
+            "lastSeenAt": 1790409600000
+          },
+          "users/kw_betrieb1/register_users/ru_kellner": {
+            "name": "Ben Kellner",
+            "kind": "person",
+            "perms": {
+              "sell": true,
+              "cancel": true,
+              "cancelScope": "own",
+              "articles": false,
+              "layout": false,
+              "reports": false,
+              "takeover": false,
+              "drawer": false,
+              "discount": true,
+              "tipAssign": false,
+              "receiptsScope": "own"
+            },
+            "registers": [
+              "KASSE1"
+            ],
+            "pinHash": "<geheim>",
+            "pinSalt": "<geheim>",
+            "failedAttempts": 2,
+            "lockedUntil": 0,
+            "currentSession": {
+              "id": "sess_kellner",
+              "cashregisterId": "KASSE1",
+              "deviceId": "dev_auswahl",
+              "expiresAt": 1790409660000
+            },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790323200000
+            },
+            "taxiSitzungen": {}
+          }
+        }
+      }
+    },
+    "changeTaxiPin": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "benutzer",
+            "aktion": "geaendert",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_kellner",
+              "rolle": "kassenbenutzer",
+              "name": "Ben Kellner"
+            },
+            "geraetId": null,
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "pin",
+                "alt": null,
+                "neu": "geaendert"
+              }
+            ],
+            "benutzer": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            }
+          },
+          "users/kw_betrieb1/register_users/ru_kellner": {
+            "name": "Ben Kellner",
+            "kind": "person",
+            "perms": {
+              "sell": true,
+              "cancel": true,
+              "cancelScope": "own",
+              "articles": false,
+              "layout": false,
+              "reports": false,
+              "takeover": false,
+              "drawer": false,
+              "discount": true,
+              "tipAssign": false,
+              "receiptsScope": "own"
+            },
+            "registers": [
+              "KASSE1"
+            ],
+            "pinHash": "<geheim>",
+            "pinSalt": "<geheim>",
+            "failedAttempts": 0,
+            "lockedUntil": 0,
+            "currentSession": {
+              "id": "sess_kellner",
+              "cashregisterId": "KASSE1",
+              "deviceId": "dev_auswahl",
+              "expiresAt": 1790409660000
+            },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790409600000
+            },
+            "taxiSitzungen": {
+              "dev_taxi": {
+                "id": "taxi_kellner",
+                "cashregisterId": "KASSE1",
+                "seit": 1790406000000,
+                "kennzeichen": "SL-1234TX"
+              }
+            },
+            "pinWechsel": {
+              "tag": "2026-09-26",
+              "anzahl": 1
+            }
+          }
+        },
+        "pin_wrong": {
+          "users/kw_betrieb1/register_devices/dev_taxi": {
+            "secretHash": "<geheim>",
+            "label": "Handy",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "art": "taxi",
+            "taxi": {
+              "fahrerId": "ru_kellner",
+              "sitzungId": "taxi_kellner",
+              "erstanmeldung": null
+            },
+            "createdAt": 1790323200000,
+            "failedAttempts": 1,
+            "lockedUntil": 0,
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
+            }
+          }
+        },
+        "pin_taken": {
+          "users/kw_betrieb1/register_devices/dev_taxi": {
+            "secretHash": "<geheim>",
+            "label": "Handy",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "art": "taxi",
+            "taxi": {
+              "fahrerId": "ru_kellner",
+              "sitzungId": "taxi_kellner",
+              "erstanmeldung": null
+            },
+            "createdAt": 1790323200000,
+            "failedAttempts": 1,
+            "lockedUntil": 0,
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
             }
           }
         }

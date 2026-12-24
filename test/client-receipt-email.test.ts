@@ -263,10 +263,10 @@ test('8) eine Antwort, die kein JSON ist, ist ein HTTP-Fehler', async () => {
 test('9) der Fehlercode-Katalog ist der des /v3-Vokabulars (errorCodes.receiptEmail)', () => {
   assert.deepEqual(
     [...RECEIPT_EMAIL_SEND_ERROR_CODES],
-    ['invalid_address', 'receipt_not_found', 'too_many_requests', 'send_failed'],
+    ['invalid_address', 'receipt_not_found', 'too_many_requests', 'send_failed', 'own_address_only', 'email_confirmation_required', 'trial_quota_reached'],
   );
   // Die Versandcodes zuerst, dahinter die der Anmeldung und des Rands.
-  assert.deepEqual(RECEIPT_EMAIL_ERROR_CODES.slice(0, 4), [...RECEIPT_EMAIL_SEND_ERROR_CODES]);
+  assert.deepEqual(RECEIPT_EMAIL_ERROR_CODES.slice(0, 7), [...RECEIPT_EMAIL_SEND_ERROR_CODES]);
   assert.equal(isReceiptEmailErrorCode('register_user_not_found'), true);
   assert.equal(isReceiptEmailErrorCode('too_many_requests'), true);
   assert.equal(isReceiptEmailErrorCode('zu_oft'), false);
