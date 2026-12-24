@@ -4,7 +4,7 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.60.0 - unreleased
+## 1.60.0 - 2026-12-24
 
 Parked carts (backend spec 2026-12-24-warenkorb-parken). Reason: a customer goes back for one more thing while the next one waits, or a colleague collects the goods with a phone and pays at the main register; so far a cart lived in one device only. Additive: every existing call, result and golden behaves as before.
 
