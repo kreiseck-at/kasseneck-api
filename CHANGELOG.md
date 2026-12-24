@@ -4,6 +4,17 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.61.0 - unveröffentlicht
+
+Orders from delivery platforms (backend spec 2026-12-15-lieferplattformen). Reason: a kitchen that sells on Lieferando, Wolt, Uber Eats or foodora works through one tablet per platform; the register now takes these orders in one list. Additive: every existing call, result and golden stays.
+
+- **`listPlatformOrders`, `getPlatformOrder`, `decidePlatformOrder`, `advancePlatformOrder`, `claimPlatformOrderSlip` (`./pos`, register route `/api/v3` only):** read, accept or reject, report the next step, fetch the kitchen slip exactly once. An amount the platform does not state is `null`, never 0.
+- **`platformOrderFromError(error)`:** the order as somebody else already decided it (`platform_order_already_decided`).
+- **`platformOrderGroups`, `platformOrderClock`, `platformOrderTimeProposal`, `platformOrderTimes`:** order, clock and times of the list, the same in browser register and app; shared cases in `fixtures/platform-order-cases.json`.
+- **`countPlatformOrdersForDevice` (`./register`):** how many orders wait, for a register nobody is signed in to. Number and time only.
+- **Outcome:** `server_error` on the three writing calls is `outcome: 'unknown'`; send again with the same `idempotencyKey`.
+- **Labels and sentences** `orders.*`, `settings.order_sound`.
+
 ## 1.60.0 - 2026-12-24
 
 Parked carts (backend spec 2026-12-24-warenkorb-parken). Reason: a customer goes back for one more thing while the next one waits, or a colleague collects the goods with a phone and pays at the main register; so far a cart lived in one device only. Additive: every existing call, result and golden behaves as before.

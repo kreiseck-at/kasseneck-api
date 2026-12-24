@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "3ee85fbbb73b268269dbf1a8bb955f3bf84fcf062bd3c3307481d6306676b650",
-    "inputsSha256": "8936b314a8d625c286ca885aadcd4a8aec04ae2a8904eb2d8277ba27b5a17953",
+    "sha256": "ce58771f6585191843a0263f74763ee54a7df1cd66d3dd853136339c7e2e9f15",
+    "inputsSha256": "fd007028219e8fff70c84a50b516037752532f731485ea7e10b97e4ae69230d3",
     "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -58,7 +58,7 @@
       "turnoverCounterAES256ICM": "Ypz0zq2NAR7wXxDJ8RIXPg==",
       "signaturePreviousReceipt": "AshR0Dg4KFE=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000009c055361",
+      "fullReceiptId": "k2.EXAMPLED1FD829BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [],
@@ -112,7 +112,7 @@
       "turnoverCounterAES256ICM": "girlnmCVSdImcB9LEr65jQ==",
       "signaturePreviousReceipt": "6Mn4bx4N/M8=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+      "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [
@@ -188,7 +188,7 @@
       "turnoverCounterAES256ICM": "izsnQcNu1xpqCzEZFG8+tg==",
       "signaturePreviousReceipt": "HhOPJTRRalc=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+      "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [
@@ -255,7 +255,7 @@
       "turnoverCounterAES256ICM": "V2ekav20znVxKgmTPRuabQ==",
       "signaturePreviousReceipt": "NMOAojrHQmc=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000fd4f30a9",
+      "fullReceiptId": "k2.EXAMPLE4F88D4E2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [
@@ -326,7 +326,7 @@
       "turnoverCounterAES256ICM": "X1ROZbuWXJxg0xCA9eb0Tw==",
       "signaturePreviousReceipt": "3gYQ4xAXwOM=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e09afe",
+      "fullReceiptId": "k2.EXAMPLEF5604242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [
@@ -366,7 +366,7 @@
       "turnoverCounterAES256ICM": "RlNOHunJ9a3wfMGEG9jAxA==",
       "signaturePreviousReceipt": "RHX8rm7hA9M=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000003f1f973d",
+      "fullReceiptId": "k2.EXAMPLEA7EC75CCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [],
@@ -427,7 +427,7 @@
       "turnoverCounterAES256ICM": "e42Zjx66gXyXfp6ZK6VUzA==",
       "signaturePreviousReceipt": "dESbUhmSTnM=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000d5ed0baa",
+      "fullReceiptId": "k2.EXAMPLE9265B28CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [
@@ -448,7 +448,7 @@
       "qr": "_R1-AT100_KECK-1_KECK-1-ID-7_2026-09-26T10:00:00_-6,00_0,00_0,00_-1,00_0,00_U1RP_ABC123_dESbUhmSTnM=_qA+w3tqb63SqWOAodLTl59WKJmkLlQrNeY1GA0xLZmt9VmFEGMb/PchAM4aGEzhbRzPmFGpVpXEkptfQsiwT6g==",
       "cancellationOf": {
         "receiptId": "KECK-1-ID-2",
-        "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+        "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
         "timeStamp": "2026-09-26T10:00:00"
       },
       "stornoMarke": "mui3ncw0-1111111111",
@@ -492,7 +492,7 @@
       "turnoverCounterAES256ICM": "FKv36maM5cSDIv7d/PNpSg==",
       "signaturePreviousReceipt": "HOeSCtN5SAs=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000ee9d92da",
+      "fullReceiptId": "k2.EXAMPLE087A7A8EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [
@@ -508,7 +508,7 @@
       "qr": "_R1-AT100_KECK-1_KECK-1-ID-8_2026-09-26T10:00:00_0,00_-0,79_0,00_0,00_0,00_U1RP_ABC123_HOeSCtN5SAs=_Ydu4h8T+tNbFQvEprS0UStjcp7yPkjk8zHrGpKgt5GH8RdMCKMEnjNk0tYWaO/Bhap1mggRTXBhLQhAyi8nGxg==",
       "cancellationOf": {
         "receiptId": "KECK-1-ID-3",
-        "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+        "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
         "timeStamp": "2026-09-26T10:00:00"
       },
       "stornoMarke": "mui3ncw0-1111111111",
@@ -548,7 +548,7 @@
       "turnoverCounterAES256ICM": "TBYB9m2bWcnljmcjdebbLQ==",
       "signaturePreviousReceipt": "rXWdCT1GHhM=",
       "certificateSerialNumber": "ABC123",
-      "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000f34182c3",
+      "fullReceiptId": "k2.EXAMPLE51D60592AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "kopfId": "auto1",
       "layoutRegeln": 2,
       "payments": [

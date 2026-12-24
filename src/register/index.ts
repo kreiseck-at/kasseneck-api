@@ -99,6 +99,8 @@ export {
   reportMyTerminalAddress,
   reportMyPrinterAddress,
   reportMyRegisterClient,
+  type PlatformOrderCount,
+  countPlatformOrdersForDevice,
   unpairRegisterDevice,
   registerUserLogin,
   registerPinLogin,

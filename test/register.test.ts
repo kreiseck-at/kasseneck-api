@@ -885,7 +885,7 @@ test('die Fassade traegt die drei anmeldungsfreien Aufrufe NICHT', () => {
 
 // --- Kein anmeldungsfreier Transport nach draussen ---------------------
 
-test('der Unterpfad ./register exportiert genau die dreizehn Aufrufe, die Fehlerhelfer, die Fehlerklasse des Protokolls, die Rechte-Liste und die Uebernahme-Werte, und keine Anmeldung', () => {
+test('der Unterpfad ./register exportiert genau die vierzehn Aufrufe, die Fehlerhelfer, die Fehlerklasse des Protokolls, die Rechte-Liste und die Uebernahme-Werte, und keine Anmeldung', () => {
   // Die anmeldungsfreien Aufrufe bauen ihren Transport selbst, mit einer
   // Anmeldung ohne Zugangsdaten. Waere die exportiert, koennte damit jeder
   // Aufruf des Pakets ohne Anmeldung gebaut werden — auch createReceipt. Diese
@@ -897,6 +897,7 @@ test('der Unterpfad ./register exportiert genau die dreizehn Aufrufe, die Fehler
       'REGISTER_ERROR_CODES',
       'REGISTER_PERMS',
       'connectionErrorClass',
+      'countPlatformOrdersForDevice',
       'endRegisterSession',
       'isRegisterError',
       'isRegisterErrorCode',

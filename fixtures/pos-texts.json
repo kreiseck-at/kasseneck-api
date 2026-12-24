@@ -1,5 +1,5 @@
 {
-  "version": "1.60.0",
+  "version": "1.61.0",
   "messages": {
     "network.no_connection": {
       "text": "Keine Verbindung zum Server. Bitte die Internetverbindung prüfen und erneut versuchen."
@@ -1733,6 +1733,51 @@
         "count"
       ]
     },
+    "orders.none_open": {
+      "text": "Keine offenen Bestellungen."
+    },
+    "orders.none_finished": {
+      "text": "Heute ist noch keine Bestellung fertig."
+    },
+    "orders.offline": {
+      "text": "Keine Verbindung. Neue Bestellungen kommen gerade nicht an."
+    },
+    "orders.outcome_unknown": {
+      "text": "Unklar, ob das angekommen ist. Bitte noch einmal tippen, es zählt nur einmal."
+    },
+    "orders.sending": {
+      "text": "Wird an die Plattform gemeldet …"
+    },
+    "orders.not_found": {
+      "text": "Diese Bestellung gibt es nicht mehr."
+    },
+    "orders.already_decided": {
+      "text": "Diese Bestellung ist schon entschieden."
+    },
+    "orders.expired": {
+      "text": "Die Zeit zum Annehmen ist abgelaufen."
+    },
+    "orders.step_not_allowed": {
+      "text": "Das geht bei dieser Bestellung nicht mehr."
+    },
+    "orders.time_invalid": {
+      "text": "Diese Zeit geht hier nicht. Bitte eine andere wählen."
+    },
+    "orders.unavailable": {
+      "text": "Die Lieferplattform ist für dieses Lokal nicht verbunden."
+    },
+    "orders.reject_question": {
+      "text": "Diese Bestellung ablehnen?"
+    },
+    "orders.cancelled": {
+      "text": "Die Plattform hat diese Bestellung storniert. Nicht mehr kochen."
+    },
+    "orders.payment_first": {
+      "text": "Zuerst die Zahlung abschließen."
+    },
+    "orders.notes_deleted": {
+      "text": "Notizen sind nicht mehr gespeichert."
+    },
     "delivery.none_open": {
       "text": "Gerade ist keine Lieferung offen. Lieferungen aus Rechnungen legt der Inhaber im Panel an."
     },
@@ -3140,6 +3185,258 @@
     },
     "parking.not_sent": {
       "text": "Noch nicht übertragen"
+    },
+    "orders.title": {
+      "text": "Bestellungen"
+    },
+    "orders.tab_open": {
+      "text": "Offen"
+    },
+    "orders.tab_finished": {
+      "text": "Fertig"
+    },
+    "orders.group_new": {
+      "text": "Neu"
+    },
+    "orders.group_in_progress": {
+      "text": "In Arbeit"
+    },
+    "orders.group_later": {
+      "text": "Später"
+    },
+    "orders.group_waiting": {
+      "text": "Wartet auf Abholung"
+    },
+    "orders.group_done": {
+      "text": "Heute erledigt"
+    },
+    "orders.show_column": {
+      "text": "Bestellungen zeigen"
+    },
+    "orders.hide_column": {
+      "text": "Bestellungen ausblenden"
+    },
+    "orders.platform_other": {
+      "text": "Lieferplattform"
+    },
+    "orders.new": {
+      "text": "Neue Bestellung"
+    },
+    "orders.time_left": {
+      "text": "noch {time}",
+      "placeholders": [
+        "time"
+      ]
+    },
+    "orders.waiting_since": {
+      "text": "seit {time}",
+      "placeholders": [
+        "time"
+      ]
+    },
+    "orders.late": {
+      "text": "{count} Min drüber",
+      "placeholders": [
+        "count"
+      ]
+    },
+    "orders.minutes": {
+      "text": "{count} Min",
+      "placeholders": [
+        "count"
+      ]
+    },
+    "orders.more_items": {
+      "text": "+{count} weitere",
+      "placeholders": [
+        "count"
+      ]
+    },
+    "orders.delivery_minutes": {
+      "text": "Fahrt {count} Min",
+      "placeholders": [
+        "count"
+      ]
+    },
+    "orders.we_deliver": {
+      "text": "Wir liefern"
+    },
+    "orders.courier": {
+      "text": "Kurier holt ab"
+    },
+    "orders.pickup": {
+      "text": "Kunde holt ab"
+    },
+    "orders.dine_in": {
+      "text": "Vor Ort"
+    },
+    "orders.who_delivers": {
+      "text": "Wer liefert?"
+    },
+    "orders.preorder": {
+      "text": "Vorbestellt"
+    },
+    "orders.accept": {
+      "text": "Annehmen"
+    },
+    "orders.reject": {
+      "text": "Ablehnen"
+    },
+    "orders.reject_reason": {
+      "text": "Grund (optional)"
+    },
+    "orders.ready": {
+      "text": "Fertig"
+    },
+    "orders.picked_up": {
+      "text": "Abgeholt"
+    },
+    "orders.in_delivery": {
+      "text": "Unterwegs"
+    },
+    "orders.delivered": {
+      "text": "Zugestellt"
+    },
+    "orders.rejected": {
+      "text": "Abgelehnt"
+    },
+    "orders.expired": {
+      "text": "Abgelaufen"
+    },
+    "orders.cancelled": {
+      "text": "Storniert"
+    },
+    "orders.do_not_cook": {
+      "text": "Nicht mehr kochen"
+    },
+    "orders.undo": {
+      "text": "Rückgängig"
+    },
+    "orders.close": {
+      "text": "Schließen"
+    },
+    "orders.seen": {
+      "text": "Gesehen"
+    },
+    "orders.try_again": {
+      "text": "Noch einmal"
+    },
+    "orders.kitchen": {
+      "text": "Küche"
+    },
+    "orders.delivery": {
+      "text": "Fahrt"
+    },
+    "orders.ready_at": {
+      "text": "Fertig um"
+    },
+    "orders.at_guest": {
+      "text": "Beim Gast um"
+    },
+    "orders.less": {
+      "text": "Weniger"
+    },
+    "orders.more": {
+      "text": "Mehr"
+    },
+    "orders.total": {
+      "text": "Summe"
+    },
+    "orders.fee": {
+      "text": "Gebühr"
+    },
+    "orders.discount": {
+      "text": "Rabatt"
+    },
+    "orders.paid_online": {
+      "text": "Online bezahlt"
+    },
+    "orders.collect_cash": {
+      "text": "Bar kassieren"
+    },
+    "orders.collect_card": {
+      "text": "Mit Karte kassieren"
+    },
+    "orders.collect": {
+      "text": "Kassieren"
+    },
+    "orders.cash": {
+      "text": "Bar"
+    },
+    "orders.card": {
+      "text": "Karte"
+    },
+    "orders.kitchen_note": {
+      "text": "Küche: {text}",
+      "placeholders": [
+        "text"
+      ]
+    },
+    "orders.driver_note": {
+      "text": "Fahrer: {text}",
+      "placeholders": [
+        "text"
+      ]
+    },
+    "orders.phone": {
+      "text": "Telefon"
+    },
+    "orders.floor": {
+      "text": "Stock {text}",
+      "placeholders": [
+        "text"
+      ]
+    },
+    "orders.door": {
+      "text": "Tür {text}",
+      "placeholders": [
+        "text"
+      ]
+    },
+    "orders.entrance": {
+      "text": "Stiege {text}",
+      "placeholders": [
+        "text"
+      ]
+    },
+    "orders.slip": {
+      "text": "Küchenbon"
+    },
+    "orders.slip_print": {
+      "text": "Küchenbon drucken"
+    },
+    "orders.slip_reprint": {
+      "text": "Nachdruck"
+    },
+    "orders.ordered_at": {
+      "text": "Bestellt um"
+    },
+    "orders.new_one": {
+      "text": "1 neue Bestellung"
+    },
+    "orders.new_many": {
+      "text": "{count} neue Bestellungen",
+      "placeholders": [
+        "count"
+      ]
+    },
+    "orders.ready_soon": {
+      "text": "Wird als fertig gemeldet"
+    },
+    "orders.check_amount": {
+      "text": "Betrag am Tablet der Plattform prüfen"
+    },
+    "orders.slip_failed": {
+      "text": "Küchenbon {order} nicht gedruckt",
+      "placeholders": [
+        "order"
+      ]
+    },
+    "orders.sound_blocked": {
+      "text": "Zum Einschalten des Tons tippen"
+    },
+    "settings.order_sound": {
+      "text": "Ton bei Bestellungen"
     },
     "settings.park_carts": {
       "text": "Warenkorb parken"

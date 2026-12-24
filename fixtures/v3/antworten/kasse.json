@@ -2,9 +2,9 @@
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
     "default": {
-      "sha256": "d5af95341c3bad584f16e4e9d61995be26c5b85cbf102de6f7c884009c24f271",
+      "sha256": "7583b9b60e56759f24a0ff4b58c43d309fa17be06c8a4ae1f774765e54e1dfca",
       "head": [],
-      "inputsSha256": "6fd20d73d241ede59d6887d777aa3120cf283b23c8beacaffe9b67a802bc303e",
+      "inputsSha256": "8dda9acbe49bd1e1806c10bc58fe9139bd180049e0d73f21a268c26e79e6febc",
       "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "80f5d87969bbf014bdc4a1016b0dee6a64e50f406ef08872c6e7b7fa35a1f3b7",
+      "sha256": "b4ef9c59a763bceeb6512a938c0622a12c6dccb1fcaf7ce6ae44fdf10c25100a",
       "head": [
         "channel",
         "note"
       ],
-      "inputsSha256": "b526ffef5d1eb6722d25424d6fbbc9c3b1632e36f4c87874cc95732a550317c3",
+      "inputsSha256": "16893a90d2446bd9d3cd7f7b2e349d4e96bb287d9d2c02dcf7d8dcb2e4143468",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -5961,7 +5961,7 @@
                 "turnoverCounterAES256ICM": "XVyQJUk2DiM4NjAKsiguYw==",
                 "signaturePreviousReceipt": "<signatur>",
                 "certificateSerialNumber": "ABC123",
-                "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+                "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "sig": "<signatur>",
                 "signatureSuccess": true,
                 "qr": "_R1-AT100_KASSE1_KASSE1-ID-2_2026-09-26T10:00:00_6,40_0,00_0,00_0,00_0,00_XVyQJUk2_ABC123_<verkettung>_<signatur>",
@@ -6278,7 +6278,7 @@
                 "turnoverCounterAES256ICM": "XVyQJUk2DiM4NjAKsiguYw==",
                 "signaturePreviousReceipt": "<signatur>",
                 "certificateSerialNumber": "ABC123",
-                "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+                "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "sig": "<signatur>",
                 "signatureSuccess": true,
                 "qr": "_R1-AT100_KASSE1_KASSE1-ID-2_2026-09-26T10:00:00_6,40_0,00_0,00_0,00_0,00_XVyQJUk2_ABC123_<verkettung>_<signatur>",
@@ -6859,7 +6859,7 @@
                 "turnoverCounterAES256ICM": "+kPM0FaIk0SfypManHdseA==",
                 "signaturePreviousReceipt": "<signatur>",
                 "certificateSerialNumber": "ABC123",
-                "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a64bcb18",
+                "fullReceiptId": "k2.EXAMPLEA5875C7CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "payments": [],
                 "sig": "<signatur>",
                 "signatureSuccess": true,
@@ -7145,7 +7145,7 @@
                 "turnoverCounterAES256ICM": "XVyQJUk2DiM4NjAKsiguYw==",
                 "signaturePreviousReceipt": "<signatur>",
                 "certificateSerialNumber": "ABC123",
-                "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+                "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "payments": [
                   {
                     "id": "p1",
@@ -7489,7 +7489,7 @@
                 "turnoverCounterAES256ICM": "XVyQJUk2DiM4NjAKsiguYw==",
                 "signaturePreviousReceipt": "<signatur>",
                 "certificateSerialNumber": "ABC123",
-                "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+                "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "payments": [
                   {
                     "id": "p1",
@@ -7854,7 +7854,7 @@
                 "turnoverCounterAES256ICM": "XVyQJUk2DiM4NjAKsiguYw==",
                 "signaturePreviousReceipt": "<signatur>",
                 "certificateSerialNumber": "ABC123",
-                "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+                "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "payments": [
                   {
                     "id": "p1",
@@ -8192,7 +8192,7 @@
                 "turnoverCounterAES256ICM": "XVyQJUiWDiM4NjAKsiguYw==",
                 "signaturePreviousReceipt": "<signatur>",
                 "certificateSerialNumber": "ABC123",
-                "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+                "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "payments": [
                   {
                     "id": "p1",
@@ -8575,7 +8575,7 @@
                 "turnoverCounterAES256ICM": "XVyQJUu2DiM4NjAKsiguYw==",
                 "signaturePreviousReceipt": "<signatur>",
                 "certificateSerialNumber": "ABC123",
-                "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+                "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "payments": [],
                 "sig": "<signatur>",
                 "signatureSuccess": true,
@@ -8927,7 +8927,7 @@
             "status": "success",
             "message": "",
             "data": {
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2"
+              "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
             }
           }
         },
@@ -8947,7 +8947,7 @@
             "status": "success",
             "message": "",
             "data": {
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2"
+              "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
             }
           }
         },
@@ -40484,6 +40484,15 @@
             "data": {
               "connected": true,
               "version": 2,
+              "locations": [
+                {
+                  "locationId": "loc_KornblumLokal012",
+                  "name": null,
+                  "automaticAcceptance": false,
+                  "kitchenMinutes": null,
+                  "deliveryMinutes": null
+                }
+              ],
               "orders": [
                 {
                   "id": "po_1VgEh72lXvTXkH",
@@ -40499,22 +40508,6 @@
                     {
                       "step": "accept",
                       "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "ready",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "picked_up",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "in_delivery",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "delivered",
-                      "timeChangeAllowed": false
                     }
                   ],
                   "fulfillment": "pickup",
@@ -40574,7 +40567,10 @@
                   "receiptId": null,
                   "guest": {
                     "name": "Max Hollerer"
-                  }
+                  },
+                  "readyBy": "2026-12-15T11:20:00.000Z",
+                  "kitchenSlip": "none",
+                  "kitchenSlipRegisterId": null
                 },
                 {
                   "id": "po_1VgEh72lXvTXkI",
@@ -40590,22 +40586,6 @@
                     {
                       "step": "accept",
                       "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "ready",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "picked_up",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "in_delivery",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "delivered",
-                      "timeChangeAllowed": false
                     }
                   ],
                   "fulfillment": "delivery_by_courier",
@@ -40665,7 +40645,10 @@
                   "receiptId": null,
                   "guest": {
                     "name": "Mirela Weinzierl"
-                  }
+                  },
+                  "readyBy": null,
+                  "kitchenSlip": "none",
+                  "kitchenSlipRegisterId": null
                 }
               ]
             }
@@ -40688,6 +40671,15 @@
             "data": {
               "connected": true,
               "version": 2,
+              "locations": [
+                {
+                  "locationId": "loc_KornblumLokal012",
+                  "name": null,
+                  "automaticAcceptance": false,
+                  "kitchenMinutes": null,
+                  "deliveryMinutes": null
+                }
+              ],
               "orders": [
                 {
                   "id": "po_1VgEh72lXvTXkH",
@@ -40703,22 +40695,6 @@
                     {
                       "step": "accept",
                       "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "ready",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "picked_up",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "in_delivery",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "delivered",
-                      "timeChangeAllowed": false
                     }
                   ],
                   "fulfillment": "pickup",
@@ -40778,7 +40754,10 @@
                   "receiptId": null,
                   "guest": {
                     "name": "Max Hollerer"
-                  }
+                  },
+                  "readyBy": "2026-12-15T11:20:00.000Z",
+                  "kitchenSlip": "none",
+                  "kitchenSlipRegisterId": null
                 },
                 {
                   "id": "po_1VgEh72lXvTXkI",
@@ -40794,22 +40773,6 @@
                     {
                       "step": "accept",
                       "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "ready",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "picked_up",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "in_delivery",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "delivered",
-                      "timeChangeAllowed": false
                     }
                   ],
                   "fulfillment": "delivery_by_courier",
@@ -40869,7 +40832,10 @@
                   "receiptId": null,
                   "guest": {
                     "name": "Mirela Weinzierl"
-                  }
+                  },
+                  "readyBy": null,
+                  "kitchenSlip": "none",
+                  "kitchenSlipRegisterId": null
                 }
               ]
             }
@@ -40892,6 +40858,7 @@
             "data": {
               "connected": false,
               "version": 0,
+              "locations": [],
               "orders": []
             }
           }
@@ -40915,6 +40882,15 @@
             "data": {
               "connected": true,
               "version": 2,
+              "locations": [
+                {
+                  "locationId": "loc_KornblumLokal012",
+                  "name": null,
+                  "automaticAcceptance": false,
+                  "kitchenMinutes": null,
+                  "deliveryMinutes": null
+                }
+              ],
               "orders": [
                 {
                   "id": "po_1VgEh72lXvTXkH",
@@ -40930,22 +40906,6 @@
                     {
                       "step": "accept",
                       "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "ready",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "picked_up",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "in_delivery",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "delivered",
-                      "timeChangeAllowed": false
                     }
                   ],
                   "fulfillment": "pickup",
@@ -41005,7 +40965,10 @@
                   "receiptId": null,
                   "guest": {
                     "name": "Max Hollerer"
-                  }
+                  },
+                  "readyBy": "2026-12-15T11:20:00.000Z",
+                  "kitchenSlip": "none",
+                  "kitchenSlipRegisterId": null
                 },
                 {
                   "id": "po_1VgEh72lXvTXkI",
@@ -41021,22 +40984,6 @@
                     {
                       "step": "accept",
                       "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "ready",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "picked_up",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "in_delivery",
-                      "timeChangeAllowed": true
-                    },
-                    {
-                      "step": "delivered",
-                      "timeChangeAllowed": false
                     }
                   ],
                   "fulfillment": "delivery_by_courier",
@@ -41096,7 +41043,10 @@
                   "receiptId": null,
                   "guest": {
                     "name": "Mirela Weinzierl"
-                  }
+                  },
+                  "readyBy": null,
+                  "kitchenSlip": "none",
+                  "kitchenSlipRegisterId": null
                 }
               ]
             }
@@ -41121,6 +41071,15 @@
             "data": {
               "connected": true,
               "version": 2,
+              "locations": [
+                {
+                  "locationId": "loc_KornblumLokal012",
+                  "name": null,
+                  "automaticAcceptance": false,
+                  "kitchenMinutes": null,
+                  "deliveryMinutes": null
+                }
+              ],
               "orders": []
             }
           }
@@ -41369,22 +41328,6 @@
                   {
                     "step": "accept",
                     "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "ready",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "picked_up",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "in_delivery",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "delivered",
-                    "timeChangeAllowed": false
                   }
                 ],
                 "fulfillment": "pickup",
@@ -41460,7 +41403,10 @@
                   "kitchenNote": "Ohne Koriander",
                   "driverNote": "Komme mit dem Rad",
                   "itemNotes": []
-                }
+                },
+                "readyBy": "2026-12-15T11:20:00.000Z",
+                "kitchenSlip": "none",
+                "kitchenSlipRegisterId": null
               }
             }
           }
@@ -41496,22 +41442,6 @@
                   {
                     "step": "accept",
                     "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "ready",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "picked_up",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "in_delivery",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "delivered",
-                    "timeChangeAllowed": false
                   }
                 ],
                 "fulfillment": "pickup",
@@ -41587,7 +41517,10 @@
                   "kitchenNote": "Ohne Koriander",
                   "driverNote": "Komme mit dem Rad",
                   "itemNotes": []
-                }
+                },
+                "readyBy": "2026-12-15T11:20:00.000Z",
+                "kitchenSlip": "none",
+                "kitchenSlipRegisterId": null
               }
             }
           }
@@ -41990,15 +41923,553 @@
                 "platform": "other",
                 "locationId": "loc_KornblumLokal012",
                 "status": "pending",
+                "nextSteps": [],
+                "fulfillment": "pickup",
+                "createdAt": "2026-12-15T11:00:00.000Z",
+                "acceptBy": null,
+                "scheduledFor": null,
+                "readyAt": "2026-12-15T11:20:00.000Z",
+                "deliverAt": null,
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000005001",
+                    "platformItemId": "artikel-1",
+                    "name": "Falafel-Teller",
+                    "quantity": 1,
+                    "unitPriceCents": 1090,
+                    "totalCents": 1090,
+                    "depositCents": null,
+                    "extras": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000005002",
+                        "platformItemId": "artikel-2",
+                        "name": "Extra Hummus",
+                        "quantity": 1,
+                        "unitPriceCents": 150,
+                        "totalCents": 150,
+                        "depositCents": null,
+                        "extras": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000005003",
+                    "platformItemId": "artikel-3",
+                    "name": "Mango-Lassi",
+                    "quantity": 1,
+                    "unitPriceCents": 350,
+                    "totalCents": 350,
+                    "depositCents": null,
+                    "extras": []
+                  }
+                ],
+                "fees": [],
+                "discounts": [],
+                "totalCents": 1590,
+                "depositCents": null,
+                "payments": [
+                  {
+                    "method": "online",
+                    "payOnDelivery": false,
+                    "cents": 1590
+                  }
+                ],
+                "toCollectCents": 0,
+                "report": "confirmed",
+                "reportText": null,
+                "version": 1,
+                "receiptId": null,
+                "readyBy": "2026-12-15T11:20:00.000Z",
+                "kitchenSlip": "none",
+                "kitchenSlipRegisterId": null
+              }
+            }
+          }
+        },
+        {
+          "case": "success_repeated_open",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "decision": "accept",
+            "idempotencyKey": "kasse1-vorgang-1",
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "order": {
+                "id": "po_1VgEh72lXvTXkH",
+                "number": "T-000001",
+                "platform": "other",
+                "locationId": "loc_KornblumLokal012",
+                "status": "pending",
+                "nextSteps": [],
+                "fulfillment": "pickup",
+                "createdAt": "2026-12-15T11:00:00.000Z",
+                "acceptBy": null,
+                "scheduledFor": null,
+                "readyAt": "2026-12-15T11:20:00.000Z",
+                "deliverAt": null,
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000005001",
+                    "platformItemId": "artikel-1",
+                    "name": "Falafel-Teller",
+                    "quantity": 1,
+                    "unitPriceCents": 1090,
+                    "totalCents": 1090,
+                    "depositCents": null,
+                    "extras": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000005002",
+                        "platformItemId": "artikel-2",
+                        "name": "Extra Hummus",
+                        "quantity": 1,
+                        "unitPriceCents": 150,
+                        "totalCents": 150,
+                        "depositCents": null,
+                        "extras": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000005003",
+                    "platformItemId": "artikel-3",
+                    "name": "Mango-Lassi",
+                    "quantity": 1,
+                    "unitPriceCents": 350,
+                    "totalCents": 350,
+                    "depositCents": null,
+                    "extras": []
+                  }
+                ],
+                "fees": [],
+                "discounts": [],
+                "totalCents": 1590,
+                "depositCents": null,
+                "payments": [
+                  {
+                    "method": "online",
+                    "payOnDelivery": false,
+                    "cents": 1590
+                  }
+                ],
+                "toCollectCents": 0,
+                "report": "pending",
+                "reportText": null,
+                "version": 1,
+                "receiptId": null,
+                "readyBy": "2026-12-15T11:20:00.000Z",
+                "kitchenSlip": "none",
+                "kitchenSlipRegisterId": null
+              }
+            }
+          }
+        },
+        {
+          "case": "already_decided",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "decision": "reject",
+            "idempotencyKey": "kasse2-vorgang-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Bestellung ist schon entschieden.",
+            "data": {
+              "code": "platform_order_already_decided",
+              "order": {
+                "id": "po_1VgEh72lXvTXkH",
+                "number": "T-000001",
+                "platform": "other",
+                "locationId": "loc_KornblumLokal012",
+                "status": "pending",
+                "nextSteps": [],
+                "fulfillment": "pickup",
+                "createdAt": "2026-12-15T11:00:00.000Z",
+                "acceptBy": null,
+                "scheduledFor": null,
+                "readyAt": "2026-12-15T11:20:00.000Z",
+                "deliverAt": null,
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000005001",
+                    "platformItemId": "artikel-1",
+                    "name": "Falafel-Teller",
+                    "quantity": 1,
+                    "unitPriceCents": 1090,
+                    "totalCents": 1090,
+                    "depositCents": null,
+                    "extras": [
+                      {
+                        "id": "00000000-0000-4000-8000-000000005002",
+                        "platformItemId": "artikel-2",
+                        "name": "Extra Hummus",
+                        "quantity": 1,
+                        "unitPriceCents": 150,
+                        "totalCents": 150,
+                        "depositCents": null,
+                        "extras": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000005003",
+                    "platformItemId": "artikel-3",
+                    "name": "Mango-Lassi",
+                    "quantity": 1,
+                    "unitPriceCents": 350,
+                    "totalCents": 350,
+                    "depositCents": null,
+                    "extras": []
+                  }
+                ],
+                "fees": [],
+                "discounts": [],
+                "totalCents": 1590,
+                "depositCents": null,
+                "payments": [
+                  {
+                    "method": "online",
+                    "payOnDelivery": false,
+                    "cents": 1590
+                  }
+                ],
+                "toCollectCents": 0,
+                "report": "not_applied",
+                "reportText": "Die Plattform hat die Entscheidung nicht übernommen.",
+                "version": 1,
+                "receiptId": null,
+                "readyBy": "2026-12-15T11:20:00.000Z",
+                "kitchenSlip": "none",
+                "kitchenSlipRegisterId": null
+              }
+            },
+            "code": "platform_order_already_decided"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "advancePlatformOrder": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lieferplattformen\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_foreign_cashregister",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1",
+            "cashregisterId": "KASSE3"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1",
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung zum Kassieren.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "cashregister_format_invalid",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1",
+            "cashregisterId": "KASSE1/x"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: id, step, idempotencyKey",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "step",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "idempotencyKey",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "order_unknown",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXmj",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Bestellung gibt es nicht.",
+            "data": {
+              "code": "platform_order_not_found"
+            },
+            "code": "platform_order_not_found"
+          }
+        },
+        {
+          "case": "cashier_without_cashregister",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "step_unknown",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "accept",
+            "idempotencyKey": "kasse1-schritt-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Angaben.",
+            "data": {
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "order_pending",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das geht bei dieser Bestellung nicht mehr.",
+            "data": {
+              "code": "platform_step_not_allowed"
+            },
+            "code": "platform_step_not_allowed"
+          }
+        },
+        {
+          "case": "success_repeated",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "step": "ready",
+            "idempotencyKey": "kasse1-schritt-1",
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "order": {
+                "id": "po_1VgEh72lXvTXkH",
+                "number": "T-000001",
+                "platform": "other",
+                "locationId": "loc_KornblumLokal012",
+                "status": "ready",
                 "nextSteps": [
-                  {
-                    "step": "reject",
-                    "timeChangeAllowed": false
-                  },
-                  {
-                    "step": "accept",
-                    "timeChangeAllowed": true
-                  },
                   {
                     "step": "ready",
                     "timeChangeAllowed": true
@@ -42006,14 +42477,6 @@
                   {
                     "step": "picked_up",
                     "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "in_delivery",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "delivered",
-                    "timeChangeAllowed": false
                   }
                 ],
                 "fulfillment": "pickup",
@@ -42070,232 +42533,12 @@
                 "report": "confirmed",
                 "reportText": null,
                 "version": 1,
-                "receiptId": null
+                "receiptId": null,
+                "readyBy": "2026-12-15T11:20:00.000Z",
+                "kitchenSlip": "none",
+                "kitchenSlipRegisterId": null
               }
             }
-          }
-        },
-        {
-          "case": "success_repeated_open",
-          "method": "POST",
-          "caller": "register_user_cashier",
-          "params": {
-            "id": "po_1VgEh72lXvTXkH",
-            "decision": "accept",
-            "idempotencyKey": "kasse1-vorgang-1",
-            "cashregisterId": "KASSE1"
-          },
-          "httpStatus": 200,
-          "headers": {
-            "Kasseneck-Api-Version": "v3",
-            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
-            "Cache-Control": "no-store"
-          },
-          "response": {
-            "status": "success",
-            "message": "",
-            "data": {
-              "order": {
-                "id": "po_1VgEh72lXvTXkH",
-                "number": "T-000001",
-                "platform": "other",
-                "locationId": "loc_KornblumLokal012",
-                "status": "pending",
-                "nextSteps": [
-                  {
-                    "step": "reject",
-                    "timeChangeAllowed": false
-                  },
-                  {
-                    "step": "accept",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "ready",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "picked_up",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "in_delivery",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "delivered",
-                    "timeChangeAllowed": false
-                  }
-                ],
-                "fulfillment": "pickup",
-                "createdAt": "2026-12-15T11:00:00.000Z",
-                "acceptBy": null,
-                "scheduledFor": null,
-                "readyAt": "2026-12-15T11:20:00.000Z",
-                "deliverAt": null,
-                "items": [
-                  {
-                    "id": "00000000-0000-4000-8000-000000005001",
-                    "platformItemId": "artikel-1",
-                    "name": "Falafel-Teller",
-                    "quantity": 1,
-                    "unitPriceCents": 1090,
-                    "totalCents": 1090,
-                    "depositCents": null,
-                    "extras": [
-                      {
-                        "id": "00000000-0000-4000-8000-000000005002",
-                        "platformItemId": "artikel-2",
-                        "name": "Extra Hummus",
-                        "quantity": 1,
-                        "unitPriceCents": 150,
-                        "totalCents": 150,
-                        "depositCents": null,
-                        "extras": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "00000000-0000-4000-8000-000000005003",
-                    "platformItemId": "artikel-3",
-                    "name": "Mango-Lassi",
-                    "quantity": 1,
-                    "unitPriceCents": 350,
-                    "totalCents": 350,
-                    "depositCents": null,
-                    "extras": []
-                  }
-                ],
-                "fees": [],
-                "discounts": [],
-                "totalCents": 1590,
-                "depositCents": null,
-                "payments": [
-                  {
-                    "method": "online",
-                    "payOnDelivery": false,
-                    "cents": 1590
-                  }
-                ],
-                "toCollectCents": 0,
-                "report": "pending",
-                "reportText": null,
-                "version": 1,
-                "receiptId": null
-              }
-            }
-          }
-        },
-        {
-          "case": "already_decided",
-          "method": "POST",
-          "caller": "owner",
-          "params": {
-            "id": "po_1VgEh72lXvTXkH",
-            "decision": "reject",
-            "idempotencyKey": "kasse2-vorgang-1"
-          },
-          "httpStatus": 200,
-          "headers": {
-            "Kasseneck-Api-Version": "v3",
-            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
-            "Cache-Control": "no-store"
-          },
-          "response": {
-            "status": "error",
-            "message": "Diese Bestellung ist schon entschieden.",
-            "data": {
-              "code": "platform_order_already_decided",
-              "order": {
-                "id": "po_1VgEh72lXvTXkH",
-                "number": "T-000001",
-                "platform": "other",
-                "locationId": "loc_KornblumLokal012",
-                "status": "pending",
-                "nextSteps": [
-                  {
-                    "step": "reject",
-                    "timeChangeAllowed": false
-                  },
-                  {
-                    "step": "accept",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "ready",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "picked_up",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "in_delivery",
-                    "timeChangeAllowed": true
-                  },
-                  {
-                    "step": "delivered",
-                    "timeChangeAllowed": false
-                  }
-                ],
-                "fulfillment": "pickup",
-                "createdAt": "2026-12-15T11:00:00.000Z",
-                "acceptBy": null,
-                "scheduledFor": null,
-                "readyAt": "2026-12-15T11:20:00.000Z",
-                "deliverAt": null,
-                "items": [
-                  {
-                    "id": "00000000-0000-4000-8000-000000005001",
-                    "platformItemId": "artikel-1",
-                    "name": "Falafel-Teller",
-                    "quantity": 1,
-                    "unitPriceCents": 1090,
-                    "totalCents": 1090,
-                    "depositCents": null,
-                    "extras": [
-                      {
-                        "id": "00000000-0000-4000-8000-000000005002",
-                        "platformItemId": "artikel-2",
-                        "name": "Extra Hummus",
-                        "quantity": 1,
-                        "unitPriceCents": 150,
-                        "totalCents": 150,
-                        "depositCents": null,
-                        "extras": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "00000000-0000-4000-8000-000000005003",
-                    "platformItemId": "artikel-3",
-                    "name": "Mango-Lassi",
-                    "quantity": 1,
-                    "unitPriceCents": 350,
-                    "totalCents": 350,
-                    "depositCents": null,
-                    "extras": []
-                  }
-                ],
-                "fees": [],
-                "discounts": [],
-                "totalCents": 1590,
-                "depositCents": null,
-                "payments": [
-                  {
-                    "method": "online",
-                    "payOnDelivery": false,
-                    "cents": 1590
-                  }
-                ],
-                "toCollectCents": 0,
-                "report": "not_applied",
-                "reportText": "Die Plattform hat die Entscheidung nicht übernommen.",
-                "version": 1,
-                "receiptId": null
-              }
-            },
-            "code": "platform_order_already_decided"
           }
         },
         {
@@ -42310,6 +42553,589 @@
             "Kasseneck-Api-Version": "v3",
             "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
             "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "claimPlatformOrderSlip": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE1",
+            "idempotencyKey": "kasse1-bon-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE1",
+            "idempotencyKey": "kasse1-bon-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lieferplattformen\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "cashier_foreign_cashregister",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE3",
+            "idempotencyKey": "kasse1-bon-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "cashier_without_permission",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE1",
+            "idempotencyKey": "kasse1-bon-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Keine Berechtigung zum Kassieren.",
+            "data": {
+              "code": "not_permitted"
+            },
+            "code": "not_permitted"
+          }
+        },
+        {
+          "case": "cashregister_format_invalid",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE1/x",
+            "idempotencyKey": "kasse1-bon-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: id, cashregisterId, idempotencyKey",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "idempotencyKey",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "order_unknown",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXmj",
+            "cashregisterId": "KASSE1",
+            "idempotencyKey": "kasse1-bon-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Bestellung gibt es nicht.",
+            "data": {
+              "code": "platform_order_not_found"
+            },
+            "code": "platform_order_not_found"
+          }
+        },
+        {
+          "case": "order_pending",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE1",
+            "idempotencyKey": "kasse1-bon-1",
+            "reprint": true
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das geht bei dieser Bestellung nicht mehr.",
+            "data": {
+              "code": "platform_step_not_allowed"
+            },
+            "code": "platform_step_not_allowed"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE1",
+            "idempotencyKey": "kasse1-bon-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "granted": true,
+              "slip": {
+                "platform": "other",
+                "number": "T-000001",
+                "fulfillment": "pickup",
+                "createdAt": "2026-12-15T11:00:00.000Z",
+                "scheduledFor": null,
+                "readyBy": "2026-12-15T11:20:00.000Z",
+                "items": [
+                  {
+                    "name": "Falafel-Teller",
+                    "quantity": 1,
+                    "notes": [],
+                    "extras": [
+                      {
+                        "name": "Extra Hummus",
+                        "quantity": 1,
+                        "notes": [],
+                        "extras": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Mango-Lassi",
+                    "quantity": 1,
+                    "notes": [],
+                    "extras": []
+                  }
+                ],
+                "kitchenNote": "Ohne Koriander",
+                "otherNotes": [],
+                "reprint": false
+              }
+            }
+          }
+        },
+        {
+          "case": "success_taken",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE1",
+            "idempotencyKey": "kasse1-bon-1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "granted": false,
+              "slip": null
+            }
+          }
+        },
+        {
+          "case": "success_reprint",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "id": "po_1VgEh72lXvTXkH",
+            "cashregisterId": "KASSE1",
+            "idempotencyKey": "kasse1-bon-1",
+            "reprint": true
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "granted": true,
+              "slip": {
+                "platform": "other",
+                "number": "T-000001",
+                "fulfillment": "pickup",
+                "createdAt": "2026-12-15T11:00:00.000Z",
+                "scheduledFor": null,
+                "readyBy": "2026-12-15T11:20:00.000Z",
+                "items": [
+                  {
+                    "name": "Falafel-Teller",
+                    "quantity": 1,
+                    "notes": [],
+                    "extras": [
+                      {
+                        "name": "Extra Hummus",
+                        "quantity": 1,
+                        "notes": [],
+                        "extras": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Mango-Lassi",
+                    "quantity": 1,
+                    "notes": [],
+                    "extras": []
+                  }
+                ],
+                "kitchenNote": "Ohne Koriander",
+                "otherNotes": [],
+                "reprint": true
+              }
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version",
+            "Cache-Control": "no-store"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "countPlatformOrdersForDevice": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "get",
+          "method": "GET",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: deviceId, deviceSecret",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "deviceId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "deviceSecret",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "device_unknown",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_gibtsnicht",
+            "deviceSecret": "EXAMPLEAE539BF8AAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "secret_wrong",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLEB3C3E0F5AAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "device_locked",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_gesperrt",
+            "deviceSecret": "EXAMPLE2E5E4EBAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Gerät nicht gekoppelt oder widerrufen.",
+            "data": {
+              "code": "device_not_paired"
+            },
+            "code": "device_not_paired"
+          }
+        },
+        {
+          "case": "module_off",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Modul „Lieferplattformen\" ist nicht aktiv.",
+            "data": {
+              "code": "module_inactive"
+            },
+            "code": "module_inactive"
+          }
+        },
+        {
+          "case": "success_not_connected",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "connected": false,
+              "pending": 0,
+              "lastCreatedAt": null
+            }
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "ownerUid": "kw_betrieb1",
+            "deviceId": "dev_pin",
+            "deviceSecret": "EXAMPLE6BEF019FAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "connected": true,
+              "pending": 2,
+              "lastCreatedAt": "2026-12-15T11:00:00.000Z"
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
           },
           "response": {
             "status": "error",

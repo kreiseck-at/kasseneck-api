@@ -647,6 +647,38 @@ export async function reportMyPrinterAddress(options: ReportMyPrinterAddressOpti
   return { changed: daten.changed, devices: geraete };
 }
 
+/** Antwort von [countPlatformOrdersForDevice]: nur Zahl und Zeitpunkt, keine Kennung, kein Name, keine Gerichte. */
+export interface PlatformOrderCount {
+  /** `false`: die Kasse dieses Geraets gehoert zu keinem verbundenen Lokal. */
+  connected: boolean;
+  /** Bestellungen, die auf Annehmen oder Ablehnen warten und deren Frist noch laeuft. */
+  pending: number;
+  /** Zeitpunkt der juengsten davon; aendert er sich, ist eine neue dazugekommen. */
+  lastCreatedAt: string | null;
+}
+
+/**
+ * Wie viele Bestellungen der Lieferplattformen warten, fuer eine Kasse, an der niemand angemeldet ist (nur Kassenweg
+ * `/api/v3`, Ausweis des Geraets wie bei [listRegisterUsersForDevice]). Die Kasse ergibt sich aus dem Geraet. Dieser Aufruf
+ * zaehlt nicht als Anwesenheit: automatisch angenommen wird nur, solange eine angemeldete Kasse fragt.
+ *
+ * Fehlercodes: `module_inactive` (das Modul ist nicht gebucht), `device_not_paired`.
+ */
+export async function countPlatformOrdersForDevice(options: RegisterDeviceConnection & RegisterDeviceCredentials): Promise<PlatformOrderCount> {
+  const { ownerUid, deviceId, deviceSecret, ...verbindung } = options;
+  const name = 'countPlatformOrdersForDevice';
+  pflicht(name, 'ownerUid', ownerUid);
+  pflicht(name, 'deviceId', deviceId);
+  pflicht(name, 'deviceSecret', deviceSecret);
+  const daten = await transportFuer(verbindung)<{ connected?: unknown; pending?: unknown; lastCreatedAt?: unknown }>(
+    name, { ownerUid, deviceId, deviceSecret }, undefined, [deviceSecret],
+  );
+  if (typeof daten?.connected !== 'boolean') throw antwortfehler(name, 'Antwort enthaelt kein connected');
+  const wartend = daten.pending;
+  if (typeof wartend !== 'number' || !Number.isSafeInteger(wartend) || wartend < 0) throw antwortfehler(name, 'Antwort enthaelt kein gueltiges pending');
+  return { connected: daten.connected, pending: wartend, lastCreatedAt: typeof daten.lastCreatedAt === 'string' ? daten.lastCreatedAt : null };
+}
+
 /** Eingabe von [reportMyRegisterClient]: Ausweis des Geraets plus die Bau-Kennung der laufenden Kasse. */
 export interface ReportMyRegisterClientOptions extends RegisterDeviceConnection, RegisterDeviceCredentials {
   /** Bau-Kennung der Kasse, z. B. `1.39.0/2026-11-13T18:20Z` (Browser) oder `kasse-app/1.0.3+34` (App). */

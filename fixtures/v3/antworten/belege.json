@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "fe752cb13fdc3cda6174718e2230ed2909602190a6662db36fea97f3948d03d5",
-    "inputsSha256": "8936b314a8d625c286ca885aadcd4a8aec04ae2a8904eb2d8277ba27b5a17953",
+    "sha256": "b25467b5c4dce17e60c720821aa4ad0f2858d20e20867f2470f44cd432df8905",
+    "inputsSha256": "fd007028219e8fff70c84a50b516037752532f731485ea7e10b97e4ae69230d3",
     "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -86,7 +86,7 @@
             "turnoverCounterAES256ICM": "Ypz0zq2NAR7wXxDJ8RIXPg==",
             "signaturePreviousReceipt": "AshR0Dg4KFE=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000009c055361",
+            "fullReceiptId": "k2.EXAMPLED1FD829BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [],
             "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMV8yMDI2LTA5LTI2VDEwOjAwOjAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfMCwwMF9ZcHowenEyTl9BQkMxMjNfQXNoUjBEZzRLRkU9.pWSV8ZAoCLZLsM_A8R2WN5c3dkk0nNMu3rgG75zT1e67FwrhOyiV_gWBrwGqTnJZwXXO1a0zq6TM8m189Kmo5Q",
             "signatureSuccess": true,
@@ -381,7 +381,7 @@
             "turnoverCounterAES256ICM": "girlnmCVSdImcB9LEr65jQ==",
             "signaturePreviousReceipt": "6Mn4bx4N/M8=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+            "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -876,7 +876,7 @@
             "turnoverCounterAES256ICM": "izsnQcNu1xpqCzEZFG8+tg==",
             "signaturePreviousReceipt": "HhOPJTRRalc=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+            "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1251,7 +1251,7 @@
             "turnoverCounterAES256ICM": "V2ekav20znVxKgmTPRuabQ==",
             "signaturePreviousReceipt": "NMOAojrHQmc=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000fd4f30a9",
+            "fullReceiptId": "k2.EXAMPLE4F88D4E2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1739,7 +1739,7 @@
             "turnoverCounterAES256ICM": "X1ROZbuWXJxg0xCA9eb0Tw==",
             "signaturePreviousReceipt": "3gYQ4xAXwOM=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e09afe",
+            "fullReceiptId": "k2.EXAMPLEF5604242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -2096,7 +2096,7 @@
             "turnoverCounterAES256ICM": "RlNOHunJ9a3wfMGEG9jAxA==",
             "signaturePreviousReceipt": "RHX8rm7hA9M=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000003f1f973d",
+            "fullReceiptId": "k2.EXAMPLEA7EC75CCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [],
             "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtNl8yMDI2LTA5LTI2VDEwOjAwOjAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfMCwwMF9SbE5PSHVuSl9BQkMxMjNfUkhYOHJtN2hBOU09.yTwZpDuI85WvbixNwUIvr7LPmq8ltVYZjbufkUElaeUrAGo4QeGFJBDnEmn5LQUBOrqSQW8dZQgtM3J2gZczRA",
             "signatureSuccess": true,
@@ -2561,7 +2561,7 @@
             "turnoverCounterAES256ICM": "girlnmCVSdImcB9LEr65jQ==",
             "signaturePreviousReceipt": "6Mn4bx4N/M8=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+            "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -3063,7 +3063,7 @@
             "turnoverCounterAES256ICM": "izsnQcNu1xpqCzEZFG8+tg==",
             "signaturePreviousReceipt": "HhOPJTRRalc=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+            "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -3467,7 +3467,7 @@
             "turnoverCounterAES256ICM": "e42Zjx66gXyXfp6ZK6VUzA==",
             "signaturePreviousReceipt": "dESbUhmSTnM=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000d5ed0baa",
+            "fullReceiptId": "k2.EXAMPLE9265B28CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -3486,7 +3486,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-7_2026-09-26T10:00:00_-6,00_0,00_0,00_-1,00_0,00_U1RP_ABC123_dESbUhmSTnM=_qA+w3tqb63SqWOAodLTl59WKJmkLlQrNeY1GA0xLZmt9VmFEGMb/PchAM4aGEzhbRzPmFGpVpXEkptfQsiwT6g==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-2",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+              "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
@@ -3994,7 +3994,7 @@
             "turnoverCounterAES256ICM": "V2ekav20znVxKgmTPRuabQ==",
             "signaturePreviousReceipt": "NMOAojrHQmc=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000fd4f30a9",
+            "fullReceiptId": "k2.EXAMPLE4F88D4E2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -4452,7 +4452,7 @@
             "turnoverCounterAES256ICM": "RlNOHunJ9a3wfMGEG9jAxA==",
             "signaturePreviousReceipt": "RHX8rm7hA9M=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000003f1f973d",
+            "fullReceiptId": "k2.EXAMPLEA7EC75CCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [],
             "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtNl8yMDI2LTA5LTI2VDEwOjAwOjAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfMCwwMF9SbE5PSHVuSl9BQkMxMjNfUkhYOHJtN2hBOU09.yTwZpDuI85WvbixNwUIvr7LPmq8ltVYZjbufkUElaeUrAGo4QeGFJBDnEmn5LQUBOrqSQW8dZQgtM3J2gZczRA",
             "signatureSuccess": true,
@@ -4787,7 +4787,7 @@
             "turnoverCounterAES256ICM": "TBYB9m2bWcnljmcjdebbLQ==",
             "signaturePreviousReceipt": "rXWdCT1GHhM=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000f34182c3",
+            "fullReceiptId": "k2.EXAMPLE51D60592AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -5186,7 +5186,7 @@
               "turnoverCounterAES256ICM": "Ypz0zq2NAR7wXxDJ8RIXPg==",
               "signaturePreviousReceipt": "AshR0Dg4KFE=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000009c055361",
+              "fullReceiptId": "k2.EXAMPLED1FD829BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [],
               "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMV8yMDI2LTA5LTI2VDEwOjAwOjAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfMCwwMF9ZcHowenEyTl9BQkMxMjNfQXNoUjBEZzRLRkU9.pWSV8ZAoCLZLsM_A8R2WN5c3dkk0nNMu3rgG75zT1e67FwrhOyiV_gWBrwGqTnJZwXXO1a0zq6TM8m189Kmo5Q",
               "signatureSuccess": true,
@@ -5218,7 +5218,7 @@
               "turnoverCounterAES256ICM": "girlnmCVSdImcB9LEr65jQ==",
               "signaturePreviousReceipt": "6Mn4bx4N/M8=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+              "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [
                 {
                   "id": "p1",
@@ -5306,7 +5306,7 @@
               "turnoverCounterAES256ICM": "izsnQcNu1xpqCzEZFG8+tg==",
               "signaturePreviousReceipt": "HhOPJTRRalc=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+              "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [
                 {
                   "id": "p1",
@@ -5371,7 +5371,7 @@
               "turnoverCounterAES256ICM": "V2ekav20znVxKgmTPRuabQ==",
               "signaturePreviousReceipt": "NMOAojrHQmc=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000fd4f30a9",
+              "fullReceiptId": "k2.EXAMPLE4F88D4E2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [
                 {
                   "id": "p1",
@@ -5437,7 +5437,7 @@
               "turnoverCounterAES256ICM": "X1ROZbuWXJxg0xCA9eb0Tw==",
               "signaturePreviousReceipt": "3gYQ4xAXwOM=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e09afe",
+              "fullReceiptId": "k2.EXAMPLEF5604242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [
                 {
                   "id": "p1",
@@ -5486,7 +5486,7 @@
               "turnoverCounterAES256ICM": "RlNOHunJ9a3wfMGEG9jAxA==",
               "signaturePreviousReceipt": "RHX8rm7hA9M=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000003f1f973d",
+              "fullReceiptId": "k2.EXAMPLEA7EC75CCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [],
               "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtNl8yMDI2LTA5LTI2VDEwOjAwOjAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfMCwwMF9SbE5PSHVuSl9BQkMxMjNfUkhYOHJtN2hBOU09.yTwZpDuI85WvbixNwUIvr7LPmq8ltVYZjbufkUElaeUrAGo4QeGFJBDnEmn5LQUBOrqSQW8dZQgtM3J2gZczRA",
               "signatureSuccess": true,
@@ -5522,7 +5522,7 @@
               "turnoverCounterAES256ICM": "e42Zjx66gXyXfp6ZK6VUzA==",
               "signaturePreviousReceipt": "dESbUhmSTnM=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000d5ed0baa",
+              "fullReceiptId": "k2.EXAMPLE9265B28CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [
                 {
                   "id": "p1",
@@ -5541,7 +5541,7 @@
               "qr": "_R1-AT100_KECK-1_KECK-1-ID-7_2026-09-26T10:00:00_-6,00_0,00_0,00_-1,00_0,00_U1RP_ABC123_dESbUhmSTnM=_qA+w3tqb63SqWOAodLTl59WKJmkLlQrNeY1GA0xLZmt9VmFEGMb/PchAM4aGEzhbRzPmFGpVpXEkptfQsiwT6g==",
               "cancellationOf": {
                 "receiptId": "KECK-1-ID-2",
-                "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+                "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "timeStamp": "2026-09-26T10:00:00"
               },
               "cancellationReason": "input_error",
@@ -5598,7 +5598,7 @@
               "turnoverCounterAES256ICM": "FKv36maM5cSDIv7d/PNpSg==",
               "signaturePreviousReceipt": "HOeSCtN5SAs=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000ee9d92da",
+              "fullReceiptId": "k2.EXAMPLE087A7A8EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [
                 {
                   "id": "p1",
@@ -5612,7 +5612,7 @@
               "qr": "_R1-AT100_KECK-1_KECK-1-ID-8_2026-09-26T10:00:00_0,00_-0,79_0,00_0,00_0,00_U1RP_ABC123_HOeSCtN5SAs=_Ydu4h8T+tNbFQvEprS0UStjcp7yPkjk8zHrGpKgt5GH8RdMCKMEnjNk0tYWaO/Bhap1mggRTXBhLQhAyi8nGxg==",
               "cancellationOf": {
                 "receiptId": "KECK-1-ID-3",
-                "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+                "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "timeStamp": "2026-09-26T10:00:00"
               },
               "cancellationReason": "customer_cancelled",
@@ -5654,7 +5654,7 @@
               "turnoverCounterAES256ICM": "TBYB9m2bWcnljmcjdebbLQ==",
               "signaturePreviousReceipt": "rXWdCT1GHhM=",
               "certificateSerialNumber": "ABC123",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000f34182c3",
+              "fullReceiptId": "k2.EXAMPLE51D60592AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "payments": [
                 {
                   "id": "p1",
@@ -5772,7 +5772,7 @@
             "turnoverCounterAES256ICM": "C8hNRyl2X9Jz1rP64uIZZA==",
             "signaturePreviousReceipt": "SlbRIDYPcKI=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000e1e41aec",
+            "fullReceiptId": "k2.EXAMPLE759A08D2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -6098,7 +6098,7 @@
             "turnoverCounterAES256ICM": "C8hNRyl2X9Jz1rP64uIZZA==",
             "signaturePreviousReceipt": "SlbRIDYPcKI=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000e1e41aec",
+            "fullReceiptId": "k2.EXAMPLE759A08D2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -6440,7 +6440,7 @@
             "turnoverCounterAES256ICM": "05KgKBNYtces/pQSFUHUVQ==",
             "signaturePreviousReceipt": "WMdZwwz95Kw=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+            "fullReceiptId": "k2.EXAMPLEC73B0C5BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -6854,7 +6854,7 @@
             "turnoverCounterAES256ICM": "LLyfP//GXLrUvVlgdvzwmA==",
             "signaturePreviousReceipt": "n2s4+inV64A=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000c686300c",
+            "fullReceiptId": "k2.EXAMPLEB9497995AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -7264,7 +7264,7 @@
             "turnoverCounterAES256ICM": "5H7RyqQKJoGx090t9IKYEg==",
             "signaturePreviousReceipt": "1lvDRTbQctM=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -7586,7 +7586,7 @@
             "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
             "signaturePreviousReceipt": "wmU6U0sgrjY=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "fullReceiptId": "k2.EXAMPLE30B882F2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -7600,7 +7600,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-14",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -7954,7 +7954,7 @@
             "turnoverCounterAES256ICM": "5H7RyqQKJoGx090t9IKYEg==",
             "signaturePreviousReceipt": "1lvDRTbQctM=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -8333,7 +8333,7 @@
             "turnoverCounterAES256ICM": "6FrifjKXOXA7FnrowOvX1w==",
             "signaturePreviousReceipt": "lrTkVwz3XyE=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+            "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -8700,7 +8700,7 @@
             "turnoverCounterAES256ICM": "6FrifjKXOXA7FnrowOvX1w==",
             "signaturePreviousReceipt": "lrTkVwz3XyE=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+            "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -9131,7 +9131,7 @@
             "turnoverCounterAES256ICM": "jolhjFX9c/EeGDyUAOUS4Q==",
             "signaturePreviousReceipt": "PXr/aZbX7Gs=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000c035c2fb",
+            "fullReceiptId": "k2.EXAMPLEEDD83A37AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -9528,7 +9528,7 @@
             "turnoverCounterAES256ICM": "girlnnGhSdImcB9LEr65jQ==",
             "signaturePreviousReceipt": "6Mn4bx4N/M8=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+            "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -9898,7 +9898,7 @@
             "turnoverCounterAES256ICM": "izsnQdMe1xpqCzEZFG8+tg==",
             "signaturePreviousReceipt": "xxF3t1dE2g0=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000625152eb",
+            "fullReceiptId": "k2.EXAMPLEC8FED78CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -10268,7 +10268,7 @@
             "turnoverCounterAES256ICM": "V2ekatXgznVxKgmTPRuabQ==",
             "signaturePreviousReceipt": "7kGvRsFiNGA=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000008c0b9c7f",
+            "fullReceiptId": "k2.EXAMPLE9D6EB921AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -10644,7 +10644,7 @@
             "turnoverCounterAES256ICM": "X1ROZYYsXJxg0xCA9eb0Tw==",
             "signaturePreviousReceipt": "QOkpGhikZFE=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000008d3ea402",
+            "fullReceiptId": "k2.EXAMPLEE9445798AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -11049,7 +11049,7 @@
             "turnoverCounterAES256ICM": "RlNOHtsn9a3wfMGEG9jAxA==",
             "signaturePreviousReceipt": "VArpzwmbUXc=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000d6d9c909",
+            "fullReceiptId": "k2.EXAMPLE06362E11AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -11466,7 +11466,7 @@
             "turnoverCounterAES256ICM": "e42ZjyKQgXyXfp6ZK6VUzA==",
             "signaturePreviousReceipt": "zYL9tCKXJi8=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000be378ab0",
+            "fullReceiptId": "k2.EXAMPLEA4FF9F0CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -11895,7 +11895,7 @@
             "turnoverCounterAES256ICM": "FKv36l/r5cSDIv7d/PNpSg==",
             "signaturePreviousReceipt": "fsXBFNiDq+k=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000099dccbdc",
+            "fullReceiptId": "k2.EXAMPLE37CB922CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -12308,7 +12308,7 @@
             "turnoverCounterAES256ICM": "TBYB9mrEWcnljmcjdebbLQ==",
             "signaturePreviousReceipt": "ggg2KWZCgiQ=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000676d8c59",
+            "fullReceiptId": "k2.EXAMPLE44937958AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -12652,7 +12652,7 @@
             "turnoverCounterAES256ICM": "RlNOHtsn9a3wfMGEG9jAxA==",
             "signaturePreviousReceipt": "VArpzwmbUXc=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000d6d9c909",
+            "fullReceiptId": "k2.EXAMPLE06362E11AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",

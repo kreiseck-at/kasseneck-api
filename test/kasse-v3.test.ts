@@ -17,7 +17,7 @@ import { voucherPermsOf } from '../src/register/pairing.js';
 import {
   pairRegisterDevice, listRegisterUsersForDevice, listRegisterSessionsForDevice, registerUserLogin,
   registerPinLogin, renewRegisterSession, endRegisterSession, unpairRegisterDevice, reportMyTerminalAddress, reportMyRegisterClient,
-  reportMyPrinterAddress, PAIRING_INHERITED, REGISTER_ERROR_CODES, isRegisterError, registerErrorDetails, registerErrorCode,
+  reportMyPrinterAddress, countPlatformOrdersForDevice, PAIRING_INHERITED, REGISTER_ERROR_CODES, isRegisterError, registerErrorDetails, registerErrorCode,
 } from '../src/register/index.js';
 import { createTransport, POS_BASE_URL, type FetchLike, type HttpRequestInit, type HttpResponseLike } from '../src/client/transport.js';
 import { registerUserAuth } from '../src/client/auth.js';
@@ -733,6 +733,7 @@ const ANMELDE_AUFRUFE: Record<string, (holen: FetchLike) => Promise<unknown>> = 
   reportMyTerminalAddress: (holen) => reportMyTerminalAddress({ ...GERAET, tid: '0012345', host: '192.168.1.60', port: 8080, fetch: holen }),
   reportMyRegisterClient: (holen) => reportMyRegisterClient({ ...GERAET, app: '1.39.0/2026-11-13T18:20Z', fetch: holen }),
   reportMyPrinterAddress: (holen) => reportMyPrinterAddress({ ...GERAET, serial: 'X5ZT000123', host: '192.168.1.60', port: 9100, fetch: holen }),
+  countPlatformOrdersForDevice: (holen) => countPlatformOrdersForDevice({ ...GERAET, fetch: holen }),
   renewRegisterSession: (holen) => renewRegisterSession(createTransport({ auth: registerUserAuth({ getIdToken: () => 'eyJ', getSessionId: () => 's', cashregisterId: 'KASSE1' }), fetch: holen })),
   endRegisterSession: (holen) => endRegisterSession(createTransport({ auth: registerUserAuth({ getIdToken: () => 'eyJ', getSessionId: () => 's', cashregisterId: 'KASSE1' }), fetch: holen })),
 };
@@ -1020,6 +1021,7 @@ test('Fehlercode-Listen: deckungsgleich mit dem Vertrag (Faelle + Handler-Codes 
     'recordMyInboundDeliveryCounts', 'voidMyInboundDeliveryCount', 'closeMyInboundDelivery', 'learnMyArticleCode',
     'searchMyCustomers', 'saveMyCustomer', 'listMyCustomerNotes', 'addMyCustomerNote', 'deleteMyCustomerNote', 'lookupMyCustomerVatId',
     'listParkedCarts', 'parkCart', 'fetchParkedCart', 'completeParkedCart', 'discardParkedCart',
+    'listPlatformOrders', 'getPlatformOrder', 'decidePlatformOrder', 'advancePlatformOrder', 'claimPlatformOrderSlip',
   ]));
   for (const c of ['register_user_not_found', 'not_found', 'dialect_mismatch', 'response_translation_failed', 'validation', 'route_missing']) {
     assert.ok((REGISTER_ERROR_CODES as readonly string[]).includes(c) && (POS_ERROR_CODES as readonly string[]).includes(c), c);

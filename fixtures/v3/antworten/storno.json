@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "998cbe936c2859fd81c8d4fa478adf5604e472bb1aaef1c6b686489bfde6bf5a",
-    "inputsSha256": "8936b314a8d625c286ca885aadcd4a8aec04ae2a8904eb2d8277ba27b5a17953",
+    "sha256": "54a2cce6b4023569d16b3bb35b3172bf55dbce44ba7be66419019600e9df7948",
+    "inputsSha256": "fd007028219e8fff70c84a50b516037752532f731485ea7e10b97e4ae69230d3",
     "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -66,7 +66,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-2",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+            "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -96,7 +96,7 @@
             "turnoverCounterAES256ICM": "e42Zjx66gXyXfp6ZK6VUzA==",
             "signaturePreviousReceipt": "dESbUhmSTnM=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000d5ed0baa",
+            "fullReceiptId": "k2.EXAMPLE9265B28CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -115,7 +115,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-7_2026-09-26T10:00:00_-6,00_0,00_0,00_-1,00_0,00_U1RP_ABC123_dESbUhmSTnM=_qA+w3tqb63SqWOAodLTl59WKJmkLlQrNeY1GA0xLZmt9VmFEGMb/PchAM4aGEzhbRzPmFGpVpXEkptfQsiwT6g==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-2",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+              "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
@@ -186,7 +186,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-3",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+            "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -215,7 +215,7 @@
             "turnoverCounterAES256ICM": "FKv36maM5cSDIv7d/PNpSg==",
             "signaturePreviousReceipt": "HOeSCtN5SAs=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000ee9d92da",
+            "fullReceiptId": "k2.EXAMPLE087A7A8EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -229,7 +229,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-8_2026-09-26T10:00:00_0,00_-0,79_0,00_0,00_0,00_U1RP_ABC123_HOeSCtN5SAs=_Ydu4h8T+tNbFQvEprS0UStjcp7yPkjk8zHrGpKgt5GH8RdMCKMEnjNk0tYWaO/Bhap1mggRTXBhLQhAyi8nGxg==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-3",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+              "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "customer_cancelled",
@@ -418,7 +418,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-11",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+            "fullReceiptId": "k2.EXAMPLEC73B0C5BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -447,7 +447,7 @@
             "turnoverCounterAES256ICM": "Xm2F9aockYBddGQEzhZytA==",
             "signaturePreviousReceipt": "7fN3NQp6Cyw=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000bf5f8834",
+            "fullReceiptId": "k2.EXAMPLE0F65E543AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -461,7 +461,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-13_2026-09-26T10:00:00_-425,00_0,00_0,00_0,00_0,00_U1RP_ABC123_7fN3NQp6Cyw=_U5eTC3XNRHL1gFh97t5auFbrlVfrLhp2jmgf45A/JDdLZkUuh0HT59QtkuCnB9Bpk4/J9jWicQnZSv83aMa4Nw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-11",
-              "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+              "fullReceiptId": "k2.EXAMPLEC73B0C5BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
@@ -523,7 +523,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-14",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -555,7 +555,7 @@
             "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
             "signaturePreviousReceipt": "wmU6U0sgrjY=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "fullReceiptId": "k2.EXAMPLE30B882F2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -569,7 +569,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-14",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -620,7 +620,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-14",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -652,7 +652,7 @@
             "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
             "signaturePreviousReceipt": "wmU6U0sgrjY=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "fullReceiptId": "k2.EXAMPLE30B882F2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -666,7 +666,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-14",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -775,7 +775,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-14",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -807,7 +807,7 @@
             "turnoverCounterAES256ICM": "sPM0s2USH9Gkx/YDhtPhlg==",
             "signaturePreviousReceipt": "iYlchx6FMK8=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000062331bcc",
+            "fullReceiptId": "k2.EXAMPLEB3FB47A1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -821,7 +821,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-16_2026-09-26T10:00:00_-14,90_0,00_0,00_0,00_0,00_U1RP_ABC123_iYlchx6FMK8=_Mvs6QdedvVewbXXHGY9f2NBjugBAn6faxLmm3uT1c7TX/rVd2e/zbyJnyOS3laVDUBe0LFJQp9KgX+8E9M+zCg==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-14",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -882,7 +882,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-17",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+            "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -912,7 +912,7 @@
             "turnoverCounterAES256ICM": "SWjFCiwCgoHCX+KDG8Omng==",
             "signaturePreviousReceipt": "bAXqHXS17UQ=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000c4e60a25",
+            "fullReceiptId": "k2.EXAMPLEE2E7F222AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -926,7 +926,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-18_2026-09-26T10:00:00_-8,00_0,00_0,00_0,00_0,00_U1RP_ABC123_bAXqHXS17UQ=_n9Xf6HD3CzTpV+NIa6eyMOE0WyMxVRWivAU2/2F6+vNj16+r6mwbvDeRF/xPkgQzuymxZdhUKgC5gI5dFLVzrg==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-17",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+              "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -982,7 +982,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-17",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+            "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -1012,7 +1012,7 @@
             "turnoverCounterAES256ICM": "QGayCGMHqcKvWzVCHyiYZA==",
             "signaturePreviousReceipt": "VR+lpttzbcw=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b9843f7d",
+            "fullReceiptId": "k2.EXAMPLE499BAD16AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1026,7 +1026,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-19_2026-09-26T10:00:00_-16,00_0,00_0,00_0,00_0,00_U1RP_ABC123_VR+lpttzbcw=_P5/+5+8Z5WzJMjs5/tAvnaIECDe1S/o2398kIH7ry2Lwk7yjCb7SQo2yeAm1XxzqZYwfgzMCPmyqUenlg2FtrQ==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-17",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+              "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -1118,7 +1118,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-5",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000008d3ea402",
+            "fullReceiptId": "k2.EXAMPLEE9445798AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -1159,7 +1159,7 @@
             "turnoverCounterAES256ICM": "C8hNRzjBX9Jz1rP64uIZZA==",
             "signaturePreviousReceipt": "dETi/1Jv73U=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000004dddd2a",
+            "fullReceiptId": "k2.EXAMPLEFA5010E5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1173,7 +1173,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-10_2026-09-26T10:00:00_-22,40_0,00_0,00_0,00_0,00_U1RP_ABC123_dETi/1Jv73U=_tr8bqyCQvn4jZjGfoa0YBPWoqMKFrDhdGxaLnyElofTz/UZZV1vTUf+rf4Ns6y7Q/1K2fdwwqq2Qu1k2kUcZCw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-5",
-              "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000008d3ea402",
+              "fullReceiptId": "k2.EXAMPLEE9445798AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
@@ -1222,7 +1222,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-9",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000676d8c59",
+            "fullReceiptId": "k2.EXAMPLE44937958AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -1264,7 +1264,7 @@
             "turnoverCounterAES256ICM": "05KgKPi7tces/pQSFUHUVQ==",
             "signaturePreviousReceipt": "uE+AyYjTOZ4=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000c8061ae9",
+            "fullReceiptId": "k2.EXAMPLE8AA3433CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1277,7 +1277,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-11_2026-09-26T10:00:00_0,00_0,00_0,00_30,00_0,00_U1RP_ABC123_uE+AyYjTOZ4=_rF5B98DFaF6IGqjEk/i/ve3H6dq5+f9MGO57Y4wG3n34N4fQoV6Di6djJA0JZUF+jVGe6K+Wv12toVBOfoUxvg==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-9",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000676d8c59",
+              "fullReceiptId": "k2.EXAMPLE44937958AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
@@ -1333,7 +1333,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-2",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+            "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -1363,7 +1363,7 @@
             "turnoverCounterAES256ICM": "e42Zjx66gXyXfp6ZK6VUzA==",
             "signaturePreviousReceipt": "dESbUhmSTnM=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000d5ed0baa",
+            "fullReceiptId": "k2.EXAMPLE9265B28CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1382,7 +1382,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-7_2026-09-26T10:00:00_-6,00_0,00_0,00_-1,00_0,00_U1RP_ABC123_dESbUhmSTnM=_qA+w3tqb63SqWOAodLTl59WKJmkLlQrNeY1GA0xLZmt9VmFEGMb/PchAM4aGEzhbRzPmFGpVpXEkptfQsiwT6g==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-2",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000014c32cfb",
+              "fullReceiptId": "k2.EXAMPLE5A9980B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
@@ -1453,7 +1453,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-3",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+            "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -1482,7 +1482,7 @@
             "turnoverCounterAES256ICM": "FKv36maM5cSDIv7d/PNpSg==",
             "signaturePreviousReceipt": "HOeSCtN5SAs=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000ee9d92da",
+            "fullReceiptId": "k2.EXAMPLE087A7A8EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1496,7 +1496,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-8_2026-09-26T10:00:00_0,00_-0,79_0,00_0,00_0,00_U1RP_ABC123_HOeSCtN5SAs=_Ydu4h8T+tNbFQvEprS0UStjcp7yPkjk8zHrGpKgt5GH8RdMCKMEnjNk0tYWaO/Bhap1mggRTXBhLQhAyi8nGxg==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-3",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a8e47982",
+              "fullReceiptId": "k2.EXAMPLE1780E750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "customer_cancelled",
@@ -1685,7 +1685,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-11",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+            "fullReceiptId": "k2.EXAMPLEC73B0C5BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -1714,7 +1714,7 @@
             "turnoverCounterAES256ICM": "Xm2F9aockYBddGQEzhZytA==",
             "signaturePreviousReceipt": "7fN3NQp6Cyw=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000bf5f8834",
+            "fullReceiptId": "k2.EXAMPLE0F65E543AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1728,7 +1728,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-13_2026-09-26T10:00:00_-425,00_0,00_0,00_0,00_0,00_U1RP_ABC123_7fN3NQp6Cyw=_U5eTC3XNRHL1gFh97t5auFbrlVfrLhp2jmgf45A/JDdLZkUuh0HT59QtkuCnB9Bpk4/J9jWicQnZSv83aMa4Nw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-11",
-              "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000000297b5e1",
+              "fullReceiptId": "k2.EXAMPLEC73B0C5BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
@@ -1790,7 +1790,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-14",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -1822,7 +1822,7 @@
             "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
             "signaturePreviousReceipt": "wmU6U0sgrjY=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "fullReceiptId": "k2.EXAMPLE30B882F2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1836,7 +1836,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-14",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -1887,7 +1887,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-14",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -1919,7 +1919,7 @@
             "turnoverCounterAES256ICM": "jJ1dFfEE9KPgDCXPJFtLoA==",
             "signaturePreviousReceipt": "wmU6U0sgrjY=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000081e6c7d2",
+            "fullReceiptId": "k2.EXAMPLE30B882F2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -1933,7 +1933,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-15_2026-09-26T10:00:00_-35,10_0,00_0,00_0,00_0,00_U1RP_ABC123_wmU6U0sgrjY=_//Q1XC1tiT9KT97vbxKP2m0mKqQRzwMRvNHoOStJwslvHcXazJSqnD9qBfxFgDToQVpUZNqUQDXVZOTZTZ0iYw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-14",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -2042,7 +2042,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-14",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+            "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -2074,7 +2074,7 @@
             "turnoverCounterAES256ICM": "sPM0s2USH9Gkx/YDhtPhlg==",
             "signaturePreviousReceipt": "iYlchx6FMK8=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000062331bcc",
+            "fullReceiptId": "k2.EXAMPLEB3FB47A1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -2088,7 +2088,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-16_2026-09-26T10:00:00_-14,90_0,00_0,00_0,00_0,00_U1RP_ABC123_iYlchx6FMK8=_Mvs6QdedvVewbXXHGY9f2NBjugBAn6faxLmm3uT1c7TX/rVd2e/zbyJnyOS3laVDUBe0LFJQp9KgX+8E9M+zCg==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-14",
-              "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000018a32802",
+              "fullReceiptId": "k2.EXAMPLE2D986874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -2149,7 +2149,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-17",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+            "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -2179,7 +2179,7 @@
             "turnoverCounterAES256ICM": "SWjFCiwCgoHCX+KDG8Omng==",
             "signaturePreviousReceipt": "bAXqHXS17UQ=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000c4e60a25",
+            "fullReceiptId": "k2.EXAMPLEE2E7F222AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -2193,7 +2193,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-18_2026-09-26T10:00:00_-8,00_0,00_0,00_0,00_0,00_U1RP_ABC123_bAXqHXS17UQ=_n9Xf6HD3CzTpV+NIa6eyMOE0WyMxVRWivAU2/2F6+vNj16+r6mwbvDeRF/xPkgQzuymxZdhUKgC5gI5dFLVzrg==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-17",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+              "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -2249,7 +2249,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-17",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+            "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -2279,7 +2279,7 @@
             "turnoverCounterAES256ICM": "QGayCGMHqcKvWzVCHyiYZA==",
             "signaturePreviousReceipt": "VR+lpttzbcw=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b9843f7d",
+            "fullReceiptId": "k2.EXAMPLE499BAD16AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -2293,7 +2293,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-19_2026-09-26T10:00:00_-16,00_0,00_0,00_0,00_0,00_U1RP_ABC123_VR+lpttzbcw=_P5/+5+8Z5WzJMjs5/tAvnaIECDe1S/o2398kIH7ry2Lwk7yjCb7SQo2yeAm1XxzqZYwfgzMCPmyqUenlg2FtrQ==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-17",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000b0341e6c",
+              "fullReceiptId": "k2.EXAMPLE88C3713DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "other",
@@ -2385,7 +2385,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-5",
-            "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000008d3ea402",
+            "fullReceiptId": "k2.EXAMPLEE9445798AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -2426,7 +2426,7 @@
             "turnoverCounterAES256ICM": "C8hNRzjBX9Jz1rP64uIZZA==",
             "signaturePreviousReceipt": "dETi/1Jv73U=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000004dddd2a",
+            "fullReceiptId": "k2.EXAMPLEFA5010E5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -2440,7 +2440,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-10_2026-09-26T10:00:00_-22,40_0,00_0,00_0,00_0,00_U1RP_ABC123_dETi/1Jv73U=_tr8bqyCQvn4jZjGfoa0YBPWoqMKFrDhdGxaLnyElofTz/UZZV1vTUf+rf4Ns6y7Q/1K2fdwwqq2Qu1k2kUcZCw==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-5",
-              "fullReceiptId": "00000000000000000000000000000000.000000000000000000000000000000000000000000000000000000008d3ea402",
+              "fullReceiptId": "k2.EXAMPLEE9445798AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
@@ -2489,7 +2489,7 @@
         "data": {
           "cancellationOf": {
             "receiptId": "KECK-1-ID-9",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000676d8c59",
+            "fullReceiptId": "k2.EXAMPLE44937958AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "timeStamp": "2026-09-26T10:00:00"
           },
           "remaining": [
@@ -2531,7 +2531,7 @@
             "turnoverCounterAES256ICM": "05KgKPi7tces/pQSFUHUVQ==",
             "signaturePreviousReceipt": "uE+AyYjTOZ4=",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000c8061ae9",
+            "fullReceiptId": "k2.EXAMPLE8AA3433CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "payments": [
               {
                 "id": "p1",
@@ -2544,7 +2544,7 @@
             "qr": "_R1-AT100_KECK-1_KECK-1-ID-11_2026-09-26T10:00:00_0,00_0,00_0,00_30,00_0,00_U1RP_ABC123_uE+AyYjTOZ4=_rF5B98DFaF6IGqjEk/i/ve3H6dq5+f9MGO57Y4wG3n34N4fQoV6Di6djJA0JZUF+jVGe6K+Wv12toVBOfoUxvg==",
             "cancellationOf": {
               "receiptId": "KECK-1-ID-9",
-              "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000676d8c59",
+              "fullReceiptId": "k2.EXAMPLE44937958AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "timeStamp": "2026-09-26T10:00:00"
             },
             "cancellationReason": "input_error",
