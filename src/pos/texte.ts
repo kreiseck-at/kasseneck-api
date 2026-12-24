@@ -517,6 +517,10 @@ const MELDUNGEN_ROH = {
   'receipt.mail_address_invalid': { text: 'Diese E-Mail-Adresse ist nicht gültig.' },
   'receipt.mail_too_often': { text: 'Dieser Beleg wurde schon oft gesendet – bitte später noch einmal.' },
   'receipt.mail_failed': { text: 'Der Beleg konnte nicht gesendet werden. Bitte noch einmal versuchen.' },
+  // Noch nicht freigeschaltetes Konto (Test-Umgebung): die drei Saetze des Servers, damit am Tresen steht, was zu tun ist.
+  'receipt.mail_own_address_only': { text: 'Vor der Freischaltung gehen Mails nur an Ihre eigene Adresse.' },
+  'receipt.mail_confirm_address': { text: 'Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.' },
+  'receipt.mail_trial_quota': { text: 'Für heute ist das Kontingent der Test-Umgebung aufgebraucht. Morgen geht es weiter.' },
   // Bewusst nicht derselbe Satz wie `receipt.not_found`: dort scheitert das
   // Oeffnen, hier das Senden. Der Kassier steht vor einem Adressfeld und muss
   // lesen, dass nichts hinausgegangen ist.
@@ -669,6 +673,13 @@ const MELDUNGEN_ROH = {
   'customer.save_unknown': { text: 'Unklar, ob der Kunde gespeichert ist. Bitte noch einmal speichern – angelegt wird er nur einmal.' },
   'customer.exists': { text: '{name} ist schon angelegt.', placeholders: ['name'] },
   'customer.locked': { text: 'Zuerst den offenen Beleg klären, dann den Kunden ändern.' },
+  // Warenkorb parken: `{name}` hat den Korb an einem anderen Geraet offen, `{time}` ist die Uhrzeit.
+  'parking.in_use': { text: '{name} hat diesen Verkauf seit {time} offen. Trotzdem hier weitermachen?', placeholders: ['name', 'time'] },
+  'parking.in_use_unnamed': { text: 'Dieser Verkauf ist seit {time} an einem anderen Gerät offen. Trotzdem hier weitermachen?', placeholders: ['time'] },
+  'parking.discard_question': { text: 'Diesen geparkten Verkauf verwerfen?' },
+  'parking.gone': { text: 'Diesen geparkten Verkauf gibt es nicht mehr.' },
+  'parking.limit': { text: 'Es sind schon zu viele Verkäufe geparkt. Bitte zuerst einen abschließen.' },
+  'parking.offline_fetch': { text: 'Ohne Internet geht das gerade nicht. Bitte gleich noch einmal versuchen.' },
   // --- Wareneingang (Lieferungen) -------------------------------------------
   // Gezählt wird gegen die erwartete Lieferung, im Stapel und nur online; bei
   // unklarem Ausgang schickt „Erneut senden“ dieselben Zählungen mit denselben
@@ -990,6 +1001,9 @@ export const RECEIPT_EMAIL_ERROR_MESSAGES = {
   too_many_requests: 'receipt.mail_too_often',
   send_failed: 'receipt.mail_failed',
   receipt_not_found: 'receipt.mail_not_found',
+  own_address_only: 'receipt.mail_own_address_only',
+  email_confirmation_required: 'receipt.mail_confirm_address',
+  trial_quota_reached: 'receipt.mail_trial_quota',
 } as const satisfies Record<ReceiptEmailSendErrorCode, MessageKey>;
 
 export type ReceiptEmailMessageCode = keyof typeof RECEIPT_EMAIL_ERROR_MESSAGES;
@@ -1464,6 +1478,17 @@ const BESCHRIFTUNGEN_ROH = {
   'customer.use_existing': { text: 'Diesen nehmen' },
   'customer.delete_note': { text: 'Notiz löschen' },
   'settings.customers': { text: 'Kunden an der Kasse' },
+  // Warenkorb parken: Knopf im Korbfuss, Kaertchen darueber, am Handy als Zeile.
+  'parking.park': { text: 'Parken' },
+  'parking.title': { text: 'Geparkt' },
+  'parking.more': { text: '+{count} weitere', placeholders: ['count'] },
+  'parking.less': { text: 'Weniger' },
+  'parking.from_phone': { text: 'vom Handy' },
+  'parking.continue': { text: 'Weitermachen' },
+  'parking.discard': { text: 'Verwerfen' },
+  'parking.not_sent': { text: 'Noch nicht übertragen' },
+  'settings.park_carts': { text: 'Warenkorb parken' },
+  'settings.park_carts_hint': { text: 'Verkauf weglegen, den Nächsten kassieren, später weitermachen' },
   // --- Wareneingang (Lieferungen) ----------------------------------------------
   // Liste, Zählbildschirm und Abschluss. „Soll“ ist die Menge laut Rechnung
   // (anders als bei der Inventur nicht blind); „unbestätigt“ steht an

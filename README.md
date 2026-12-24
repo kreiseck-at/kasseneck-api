@@ -1371,6 +1371,33 @@ person with the name only, and with the address above 400 € (§ 11 UStG).
 `outcome: 'unknown'` save again with the **same** `idempotencyKey`: the customer
 or the note exists once. The texts are in the catalogue as `customer.*`.
 
+**Parked carts.** Five calls on the register path: put a sale aside, serve the
+next customer, and go on with it later on any device of the same cash register.
+Parking a new cart needs the business setting `parkCarts`
+(`posParkCartsEnabled(settings.business)`, otherwise `parked_carts_disabled`).
+
+```ts
+import {
+  listParkedCarts, parkCart, fetchParkedCart, completeParkedCart, discardParkedCart, parkedCartHolder, isPosError,
+} from '@kreiseck/kasseneck-api/pos';
+
+// holdKey: random, 16 to 64 characters, made once per device and kept. It tells devices apart.
+const { version, carts } = await listParkedCarts(transport, { holdKey });
+await listParkedCarts(transport, { holdKey, since: version });            // unchanged: true, if nothing happened
+await parkCart(transport, { holdKey, idempotencyKey, cart: { items: [{ name: 'Rosen', quantity: 1, unitPriceCents: 1200, vatRate: 13 }] } });
+try {
+  const { id, cart, customer } = await fetchParkedCart(transport, { holdKey, cartId: carts[0].id }); // `park` swaps the current cart
+  // sell as usual, then:
+  await completeParkedCart(transport, { holdKey, cartId: id });           // or discardParkedCart
+} catch (e) {
+  if (isPosError(e, 'parked_cart_in_use')) ask(parkedCartHolder(e));      // who has it; then again with takeOver: true
+}
+```
+
+A parked cart is not a receipt: it has no number and no signature. All calls can
+be sent again safely; `parkCart` needs the **same** `idempotencyKey` for that.
+Discounts, tips and redeemed vouchers are not part of a parked cart.
+
 `stockViewOf(perms)` (also exported from the package root) tells whether a
 register user may see locations and quantities: a missing `stockView` counts
 as granted, only an explicit `false` blocks it, and the other stock

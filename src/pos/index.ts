@@ -150,6 +150,16 @@ export {
   receiptCustomerLines, receiptCustomerHint, posCustomersEnabled,
 } from './kunden.js';
 
+// Warenkorb parken (1.60.0): Koerbe weglegen, an jedem Geraet der Kasse holen, tauschen, abschliessen, verwerfen.
+export {
+  PARKED_CART_SOURCES, PARKED_CART_STATUSES,
+  type ParkedCart, type ParkedCartContent, type ParkedCartItem, type ParkedVoucherSale, type ParkedCartHolder, type ParkedCartList,
+  type ParkedCartSource, type ParkedCartStatus, type ParkCartInput, type ParkCartOptions, type ParkCartResult,
+  type FetchParkedCartOptions, type FetchParkedCartResult,
+  listParkedCarts, parkCart, fetchParkedCart, completeParkedCart, discardParkedCart,
+  parkedCartHolder, parkedCartTotalCents, parkedCartItemCount, posParkCartsEnabled,
+} from './parken.js';
+
 // Wareneingang an der Kasse (Lieferungen, 1.47.0); die Modelle sind dieselben wie in ./inventory.
 export {
   type ListMyInboundDeliveriesOptions, type GetMyInboundDeliveryOptions, type ListMyInboundDeliveryCountsOptions,
