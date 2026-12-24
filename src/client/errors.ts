@@ -320,6 +320,12 @@ const GELDWEG_ABGELEHNT: ReadonlySet<string> = new Set(PAYMENT_CALL_REJECTED_COD
  */
 const KARTENLESER_UNKLAR_BEI_SERVERFEHLER: ReadonlySet<string> = new Set(['startCardReaderPayment', 'refundCardReaderPayment']);
 
+/**
+ * Warenkorb parken: `server_error` kann nach dem Speichern kommen. Hielte die Kasse das fuer abgelehnt, laege derselbe
+ * Verkauf im Korb und geparkt. Noch einmal senden ist sicher (gleicher `idempotencyKey` bzw. gleiche `cartId`).
+ */
+const PARKEN_UNKLAR_BEI_SERVERFEHLER: ReadonlySet<string> = new Set(['parkCart', 'fetchParkedCart', 'completeParkedCart', 'discardParkedCart']);
+
 function ausgangAusCode(
   functionName: string,
   code: string | undefined,
@@ -329,7 +335,7 @@ function ausgangAusCode(
   if (GELDWEGE.has(functionName.split('/')[0]!)) {
     return code !== undefined && GELDWEG_ABGELEHNT.has(code) ? 'rejected' : 'unknown';
   }
-  if (KARTENLESER_UNKLAR_BEI_SERVERFEHLER.has(functionName) && (code === undefined || code === 'server_error')) {
+  if ((KARTENLESER_UNKLAR_BEI_SERVERFEHLER.has(functionName) || PARKEN_UNKLAR_BEI_SERVERFEHLER.has(functionName)) && (code === undefined || code === 'server_error')) {
     return 'unknown';
   }
   if (code === undefined) return 'rejected';
@@ -380,7 +386,9 @@ export class KasseneckApiError extends Error {
    * [PAYMENT_CALL_REJECTED_CODES], ohne Code und mit jedem anderen Code
    * `'unknown'`. Bei `startCardReaderPayment` und `refundCardReaderPayment` ist
    * `server_error` (und eine Huelle ohne Code) `'unknown'`, jeder andere Code
-   * `'rejected'`. Bei `'unknown'` nie wiederholen, sondern nachlesen.
+   * `'rejected'`; ebenso beim Warenkorb parken (`parkCart`, `fetchParkedCart`,
+   * `completeParkedCart`, `discardParkedCart`), dort darf dieselbe Anfrage noch
+   * einmal hinaus. Sonst bei `'unknown'` nie wiederholen, sondern nachlesen.
    */
   readonly outcome: ErrorOutcome;
 

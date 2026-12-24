@@ -172,7 +172,7 @@ test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 
 // Anmeldung der Taxi-App (Server 2026-12): nur das Dart-Paket ruft sie, die Taxi-App ist eine Flutter-App. Bewusst nicht
 // in diesem Paket; wer einen davon aufnimmt, streicht ihn hier.
 const NUR_TAXI_APP = ['checkTaxiPin', 'openTaxiSession', 'activateTaxiSession', 'getTaxiContext', 'unpairTaxiDevice', 'reportTaxiDuty', 'closeTaxiSession', 'changeTaxiPin'];
-// Lieferplattformen (Server 2026-12): die Web-Kasse ruft sie selbst, bis das Paket sie aufnimmt; dann hier streichen.
+// Lieferplattformen (Server 2026-12): noch nicht im Paket; wer sie aufnimmt, streicht sie hier.
 const NOCH_OHNE_PAKET = ['listPlatformOrders', 'getPlatformOrder', 'decidePlatformOrder'];
 const ohneTaxiApp = (namen: readonly string[]): string[] => namen.filter((name) => ![...NUR_TAXI_APP, ...NOCH_OHNE_PAKET].includes(name));
 

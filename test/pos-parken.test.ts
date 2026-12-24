@@ -130,6 +130,12 @@ test('Parken: nach einem Abbruch ist der Ausgang unklar, nur die Liste nicht', a
   const weg = kassenweg(async () => { throw new TypeError('fetch failed'); });
   await assert.rejects(parkCart(weg, { holdKey: SCHLUESSEL, cart: KORB, idempotencyKey: 'v1' }), (e) => isOutcomeUnknown(e));
   await assert.rejects(listParkedCarts(weg, { holdKey: SCHLUESSEL }), (e) => !isOutcomeUnknown(e));
+  // server_error kann nach dem Speichern kommen; ein Fachfehler ist eine klare Absage.
+  const antwortet = (code: string) => kassenweg(async () => antwortAus({ httpStatus: 200, headers: { 'Kasseneck-Api-Version': 'v3' }, response: { status: 'error', message: 'x', code, data: { code } } }));
+  for (const [code, unklar] of [['server_error', true], ['parked_carts_limit', false]] as const) {
+    await assert.rejects(parkCart(antwortet(code), { holdKey: SCHLUESSEL, cart: KORB, idempotencyKey: 'v1' }), (e) => isOutcomeUnknown(e) === unklar, code);
+    await assert.rejects(fetchParkedCart(antwortet(code), { holdKey: SCHLUESSEL, cartId: 'i1' }), (e) => isOutcomeUnknown(e) === unklar, code);
+  }
   assert.deepEqual(ENDPUNKTE.map((e) => isUnknownOutcomeCall(e as never)), [false, true, true, true, true]);
 });
 
