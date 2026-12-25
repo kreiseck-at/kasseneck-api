@@ -30,7 +30,7 @@ export interface ShiftReceiptLayoutOptions {
 
 const PAPIER: readonly string[] = ['mm58', 'mm80'];
 
-function papier(name: string, options: ShiftReceiptLayoutOptions): PosPaperSize {
+export function papier(name: string, options: ShiftReceiptLayoutOptions): PosPaperSize {
   for (const k of Object.keys(options)) {
     if (k !== 'paperSize') throw new KasseneckValidationError(name, `Unbekannte Option "${k}"`, 'request');
   }
@@ -41,12 +41,12 @@ function papier(name: string, options: ShiftReceiptLayoutOptions): PosPaperSize 
 
 // ---------------------------------------------------------------- Bauteile
 
-function text(t: string, align: LayoutTextLine['align'] = 'left', bold = false): LayoutTextLine {
+export function text(t: string, align: LayoutTextLine['align'] = 'left', bold = false): LayoutTextLine {
   return { kind: 'text', text: t, align, bold };
 }
 
 /** Zwei Spalten: Name links, Wert rechts. */
-function paar(links: string, rechts: string, linksBreite: number): LayoutColumnsLine {
+export function paar(links: string, rechts: string, linksBreite: number): LayoutColumnsLine {
   return {
     kind: 'columns',
     columns: [
@@ -64,10 +64,10 @@ const betrag = (links: string, cents: number): LayoutColumnsLine => paar(links, 
 const betragFett = (links: string, cents: number): LayoutColumnsLine => ({ ...betrag(links, cents), bold: true });
 const anzahl = (links: string, n: number): LayoutColumnsLine => paar(links, String(n), 8);
 
-const regel = (): LayoutLine => ({ kind: 'rule', char: '-' });
+export const regel = (): LayoutLine => ({ kind: 'rule', char: '-' });
 
 /** Zeit in Wien als `DD.MM.YYYY HH:mm`; unlesbar -> `null` (die Zeile faellt weg, der Bon bleibt). */
-function zeit(iso: string | null): string | null {
+export function zeit(iso: string | null): string | null {
   if (iso === null) return null;
   try {
     const t = toViennaWallClock(parseServerTimeStamp(iso));

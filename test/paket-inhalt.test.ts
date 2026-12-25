@@ -63,6 +63,7 @@ const ABNEHMER: Record<string, string> = {
   'receipts': 'Golden-Eingaben: Dart (Pruefsumme, Storno-Probe); kasseneck-web apps/admin/src/features/labor/fixtures.ts + druck.test.ts, apps/app/src/components/beleg-detail.test.tsx, apps/app/src/lib/beleg-kopf.test.ts, apps/kasse/src/test/golden-belege.test.tsx',
   'expected': 'Golden-Ausgaben (Zeilen, Raster, Blatt): Dart-Zwilling; kasseneck-web apps/admin/src/features/labor/druck.test.ts + labor-core.test.ts, apps/app/src/components/beleg-render.test.tsx, apps/app/src/lib/beleg-kopf.test.ts',
   'manifest.json': 'Pruefsummen der Goldens: Dart-Zwilling; kasseneck-web apps/admin/src/features/labor/fixtures.ts, apps/kasse/src/test/golden-belege.test.tsx',
+  'kitchen-slip-cases.json': 'Kuechenbon der Lieferplattformen (Eingabe, Papier mit 32 und 48 Zeichen): Dart-Zwilling kasseneck_api',
   'platform-order-cases.json': 'Prueffaelle Bestellungen der Lieferplattformen (Uhr, Zeitvorschlag, Gruppen), byte-gleich aus dem Backend bestell-kaestchen-faelle.json: Dart-Zwilling kasseneck_api und Kassen-App',
   'parked-cart-cases.json': 'Prueffaelle Warenkorb parken (Form, Summe, Stueckzahl), byte-gleich aus dem Backend parken-faelle.json: Dart-Zwilling kasseneck_api, Web-Kasse und Kassen-App',
   'customer-on-receipt-cases.json': 'Prueffaelle Kunde am Beleg (receiptCustomerLines, receiptCustomerHint), Zeilen aus dem Backend kunde-am-beleg-faelle.json: Dart-Zwilling kasseneck_api; Web-Kasse und Kassen-App nutzen die Funktionen',

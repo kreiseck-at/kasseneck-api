@@ -1,0 +1,295 @@
+{
+ "_note": "Kitchen slip of a delivery platform order: input `slip` as in claimPlatformOrderSlip, paper with 32 and 48 characters per line (right trimmed).",
+ "cases": [
+  {
+   "name": "own_driver",
+   "slip": {
+    "platform": "lieferando",
+    "number": "4821",
+    "fulfillment": "delivery_by_merchant",
+    "createdAt": "2026-12-24T17:10:00.000Z",
+    "scheduledFor": null,
+    "readyBy": "2026-12-24T17:40:00.000Z",
+    "kitchenNote": "Bitte ohne Koriander. Im Hof läuten, die Glocke an der Straße geht nicht.",
+    "otherNotes": [],
+    "reprint": false,
+    "items": [
+     {
+      "name": "Falafel-Teller",
+      "quantity": 2,
+      "notes": [
+       "ohne Zwiebel"
+      ],
+      "extras": [
+       {
+        "name": "Extra Hummus",
+        "quantity": 1,
+        "notes": [],
+        "extras": []
+       }
+      ]
+     },
+     {
+      "name": "Linsensuppe",
+      "quantity": 1,
+      "notes": [],
+      "extras": []
+     },
+     {
+      "name": "Mango-Lassi",
+      "quantity": 1,
+      "notes": [],
+      "extras": []
+     }
+    ]
+   },
+   "grid32": [
+    "             KÜCHE",
+    "",
+    "              4821",
+    "Lieferando           Wir liefern",
+    "Eingang 18:10    Fertig um 18:40",
+    "--------------------------------",
+    "2 x Falafel-Teller",
+    "    + Extra Hummus",
+    "    ohne Zwiebel",
+    "1 x Linsensuppe",
+    "1 x Mango-Lassi",
+    "--------------------------------",
+    "Bitte ohne Koriander. Im Hof",
+    "läuten, die Glocke an der Straße",
+    "geht nicht."
+   ],
+   "grid48": [
+    "                     KÜCHE",
+    "",
+    "                      4821",
+    "Lieferando                           Wir liefern",
+    "Eingang 18:10                    Fertig um 18:40",
+    "------------------------------------------------",
+    "2 x Falafel-Teller",
+    "    + Extra Hummus",
+    "    ohne Zwiebel",
+    "1 x Linsensuppe",
+    "1 x Mango-Lassi",
+    "------------------------------------------------",
+    "Bitte ohne Koriander. Im Hof läuten, die Glocke",
+    "an der Straße geht nicht."
+   ]
+  },
+  {
+   "name": "courier_reprint",
+   "slip": {
+    "platform": "wolt",
+    "number": "318",
+    "fulfillment": "delivery_by_courier",
+    "createdAt": "2026-12-24T17:10:00.000Z",
+    "scheduledFor": null,
+    "readyBy": "2026-12-24T17:40:00.000Z",
+    "kitchenNote": null,
+    "otherNotes": [],
+    "reprint": true,
+    "items": [
+     {
+      "name": "Halloumi-Wrap",
+      "quantity": 1,
+      "notes": [],
+      "extras": [
+       {
+        "name": "Scharfe Sauce",
+        "quantity": 2,
+        "notes": [
+         "extra scharf"
+        ],
+        "extras": []
+       }
+      ]
+     }
+    ]
+   },
+   "grid32": [
+    "             KÜCHE",
+    "================================",
+    "           NACHDRUCK",
+    "================================",
+    "",
+    "              318",
+    "Wolt              Kurier holt ab",
+    "Eingang 18:10    Fertig um 18:40",
+    "--------------------------------",
+    "1 x Halloumi-Wrap",
+    "    + 2 x Scharfe Sauce",
+    "        extra scharf"
+   ],
+   "grid48": [
+    "                     KÜCHE",
+    "================================================",
+    "                   NACHDRUCK",
+    "================================================",
+    "",
+    "                      318",
+    "Wolt                              Kurier holt ab",
+    "Eingang 18:10                    Fertig um 18:40",
+    "------------------------------------------------",
+    "1 x Halloumi-Wrap",
+    "    + 2 x Scharfe Sauce",
+    "        extra scharf"
+   ]
+  },
+  {
+   "name": "preorder_next_day",
+   "slip": {
+    "platform": "foodora",
+    "number": "0917",
+    "fulfillment": "pickup",
+    "createdAt": "2026-12-24T17:10:00.000Z",
+    "scheduledFor": "2026-12-25T11:00:00.000Z",
+    "readyBy": "2026-12-25T11:00:00.000Z",
+    "kitchenNote": null,
+    "otherNotes": [],
+    "reprint": false,
+    "items": [
+     {
+      "name": "Linsensuppe",
+      "quantity": 3,
+      "notes": [],
+      "extras": []
+     }
+    ]
+   },
+   "grid32": [
+    "             KÜCHE",
+    "",
+    "              0917",
+    "foodora            Kunde holt ab",
+    "Eingang 18:10",
+    "Vorbestellt 25.12. 12:00",
+    "Fertig um 25.12. 12:00",
+    "--------------------------------",
+    "3 x Linsensuppe"
+   ],
+   "grid48": [
+    "                     KÜCHE",
+    "",
+    "                      0917",
+    "foodora                            Kunde holt ab",
+    "Eingang 18:10",
+    "Vorbestellt 25.12. 12:00",
+    "Fertig um 25.12. 12:00",
+    "------------------------------------------------",
+    "3 x Linsensuppe"
+   ]
+  },
+  {
+   "name": "long_notes",
+   "slip": {
+    "platform": "lieferando",
+    "number": "4821",
+    "fulfillment": "delivery_by_merchant",
+    "createdAt": "2026-12-24T17:10:00.000Z",
+    "scheduledFor": null,
+    "readyBy": "2026-12-24T17:40:00.000Z",
+    "kitchenNote": "Bitte alles getrennt einpacken und beschriften, danke!",
+    "otherNotes": [
+     "Zusatznotiz ohne Gericht"
+    ],
+    "reprint": false,
+    "items": [
+     {
+      "name": "Gemischte Vorspeisenplatte für zwei Personen mit Fladenbrot",
+      "quantity": 12,
+      "notes": [
+       "Achtung: starke Allergie gegen Sesam, Erdnüsse und Haselnüsse, bitte frisches Besteck und ein sauberes Brett verwenden"
+      ],
+      "extras": []
+     }
+    ]
+   },
+   "grid32": [
+    "             KÜCHE",
+    "",
+    "              4821",
+    "Lieferando           Wir liefern",
+    "Eingang 18:10    Fertig um 18:40",
+    "--------------------------------",
+    "12 x Gemischte Vorspeisenplatte",
+    "für zwei Personen mit Fladenbrot",
+    "    Achtung: starke Allergie",
+    "    gegen Sesam, Erdnüsse und",
+    "    Haselnüsse, bitte frisches",
+    "    Besteck und ein sauberes",
+    "    Brett verwenden",
+    "--------------------------------",
+    "Bitte alles getrennt einpacken",
+    "und beschriften, danke!",
+    "Zusatznotiz ohne Gericht"
+   ],
+   "grid48": [
+    "                     KÜCHE",
+    "",
+    "                      4821",
+    "Lieferando                           Wir liefern",
+    "Eingang 18:10                    Fertig um 18:40",
+    "------------------------------------------------",
+    "12 x Gemischte Vorspeisenplatte für zwei",
+    "Personen mit Fladenbrot",
+    "    Achtung: starke Allergie gegen Sesam,",
+    "    Erdnüsse und Haselnüsse, bitte frisches",
+    "    Besteck und ein sauberes Brett verwenden",
+    "------------------------------------------------",
+    "Bitte alles getrennt einpacken und beschriften,",
+    "danke!",
+    "Zusatznotiz ohne Gericht"
+   ]
+  },
+  {
+   "name": "notes_deleted",
+   "slip": {
+    "platform": "neue_plattform",
+    "number": null,
+    "fulfillment": "unknown",
+    "createdAt": "2026-12-24T17:10:00.000Z",
+    "scheduledFor": null,
+    "readyBy": null,
+    "kitchenNote": null,
+    "otherNotes": null,
+    "reprint": true,
+    "items": [
+     {
+      "name": "Linsensuppe",
+      "quantity": 1,
+      "notes": null,
+      "extras": []
+     }
+    ]
+   },
+   "grid32": [
+    "             KÜCHE",
+    "================================",
+    "           NACHDRUCK",
+    "================================",
+    "",
+    "Lieferplattform",
+    "Eingang 18:10",
+    "--------------------------------",
+    "1 x Linsensuppe",
+    "--------------------------------",
+    "Notizen sind nicht mehr",
+    "gespeichert."
+   ],
+   "grid48": [
+    "                     KÜCHE",
+    "================================================",
+    "                   NACHDRUCK",
+    "================================================",
+    "",
+    "Lieferplattform",
+    "Eingang 18:10",
+    "------------------------------------------------",
+    "1 x Linsensuppe",
+    "------------------------------------------------",
+    "Notizen sind nicht mehr gespeichert."
+   ]
+  }
+ ]
+}

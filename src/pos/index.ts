@@ -221,6 +221,7 @@ export {
   type ShiftSummaryReceipt, type CashMovementReceipt, type ShiftReceipt, type OpenShiftResult, type CashMovementResult,
   type DrawerOpeningsResult, type ShiftReport, type CloseShiftResult,
 } from './schicht-typen.js';
+export { kitchenSlipLayout } from '../receipt/kitchen-slip.js';
 export { type ShiftReceiptLayoutOptions, shiftReceiptLayout, cashMovementLayout } from '../receipt/shift-sheet.js';
 
 // Ausgaben eines Belegs (Belegdetail: Art und Ergebnis -> Beschriftung); dieselben Listen wie an der Wurzel.

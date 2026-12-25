@@ -175,7 +175,7 @@ export function receiptSheet(layout: ReceiptLayout, options: ReceiptSheetOptions
   const block = (z: GridLine): SheetBlock =>
     z.kind === 'qr'
       ? { kind: 'qr', payload: z.qr ?? '', widthFraction: qrSheetWidthFraction(z.qr ?? '', papier, qrGroesse) }
-      : { kind: 'line', text: z.text, bold: z.bold, blank: z.kind === 'space' };
+      : { kind: 'line', text: z.text, bold: z.bold, blank: z.kind === 'space', ...(z.large === true ? { doubleSizeLead: zeichen } : {}) };
 
   const bloecke: SheetBlock[] = [];
   let i = 0;

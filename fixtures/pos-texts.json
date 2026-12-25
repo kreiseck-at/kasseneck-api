@@ -3408,6 +3408,9 @@
     "orders.slip_reprint": {
       "text": "Nachdruck"
     },
+    "orders.slip_received": {
+      "text": "Eingang"
+    },
     "orders.ordered_at": {
       "text": "Bestellt um"
     },

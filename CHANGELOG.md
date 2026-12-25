@@ -12,6 +12,7 @@ Orders from delivery platforms (backend spec 2026-12-15-lieferplattformen). Reas
 - **`platformOrderGroups`, `platformOrderClock`, `platformOrderTimeProposal`, `platformOrderTimes`:** order, clock and times of the list, the same in browser register and app; shared cases in `fixtures/platform-order-cases.json`.
 - **`countPlatformOrdersForDevice` (`./register`):** how many orders wait, for a register nobody is signed in to. Number and time only.
 - **Outcome:** `server_error` on the three writing calls is `outcome: 'unknown'`; send again with the same `idempotencyKey`.
+- **`kitchenSlipLayout(slip)`:** the kitchen slip as line model, notes bold and never shortened, no price, no address. New optional `large` on a text line (double size); no receipt uses it, receipt bytes are unchanged. Shared cases in `fixtures/kitchen-slip-cases.json`.
 - **Labels and sentences** `orders.*`, `settings.order_sound`.
 
 ## 1.60.0 - 2026-12-24

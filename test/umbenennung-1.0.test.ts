@@ -183,7 +183,7 @@ const NACH_1_0 = {
     'orders.seen', 'orders.try_again', 'orders.kitchen', 'orders.delivery', 'orders.ready_at', 'orders.at_guest', 'orders.less',
     'orders.more', 'orders.total', 'orders.fee', 'orders.discount', 'orders.paid_online', 'orders.collect_cash', 'orders.collect_card',
     'orders.collect', 'orders.cash', 'orders.card', 'orders.kitchen_note', 'orders.driver_note', 'orders.phone', 'orders.floor',
-    'orders.door', 'orders.entrance', 'orders.slip', 'orders.slip_print', 'orders.slip_reprint', 'orders.ordered_at',
+    'orders.door', 'orders.entrance', 'orders.slip', 'orders.slip_print', 'orders.slip_reprint', 'orders.slip_received', 'orders.ordered_at',
     'orders.new_one', 'orders.new_many', 'orders.ready_soon', 'orders.check_amount', 'orders.slip_failed', 'orders.sound_blocked',
     'settings.order_sound',
     'delivery.title', 'delivery.list_title', 'delivery.start_without_invoice', 'delivery.expected', 'delivery.counted', 'delivery.open',
@@ -626,7 +626,7 @@ const NEU_SEIT_1_0 = ['receipts/card-sumup-cloud.json', 'receipts/card-sumup-clo
   // Warenkorb parken (1.60.0), byte-gleich aus dem Backend.
   'parked-cart-cases.json',
   // Bestellungen der Lieferplattformen (1.61.0), byte-gleich aus dem Backend.
-  'platform-order-cases.json',
+  'platform-order-cases.json', 'kitchen-slip-cases.json',
   // Papierschnitt am Bon (1.23.0): Prueffaelle und Bytes, gleich im Dart-Zwilling.
   'print-cut-cases.json', ...SCHNITT_FAELLE.cases.map((c) => `expected/print-cut.${c.name}.hex`)];
 

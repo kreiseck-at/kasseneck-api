@@ -1573,6 +1573,7 @@ const BESCHRIFTUNGEN_ROH = {
   'orders.slip': { text: 'Küchenbon' },
   'orders.slip_print': { text: 'Küchenbon drucken' },
   'orders.slip_reprint': { text: 'Nachdruck' },
+  'orders.slip_received': { text: 'Eingang' },
   'orders.ordered_at': { text: 'Bestellt um' },
   'orders.new_one': { text: '1 neue Bestellung' },
   'orders.new_many': { text: '{count} neue Bestellungen', placeholders: ['count'] },
