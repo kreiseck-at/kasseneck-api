@@ -4,7 +4,7 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.61.0 - unveröffentlicht
+## 1.61.0 - 2026-12-25
 
 Orders from delivery platforms (backend spec 2026-12-15-lieferplattformen). Reason: a kitchen that sells on Lieferando, Wolt, Uber Eats or foodora works through one tablet per platform; the register now takes these orders in one list. Additive: every existing call, result and golden stays.
 
