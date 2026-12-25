@@ -278,6 +278,7 @@ export function escPosLayoutResult(
         break;
       case 'line':
         if (block.blank) escPosFeed(doc, 1);
+        else if (block.doubleSizeLead !== undefined) escPosText(doc, block.text.trim(), { styles: { align: 'center', bold: block.bold, width: 2, height: 2 } });
         else escPosText(doc, block.text.trimEnd(), { styles: { align: 'left', bold: block.bold } });
         break;
     }

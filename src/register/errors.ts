@@ -55,6 +55,7 @@ export const REGISTER_ERROR_CODES = Object.freeze([
   'login_unavailable',
   'method_not_allowed',
   'mfa_required',
+  'module_inactive',
   'not_found',
   'pairing_code_expired',
   'pairing_code_unknown',

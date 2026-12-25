@@ -36,6 +36,8 @@ export interface GridLine {
   tone?: LayoutBannerTone;
   /** Bei `qr`: die Nutzlast. */
   qr?: string;
+  /** Der Text der Zeile steht doppelt gross und mittig; er hat dann hoechstens die halbe Zeilenlaenge. */
+  large?: boolean;
 }
 
 export interface ReceiptGrid {
@@ -88,6 +90,10 @@ export function renderReceiptGrid(layout: ReceiptLayout, options: RenderReceiptG
   for (const z of layout.lines as LayoutLine[]) {
     switch (z.kind) {
       case 'text': {
+        if (z.large === true) {
+          for (const t of wrapText(z.text, Math.floor(zeichen / 2))) lines.push({ text: ausrichten(t, zeichen, 'center'), kind: 'text', bold: z.bold, large: true });
+          break;
+        }
         // Haengender Einzug: ein linksbuendiger Text mit fuehrenden Leerzeichen
         // (Vermerke unter einer Gutscheinzeile, „  Grund: …“) bricht mit
         // demselben Einzug um, auf 32 wie auf 48 Zeichen. Passt er in eine

@@ -60,6 +60,11 @@ const NACH_1_0 = {
     // Warenkorb parken (1.60.0)
     'parking.in_use', 'parking.in_use_unnamed', 'parking.discard_question', 'parking.gone', 'parking.limit', 'parking.offline_fetch',
     'parking.taken_over', 'parking.maybe_sold', 'parking.locked', 'parking.external_voucher', 'parking.shift_close',
+    // Bestellungen der Lieferplattformen (1.61.0)
+    'orders.none_open', 'orders.none_finished', 'orders.offline',
+    'orders.outcome_unknown', 'orders.sending', 'orders.not_found', 'orders.already_decided', 'orders.expired',
+    'orders.step_not_allowed', 'orders.time_invalid', 'orders.unavailable', 'orders.reject_question', 'orders.cancelled',
+    'orders.payment_first', 'orders.notes_deleted',
     'delivery.none_open', 'delivery.scan_or_search', 'delivery.counted', 'delivery.not_expected', 'delivery.unknown_code', 'delivery.count_failed',
     'delivery.outcome_unknown', 'delivery.reason_missing', 'delivery.without_invoice_hint', 'delivery.close_complete_confirm', 'delivery.closed_partial',
     'delivery.closed_complete', 'delivery.booking_failed', 'delivery.code_learned',
@@ -168,6 +173,19 @@ const NACH_1_0 = {
     // Warenkorb parken (1.60.0)
     'parking.park', 'parking.title', 'parking.more', 'parking.less', 'parking.continue', 'parking.discard', 'parking.not_sent', 'parking.held_by', 'parking.held',
     'settings.park_carts', 'settings.park_carts_hint',
+    // Bestellungen der Lieferplattformen (1.61.0)
+    'orders.title', 'orders.tab_open', 'orders.tab_finished', 'orders.group_new', 'orders.group_in_progress', 'orders.group_later',
+    'orders.group_waiting', 'orders.group_done', 'orders.show_column', 'orders.hide_column', 'orders.platform_other', 'orders.new',
+    'orders.time_left', 'orders.waiting_since', 'orders.late', 'orders.minutes', 'orders.more_items', 'orders.delivery_minutes',
+    'orders.we_deliver', 'orders.courier', 'orders.pickup', 'orders.dine_in', 'orders.who_delivers', 'orders.preorder',
+    'orders.accept', 'orders.reject', 'orders.reject_reason', 'orders.ready', 'orders.picked_up', 'orders.in_delivery',
+    'orders.delivered', 'orders.rejected', 'orders.expired', 'orders.cancelled', 'orders.do_not_cook', 'orders.undo', 'orders.close',
+    'orders.seen', 'orders.try_again', 'orders.kitchen', 'orders.delivery', 'orders.ready_at', 'orders.at_guest', 'orders.less',
+    'orders.more', 'orders.total', 'orders.fee', 'orders.discount', 'orders.paid_online', 'orders.collect_cash', 'orders.collect_card',
+    'orders.collect', 'orders.cash', 'orders.card', 'orders.kitchen_note', 'orders.driver_note', 'orders.phone', 'orders.floor',
+    'orders.door', 'orders.entrance', 'orders.slip', 'orders.slip_print', 'orders.slip_reprint', 'orders.slip_received', 'orders.ordered_at',
+    'orders.new_one', 'orders.new_many', 'orders.ready_soon', 'orders.check_amount', 'orders.slip_failed', 'orders.sound_blocked',
+    'settings.order_sound',
     'delivery.title', 'delivery.list_title', 'delivery.start_without_invoice', 'delivery.expected', 'delivery.counted', 'delivery.open',
     'delivery.not_expected', 'delivery.unknown_codes', 'delivery.batch', 'delivery.expires_on', 'delivery.close_partial', 'delivery.close_complete',
     'delivery.assign_code', 'delivery.void', 'delivery.resend', 'delivery.last_scans', 'delivery.unconfirmed', 'delivery.status_open',
@@ -607,6 +625,8 @@ const NEU_SEIT_1_0 = ['receipts/card-sumup-cloud.json', 'receipts/card-sumup-clo
   'customer-on-receipt-cases.json',
   // Warenkorb parken (1.60.0), byte-gleich aus dem Backend.
   'parked-cart-cases.json',
+  // Bestellungen der Lieferplattformen (1.61.0), byte-gleich aus dem Backend.
+  'platform-order-cases.json', 'kitchen-slip-cases.json',
   // Papierschnitt am Bon (1.23.0): Prueffaelle und Bytes, gleich im Dart-Zwilling.
   'print-cut-cases.json', ...SCHNITT_FAELLE.cases.map((c) => `expected/print-cut.${c.name}.hex`)];
 

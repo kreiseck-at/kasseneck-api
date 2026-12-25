@@ -1,0 +1,706 @@
+{
+  "_purpose": "Bestellungen der Lieferplattformen: Uhr, Zeitvorschlag, gesendete Zeit und Gruppen am Kästchen. Vertrag zwischen Server (Zeitfenster in lieferplattform-entscheidung.js), npm-Paket und Dart-Paket; beide Seiten ändern. Jede Bestellung ist `base` mit den genannten Feldern darüber.",
+  "now": "2026-12-24T17:00:00.000Z",
+  "locations": [
+    {
+      "locationId": "loc_1",
+      "name": "Bäckerei Kornblum",
+      "automaticAcceptance": false,
+      "kitchenMinutes": 20,
+      "deliveryMinutes": 12
+    }
+  ],
+  "base": {
+    "id": "a",
+    "platform": "lieferando",
+    "locationId": "loc_1",
+    "status": "pending",
+    "nextSteps": [
+      {
+        "step": "accept",
+        "timeChangeAllowed": true
+      },
+      {
+        "step": "reject",
+        "timeChangeAllowed": false
+      }
+    ],
+    "fulfillment": "pickup",
+    "createdAt": "2026-12-24T16:59:00.000Z",
+    "acceptBy": null,
+    "scheduledFor": null,
+    "readyAt": null,
+    "deliverAt": null,
+    "readyBy": null,
+    "items": [
+      {
+        "quantity": 2
+      }
+    ],
+    "report": "none"
+  },
+  "clock": [
+    {
+      "name": "Frist: noch 4:12",
+      "order": {
+        "acceptBy": "2026-12-24T17:04:12.000Z"
+      },
+      "expected": {
+        "kind": "countdown",
+        "seconds": 252
+      }
+    },
+    {
+      "name": "Frist: letzte Sekunde",
+      "order": {
+        "acceptBy": "2026-12-24T17:00:01.000Z"
+      },
+      "expected": {
+        "kind": "countdown",
+        "seconds": 1
+      }
+    },
+    {
+      "name": "Frist genau abgelaufen",
+      "order": {
+        "acceptBy": "2026-12-24T17:00:00.000Z"
+      },
+      "expected": {
+        "kind": "countdown",
+        "seconds": 0
+      }
+    },
+    {
+      "name": "Frist vorbei: nie negativ",
+      "order": {
+        "acceptBy": "2026-12-24T16:59:00.000Z"
+      },
+      "expected": {
+        "kind": "countdown",
+        "seconds": 0
+      }
+    },
+    {
+      "name": "foodora ohne Frist zählt hinauf",
+      "order": {
+        "platform": "foodora",
+        "createdAt": "2026-12-24T16:57:30.000Z"
+      },
+      "expected": {
+        "kind": "waiting",
+        "seconds": 150
+      }
+    },
+    {
+      "name": "ohne Frist und ohne Zeitpunkt",
+      "order": {
+        "createdAt": null
+      },
+      "expected": {
+        "kind": "none"
+      }
+    },
+    {
+      "name": "angenommen: Uhrzeit der Küche",
+      "order": {
+        "status": "accepted",
+        "readyBy": "2026-12-24T17:35:00.000Z",
+        "deliverAt": "2026-12-24T17:47:00.000Z"
+      },
+      "expected": {
+        "kind": "time",
+        "at": "2026-12-24T17:35:00.000Z"
+      }
+    },
+    {
+      "name": "Fahrzeit unbekannt: Uhrzeit beim Gast",
+      "order": {
+        "status": "accepted",
+        "deliverAt": "2026-12-24T17:47:00.000Z"
+      },
+      "expected": {
+        "kind": "time",
+        "at": "2026-12-24T17:47:00.000Z"
+      }
+    },
+    {
+      "name": "genau zur Zeit",
+      "order": {
+        "status": "accepted",
+        "readyBy": "2026-12-24T17:00:00.000Z"
+      },
+      "expected": {
+        "kind": "time",
+        "at": "2026-12-24T17:00:00.000Z"
+      }
+    },
+    {
+      "name": "59 Sekunden drüber zählt noch nicht",
+      "order": {
+        "status": "accepted",
+        "readyBy": "2026-12-24T16:59:01.000Z"
+      },
+      "expected": {
+        "kind": "time",
+        "at": "2026-12-24T16:59:01.000Z"
+      }
+    },
+    {
+      "name": "eine Minute drüber",
+      "order": {
+        "status": "accepted",
+        "readyBy": "2026-12-24T16:59:00.000Z"
+      },
+      "expected": {
+        "kind": "late",
+        "minutes": 1
+      }
+    },
+    {
+      "name": "drei Minuten drüber",
+      "order": {
+        "status": "accepted",
+        "readyBy": "2026-12-24T16:56:30.000Z"
+      },
+      "expected": {
+        "kind": "late",
+        "minutes": 3
+      }
+    },
+    {
+      "name": "eigener Fahrer: auch fertig noch zu spät",
+      "order": {
+        "status": "ready",
+        "fulfillment": "delivery_by_merchant",
+        "readyBy": "2026-12-24T16:50:00.000Z"
+      },
+      "expected": {
+        "kind": "late",
+        "minutes": 10
+      }
+    },
+    {
+      "name": "Kurier: fertig ist nie zu spät",
+      "order": {
+        "status": "ready",
+        "fulfillment": "delivery_by_courier",
+        "readyBy": "2026-12-24T16:50:00.000Z"
+      },
+      "expected": {
+        "kind": "time",
+        "at": "2026-12-24T16:50:00.000Z"
+      }
+    },
+    {
+      "name": "unterwegs ist nie zu spät",
+      "order": {
+        "status": "in_delivery",
+        "fulfillment": "delivery_by_merchant",
+        "readyBy": "2026-12-24T16:50:00.000Z"
+      },
+      "expected": {
+        "kind": "time",
+        "at": "2026-12-24T16:50:00.000Z"
+      }
+    },
+    {
+      "name": "angenommen ohne jede Zeit",
+      "order": {
+        "status": "accepted"
+      },
+      "expected": {
+        "kind": "none"
+      }
+    }
+  ],
+  "timeProposal": [
+    {
+      "name": "15 Portionen: Vorschlag",
+      "order": {
+        "items": [
+          {
+            "quantity": 10
+          },
+          {
+            "quantity": 5
+          }
+        ],
+        "fulfillment": "delivery_by_merchant"
+      },
+      "expected": {
+        "fixed": false,
+        "kitchenMinutes": 20,
+        "deliveryMinutes": 12
+      }
+    },
+    {
+      "name": "16 Portionen: Auswahl",
+      "order": {
+        "items": [
+          {
+            "quantity": 16
+          }
+        ],
+        "fulfillment": "delivery_by_merchant"
+      },
+      "expected": {
+        "fixed": false,
+        "kitchenMinutes": null,
+        "deliveryMinutes": 12
+      }
+    },
+    {
+      "name": "Abholung: keine Fahrt",
+      "order": {
+        "fulfillment": "pickup"
+      },
+      "expected": {
+        "fixed": false,
+        "kitchenMinutes": 20,
+        "deliveryMinutes": null
+      }
+    },
+    {
+      "name": "Kurier: keine Fahrt",
+      "order": {
+        "fulfillment": "delivery_by_courier"
+      },
+      "expected": {
+        "fixed": false,
+        "kitchenMinutes": 20,
+        "deliveryMinutes": null
+      }
+    },
+    {
+      "name": "Lieferart unbekannt: mit Fahrt, wie der Server",
+      "order": {
+        "fulfillment": "unknown"
+      },
+      "expected": {
+        "fixed": false,
+        "kitchenMinutes": 20,
+        "deliveryMinutes": 12
+      }
+    },
+    {
+      "name": "vorbestellt: Zeit steht fest",
+      "order": {
+        "scheduledFor": "2026-12-24T19:00:00.000Z"
+      },
+      "expected": {
+        "fixed": true,
+        "kitchenMinutes": null,
+        "deliveryMinutes": null
+      }
+    },
+    {
+      "name": "Plattform lässt keine Zeit zu",
+      "order": {
+        "nextSteps": [
+          {
+            "step": "accept",
+            "timeChangeAllowed": false
+          }
+        ]
+      },
+      "expected": {
+        "fixed": true,
+        "kitchenMinutes": null,
+        "deliveryMinutes": null
+      }
+    }
+  ],
+  "times": [
+    {
+      "name": "wir liefern: Zeit beim Gast",
+      "order": {
+        "fulfillment": "delivery_by_merchant"
+      },
+      "choice": {
+        "kitchenMinutes": 20,
+        "deliveryMinutes": 12
+      },
+      "expected": {
+        "deliverAt": "2026-12-24T17:32:00.000Z"
+      }
+    },
+    {
+      "name": "Abholung: fertig um",
+      "order": {
+        "fulfillment": "pickup"
+      },
+      "choice": {
+        "kitchenMinutes": 20,
+        "deliveryMinutes": 12
+      },
+      "expected": {
+        "readyAt": "2026-12-24T17:20:00.000Z"
+      }
+    },
+    {
+      "name": "Kurier: fertig um",
+      "order": {
+        "fulfillment": "delivery_by_courier"
+      },
+      "choice": {
+        "kitchenMinutes": 20,
+        "deliveryMinutes": null
+      },
+      "expected": {
+        "readyAt": "2026-12-24T17:20:00.000Z"
+      }
+    },
+    {
+      "name": "Lieferart unbekannt: beim Gast",
+      "order": {
+        "fulfillment": "unknown"
+      },
+      "choice": {
+        "kitchenMinutes": 20,
+        "deliveryMinutes": 12
+      },
+      "expected": {
+        "deliverAt": "2026-12-24T17:32:00.000Z"
+      }
+    },
+    {
+      "name": "wir liefern, Fahrt unbekannt: keine Zeit",
+      "order": {
+        "fulfillment": "delivery_by_merchant"
+      },
+      "choice": {
+        "kitchenMinutes": 20,
+        "deliveryMinutes": null
+      },
+      "expected": {}
+    },
+    {
+      "name": "ohne Küchenzeit: keine Zeit",
+      "order": {
+        "fulfillment": "pickup"
+      },
+      "choice": {
+        "kitchenMinutes": null,
+        "deliveryMinutes": null
+      },
+      "expected": {}
+    },
+    {
+      "name": "null Minuten: zwei Minuten Luft",
+      "order": {
+        "fulfillment": "pickup"
+      },
+      "choice": {
+        "kitchenMinutes": 0,
+        "deliveryMinutes": null
+      },
+      "expected": {
+        "readyAt": "2026-12-24T17:02:00.000Z"
+      }
+    },
+    {
+      "name": "drei Stunden: zwei Minuten Luft vor der Grenze des Servers",
+      "order": {
+        "fulfillment": "pickup"
+      },
+      "choice": {
+        "kitchenMinutes": 180,
+        "deliveryMinutes": null
+      },
+      "expected": {
+        "readyAt": "2026-12-24T19:58:00.000Z"
+      }
+    },
+    {
+      "name": "über drei Stunden: gedeckelt",
+      "order": {
+        "fulfillment": "delivery_by_merchant"
+      },
+      "choice": {
+        "kitchenMinutes": 120,
+        "deliveryMinutes": 90
+      },
+      "expected": {
+        "deliverAt": "2026-12-24T19:58:00.000Z"
+      }
+    },
+    {
+      "name": "vorbestellt: keine Zeit",
+      "order": {
+        "scheduledFor": "2026-12-24T19:00:00.000Z",
+        "fulfillment": "pickup"
+      },
+      "choice": {
+        "kitchenMinutes": 20,
+        "deliveryMinutes": null
+      },
+      "expected": {}
+    }
+  ],
+  "groups": [
+    {
+      "name": "neue nach Frist, ohne Frist zuletzt",
+      "now": "2026-12-24T17:00:00.000Z",
+      "orders": [
+        {
+          "id": "a",
+          "platform": "foodora"
+        },
+        {
+          "id": "b",
+          "acceptBy": "2026-12-24T17:04:00.000Z"
+        },
+        {
+          "id": "c",
+          "acceptBy": "2026-12-24T17:02:00.000Z"
+        }
+      ],
+      "keepCancelled": [],
+      "expected": {
+        "fresh": [
+          "c",
+          "b",
+          "a"
+        ],
+        "inProgress": [],
+        "later": [],
+        "waiting": [],
+        "done": []
+      }
+    },
+    {
+      "name": "zu spät zuerst, dann nach Zeit, ohne Zeit zuletzt",
+      "now": "2026-12-24T17:00:00.000Z",
+      "orders": [
+        {
+          "id": "a",
+          "status": "accepted"
+        },
+        {
+          "id": "b",
+          "status": "accepted",
+          "readyBy": "2026-12-24T17:30:00.000Z"
+        },
+        {
+          "id": "c",
+          "status": "accepted",
+          "readyBy": "2026-12-24T17:10:00.000Z"
+        },
+        {
+          "id": "d",
+          "status": "accepted",
+          "readyBy": "2026-12-24T16:57:00.000Z"
+        },
+        {
+          "id": "e",
+          "status": "accepted",
+          "readyBy": "2026-12-24T16:40:00.000Z"
+        }
+      ],
+      "keepCancelled": [],
+      "expected": {
+        "fresh": [],
+        "inProgress": [
+          "e",
+          "d",
+          "c",
+          "b",
+          "a"
+        ],
+        "later": [],
+        "waiting": [],
+        "done": []
+      }
+    },
+    {
+      "name": "Vorbestellung: bis Küchenzeit vor „Fertig um“ später",
+      "now": "2026-12-24T17:00:00.000Z",
+      "orders": [
+        {
+          "id": "a",
+          "status": "accepted",
+          "scheduledFor": "2026-12-24T17:40:00.000Z",
+          "readyBy": "2026-12-24T17:20:01.000Z"
+        },
+        {
+          "id": "b",
+          "status": "accepted",
+          "scheduledFor": "2026-12-24T17:40:00.000Z",
+          "readyBy": "2026-12-24T17:20:00.000Z"
+        }
+      ],
+      "keepCancelled": [],
+      "expected": {
+        "fresh": [],
+        "inProgress": [
+          "b"
+        ],
+        "later": [
+          "a"
+        ],
+        "waiting": [],
+        "done": []
+      }
+    },
+    {
+      "name": "Vorbestellung über Mitternacht",
+      "now": "2026-12-24T22:50:00.000Z",
+      "orders": [
+        {
+          "id": "a",
+          "status": "accepted",
+          "scheduledFor": "2026-12-25T00:05:00.000Z",
+          "readyBy": "2026-12-24T23:53:00.000Z"
+        },
+        {
+          "id": "b",
+          "status": "accepted",
+          "scheduledFor": "2026-12-24T23:20:00.000Z",
+          "readyBy": "2026-12-24T23:08:00.000Z"
+        }
+      ],
+      "keepCancelled": [],
+      "expected": {
+        "fresh": [],
+        "inProgress": [
+          "b"
+        ],
+        "later": [
+          "a"
+        ],
+        "waiting": [],
+        "done": []
+      }
+    },
+    {
+      "name": "Zeitumstellung: gerechnet wird in echten Minuten",
+      "now": "2027-03-28T00:50:00.000Z",
+      "orders": [
+        {
+          "id": "a",
+          "status": "accepted",
+          "scheduledFor": "2027-03-28T01:30:00.000Z",
+          "readyBy": "2027-03-28T01:18:00.000Z"
+        },
+        {
+          "id": "b",
+          "status": "accepted",
+          "scheduledFor": "2027-03-28T01:20:00.000Z",
+          "readyBy": "2027-03-28T01:08:00.000Z"
+        }
+      ],
+      "keepCancelled": [],
+      "expected": {
+        "fresh": [],
+        "inProgress": [
+          "b"
+        ],
+        "later": [
+          "a"
+        ],
+        "waiting": [],
+        "done": []
+      }
+    },
+    {
+      "name": "fertig und unterwegs warten, Rest ist erledigt, jüngste zuerst",
+      "now": "2026-12-24T17:00:00.000Z",
+      "orders": [
+        {
+          "id": "a",
+          "status": "ready",
+          "readyBy": "2026-12-24T17:05:00.000Z"
+        },
+        {
+          "id": "b",
+          "status": "in_delivery",
+          "readyBy": "2026-12-24T17:01:00.000Z"
+        },
+        {
+          "id": "c",
+          "status": "delivered",
+          "createdAt": "2026-12-24T15:00:00.000Z"
+        },
+        {
+          "id": "d",
+          "status": "picked_up",
+          "createdAt": "2026-12-24T16:00:00.000Z"
+        },
+        {
+          "id": "e",
+          "status": "rejected",
+          "createdAt": "2026-12-24T14:00:00.000Z"
+        },
+        {
+          "id": "f",
+          "status": "expired",
+          "createdAt": "2026-12-24T13:00:00.000Z"
+        }
+      ],
+      "keepCancelled": [],
+      "expected": {
+        "fresh": [],
+        "inProgress": [],
+        "later": [],
+        "waiting": [
+          "b",
+          "a"
+        ],
+        "done": [
+          "d",
+          "c",
+          "e",
+          "f"
+        ]
+      }
+    },
+    {
+      "name": "Storno bleibt in Arbeit, bis es weggetippt ist",
+      "now": "2026-12-24T17:00:00.000Z",
+      "orders": [
+        {
+          "id": "a",
+          "status": "cancelled"
+        },
+        {
+          "id": "b",
+          "status": "cancelled"
+        }
+      ],
+      "keepCancelled": [
+        "a"
+      ],
+      "expected": {
+        "fresh": [],
+        "inProgress": [
+          "a"
+        ],
+        "later": [],
+        "waiting": [],
+        "done": [
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "unbekannter Stand bleibt sichtbar in Arbeit",
+      "now": "2026-12-24T17:00:00.000Z",
+      "orders": [
+        {
+          "id": "a",
+          "status": "unknown"
+        }
+      ],
+      "keepCancelled": [],
+      "expected": {
+        "fresh": [],
+        "inProgress": [
+          "a"
+        ],
+        "later": [],
+        "waiting": [],
+        "done": []
+      }
+    }
+  ]
+}

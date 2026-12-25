@@ -1398,6 +1398,34 @@ A parked cart is not a receipt: it has no number and no signature. All calls can
 be sent again safely; `parkCart` needs the **same** `idempotencyKey` for that.
 Discounts, tips and redeemed vouchers are not part of a parked cart.
 
+**Orders from delivery platforms.** Lieferando, Wolt, Uber Eats and foodora in one
+list, on the register path. Needs the module (otherwise `module_inactive`).
+
+```ts
+import {
+  listPlatformOrders, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip,
+  platformOrderGroups, platformOrderTimeProposal, platformOrderTimes, getPlatformOrder, isPosError,
+} from '@kreiseck/kasseneck-api/pos';
+
+const list = await listPlatformOrders(transport, { since: version });      // about every 10 seconds
+if (!list.unchanged) orders = list.orders;                                 // `locations` are always current
+const { fresh } = platformOrderGroups(orders, list.locations, Date.now());
+
+const order = fresh[0];
+const { kitchenMinutes, deliveryMinutes } = platformOrderTimeProposal(order, list.locations[0]);
+const times = platformOrderTimes(order, { kitchenMinutes: kitchenMinutes ?? 30, deliveryMinutes }, Date.now());
+try {
+  await decidePlatformOrder(transport, { id: order.id, decision: 'accept', idempotencyKey, ...times });
+} catch (e) {
+  if (isPosError(e, 'platform_order_already_decided')) show(await getPlatformOrder(transport, { id: order.id })); // somebody else was faster
+}
+```
+
+Buttons follow `nextSteps`, never a fixed list. `toCollectCents: null` means the
+platform does not say what is still to be collected; do not show 0. Every writing
+call can be sent again with the **same** `idempotencyKey`. Automatic acceptance
+works only while a signed-in register keeps asking.
+
 `stockViewOf(perms)` (also exported from the package root) tells whether a
 register user may see locations and quantities: a missing `stockView` counts
 as granted, only an explicit `false` blocks it, and the other stock

@@ -1,8 +1,8 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "8584fb8f0de5e92569b3dcac5d1499467ec5886d22e75a4fc3ec53f22a894d28",
-    "inputsSha256": "8936b314a8d625c286ca885aadcd4a8aec04ae2a8904eb2d8277ba27b5a17953",
+    "sha256": "cdfa9a1f0480149089c2f5dcc2235fb94f4ea91e13642b585875237b9eef7f32",
+    "inputsSha256": "fd007028219e8fff70c84a50b516037752532f731485ea7e10b97e4ae69230d3",
     "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
     "inputs": [
       "docs/api/fehlercodes.json",
@@ -412,7 +412,10 @@
       "changeTaxiPin",
       "listPlatformOrders",
       "getPlatformOrder",
-      "decidePlatformOrder"
+      "decidePlatformOrder",
+      "advancePlatformOrder",
+      "claimPlatformOrderSlip",
+      "countPlatformOrdersForDevice"
     ],
     "registerInternal": [
       "pairRegisterDevice",
@@ -502,13 +505,17 @@
       "changeTaxiPin",
       "listPlatformOrders",
       "getPlatformOrder",
-      "decidePlatformOrder"
+      "decidePlatformOrder",
+      "advancePlatformOrder",
+      "claimPlatformOrderSlip",
+      "countPlatformOrdersForDevice"
     ],
     "withSchema": [
       "activateCashregister",
       "activateTaxiSession",
       "addMyCustomerNote",
       "addVariant",
+      "advancePlatformOrder",
       "blockMyVoucher",
       "cancelCardReaderPayment",
       "cancelInvoice",
@@ -519,6 +526,7 @@
       "checkPartnerCustomerEmail",
       "checkTaxiPin",
       "checkVoucher",
+      "claimPlatformOrderSlip",
       "claimTerminal",
       "closeInboundDelivery",
       "closeMyInboundDelivery",
@@ -527,6 +535,7 @@
       "closeTaxiSession",
       "completeParkedCart",
       "correctMyVoucher",
+      "countPlatformOrdersForDevice",
       "createArticle",
       "createCreditNote",
       "createCustomer",
@@ -3061,6 +3070,7 @@
       "pin_required",
       "platform_order_already_decided",
       "platform_order_not_found",
+      "platform_step_not_allowed",
       "position_not_found",
       "print_job_not_found",
       "print_layout_failed",
@@ -4283,6 +4293,33 @@
         "platform_unavailable",
         "server_error",
         "validation"
+      ],
+      "advancePlatformOrder": [
+        "cashregister_not_assigned",
+        "module_inactive",
+        "not_permitted",
+        "platform_order_not_found",
+        "platform_step_not_allowed",
+        "platform_time_invalid",
+        "platform_unavailable",
+        "server_error",
+        "validation"
+      ],
+      "claimPlatformOrderSlip": [
+        "cashregister_not_assigned",
+        "module_inactive",
+        "not_permitted",
+        "platform_order_not_found",
+        "platform_step_not_allowed",
+        "server_error",
+        "validation"
+      ],
+      "countPlatformOrdersForDevice": [
+        "device_not_paired",
+        "method_not_allowed",
+        "module_inactive",
+        "server_error",
+        "validation"
       ]
     }
   },
@@ -4343,6 +4380,7 @@
         }
       }
     },
+    "advancePlatformOrder": {},
     "blockMyVoucher": {
       "params": {
         "reason": "grund"
@@ -4691,6 +4729,7 @@
         }
       }
     },
+    "claimPlatformOrderSlip": {},
     "claimTerminal": {},
     "closeInboundDelivery": {
       "paramWerte": {
@@ -4858,6 +4897,7 @@
         }
       }
     },
+    "countPlatformOrdersForDevice": {},
     "createArticle": {
       "data": {
         "article": {

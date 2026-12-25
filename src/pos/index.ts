@@ -160,6 +160,17 @@ export {
   parkedCartHolder, parkedCartTotalCents, parkedCartItemCount, posParkCartsEnabled,
 } from './parken.js';
 
+// Bestellungen der Lieferplattformen (1.61.0): lesen, annehmen, weitermelden, Kuechenbon; dazu die Rechnung fuers Kaestchen.
+export {
+  PLATFORM_ORDER_STATUSES, PLATFORM_ORDER_STEPS, PLATFORM_ORDER_NAMES, PLATFORM_ORDER_MAX_PORTIONS, PLATFORM_ORDER_KITCHEN_CHOICES,
+  type PlatformOrder, type PlatformOrderItem, type PlatformOrderGuest, type PlatformOrderLocation, type PlatformOrderList,
+  type PlatformOrderStatus, type PlatformOrderStep, type PlatformOrderFulfillment, type PlatformOrderReport,
+  type KitchenSlip, type KitchenSlipItem, type PlatformOrderTimes, type DecidePlatformOrderOptions, type AdvancePlatformOrderOptions,
+  type ClaimPlatformOrderSlipOptions, type PlatformOrderClock, type PlatformOrderGroups, type PlatformOrderTimeProposal,
+  listPlatformOrders, getPlatformOrder, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip,
+  platformOrderIsNew, platformOrderLateMinutes, platformOrderClock, platformOrderGroups, platformOrderTimeProposal, platformOrderTimes,
+} from './bestellungen.js';
+
 // Wareneingang an der Kasse (Lieferungen, 1.47.0); die Modelle sind dieselben wie in ./inventory.
 export {
   type ListMyInboundDeliveriesOptions, type GetMyInboundDeliveryOptions, type ListMyInboundDeliveryCountsOptions,
@@ -210,6 +221,7 @@ export {
   type ShiftSummaryReceipt, type CashMovementReceipt, type ShiftReceipt, type OpenShiftResult, type CashMovementResult,
   type DrawerOpeningsResult, type ShiftReport, type CloseShiftResult,
 } from './schicht-typen.js';
+export { kitchenSlipLayout } from '../receipt/kitchen-slip.js';
 export { type ShiftReceiptLayoutOptions, shiftReceiptLayout, cashMovementLayout } from '../receipt/shift-sheet.js';
 
 // Ausgaben eines Belegs (Belegdetail: Art und Ergebnis -> Beschriftung); dieselben Listen wie an der Wurzel.

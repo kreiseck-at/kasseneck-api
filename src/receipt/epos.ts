@@ -150,6 +150,12 @@ export function eposPrintXmlResult(
     switch (block.kind) {
       case 'line':
         if (block.blank) out.push('<feed line="1"/>');
+        else if (block.doubleSizeLead !== undefined) {
+          out.push('<text align="center"/>');
+          out.push(`<text width="2" height="2" em="${String(block.bold)}">${eposXmlEscape(block.text.trim())}&#10;</text>`);
+          out.push('<text width="1" height="1" em="false"/>');
+          out.push('<text align="left"/>');
+        }
         else if (block.bold) { out.push(`<text em="true">${eposXmlEscape(block.text)}&#10;</text>`); out.push('<text em="false"/>'); }
         else out.push(`<text>${eposXmlEscape(block.text)}&#10;</text>`);
         break;

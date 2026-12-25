@@ -326,6 +326,14 @@ const KARTENLESER_UNKLAR_BEI_SERVERFEHLER: ReadonlySet<string> = new Set(['start
  */
 const PARKEN_UNKLAR_BEI_SERVERFEHLER: ReadonlySet<string> = new Set(['parkCart', 'fetchParkedCart', 'completeParkedCart', 'discardParkedCart']);
 
+/**
+ * Bestellungen der Lieferplattformen: `server_error` kann nach dem Speichern der Entscheidung kommen. Noch einmal senden ist
+ * sicher (gleicher `idempotencyKey`), es zaehlt nur einmal.
+ */
+const BESTELLUNG_UNKLAR_BEI_SERVERFEHLER: ReadonlySet<string> = new Set(['decidePlatformOrder', 'advancePlatformOrder', 'claimPlatformOrderSlip']);
+
+const UNKLAR_BEI_SERVERFEHLER = [KARTENLESER_UNKLAR_BEI_SERVERFEHLER, PARKEN_UNKLAR_BEI_SERVERFEHLER, BESTELLUNG_UNKLAR_BEI_SERVERFEHLER];
+
 function ausgangAusCode(
   functionName: string,
   code: string | undefined,
@@ -335,7 +343,7 @@ function ausgangAusCode(
   if (GELDWEGE.has(functionName.split('/')[0]!)) {
     return code !== undefined && GELDWEG_ABGELEHNT.has(code) ? 'rejected' : 'unknown';
   }
-  if ((KARTENLESER_UNKLAR_BEI_SERVERFEHLER.has(functionName) || PARKEN_UNKLAR_BEI_SERVERFEHLER.has(functionName)) && (code === undefined || code === 'server_error')) {
+  if (UNKLAR_BEI_SERVERFEHLER.some((menge) => menge.has(functionName)) && (code === undefined || code === 'server_error')) {
     return 'unknown';
   }
   if (code === undefined) return 'rejected';

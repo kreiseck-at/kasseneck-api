@@ -91,6 +91,8 @@ export interface LayoutTextLine {
   text: string;
   align: LayoutAlign;
   bold: boolean;
+  /** Doppelt breit und doppelt hoch, mittig (Nummer am Kuechenbon); nie auf einem Beleg. Steht nur im Bauplan, wenn `true`. */
+  large?: boolean;
 }
 
 /** Eine Zeile aus mehreren Spalten; die Breiten ergeben zusammen 12. */

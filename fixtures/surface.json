@@ -1,5 +1,5 @@
 {
-  "version": "1.60.0",
+  "version": "1.61.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -210,6 +210,12 @@
       "fetchParkedCart",
       "completeParkedCart",
       "discardParkedCart",
+      "listPlatformOrders",
+      "getPlatformOrder",
+      "decidePlatformOrder",
+      "advancePlatformOrder",
+      "claimPlatformOrderSlip",
+      "countPlatformOrdersForDevice",
       "getCardReaderSetup",
       "startCardAccountConnection",
       "disconnectCardAccount",
@@ -456,18 +462,26 @@
       "parkCart",
       "fetchParkedCart",
       "completeParkedCart",
-      "discardParkedCart"
+      "discardParkedCart",
+      "listPlatformOrders",
+      "getPlatformOrder",
+      "decidePlatformOrder",
+      "advancePlatformOrder",
+      "claimPlatformOrderSlip",
+      "countPlatformOrdersForDevice"
     ]
   },
   "unknownOutcomeCalls": [
     "activateCashregister",
     "addMyCustomerNote",
     "addVariant",
+    "advancePlatformOrder",
     "cancelCardReaderPayment",
     "cancelInvoice",
     "cancelReceipt",
     "cancelStocktake",
     "changeStockCondition",
+    "claimPlatformOrderSlip",
     "closeInboundDelivery",
     "closeMyInboundDelivery",
     "closeMyShift",
@@ -487,6 +501,7 @@
     "createVariantGroup",
     "createWebhook",
     "deactivateArticle",
+    "decidePlatformOrder",
     "deleteMyCustomerNote",
     "deletePartnerWebhook",
     "deleteWebhook",
@@ -772,6 +787,7 @@
     "login_unavailable",
     "method_not_allowed",
     "mfa_required",
+    "module_inactive",
     "not_found",
     "pairing_code_expired",
     "pairing_code_unknown",
@@ -1064,6 +1080,32 @@
       "waiting",
       "in_progress"
     ],
+    "platformOrderKitchenChoices": [
+      20,
+      30,
+      45,
+      60
+    ],
+    "platformOrderStatuses": [
+      "pending",
+      "accepted",
+      "rejected",
+      "ready",
+      "picked_up",
+      "in_delivery",
+      "delivered",
+      "cancelled",
+      "expired",
+      "unknown"
+    ],
+    "platformOrderSteps": [
+      "accept",
+      "reject",
+      "ready",
+      "picked_up",
+      "in_delivery",
+      "delivered"
+    ],
     "posBusinessOptionalChoices": [
       "tipKinds",
       "tipStart",
@@ -1190,6 +1232,12 @@
       "parked_carts_disabled",
       "parked_carts_limit",
       "password_change_required",
+      "platform_order_already_decided",
+      "platform_order_expired",
+      "platform_order_not_found",
+      "platform_step_not_allowed",
+      "platform_time_invalid",
+      "platform_unavailable",
       "position_not_found",
       "print_job_not_found",
       "print_layout_failed",

@@ -2,9 +2,9 @@
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
     "default": {
-      "sha256": "fa108cd4ee0a060b55413159ff87748e4a2c44c79ab662cec51d31a84b1adeb8",
+      "sha256": "dd20dc09e9769f392144d18740eb4e276882875c6ea7c3df0f429de0e19cb144",
       "head": [],
-      "inputsSha256": "6fd20d73d241ede59d6887d777aa3120cf283b23c8beacaffe9b67a802bc303e",
+      "inputsSha256": "8dda9acbe49bd1e1806c10bc58fe9139bd180049e0d73f21a268c26e79e6febc",
       "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "342f2d565defe17049d7a06e325a815254fc1138b8d2811fd2b9945e17fb59e2",
+      "sha256": "c4a3fc07f8be138ccf7e03f00362b4fd0a5aae05fcbeaa5de2884e4ab0843435",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "b526ffef5d1eb6722d25424d6fbbc9c3b1632e36f4c87874cc95732a550317c3",
+      "inputsSha256": "16893a90d2446bd9d3cd7f7b2e349d4e96bb287d9d2c02dcf7d8dcb2e4143468",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -2743,7 +2743,7 @@
             "turnoverCounterAES256ICM": "+kPM0FaIk0SfypManHdseA==",
             "signaturePreviousReceipt": "<signatur>",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.00000000000000000000000000000000000000000000000000000000a64bcb18",
+            "fullReceiptId": "k2.EXAMPLEA5875C7CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "kopfId": "auto1",
             "layoutRegeln": 2,
             "payments": [],
@@ -2824,7 +2824,7 @@
             "turnoverCounterAES256ICM": "XVyQJUk2DiM4NjAKsiguYw==",
             "signaturePreviousReceipt": "<signatur>",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+            "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "kopfId": "auto1",
             "layoutRegeln": 2,
             "payments": [
@@ -2998,7 +2998,7 @@
             "turnoverCounterAES256ICM": "XVyQJUk2DiM4NjAKsiguYw==",
             "signaturePreviousReceipt": "<signatur>",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+            "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "kopfId": "auto1",
             "layoutRegeln": 2,
             "payments": [
@@ -3196,7 +3196,7 @@
             "turnoverCounterAES256ICM": "XVyQJUk2DiM4NjAKsiguYw==",
             "signaturePreviousReceipt": "<signatur>",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+            "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "kopfId": "auto1",
             "layoutRegeln": 2,
             "payments": [
@@ -3382,7 +3382,7 @@
             "turnoverCounterAES256ICM": "XVyQJUiWDiM4NjAKsiguYw==",
             "signaturePreviousReceipt": "<signatur>",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+            "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "kopfId": "auto1",
             "layoutRegeln": 2,
             "payments": [
@@ -3571,7 +3571,7 @@
             "turnoverCounterAES256ICM": "XVyQJUu2DiM4NjAKsiguYw==",
             "signaturePreviousReceipt": "<signatur>",
             "certificateSerialNumber": "ABC123",
-            "fullReceiptId": "00000000000000000000000000000000.0000000000000000000000000000000000000000000000000000000019d51dc2",
+            "fullReceiptId": "k2.EXAMPLE2D978F60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "kopfId": "auto1",
             "layoutRegeln": 2,
             "payments": [],
@@ -4031,6 +4031,11 @@
       "codebase": "default",
       "cases": {
         "too_often": {
+          "beleg_link_zaehler/2026-09_2": {
+            "mail": {
+              "neu": 6
+            }
+          },
           "rate_limits/belegmail_beleg_a0c02d860c9bded98a03bd0d130a0b6f": {
             "count": 6,
             "windowStart": 1790409600000
@@ -4041,6 +4046,11 @@
           }
         },
         "sending_failed": {
+          "beleg_link_zaehler/2026-09_2": {
+            "mail": {
+              "neu": 1
+            }
+          },
           "rate_limits/belegmail_beleg_a0c02d860c9bded98a03bd0d130a0b6f": {
             "count": 1,
             "windowStart": 1790409600000
@@ -4051,6 +4061,11 @@
           }
         },
         "success_cashregister": {
+          "beleg_link_zaehler/2026-09_2": {
+            "mail": {
+              "neu": 1
+            }
+          },
           "rate_limits/belegmail_beleg_a0c02d860c9bded98a03bd0d130a0b6f": {
             "count": 1,
             "windowStart": 1790409600000
@@ -4080,6 +4095,11 @@
           }
         },
         "success_device": {
+          "beleg_link_zaehler/2026-09_2": {
+            "mail": {
+              "neu": 1
+            }
+          },
           "rate_limits/belegmail_beleg_a0c02d860c9bded98a03bd0d130a0b6f": {
             "count": 1,
             "windowStart": 1790409600000
@@ -14185,6 +14205,281 @@
               "tag": "2026-09-26",
               "anzahl": 1
             }
+          }
+        }
+      }
+    },
+    "claimPlatformOrderSlip": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/plattform_bestellungen/00000000-0000-4000-8000-000000000001": {
+            "plattform": "Development",
+            "plattformId": "00000000-0000-4000-8000-000000800001",
+            "nummer": "T-000001",
+            "status": "acceptedByPOS",
+            "offen": true,
+            "schritte": [
+              {
+                "stand": "fetchedByPOS",
+                "zeit": false
+              },
+              {
+                "stand": "rejectedByPOS",
+                "zeit": false
+              },
+              {
+                "stand": "acceptedByPOS",
+                "zeit": true
+              },
+              {
+                "stand": "preparing",
+                "zeit": true
+              },
+              {
+                "stand": "ready",
+                "zeit": true
+              },
+              {
+                "stand": "pickedUp",
+                "zeit": true
+              },
+              {
+                "stand": "inDelivery",
+                "zeit": true
+              },
+              {
+                "stand": "delivered",
+                "zeit": false
+              }
+            ],
+            "erstelltMs": 1797332400000,
+            "geaendertMs": 1797332400095,
+            "fristMs": null,
+            "vorbestellung": false,
+            "art": "abholung",
+            "liefert": "kunde",
+            "zeitMs": 1797333600000,
+            "tisch": null,
+            "positionen": [
+              {
+                "id": "00000000-0000-4000-8000-000000005001",
+                "elternId": null,
+                "artikelId": "artikel-1",
+                "plattformArtikelId": "artikel-1",
+                "name": "Falafel-Teller",
+                "menge": 1,
+                "einzelCents": 1090,
+                "summeCents": 1090,
+                "steuersatz": null,
+                "pfandCents": null,
+                "notiz": false
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000005002",
+                "elternId": "00000000-0000-4000-8000-000000005001",
+                "artikelId": "artikel-2",
+                "plattformArtikelId": "artikel-2",
+                "name": "Extra Hummus",
+                "menge": 1,
+                "einzelCents": 150,
+                "summeCents": 150,
+                "steuersatz": null,
+                "pfandCents": null,
+                "notiz": false
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000005003",
+                "elternId": null,
+                "artikelId": "artikel-3",
+                "plattformArtikelId": "artikel-3",
+                "name": "Mango-Lassi",
+                "menge": 1,
+                "einzelCents": 350,
+                "summeCents": 350,
+                "steuersatz": null,
+                "pfandCents": null,
+                "notiz": false
+              }
+            ],
+            "gebuehren": [],
+            "rabatte": [],
+            "zahlungen": [
+              {
+                "art": "CARD",
+                "vorOrt": false,
+                "gutschein": false,
+                "cents": 1590
+              }
+            ],
+            "betragCents": 1590,
+            "pfandCents": null,
+            "kurier": null,
+            "anbindungId": "cccccccccccccccccccccccccccccccccccccccc",
+            "siteId": "00000000-0000-4000-8000-000000900001",
+            "empfangenMs": 1790409540000,
+            "weg": "webhook",
+            "aktualisiertMs": 1790409600000,
+            "stand": 2,
+            "entscheidung": {
+              "art": "annehmen",
+              "vorgang": "kasse1-vorgang-1",
+              "von": "kasse",
+              "kasse": null,
+              "am": 1790409570000,
+              "zeitGesendetMs": null,
+              "grund": null,
+              "gemeldet": "bestaetigt",
+              "versuche": 1,
+              "letzterVersuchMs": 1790409570000,
+              "endeMs": 1790410140000
+            },
+            "bonGedruckt": {
+              "kasse": "KASSE1",
+              "vorgang": "kasse1-bon-1",
+              "am": 1790409600000,
+              "nachdrucke": 0,
+              "letzterNachdruck": null
+            }
+          },
+          "users/kw_betrieb1/plattform_stand/aktuell": {
+            "nr": 3,
+            "geaendertMs": 1790409600000
+          }
+        },
+        "success_reprint": {
+          "users/kw_betrieb1/plattform_bestellungen/00000000-0000-4000-8000-000000000001": {
+            "plattform": "Development",
+            "plattformId": "00000000-0000-4000-8000-000000800001",
+            "nummer": "T-000001",
+            "status": "acceptedByPOS",
+            "offen": true,
+            "schritte": [
+              {
+                "stand": "fetchedByPOS",
+                "zeit": false
+              },
+              {
+                "stand": "rejectedByPOS",
+                "zeit": false
+              },
+              {
+                "stand": "acceptedByPOS",
+                "zeit": true
+              },
+              {
+                "stand": "preparing",
+                "zeit": true
+              },
+              {
+                "stand": "ready",
+                "zeit": true
+              },
+              {
+                "stand": "pickedUp",
+                "zeit": true
+              },
+              {
+                "stand": "inDelivery",
+                "zeit": true
+              },
+              {
+                "stand": "delivered",
+                "zeit": false
+              }
+            ],
+            "erstelltMs": 1797332400000,
+            "geaendertMs": 1797332400095,
+            "fristMs": null,
+            "vorbestellung": false,
+            "art": "abholung",
+            "liefert": "kunde",
+            "zeitMs": 1797333600000,
+            "tisch": null,
+            "positionen": [
+              {
+                "id": "00000000-0000-4000-8000-000000005001",
+                "elternId": null,
+                "artikelId": "artikel-1",
+                "plattformArtikelId": "artikel-1",
+                "name": "Falafel-Teller",
+                "menge": 1,
+                "einzelCents": 1090,
+                "summeCents": 1090,
+                "steuersatz": null,
+                "pfandCents": null,
+                "notiz": false
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000005002",
+                "elternId": "00000000-0000-4000-8000-000000005001",
+                "artikelId": "artikel-2",
+                "plattformArtikelId": "artikel-2",
+                "name": "Extra Hummus",
+                "menge": 1,
+                "einzelCents": 150,
+                "summeCents": 150,
+                "steuersatz": null,
+                "pfandCents": null,
+                "notiz": false
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000005003",
+                "elternId": null,
+                "artikelId": "artikel-3",
+                "plattformArtikelId": "artikel-3",
+                "name": "Mango-Lassi",
+                "menge": 1,
+                "einzelCents": 350,
+                "summeCents": 350,
+                "steuersatz": null,
+                "pfandCents": null,
+                "notiz": false
+              }
+            ],
+            "gebuehren": [],
+            "rabatte": [],
+            "zahlungen": [
+              {
+                "art": "CARD",
+                "vorOrt": false,
+                "gutschein": false,
+                "cents": 1590
+              }
+            ],
+            "betragCents": 1590,
+            "pfandCents": null,
+            "kurier": null,
+            "anbindungId": "cccccccccccccccccccccccccccccccccccccccc",
+            "siteId": "00000000-0000-4000-8000-000000900001",
+            "empfangenMs": 1790409540000,
+            "weg": "webhook",
+            "aktualisiertMs": 1790409600000,
+            "stand": 2,
+            "entscheidung": {
+              "art": "annehmen",
+              "vorgang": "kasse1-vorgang-1",
+              "von": "kasse",
+              "kasse": null,
+              "am": 1790409570000,
+              "zeitGesendetMs": null,
+              "grund": null,
+              "gemeldet": "bestaetigt",
+              "versuche": 1,
+              "letzterVersuchMs": 1790409570000,
+              "endeMs": 1790410140000
+            },
+            "bonGedruckt": {
+              "kasse": "KASSE1",
+              "vorgang": "anderes-geraet",
+              "am": 1790409595000,
+              "nachdrucke": 1,
+              "letzterNachdruck": "kasse1-bon-1"
+            }
+          },
+          "users/kw_betrieb1/plattform_stand/aktuell": {
+            "nr": 3,
+            "geaendertMs": 1790409600000
           }
         }
       }
