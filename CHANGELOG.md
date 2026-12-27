@@ -4,7 +4,7 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
-## 1.62.0 - unreleased
+## 1.62.0 - 2026-12-27
 
 Orders with a clear state. Reason: on the first register with real kitchen use, "on the way" looked finished and three buttons stood side by side where only one made sense.
 
