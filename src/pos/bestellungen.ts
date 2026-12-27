@@ -334,8 +334,11 @@ export interface PlatformOrderGroups {
   inProgress: PlatformOrder[];
   /** Angenommene Vorbestellungen, deren Kueche noch nicht beginnen muss. */
   later: PlatformOrder[];
-  /** Reiter „Fertig“: wartet auf Kurier, Gast oder Fahrer bzw. ist unterwegs. */
+  /** Fertig gekocht, wartet auf Kurier, Gast oder Fahrer. */
   waiting: PlatformOrder[];
+  /** Unterwegs zum Gast: noch offen, bis „Zugestellt“ gemeldet ist. */
+  inDelivery: PlatformOrder[];
+  /** Reiter „Erledigt“. */
   done: PlatformOrder[];
 }
 
@@ -346,14 +349,15 @@ export interface PlatformOrderGroups {
 export function platformOrderGroups(
   orders: readonly PlatformOrder[], locations: readonly PlatformOrderLocation[], nowMs: number, keepCancelled: ReadonlySet<string> = new Set(),
 ): PlatformOrderGroups {
-  const g: PlatformOrderGroups = { fresh: [], inProgress: [], later: [], waiting: [], done: [] };
+  const g: PlatformOrderGroups = { fresh: [], inProgress: [], later: [], waiting: [], inDelivery: [], done: [] };
   for (const o of orders) {
     if (o.status === 'pending') g.fresh.push(o);
     else if (o.status === 'accepted' || o.status === 'unknown') {
       const bis = fertigBis(o);
       const kueche = locations.find((l) => l.locationId === o.locationId)?.kitchenMinutes ?? PLATFORM_ORDER_KITCHEN_CHOICES[0];
       (o.scheduledFor !== null && bis !== null && nowMs < bis - kueche * MINUTE ? g.later : g.inProgress).push(o);
-    } else if (o.status === 'ready' || o.status === 'in_delivery') g.waiting.push(o);
+    } else if (o.status === 'ready') g.waiting.push(o);
+    else if (o.status === 'in_delivery') g.inDelivery.push(o);
     else if (o.status === 'cancelled' && keepCancelled.has(o.id)) g.inProgress.push(o);
     else g.done.push(o);
   }
@@ -363,9 +367,25 @@ export function platformOrderGroups(
   const nachZeit = (a: PlatformOrder, b: PlatformOrder): number =>
     spaet(b) - spaet(a) || (fertigBis(a) ?? nie) - (fertigBis(b) ?? nie) || erstellt(a) - erstellt(b);
   g.fresh.sort((a, b) => (ms(a.acceptBy) ?? nie) - (ms(b.acceptBy) ?? nie) || erstellt(a) - erstellt(b));
-  for (const liste of [g.inProgress, g.later, g.waiting]) liste.sort(nachZeit);
+  for (const liste of [g.inProgress, g.later, g.waiting, g.inDelivery]) liste.sort(nachZeit);
   g.done.sort((a, b) => erstellt(b) - erstellt(a));
   return g;
+}
+
+const STUFE_STAND: Readonly<Record<string, number>> = { accepted: 0, ready: 1, in_delivery: 2 };
+const STUFE_SCHRITT: Readonly<Record<string, number>> = { ready: 1, picked_up: 2, in_delivery: 2, delivered: 3 };
+const stufe = (o: Readonly<Record<string, number>>, k: string): number | undefined => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
+
+/**
+ * Was als Naechstes dran ist: von den Schritten, die der Server anbietet, nur der erste nach dem jetzigen Stand. Zwei nur, wenn
+ * niemand weiss, wer liefert („Abgeholt“ oder „Losgefahren“).
+ */
+export function platformOrderNextSteps(order: Pick<PlatformOrder, 'status' | 'nextSteps'>): PlatformOrder['nextSteps'] {
+  const stand = stufe(STUFE_STAND, order.status);
+  if (stand === undefined) return [];
+  const weiter = order.nextSteps.filter((s) => (stufe(STUFE_SCHRITT, s.step) ?? 0) > stand);
+  const naechste = Math.min(...weiter.map((s) => stufe(STUFE_SCHRITT, s.step)!));
+  return weiter.filter((s) => stufe(STUFE_SCHRITT, s.step) === naechste);
 }
 
 export interface PlatformOrderTimeProposal {

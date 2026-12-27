@@ -465,6 +465,7 @@
         "inProgress": [],
         "later": [],
         "waiting": [],
+        "inDelivery": [],
         "done": []
       }
     },
@@ -509,6 +510,7 @@
         ],
         "later": [],
         "waiting": [],
+        "inDelivery": [],
         "done": []
       }
     },
@@ -539,6 +541,7 @@
           "a"
         ],
         "waiting": [],
+        "inDelivery": [],
         "done": []
       }
     },
@@ -569,6 +572,7 @@
           "a"
         ],
         "waiting": [],
+        "inDelivery": [],
         "done": []
       }
     },
@@ -599,11 +603,12 @@
           "a"
         ],
         "waiting": [],
+        "inDelivery": [],
         "done": []
       }
     },
     {
-      "name": "fertig und unterwegs warten, Rest ist erledigt, jüngste zuerst",
+      "name": "fertig und unterwegs sind noch offen, Rest ist erledigt, jüngste zuerst",
       "now": "2026-12-24T17:00:00.000Z",
       "orders": [
         {
@@ -643,8 +648,10 @@
         "inProgress": [],
         "later": [],
         "waiting": [
-          "b",
           "a"
+        ],
+        "inDelivery": [
+          "b"
         ],
         "done": [
           "d",
@@ -677,6 +684,7 @@
         ],
         "later": [],
         "waiting": [],
+        "inDelivery": [],
         "done": [
           "b"
         ]
@@ -699,8 +707,169 @@
         ],
         "later": [],
         "waiting": [],
+        "inDelivery": [],
         "done": []
       }
+    }
+  ],
+  "nextSteps": [
+    {
+      "name": "eigener Fahrer: zuerst nur „Essen fertig“",
+      "order": {
+        "status": "accepted",
+        "fulfillment": "delivery_by_merchant",
+        "nextSteps": [
+          {
+            "step": "ready",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "in_delivery",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "delivered",
+            "timeChangeAllowed": false
+          }
+        ]
+      },
+      "expected": [
+        "ready"
+      ]
+    },
+    {
+      "name": "fertig gekocht: nur „Losgefahren“, auch wenn die Plattform „fertig“ noch einmal anbietet",
+      "order": {
+        "status": "ready",
+        "fulfillment": "delivery_by_merchant",
+        "nextSteps": [
+          {
+            "step": "ready",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "in_delivery",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "delivered",
+            "timeChangeAllowed": false
+          }
+        ]
+      },
+      "expected": [
+        "in_delivery"
+      ]
+    },
+    {
+      "name": "unterwegs: nur „Zugestellt“",
+      "order": {
+        "status": "in_delivery",
+        "fulfillment": "delivery_by_merchant",
+        "nextSteps": [
+          {
+            "step": "ready",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "in_delivery",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "delivered",
+            "timeChangeAllowed": false
+          }
+        ]
+      },
+      "expected": [
+        "delivered"
+      ]
+    },
+    {
+      "name": "bietet die Plattform „fertig“ nicht an, kommt der nächste, der geht",
+      "order": {
+        "status": "accepted",
+        "fulfillment": "delivery_by_merchant",
+        "nextSteps": [
+          {
+            "step": "in_delivery",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "delivered",
+            "timeChangeAllowed": false
+          }
+        ]
+      },
+      "expected": [
+        "in_delivery"
+      ]
+    },
+    {
+      "name": "Kurier oder Gast holt ab",
+      "order": {
+        "status": "ready",
+        "fulfillment": "pickup",
+        "nextSteps": [
+          {
+            "step": "picked_up",
+            "timeChangeAllowed": false
+          }
+        ]
+      },
+      "expected": [
+        "picked_up"
+      ]
+    },
+    {
+      "name": "unklar, wer liefert: nach „fertig“ stehen beide Wege da",
+      "order": {
+        "status": "ready",
+        "fulfillment": "unknown",
+        "nextSteps": [
+          {
+            "step": "picked_up",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "in_delivery",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "delivered",
+            "timeChangeAllowed": false
+          }
+        ]
+      },
+      "expected": [
+        "picked_up",
+        "in_delivery"
+      ]
+    },
+    {
+      "name": "neu: Annehmen und Ablehnen sind keine Folgeschritte",
+      "order": {
+        "status": "pending",
+        "nextSteps": [
+          {
+            "step": "accept",
+            "timeChangeAllowed": false
+          },
+          {
+            "step": "reject",
+            "timeChangeAllowed": false
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "erledigt oder nichts angeboten: kein Knopf",
+      "order": {
+        "status": "delivered",
+        "nextSteps": []
+      },
+      "expected": []
     }
   ]
 }

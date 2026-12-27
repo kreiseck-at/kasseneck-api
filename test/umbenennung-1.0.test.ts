@@ -186,6 +186,8 @@ const NACH_1_0 = {
     'orders.door', 'orders.entrance', 'orders.slip', 'orders.slip_print', 'orders.slip_reprint', 'orders.slip_received', 'orders.ordered_at',
     'orders.new_one', 'orders.new_many', 'orders.ready_soon', 'orders.check_amount', 'orders.slip_failed', 'orders.sound_blocked',
     'settings.order_sound',
+    // Bestellungen mit klarem Stand (1.62.0)
+    'orders.stage_ordered', 'orders.group_on_the_way',
     'delivery.title', 'delivery.list_title', 'delivery.start_without_invoice', 'delivery.expected', 'delivery.counted', 'delivery.open',
     'delivery.not_expected', 'delivery.unknown_codes', 'delivery.batch', 'delivery.expires_on', 'delivery.close_partial', 'delivery.close_complete',
     'delivery.assign_code', 'delivery.void', 'delivery.resend', 'delivery.last_scans', 'delivery.unconfirmed', 'delivery.status_open',

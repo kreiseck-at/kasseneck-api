@@ -4,6 +4,15 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.62.0 - 2026-12-27
+
+Orders with a clear state. Reason: on the first register with real kitchen use, "on the way" looked finished and three buttons stood side by side where only one made sense.
+
+- **`platformOrderGroups`: new group `inDelivery`.** Orders on the way were part of `waiting`; they stay open until "delivered" is reported.
+- **`platformOrderNextSteps(order)`:** of the steps the server offers only the one that comes next, so a register shows one button.
+- **Labels:** `orders.tab_finished` "Erledigt", `orders.group_in_progress` "In der Küche", `orders.group_waiting` "Fertig gekocht", `orders.ready` "Essen fertig", `orders.in_delivery` "Losgefahren"; new `orders.stage_ordered`, `orders.group_on_the_way`.
+- **`kitchenSlipLayout`:** four empty lines at the end, so a slip hangs on the rail without covering a line.
+
 ## 1.61.0 - 2026-12-25
 
 Orders from delivery platforms (backend spec 2026-12-15-lieferplattformen). Reason: a kitchen that sells on Lieferando, Wolt, Uber Eats or foodora works through one tablet per platform; the register now takes these orders in one list. Additive: every existing call, result and golden stays.

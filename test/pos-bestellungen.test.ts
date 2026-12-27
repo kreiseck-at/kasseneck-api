@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 import {
   listPlatformOrders, getPlatformOrder, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip,
-  platformOrderClock, platformOrderGroups, platformOrderIsNew, platformOrderTimeProposal, platformOrderTimes, PLATFORM_ORDER_KITCHEN_CHOICES,
+  platformOrderClock, platformOrderGroups, platformOrderIsNew, platformOrderNextSteps, platformOrderTimeProposal, platformOrderTimes, PLATFORM_ORDER_KITCHEN_CHOICES,
   isPosError, type PlatformOrder, type PlatformOrderLocation,
 } from '../src/pos/index.js';
 import { countPlatformOrdersForDevice, isRegisterError } from '../src/register/index.js';
@@ -177,6 +177,9 @@ for (const f of FAELLE.groups) {
     const g = platformOrderGroups(f.orders.map(bestellung), LOKALE, Date.parse(f.now), new Set(f.keepCancelled));
     assert.deepEqual(Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as PlatformOrder[]).map((o) => o.id)])), f.expected);
   });
+}
+for (const f of FAELLE.nextSteps) {
+  test(`Knopf: ${f.name}`, () => assert.deepEqual(platformOrderNextSteps(bestellung(f.order)).map((x) => x.step), f.expected));
 }
 
 test('Neu ist nur, was noch niemand entschieden hat', () => {

@@ -58,7 +58,11 @@
     "--------------------------------",
     "Bitte ohne Koriander. Im Hof",
     "läuten, die Glocke an der Straße",
-    "geht nicht."
+    "geht nicht.",
+    "",
+    "",
+    "",
+    ""
    ],
    "grid48": [
     "                     KÜCHE",
@@ -74,7 +78,11 @@
     "1 x Mango-Lassi",
     "------------------------------------------------",
     "Bitte ohne Koriander. Im Hof läuten, die Glocke",
-    "an der Straße geht nicht."
+    "an der Straße geht nicht.",
+    "",
+    "",
+    "",
+    ""
    ]
   },
   {
@@ -119,7 +127,11 @@
     "--------------------------------",
     "1 x Halloumi-Wrap",
     "    + 2 x Scharfe Sauce",
-    "        extra scharf"
+    "        extra scharf",
+    "",
+    "",
+    "",
+    ""
    ],
    "grid48": [
     "                     KÜCHE",
@@ -133,7 +145,11 @@
     "------------------------------------------------",
     "1 x Halloumi-Wrap",
     "    + 2 x Scharfe Sauce",
-    "        extra scharf"
+    "        extra scharf",
+    "",
+    "",
+    "",
+    ""
    ]
   },
   {
@@ -166,7 +182,11 @@
     "Vorbestellt 25.12. 12:00",
     "Fertig um 25.12. 12:00",
     "--------------------------------",
-    "3 x Linsensuppe"
+    "3 x Linsensuppe",
+    "",
+    "",
+    "",
+    ""
    ],
    "grid48": [
     "                     KÜCHE",
@@ -177,7 +197,11 @@
     "Vorbestellt 25.12. 12:00",
     "Fertig um 25.12. 12:00",
     "------------------------------------------------",
-    "3 x Linsensuppe"
+    "3 x Linsensuppe",
+    "",
+    "",
+    "",
+    ""
    ]
   },
   {
@@ -222,7 +246,11 @@
     "--------------------------------",
     "Bitte alles getrennt einpacken",
     "und beschriften, danke!",
-    "Zusatznotiz ohne Gericht"
+    "Zusatznotiz ohne Gericht",
+    "",
+    "",
+    "",
+    ""
    ],
    "grid48": [
     "                     KÜCHE",
@@ -239,7 +267,11 @@
     "------------------------------------------------",
     "Bitte alles getrennt einpacken und beschriften,",
     "danke!",
-    "Zusatznotiz ohne Gericht"
+    "Zusatznotiz ohne Gericht",
+    "",
+    "",
+    "",
+    ""
    ]
   },
   {
@@ -275,7 +307,11 @@
     "1 x Linsensuppe",
     "--------------------------------",
     "Notizen sind nicht mehr",
-    "gespeichert."
+    "gespeichert.",
+    "",
+    "",
+    "",
+    ""
    ],
    "grid48": [
     "                     KÜCHE",
@@ -288,7 +324,11 @@
     "------------------------------------------------",
     "1 x Linsensuppe",
     "------------------------------------------------",
-    "Notizen sind nicht mehr gespeichert."
+    "Notizen sind nicht mehr gespeichert.",
+    "",
+    "",
+    "",
+    ""
    ]
   }
  ]
