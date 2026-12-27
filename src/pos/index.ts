@@ -168,7 +168,7 @@ export {
   type KitchenSlip, type KitchenSlipItem, type PlatformOrderTimes, type DecidePlatformOrderOptions, type AdvancePlatformOrderOptions,
   type ClaimPlatformOrderSlipOptions, type PlatformOrderClock, type PlatformOrderGroups, type PlatformOrderTimeProposal,
   listPlatformOrders, getPlatformOrder, decidePlatformOrder, advancePlatformOrder, claimPlatformOrderSlip,
-  platformOrderIsNew, platformOrderLateMinutes, platformOrderClock, platformOrderGroups, platformOrderTimeProposal, platformOrderTimes,
+  platformOrderIsNew, platformOrderLateMinutes, platformOrderClock, platformOrderGroups, platformOrderNextSteps, platformOrderTimeProposal, platformOrderTimes,
 } from './bestellungen.js';
 
 // Wareneingang an der Kasse (Lieferungen, 1.47.0); die Modelle sind dieselben wie in ./inventory.

@@ -1,5 +1,5 @@
 {
-  "version": "1.61.0",
+  "version": "1.62.0",
   "messages": {
     "network.no_connection": {
       "text": "Keine Verbindung zum Server. Bitte die Internetverbindung prüfen und erneut versuchen."
@@ -3193,19 +3193,25 @@
       "text": "Offen"
     },
     "orders.tab_finished": {
-      "text": "Fertig"
+      "text": "Erledigt"
+    },
+    "orders.stage_ordered": {
+      "text": "Bestellt"
     },
     "orders.group_new": {
       "text": "Neu"
     },
     "orders.group_in_progress": {
-      "text": "In Arbeit"
+      "text": "In der Küche"
     },
     "orders.group_later": {
       "text": "Später"
     },
     "orders.group_waiting": {
-      "text": "Wartet auf Abholung"
+      "text": "Fertig gekocht"
+    },
+    "orders.group_on_the_way": {
+      "text": "Unterwegs"
     },
     "orders.group_done": {
       "text": "Heute erledigt"
@@ -3286,13 +3292,13 @@
       "text": "Grund (optional)"
     },
     "orders.ready": {
-      "text": "Fertig"
+      "text": "Essen fertig"
     },
     "orders.picked_up": {
       "text": "Abgeholt"
     },
     "orders.in_delivery": {
-      "text": "Unterwegs"
+      "text": "Losgefahren"
     },
     "orders.delivered": {
       "text": "Zugestellt"

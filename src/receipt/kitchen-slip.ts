@@ -59,5 +59,7 @@ export function kitchenSlipLayout(slip: KitchenSlip, options: ShiftReceiptLayout
   const notizen = [...(slip.kitchenNote === null ? [] : [slip.kitchenNote]), ...(slip.otherNotes ?? [])];
   if (notizen.length > 0) zeilen.push(regel(), ...notizen.map((n) => text(n, 'left', true)));
   if (slip.otherNotes === null) zeilen.push(regel(), text(messageText('orders.notes_deleted'), 'left', true));
+  // Rand unten: der Zettel haengt an der Leiste, ohne dass etwas verdeckt ist.
+  zeilen.push({ kind: 'space', lines: 4 });
   return { lines: zeilen, paperSize, ruleset: CURRENT_LAYOUT_RULESET };
 }
