@@ -8,7 +8,7 @@ nur der Grund überlebt den nächsten Umbau.
 
 The register names the right place for a payment on an invoice. Reason: such a receipt is never cancelled at the register, and the sentence shown there always pointed to the customer area. An invoice from other software (`external`, since 1.63.0) does not exist there, so nobody could follow it. Additive: every existing call, result and golden stays.
 
-- **`invoicePaymentCancelNotice(receipt)` (`./pos`):** the message key a register shows instead of the cancel button, `null` for every other receipt. An invoice from other software only when every line has an external reference, the same rule as on the server. Shared cases in `fixtures/invoice-payment-cancel-cases.json`.
+- **`invoicePaymentCancelNotice(receipt)` (`./pos`):** the message key a register shows instead of the cancel button, `null` for every other receipt and for the cancellation receipt itself. An invoice from other software only when every line has an external reference, the same rule as on the server. Shared cases in `fixtures/invoice-payment-cancel-cases.json`.
 - **Sentence `cancellation.external_invoice_payment_not_cancellable`:** "Diese Zahlung gehört zu einer Rechnung aus einem anderen Programm. Bitte dort stornieren." The error code and its sentence stay as they are.
 
 ## 1.63.0 - 2026-12-31

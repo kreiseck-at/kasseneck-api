@@ -1,5 +1,5 @@
 {
-  "_purpose": "Zahlungsbeleg an der Kasse: Welcher Satz steht statt des Storno-Knopfs? Vertrag zwischen Browser-Kasse und Kassen-App; notice null heißt: kein Zahlungsbeleg, die übrigen Storno-Regeln gelten.",
+  "_purpose": "Zahlungsbeleg an der Kasse: Welcher Satz steht statt des Storno-Knopfs? Vertrag zwischen Browser-Kasse und Kassen-App; notice null heißt: kein Zahlungsbeleg oder schon ein Storno-Beleg, die übrigen Storno-Regeln gelten.",
   "cases": [
     {
       "name": "Verkauf",
@@ -67,6 +67,16 @@
         ]
       },
       "notice": "cancellation.invoice_payment_not_cancellable"
+    },
+    {
+      "name": "Storno-Beleg zu einer Rechnung aus einem anderen Programm: für ihn gilt der Satz aller Storno-Belege",
+      "receipt": {
+        "receiptType": "cancellation",
+        "cancellationOf": { "receiptId": "AT0-KASSE1-130", "fullReceiptId": null, "timeStamp": "2026-12-31T10:20:41" },
+        "items": [{ "name": "Zahlung auf Rechnung RE-2026-0042", "quantity": -1, "unitPriceCents": 14000, "vatRate": 0, "kind": "invoice_payment" }],
+        "invoicePayments": [{ "external": true, "invoiceId": null, "invoiceNumber": "RE-2026-0042", "paymentId": null, "customerId": null, "amountCents": -14000, "paidOn": null, "partial": false }]
+      },
+      "notice": null
     },
     {
       "name": "Zahlungsposition ohne Bezug",

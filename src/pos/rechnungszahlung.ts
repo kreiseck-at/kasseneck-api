@@ -4,7 +4,8 @@ import type { MessageKey } from './texte.js';
 
 /**
  * Zahlung auf Rechnung in der Belegliste: der Satz, der statt des Storno-Knopfs steht. `null` heisst: kein
- * Zahlungsbeleg, die uebrigen Storno-Regeln gelten.
+ * Zahlungsbeleg oder schon ein Storno-Beleg, die uebrigen Storno-Regeln gelten. Ob das Original inzwischen ganz
+ * storniert ist, steht nur in der Liste (`cancellationStatus`): dann laesst die Kasse den Satz weg.
  *
  * An der Kasse wird ein Zahlungsbeleg nie storniert, sonst stuende die Rechnung weiter als bezahlt da. Wo es geht,
  * haengt an der Rechnung: aus Kasseneck im Kundenbereich, aus fremder Software (`external`) nur dort – im
@@ -17,7 +18,9 @@ import type { MessageKey } from './texte.js';
 export function invoicePaymentCancelNotice(receipt: {
   items?: readonly ReceiptItem[] | null;
   invoicePayments?: readonly InvoicePaymentRef[] | null;
+  cancellationOf?: unknown;
 }): MessageKey | null {
+  if (receipt.cancellationOf) return null;
   const positionen = receipt.items ?? [];
   const bezuege = receipt.invoicePayments ?? [];
   if (bezuege.length === 0 && !positionen.some((p) => isInvoicePaymentItem(p))) return null;

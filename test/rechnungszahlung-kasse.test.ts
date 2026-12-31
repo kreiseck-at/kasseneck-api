@@ -48,8 +48,23 @@ test('Statt des Storno-Knopfs: der Satz nennt den Ort, an dem es die Rechnung gi
   assert.equal(messageText('cancellation.external_invoice_payment_not_cancellable'),
     'Diese Zahlung gehört zu einer Rechnung aus einem anderen Programm. Bitte dort stornieren.');
   const faelle = lies('invoice-payment-cancel-cases.json').cases as Array<{ name: string; receipt: Json; notice: string | null }>;
-  assert.ok(faelle.length >= 8);
+  assert.ok(faelle.length >= 9);
   for (const f of faelle) assert.equal(invoicePaymentCancelNotice(f.receipt as never), f.notice, f.name);
+});
+
+test('Dieselbe Regel an den ganzen Belegen des Vertrags', () => {
+  const soll: Record<string, string | null> = {
+    'invoice-payment-normal': 'cancellation.invoice_payment_not_cancellable',
+    'invoice-payment-partial': 'cancellation.invoice_payment_not_cancellable',
+    'invoice-payment-external': 'cancellation.external_invoice_payment_not_cancellable',
+    'invoice-payment-cancellation': null,
+    'invoice-payment-external-partial-refund': null,
+    'cancellation-full': null,
+    'voucher-single-purpose-sale': null,
+  };
+  for (const [name, notice] of Object.entries(soll)) {
+    assert.equal(invoicePaymentCancelNotice((lies(`receipts/${name}.json`) as Json).receipt as never), notice, name);
+  }
 });
 
 test('Ohne Positionen und Bezug (Altbestand, null) kein Satz, kein Absturz', () => {

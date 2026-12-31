@@ -1031,7 +1031,8 @@ shows `cancellation.invoice_payment_not_cancellable` (`./pos`). A payment on an
 invoice from other software (`external`) is cancelled by that software through
 `https://api.kasseneck.at/v3`, not at the register.
 `invoicePaymentCancelNotice(receipt)` (`./pos`) gives the register the sentence
-to show instead of the cancel button, `null` for any other receipt. The printed
+to show instead of the cancel button, `null` for any other receipt and for the
+cancellation receipt itself. The printed
 receipt shows these positions without tax category and without VAT table,
 with `inkl. USt` below when the invoice shows VAT.
 
