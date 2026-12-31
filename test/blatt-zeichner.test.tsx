@@ -61,8 +61,9 @@ test('Blatt-Zeichner: alle Golden-Belege liegen vor', () => {
   // 48 bis 0.35, dazu 23 Nacherfassungen (nacherfassung-*), null-ausfall-zeitraum (30.10.2026), zusaetze (0.37.0) und
   // zwei Fremdgutscheine (gutschein-fremd-*, 0.38.0) und zwei Pfandbelege (deposit*, 0.39.0)
   // und zehn Zahlungen auf Rechnung (rechnungszahlung-*, 0.40.0)
-  // und drei SumUp-Solo-Belege (karte-sumup-cloud*, storno-sumup-cloud, 0.41.1).
-  assert.equal(namen.length, 98);
+  // und drei SumUp-Solo-Belege (karte-sumup-cloud*, storno-sumup-cloud, 0.41.1)
+  // und zwei Zahlungen auf eine Rechnung aus fremder Software (rechnungszahlung-fremd*, 0.45.0).
+  assert.equal(namen.length, 100);
 });
 
 for (const name of namen) {
