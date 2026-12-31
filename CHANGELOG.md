@@ -4,6 +4,16 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 0.45.0 (unveröffentlicht)
+
+Zahlung auf eine Rechnung aus fremder Software. Wer seine Rechnungen im eigenen Programm schreibt und über die API kassiert, bekommt
+denselben Zahlungsbeleg wie für eine Rechnung aus Kasseneck. Der Server kennt dabei weder Rechnung noch Zahlungseintrag; bisher fiel ein
+Bezug ohne diese Kennungen weg, und am Bon fehlte „inkl. USt“.
+
+- **Modell:** `Rechnungszahlung.extern` (nur `true` oder kein Feld). `invoiceId` und `paymentId` sind dann `null`; ohne `extern` bleiben sie Pflicht.
+- **Layout:** unverändert, der Steuerhinweis kommt aus dem Bezug.
+- **Fixtures:** `rechnungszahlung-fremd`, `rechnungszahlung-fremd-teilerstattung`; alle bestehenden Goldens unverändert.
+
 ## 0.44.0 (unveröffentlicht)
 
 Rabattgutschein (`promo`) am Bon wie am signierten Beleg. Der Server nimmt Trinkgeld für Mitarbeiter, Pfand und Zahlungen auf

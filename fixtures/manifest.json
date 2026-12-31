@@ -545,6 +545,22 @@
       "blatt32": "5599527b72e74c184d377ae7514e70a30453216e724a491b023edbce582c1c25",
       "blatt48": "4eb76f6d63f8ce77e1756de3c6503f9c3368e09a256c955f8dcdbb57722b7ffb"
     },
+    "rechnungszahlung-fremd": {
+      "eingabe": "cb597b227efb393ef6a9508dbab50ae69719710eef2cded56b768753853827f9",
+      "erwartet": "4c5253e66648a9eb31a04b79d692ce3a2a51eabee8cdc3699aa049ccb0cea442",
+      "grid32": "9230f5ff3cced1fbb679d3744daff2e8d150738de8eff9e87abce8130a1796cf",
+      "grid48": "b24277517a39bb90998bf060fd4e95ccbe225d9a2ea923271944b5866fbd8209",
+      "blatt32": "84f079a55afc6fcfec6d707e7ddc98591a473b31b2c5695a2066966582dbb556",
+      "blatt48": "ea50d3bca5fff646f72f28aae893ecf7ec485c3d5dd946b90e5f1a716677b16a"
+    },
+    "rechnungszahlung-fremd-teilerstattung": {
+      "eingabe": "3f9c4fbb79da53397d3908cc1d1d99983346125b1289d3278463d51122ea6213",
+      "erwartet": "8f553d7817fe0b02729e7d86ffb6a3ee5361996e094f85185779de26e1d649d1",
+      "grid32": "7df00737cc0a6fbf7cb903710514e29ae1ebb6724aa5710898b7dac76a699bc7",
+      "grid48": "daa9a3972c78453e794d48d0ac9c8e9f3d7208e2dda2ca0bdf89342d219c51d3",
+      "blatt32": "b844bdb5231071852cb09df89c51d39bef99d32a7c6f776ac85a409b4dfd4f10",
+      "blatt48": "10719decc047b532d70f42a69253b2be5f0764cfb540dd456290c9eb55c85f66"
+    },
     "rechnungszahlung-kleinunternehmer": {
       "eingabe": "f7cd6cfe75a93ad57032b0905363dfca667f2dc813a9182eea99401799d33fe0",
       "erwartet": "ad28c05ca20d252ff3bd2a75883ead9acfd9c4246639dd672744533d3634137e",
