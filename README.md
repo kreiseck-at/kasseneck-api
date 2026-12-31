@@ -1027,7 +1027,12 @@ invoices (cash or card on site) or pays it back for a credit note; only the
 server creates it, and `receipt.invoicePayments` names the invoices in the
 order of the positions. It is cancelled only at its invoice in the customer
 area: `cancelReceipt` answers `invoice_payment_not_cancellable`, and the till
-shows `cancellation.invoice_payment_not_cancellable` (`./pos`). The printed
+shows `cancellation.invoice_payment_not_cancellable` (`./pos`). A payment on an
+invoice from other software (`external`) is cancelled by that software through
+`https://api.kasseneck.at/v3`, not at the register.
+`invoicePaymentCancelNotice(receipt)` (`./pos`) gives the register the sentence
+to show instead of the cancel button, `null` for any other receipt and for the
+cancellation receipt itself. The printed
 receipt shows these positions without tax category and without VAT table,
 with `inkl. USt` below when the invoice shows VAT.
 

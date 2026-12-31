@@ -132,8 +132,8 @@ const NACH_1_0 = {
     // HPS ohne Terminal-Beleg, Terminal belegt beim Klaeren (1.37.0)
     'card_payment.unknown_hps', 'card_payment.unknown_with_id_hps', 'split.card_reverse_failed_hps', 'split.card_reverse_unknown_hps',
     'split.card_already_reversed_hps', 'split.clarify_busy', 'split.clarify_no_answer',
-    // Zahlung auf Rechnung (1.38.0)
-    'cancellation.invoice_payment_not_cancellable',
+    // Zahlung auf Rechnung (1.38.0), aus fremder Software (1.64.0)
+    'cancellation.invoice_payment_not_cancellable', 'cancellation.external_invoice_payment_not_cancellable',
     // Teilerstattung, anteiliger Rabatt und Storno vom Papier (1.58.0).
     'cancellation.amount_too_high', 'cancellation.paper_number_missing', 'cancellation.paper_date_missing', 'cancellation.paper_in_future',
     'cancellation.paper_reason_missing', 'cancellation.paper_note_missing',
@@ -630,6 +630,8 @@ const NEU_SEIT_1_0 = ['receipts/card-sumup-cloud.json', 'receipts/card-sumup-clo
   'customer-on-receipt-cases.json',
   // Warenkorb parken (1.60.0), byte-gleich aus dem Backend.
   'parked-cart-cases.json',
+  // Zahlung auf Rechnung (1.64.0): Satz statt des Storno-Knopfs, gleich im Dart-Zwilling.
+  'invoice-payment-cancel-cases.json',
   // Bestellungen der Lieferplattformen (1.61.0), byte-gleich aus dem Backend.
   'platform-order-cases.json', 'kitchen-slip-cases.json',
   // Papierschnitt am Bon (1.23.0): Prueffaelle und Bytes, gleich im Dart-Zwilling.

@@ -65,6 +65,7 @@ const ABNEHMER: Record<string, string> = {
   'manifest.json': 'Pruefsummen der Goldens: Dart-Zwilling; kasseneck-web apps/admin/src/features/labor/fixtures.ts, apps/kasse/src/test/golden-belege.test.tsx',
   'kitchen-slip-cases.json': 'Kuechenbon der Lieferplattformen (Eingabe, Papier mit 32 und 48 Zeichen): Dart-Zwilling kasseneck_api',
   'platform-order-cases.json': 'Prueffaelle Bestellungen der Lieferplattformen (Uhr, Zeitvorschlag, Gruppen), byte-gleich aus dem Backend bestell-kaestchen-faelle.json: Dart-Zwilling kasseneck_api und Kassen-App',
+  'invoice-payment-cancel-cases.json': 'Prueffaelle Zahlungsbeleg an der Kasse (invoicePaymentCancelNotice): Dart-Zwilling kasseneck_api, Web-Kasse und Kassen-App',
   'parked-cart-cases.json': 'Prueffaelle Warenkorb parken (Form, Summe, Stueckzahl), byte-gleich aus dem Backend parken-faelle.json: Dart-Zwilling kasseneck_api, Web-Kasse und Kassen-App',
   'customer-on-receipt-cases.json': 'Prueffaelle Kunde am Beleg (receiptCustomerLines, receiptCustomerHint), Zeilen aus dem Backend kunde-am-beleg-faelle.json: Dart-Zwilling kasseneck_api; Web-Kasse und Kassen-App nutzen die Funktionen',
   'cancellation-discount-cases.json': 'Prueffaelle anteiliger Rabatt beim Storno (proratedDiscountCents), aus dem Backend storno-rabatt-faelle.json: Dart-Zwilling kasseneck_api; Web-Kasse und Kassen-App nutzen die Funktion',

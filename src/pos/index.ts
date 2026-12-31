@@ -241,3 +241,4 @@ export {
   type ReceiptEmailMessageCode, type CancellationPaymentMessageCode, type LabelKey,
 } from './texte.js';
 export { roundUpSuggestions } from './aufrunden.js';
+export { invoicePaymentCancelNotice } from './rechnungszahlung.js';
