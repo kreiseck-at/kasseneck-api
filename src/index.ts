@@ -57,6 +57,7 @@ export {
   type RegistrationInfo,
   type InvoicePaymentRef,
   type InvoicePaymentTaxNote,
+  type ExternalInvoicePaymentInput,
   type ReceiptPayload,
   type ReceiptPayloadRead,
   toReceiptPayload,

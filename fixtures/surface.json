@@ -1,5 +1,5 @@
 {
-  "version": "1.62.0",
+  "version": "1.63.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -2018,6 +2018,7 @@
       "serial_articles_not_supported",
       "invalid_expiry",
       "invoice_not_found",
+      "too_many_clarifications",
       "recipient_not_allowed",
       "recipient_kind_mismatch",
       "recipient_id_required",

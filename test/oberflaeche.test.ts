@@ -161,8 +161,20 @@ const vokabular = JSON.parse(
 ) as { endpoints: Record<string, string[]>; names: Record<string, string> };
 const aussenName = new Map(Object.entries(vokabular.names).map(([aussen, innen]) => [innen, aussen]));
 
+// Abrechnungs-API (Dauerauftraege, Einmalposten, Kundenvorschau; Server 2026-12): dieses Paket hat dafuer noch keinen
+// Aufruf, sie geht bisher nur direkt ueber REST. Wer einen aufnimmt, streicht ihn hier.
+const NOCH_OHNE_AUFRUF = ['createRecurringOrder', 'getRecurringOrder', 'listRecurringOrders', 'endRecurringOrder', 'createOneOffItem', 'getOneOffItem',
+  'listOneOffItems', 'withdrawOneOffItem', 'previewCustomerBilling'];
+
+test('v3: die Abrechnungs-Aufrufe stehen im Vertrag und noch nicht im Paket', () => {
+  for (const name of NOCH_OHNE_AUFRUF) {
+    assert.ok(vokabular.endpoints['public']!.includes(name), name);
+    assert.ok(!(PUBLIC_CALLS as readonly string[]).includes(name), name);
+  }
+});
+
 test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, seit 1.34.0 mit unfixTerminal und listDepositTypes, seit 1.36.0 mit getEwpReport und setEwpExtraQuantities, seit 1.47.0 mit den acht Lieferungs-Aufrufen, seit 1.52.0 mit listStockLosses und getStockLossReport, seit 1.55.0 mit listVoucherTypes, checkVoucher und reprintVoucherLabel: 137)', () => {
-  const erwartet = vokabular.endpoints['public']!.map((innen) => aussenName.get(innen) ?? innen);
+  const erwartet = vokabular.endpoints['public']!.map((innen) => aussenName.get(innen) ?? innen).filter((name) => !NOCH_OHNE_AUFRUF.includes(name));
   assert.deepEqual([...PUBLIC_CALLS], erwartet);
   assert.equal(PUBLIC_CALLS.length, 137);
   // Unter /v3 geroutet ist genau die oeffentliche Liste.
@@ -171,7 +183,9 @@ test('v3: PUBLIC_CALLS ist deckungsgleich mit endpoints.public (aeussere Namen, 
 
 // Anmeldung der Taxi-App (Server 2026-12): nur das Dart-Paket ruft sie, die Taxi-App ist eine Flutter-App. Bewusst nicht
 // in diesem Paket; wer einen davon aufnimmt, streicht ihn hier.
-const NUR_TAXI_APP = ['checkTaxiPin', 'openTaxiSession', 'activateTaxiSession', 'getTaxiContext', 'unpairTaxiDevice', 'reportTaxiDuty', 'closeTaxiSession', 'changeTaxiPin'];
+const NUR_TAXI_APP = ['checkTaxiPin', 'openTaxiSession', 'activateTaxiSession', 'getTaxiContext', 'unpairTaxiDevice', 'reportTaxiDuty', 'closeTaxiSession', 'changeTaxiPin',
+  // Verwaltung durch den Inhaber am Chef-Handy (Dart 12.7.0)
+  'listTaxiDrivers', 'saveTaxiDriver', 'deleteTaxiDriver', 'resetTaxiDriverPin', 'createTaxiDeviceCode', 'listTaxiDevices', 'removeTaxiDevice', 'requestTaxiCars', 'checkTaxiOwnerPin'];
 const ohneTaxiApp = (namen: readonly string[]): string[] => namen.filter((name) => !NUR_TAXI_APP.includes(name));
 
 test('v3: die ausgenommenen Aufrufe der Taxi-App stehen im Vertrag und nicht im Paket', () => {

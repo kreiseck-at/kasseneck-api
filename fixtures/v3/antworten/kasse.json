@@ -4,8 +4,8 @@
     "default": {
       "sha256": "7583b9b60e56759f24a0ff4b58c43d309fa17be06c8a4ae1f774765e54e1dfca",
       "head": [],
-      "inputsSha256": "8dda9acbe49bd1e1806c10bc58fe9139bd180049e0d73f21a268c26e79e6febc",
-      "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
+      "inputsSha256": "4d6248fb0b573a0eb1cbf2675db83f947951cc4d03341cf5160bea012f2b47f4",
+      "backendPackage": "@kreiseck/kasseneck-api@0.45.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
         "functions/gemeinsam/api-rand.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "b4ef9c59a763bceeb6512a938c0622a12c6dccb1fcaf7ce6ae44fdf10c25100a",
+      "sha256": "90e7b0484fd86708b7c63bf13010bafa138513aa4229e323f848d12bc9b49ae9",
       "head": [
         "channel",
         "note"
       ],
-      "inputsSha256": "16893a90d2446bd9d3cd7f7b2e349d4e96bb287d9d2c02dcf7d8dcb2e4143468",
+      "inputsSha256": "62487d006e7a72d2421c8a816c9dbe7010bc1d755c65d501826543adbdba029c",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -39276,7 +39276,10 @@
                 "name": "Anna Chef",
                 "manager": true
               },
-              "severalDrivers": true
+              "severalDrivers": true,
+              "canManage": false,
+              "bookedCars": 2,
+              "requestedCars": null
             }
           }
         },
@@ -39305,7 +39308,43 @@
                 "name": "Ben Kellner",
                 "manager": false
               },
-              "severalDrivers": true
+              "severalDrivers": true,
+              "canManage": false,
+              "bookedCars": 2,
+              "requestedCars": null
+            }
+          }
+        },
+        {
+          "case": "success_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "ownerUid": "kw_betrieb1",
+              "company": "Café Welt",
+              "cashregisterId": "KASSE1",
+              "deviceId": "dev_taxi",
+              "driver": {
+                "id": "ru_chef",
+                "name": "Anna Chef",
+                "manager": true
+              },
+              "severalDrivers": true,
+              "canManage": true,
+              "bookedCars": 2,
+              "requestedCars": null,
+              "driverCount": 5
             }
           }
         },
@@ -40297,6 +40336,2419 @@
             "cashregisterId": "KASSE1",
             "pin": "0002",
             "newPin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zu viele Fehlversuche. Bitte in 25 Sekunden erneut.",
+            "data": {
+              "retryAfterSec": 25,
+              "code": "too_many_attempts"
+            },
+            "code": "too_many_attempts"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "listTaxiDrivers": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "drivers": [
+                {
+                  "id": "ru_chef",
+                  "name": "Anna Chef",
+                  "manager": true,
+                  "owner": true,
+                  "locked": false,
+                  "pin": null
+                },
+                {
+                  "id": "ru_kellner",
+                  "name": "Ben Kellner",
+                  "manager": false,
+                  "owner": false,
+                  "locked": false,
+                  "pin": null
+                },
+                {
+                  "id": "ru_gesperrt",
+                  "name": "Carla Gesperrt",
+                  "manager": false,
+                  "owner": false,
+                  "locked": true,
+                  "pin": null
+                },
+                {
+                  "id": "ru_alt",
+                  "name": "Dora Alt",
+                  "manager": false,
+                  "owner": false,
+                  "locked": false,
+                  "pin": null
+                },
+                {
+                  "id": "ru_gesperrt_pin",
+                  "name": "Emil Sperre",
+                  "manager": false,
+                  "owner": false,
+                  "locked": false,
+                  "pin": null
+                },
+                {
+                  "id": "ru_ohnestorno",
+                  "name": "Gerda Ohne",
+                  "manager": false,
+                  "owner": false,
+                  "locked": false,
+                  "pin": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "saveTaxiDriver": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId, name, manager",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "name",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "manager",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "id": "auto1",
+              "pin": null
+            }
+          }
+        },
+        {
+          "case": "pin_taken",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "name": "Hanna Probe",
+            "manager": false,
+            "pin": "0002"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte eine andere PIN wählen.",
+            "data": {
+              "code": "pin_not_available"
+            },
+            "code": "pin_not_available"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "deleteTaxiDriver": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId, id",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "id",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3",
+            "id": "ru_kellner"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "id": "ru_kellner"
+            }
+          }
+        },
+        {
+          "case": "owner_stays",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_chef"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Inhaber bleibt Chef und kann nicht gesperrt oder gelöscht werden.",
+            "data": {
+              "code": "owner_stays"
+            },
+            "code": "owner_stays"
+          }
+        },
+        {
+          "case": "driver_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_unbekannt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diesen Fahrer gibt es an dieser Kasse nicht.",
+            "data": {
+              "code": "driver_not_found"
+            },
+            "code": "driver_not_found"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "resetTaxiDriverPin": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner",
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner",
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner",
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner",
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId, id",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "id",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3",
+            "id": "ru_kellner",
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner",
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner",
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_kellner",
+            "pin": "0011"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "pin": null
+            }
+          }
+        },
+        {
+          "case": "driver_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "id": "ru_unbekannt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diesen Fahrer gibt es an dieser Kasse nicht.",
+            "data": {
+              "code": "driver_not_found"
+            },
+            "code": "driver_not_found"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "createTaxiDeviceCode": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "days": 1
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "days": 1
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "days": 1
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "days": 1
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId, days",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "days",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3",
+            "days": 1
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "days": 1
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "days": 1
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "days": 1
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "code": "KKKKKKKK",
+              "expiresAt": 1790496000000
+            }
+          }
+        },
+        {
+          "case": "days_invalid",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "days": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Der Code gilt 1 oder 14 Tage.",
+            "data": {
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "listTaxiDevices": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "drivers": [
+                {
+                  "id": "ru_chef",
+                  "name": "Anna Chef",
+                  "manager": true,
+                  "owner": true,
+                  "locked": false
+                },
+                {
+                  "id": "ru_kellner",
+                  "name": "Ben Kellner",
+                  "manager": false,
+                  "owner": false,
+                  "locked": false
+                },
+                {
+                  "id": "ru_gesperrt",
+                  "name": "Carla Gesperrt",
+                  "manager": false,
+                  "owner": false,
+                  "locked": true
+                },
+                {
+                  "id": "ru_alt",
+                  "name": "Dora Alt",
+                  "manager": false,
+                  "owner": false,
+                  "locked": false
+                },
+                {
+                  "id": "ru_gesperrt_pin",
+                  "name": "Emil Sperre",
+                  "manager": false,
+                  "owner": false,
+                  "locked": false
+                },
+                {
+                  "id": "ru_ohnestorno",
+                  "name": "Gerda Ohne",
+                  "manager": false,
+                  "owner": false,
+                  "locked": false
+                }
+              ],
+              "devices": [
+                {
+                  "id": "dev_taxi",
+                  "name": "Handy",
+                  "driverId": "ru_chef",
+                  "plate": "SL-1234TX",
+                  "lastSeenAt": 1790323200000,
+                  "managerDevice": true,
+                  "self": true
+                },
+                {
+                  "id": "dev_taxi2",
+                  "name": "Terminal",
+                  "driverId": null,
+                  "plate": null,
+                  "lastSeenAt": 1790323200000,
+                  "managerDevice": false,
+                  "self": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "removeTaxiDevice": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_taxi2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_taxi2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_taxi2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_taxi2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId, deviceId",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "deviceId",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3",
+            "deviceId": "dev_taxi2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_taxi2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_taxi2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_taxi2"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "id": "dev_taxi2"
+            }
+          }
+        },
+        {
+          "case": "own_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_taxi"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das eigene Handy lässt sich nicht entfernen.",
+            "data": {
+              "code": "own_device"
+            },
+            "code": "own_device"
+          }
+        },
+        {
+          "case": "phone_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "deviceId": "dev_unbekannt"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Dieses Handy gibt es an dieser Kasse nicht.",
+            "data": {
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "requestTaxiCars": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "cars": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "cars": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "cars": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "cars": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId, cars",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "cars",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3",
+            "cars": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "cars": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "cars": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "cars": 3
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "bookedCars": 2,
+              "requestedCars": 3,
+              "requestedAt": 1790409600000
+            }
+          }
+        },
+        {
+          "case": "number_invalid",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "cars": 0
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Die Zahl der Autos liegt zwischen 1 und 50.",
+            "data": {
+              "code": "validation"
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "preflight_options",
+          "method": "OPTIONS",
+          "caller": "other",
+          "params": {
+            "$body": {}
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Bitte verwenden Sie eine POST-Anfrage",
+            "data": {
+              "code": "method_not_allowed"
+            },
+            "code": "method_not_allowed"
+          }
+        }
+      ]
+    },
+    "checkTaxiOwnerPin": {
+      "codebase": "kasse",
+      "cases": [
+        {
+          "case": "without_token",
+          "method": "POST",
+          "caller": "none",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültiger Request: Authorization key erwartet.",
+            "data": {
+              "code": "unauthorized"
+            },
+            "code": "unauthorized"
+          }
+        },
+        {
+          "case": "owner",
+          "method": "POST",
+          "caller": "owner",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Fehlende Daten: cashregisterToken",
+            "data": {
+              "code": "cashregister_token_missing"
+            },
+            "code": "cashregister_token_missing"
+          }
+        },
+        {
+          "case": "cashier",
+          "method": "POST",
+          "caller": "register_user_cashier",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Zugriff verweigert: Dieser Endpunkt ist für Kassen-Benutzer nicht freigegeben.",
+            "data": {
+              "code": "register_user_not_allowed"
+            },
+            "code": "register_user_not_allowed"
+          }
+        },
+        {
+          "case": "session_unknown",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Sitzung abgelaufen oder übernommen – bitte neu anmelden.",
+            "data": {
+              "code": "session_expired"
+            },
+            "code": "session_expired"
+          }
+        },
+        {
+          "case": "data_missing",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {},
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Ungültige Daten: Nicht alle erforderlichen Parameter wurden übergeben oder Typen stimmen nicht überein: cashregisterId, pin",
+            "data": {
+              "code": "validation",
+              "errors": [
+                {
+                  "field": "cashregisterId",
+                  "message": "Pflichtfeld fehlt."
+                },
+                {
+                  "field": "pin",
+                  "message": "Pflichtfeld fehlt."
+                }
+              ]
+            },
+            "code": "validation"
+          }
+        },
+        {
+          "case": "other_cashregister",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE3",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Diese Kasse ist dem Benutzer nicht zugewiesen.",
+            "data": {
+              "code": "cashregister_not_assigned"
+            },
+            "code": "cashregister_not_assigned"
+          }
+        },
+        {
+          "case": "driver_phone",
+          "method": "POST",
+          "caller": "taxi_driver",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "no_manager_phone",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Das darf nur der Inhaber an seinem Chef-Handy.",
+            "data": {
+              "code": "manager_only"
+            },
+            "code": "manager_only"
+          }
+        },
+        {
+          "case": "success",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0001"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "success",
+            "message": "",
+            "data": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "case": "pin_wrong",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0006"
+          },
+          "httpStatus": 200,
+          "headers": {
+            "Kasseneck-Api-Version": "v3",
+            "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+          },
+          "response": {
+            "status": "error",
+            "message": "Anmeldung fehlgeschlagen.",
+            "data": {
+              "code": "login_failed"
+            },
+            "code": "login_failed"
+          }
+        },
+        {
+          "case": "lock",
+          "method": "POST",
+          "caller": "taxiChefHandy",
+          "params": {
+            "cashregisterId": "KASSE1",
+            "pin": "0001"
           },
           "httpStatus": 200,
           "headers": {

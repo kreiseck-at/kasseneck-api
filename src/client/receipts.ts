@@ -9,6 +9,7 @@ import {
 } from '../enums/index.js';
 import { istWertVerkauf, type IssuedVoucher, type ReturnIssuedVoucher } from '../models/voucher.js';
 import type { ManualReceipt } from '../models/manual-receipt.js';
+import { _externalInvoicePayments, type ExternalInvoicePaymentInput } from '../models/invoice-payment-ref.js';
 import {
   type Receipt,
   type ReceiptCompany,
@@ -219,6 +220,12 @@ export interface CreateReceiptOptions extends ReceiptCommonOptions {
   payments?: ReceiptPaymentInput[];
   items?: ReceiptItem[];
   vouchers?: Voucher[];
+  /**
+   * Zahlung auf Rechnungen aus fremder Software, statt `items` (Server 2026-12; nur ueber `https://api.kasseneck.at/v3`
+   * und nur bei `standard` und `training`). Die Positionen schreibt der Server. Nicht zusammen mit `items`, `vouchers`,
+   * `tip`, `payments[].tipCents` oder `autoDeposits`; die Summe der Zahlungen ist die Summe der `amountCents`.
+   */
+  invoicePayments?: ExternalInvoicePaymentInput[];
 }
 
 /**
@@ -230,6 +237,12 @@ export interface SellReceiptOptions extends ReceiptCommonOptions {
   payments: ReceiptPaymentInput[];
   items?: ReceiptItem[];
   vouchers?: Voucher[];
+  /**
+   * Zahlung auf Rechnungen aus fremder Software, statt `items` (Server 2026-12; nur ueber `https://api.kasseneck.at/v3`
+   * und nur bei `standard` und `training`). Die Positionen schreibt der Server. Nicht zusammen mit `items`, `vouchers`,
+   * `tip`, `payments[].tipCents` oder `autoDeposits`; die Summe der Zahlungen ist die Summe der `amountCents`.
+   */
+  invoicePayments?: ExternalInvoicePaymentInput[];
 }
 
 /**
@@ -524,7 +537,9 @@ export function createReceiptParams(options: CreateReceiptOptions): Record<strin
     }
   }
 
-  if (typ.needsItems) {
+  const rechnungen = options.invoicePayments == null ? undefined : gepruefteRechnungen(options, typ.value);
+
+  if (typ.needsItems && rechnungen === undefined) {
     // Ein reiner Gutscheinverkauf ist ein Umsatz ohne Positionen, deshalb
     // zaehlt er hier wie eine Position (wie im Flutter-Vorbild).
     // (Eine Auszahlung der neuen Form braucht ebenfalls keine Positionen.)
@@ -538,6 +553,7 @@ export function createReceiptParams(options: CreateReceiptOptions): Record<strin
   }
 
   const params: Record<string, unknown> = { receiptType: typ.value };
+  if (rechnungen !== undefined) params['invoicePayments'] = rechnungen;
 
   if (vouchers != null && vouchers.length > 0) {
     if (!typ.allowsVouchers) {
@@ -642,6 +658,24 @@ export function createReceiptParams(options: CreateReceiptOptions): Record<strin
   if (options.onPremises !== undefined) params['onPremises'] = options.onPremises;
 
   return params;
+}
+
+/**
+ * `invoicePayments` (Zahlung auf Rechnungen aus fremder Software): nichts anderes auf dem Beleg, Eintraege wie am Server.
+ * Leere Beigaben, die manche Programme immer mitgeben, zaehlen nicht.
+ */
+function gepruefteRechnungen(options: CreateReceiptOptions, typ: string): ExternalInvoicePaymentInput[] {
+  if (typ !== ReceiptType.standard.value && typ !== ReceiptType.training.value) {
+    throw eingabefehler(`invoicePayments ist nur bei receiptType standard oder training moeglich, nicht bei "${typ}".`);
+  }
+  const trinkgeld = typeof options.tip === 'number' ? options.tip : options.tip?.cents ?? 0;
+  if ((options.items?.length ?? 0) > 0 || (options.vouchers?.length ?? 0) > 0 || trinkgeld !== 0 || options.autoDeposits === true
+    || (Array.isArray(options.payments) && options.payments.some((z) => (z?.tipCents ?? 0) !== 0))) {
+    throw eingabefehler('invoice_payment_mixed: Eine Zahlung auf Rechnung steht allein auf dem Beleg, ohne items, vouchers, Trinkgeld und autoDeposits.');
+  }
+  const geprueft = _externalInvoicePayments(options.invoicePayments);
+  if ('fehler' in geprueft) throw eingabefehler(`invalid_invoice_payment: ${geprueft.fehler}`);
+  return geprueft.payload;
 }
 
 /** Hoechstlaenge des `idempotencyKey` am Beleg, wie am Server (beleg-idempotenz-core `SCHLUESSEL_MAX`). */

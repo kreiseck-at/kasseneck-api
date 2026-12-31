@@ -1,0 +1,23 @@
+               Bäckerei Kornblum                
+                  Hauptplatz 1                  
+                 4830 Hallstatt                 
+                  ATU12345675                   
+                 +43 6134 12345                 
+                                                
+Datum:                       31.12.2026 10:20:41
+Kassen-ID:                                KASSE1
+Beleg-ID:                         AT0-KASSE1-130
+                                                
+Teilzahlung auf Rechnung                100,00  
+RE-2026-0042                                    
+  inkl. USt                                     
+Zahlung auf Rechnung                    240,00  
+RE-2026-0043                                    
+  Steuerangaben siehe Rechnung                  
+------------------------------------------------
+Gesamt:                                 340,00 €
+Zahlungsart:                          Barzahlung
+                                                
+                   [QR-Code]                    
+                                                
+         Vielen Dank für Ihren Einkauf          

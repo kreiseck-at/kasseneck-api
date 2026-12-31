@@ -1,5 +1,5 @@
 {
-  "version": "1.62.0",
+  "version": "1.63.0",
   "messages": {
     "network.no_connection": {
       "text": "Keine Verbindung zum Server. Bitte die Internetverbindung prüfen und erneut versuchen."
@@ -2385,6 +2385,7 @@
     "voucher_amount_mismatch": "cancellation.voucher_type_changed",
     "refund_as_invalid": "cancellation.input_rejected",
     "refund_as_conflict": "cancellation.input_rejected",
+    "refund_as_voucher_invoice_payment": "cancellation.input_rejected",
     "idempotency_key_required": "cancellation.input_rejected",
     "idempotency_conflict": "cancellation.input_rejected"
   },

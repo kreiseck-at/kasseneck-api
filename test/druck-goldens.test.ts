@@ -98,6 +98,10 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * aufgenommen die Golden-Belege `promo-voucher-deposit`, `promo-voucher-over-goods`, `promo-voucher-remainder` und
  * `promo-voucher-tip`. Alle vorhandenen Digests blieben (reine Ergaenzung).
  *
+ * Rechnung aus fremder Software (31.12.2026, 1.63.0, Backend-Spec 2026-12-31-zahlung-fremde-rechnung): neu aufgenommen
+ * die Golden-Belege `invoice-payment-external` und `invoice-payment-external-partial-refund`. Alle vorhandenen Digests
+ * blieben (reine Ergaenzung).
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen

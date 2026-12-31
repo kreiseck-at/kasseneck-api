@@ -209,6 +209,22 @@
       "sheet32": "7f239f53c22bc5f95b96c046e833192e5da237d9358aeda8c6b394d4800c1d5a",
       "sheet48": "9922855da9262e64628ee47e3a443b1edba61df3b95123645767fed3065f5333"
     },
+    "invoice-payment-external": {
+      "input": "c668ca0c9a2cc85597be84cef852b3803e06dd9a8d48dbc3ccd7e3e81dc5714c",
+      "expected": "f0d9e86df6995867862231251c25f815b72b7cbdb5e7fef8964561e3997d3a6d",
+      "grid32": "9230f5ff3cced1fbb679d3744daff2e8d150738de8eff9e87abce8130a1796cf",
+      "grid48": "b24277517a39bb90998bf060fd4e95ccbe225d9a2ea923271944b5866fbd8209",
+      "sheet32": "2f57d632cde371bd08ef111b82008ace0f7f9dd92cd42a80fac450253f521365",
+      "sheet48": "ae14bc2743b795a1efa0e94e5de0b0b9396d75694cf50b857ae491b4fe118b46"
+    },
+    "invoice-payment-external-partial-refund": {
+      "input": "c4d7f2e9f727cb5f86fdea42fe322c81b467ef8d7667632133575d0c43c9b2b7",
+      "expected": "b89304115771b18bc8b07945a7e9e3e0bf2ba7a48a6d5a7ca794ac2f14ca1ded",
+      "grid32": "7df00737cc0a6fbf7cb903710514e29ae1ebb6724aa5710898b7dac76a699bc7",
+      "grid48": "daa9a3972c78453e794d48d0ac9c8e9f3d7208e2dda2ca0bdf89342d219c51d3",
+      "sheet32": "d3c5787f0f5a3872c166f1b77b7f0285aa5e706659a443b0d8b3027426105d30",
+      "sheet48": "41e888cb92e88732adc94228e4027d9816a00bd7e43e48549c83d3a5a2993c93"
+    },
     "invoice-payment-manual-receipt": {
       "input": "fb50d38626bc167b3b13e801256d9cb91bf1183ee73dcf62e06e2b2b3c385dc3",
       "expected": "a94f2d5e389c08da8f141df9a8e3de1cabc41b51a344c0b9e7eb161c457bdad2",
