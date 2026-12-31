@@ -4,6 +4,13 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.64.0 - 2026-12-31
+
+The register names the right place for a payment on an invoice. Reason: such a receipt is never cancelled at the register, and the sentence shown there always pointed to the customer area. An invoice from other software (`external`, since 1.63.0) does not exist there, so nobody could follow it. Additive: every existing call, result and golden stays.
+
+- **`invoicePaymentCancelNotice(receipt)` (`./pos`):** the message key a register shows instead of the cancel button, `null` for every other receipt. An invoice from other software only when every line has an external reference, the same rule as on the server. Shared cases in `fixtures/invoice-payment-cancel-cases.json`.
+- **Sentence `cancellation.external_invoice_payment_not_cancellable`:** "Diese Zahlung gehört zu einer Rechnung aus einem anderen Programm. Bitte dort stornieren." The error code and its sentence stay as they are.
+
 ## 1.63.0 - 2026-12-31
 
 Payment on an invoice from other software (backend spec 2026-12-31-zahlung-fremde-rechnung). Reason: a workshop or hotel issues its invoices in its own program and takes the money in cash or by card at the cash register. That needs a signed receipt but is no second revenue; so far the only way was a 0 % line of your own, which the reports count as revenue.

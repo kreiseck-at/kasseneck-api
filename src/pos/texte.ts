@@ -356,6 +356,8 @@ const MELDUNGEN_ROH = {
   // Zahlung auf Rechnung (1.38.0): ein Zahlungsbeleg steht in der Belegliste, storniert wird er nur bei
   // der Rechnung (sonst passten Rechnung und Beleg nicht mehr zusammen). Code invoice_payment_not_cancellable.
   'cancellation.invoice_payment_not_cancellable': { text: 'Diese Zahlung gehört zu einer Rechnung. Storniere sie im Kundenbereich bei der Rechnung.' },
+  // Rechnung aus fremder Software (1.64.0): im Kundenbereich gibt es sie nicht. Auswahl: invoicePaymentCancelNotice.
+  'cancellation.external_invoice_payment_not_cancellable': { text: 'Diese Zahlung gehört zu einer Rechnung aus einem anderen Programm. Bitte dort stornieren.' },
 
   // --- Gutscheine: Fehlersätze (Zuordnung in VOUCHER_ERROR_MESSAGES) ---------
   'voucher_error.not_found': { text: 'Diesen Gutschein gibt es in diesem Betrieb nicht.' },

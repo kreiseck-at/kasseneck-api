@@ -1,5 +1,5 @@
 {
-  "version": "1.63.0",
+  "version": "1.64.0",
   "messages": {
     "network.no_connection": {
       "text": "Keine Verbindung zum Server. Bitte die Internetverbindung prüfen und erneut versuchen."
@@ -828,6 +828,9 @@
     },
     "cancellation.invoice_payment_not_cancellable": {
       "text": "Diese Zahlung gehört zu einer Rechnung. Storniere sie im Kundenbereich bei der Rechnung."
+    },
+    "cancellation.external_invoice_payment_not_cancellable": {
+      "text": "Diese Zahlung gehört zu einer Rechnung aus einem anderen Programm. Bitte dort stornieren."
     },
     "voucher_error.not_found": {
       "text": "Diesen Gutschein gibt es in diesem Betrieb nicht."

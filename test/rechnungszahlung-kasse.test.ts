@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { CANCELLATION_ERROR_CODES, isCancellationErrorCode } from '../src/models/index.js';
-import { cancellationErrorMessage, findErrorRule, labelText, messageText, shiftReceiptLayout, type ShiftSummaryReceipt } from '../src/pos/index.js';
+import { cancellationErrorMessage, findErrorRule, invoicePaymentCancelNotice, labelText, messageText, shiftReceiptLayout, type ShiftSummaryReceipt } from '../src/pos/index.js';
 import { ladeStand } from '../src/pos/schicht-lesen.js';
 import type { LayoutLine } from '../src/receipt/index.js';
 
@@ -42,6 +42,19 @@ test('Satz und Fall stehen im Vertrag der Kassen (pos-texts.json, pos-message-ca
   const faelle = lies('pos-message-cases.json').cases as Array<{ error: { code?: string }; expected: unknown }>;
   const fall = faelle.find((f) => f.error.code === 'invoice_payment_not_cancellable');
   assert.deepEqual(fall?.expected, { key: 'cancellation.invoice_payment_not_cancellable' });
+});
+
+test('Statt des Storno-Knopfs: der Satz nennt den Ort, an dem es die Rechnung gibt (invoice-payment-cancel-cases.json)', () => {
+  assert.equal(messageText('cancellation.external_invoice_payment_not_cancellable'),
+    'Diese Zahlung gehört zu einer Rechnung aus einem anderen Programm. Bitte dort stornieren.');
+  const faelle = lies('invoice-payment-cancel-cases.json').cases as Array<{ name: string; receipt: Json; notice: string | null }>;
+  assert.ok(faelle.length >= 8);
+  for (const f of faelle) assert.equal(invoicePaymentCancelNotice(f.receipt as never), f.notice, f.name);
+});
+
+test('Ohne Positionen und Bezug (Altbestand, null) kein Satz, kein Absturz', () => {
+  assert.equal(invoicePaymentCancelNotice({} as never), null);
+  assert.equal(invoicePaymentCancelNotice({ items: null, invoicePayments: null } as never), null);
 });
 
 test('Schichtzeile: „Zahlungen auf Rechnungen“', () => {
