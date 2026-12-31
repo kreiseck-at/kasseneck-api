@@ -30,7 +30,7 @@ test('jeder Rueckgabe-Code hat einen eigenen Satz oder den Satz fuer abgelehnte 
     voucher_amount_mismatch: 'Die Gutschein-Sorte für Rückgaben hat sich geändert – bitte erneut versuchen.',
   };
   for (const [code, satz] of Object.entries(erwartet)) assert.equal(messageText(cancellationErrorMessage(code)), satz, code);
-  for (const code of ['refund_as_invalid', 'refund_as_conflict', 'idempotency_key_required', 'idempotency_conflict']) {
+  for (const code of ['refund_as_invalid', 'refund_as_conflict', 'refund_as_voucher_invoice_payment', 'idempotency_key_required', 'idempotency_conflict']) {
     assert.equal(cancellationErrorMessage(code), 'cancellation.input_rejected', code);
   }
   for (const code of CANCELLATION_ERROR_CODES.filter((c) => c.startsWith('refund_as') || c === 'idempotency_key_required')) {

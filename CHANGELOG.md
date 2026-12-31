@@ -4,6 +4,15 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.63.0 - 2026-12-31
+
+Payment on an invoice from other software (backend spec 2026-12-31-zahlung-fremde-rechnung). Reason: a workshop or hotel issues its invoices in its own program and takes the money in cash or by card at the cash register. That needs a signed receipt but is no second revenue; so far the only way was a 0 % line of your own, which the reports count as revenue.
+
+- **`createReceipt` / `sellReceipt` with `invoicePayments`** (`ExternalInvoicePaymentInput`: `invoiceNumber`, `amountCents`, `partial?`, `taxNote`) instead of `items`. The server writes the lines. Only through `https://api.kasseneck.at/v3`, not on the register route. The package checks the entries by the rules of the server before anything goes out; `invoice_payment_mixed` and `invalid_invoice_payment` are in the message.
+- **`InvoicePaymentRef.external`**: `true` on an invoice from other software. **`invoiceId` and `paymentId` are now `string | null`** (`null` only with `external`); code that passes them on needs a check. Older versions of this package read such a receipt without the reference: number and amount are printed, the line "inkl. USt" is missing.
+- **`cancelReceipt`** takes such a receipt back in full, per invoice or as an amount. New code `refund_as_voucher_invoice_payment`.
+- **Contract:** `fixtures/v3` follows the server. New inventory code `too_many_clarifications`. The billing calls (recurring orders, one-off items) and the owner's taxi management are in the contract but have no call in this package.
+
 ## 1.62.0 - 2026-12-27
 
 Orders with a clear state. Reason: on the first register with real kitchen use, "on the way" looked finished and three buttons stood side by side where only one made sense.

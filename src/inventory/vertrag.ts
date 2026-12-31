@@ -392,6 +392,7 @@ export const INVENTORY_ERROR_CODES = [
   'serial_articles_not_supported',
   'invalid_expiry',
   'invoice_not_found',
+  'too_many_clarifications',
   'recipient_not_allowed',
   'recipient_kind_mismatch',
   'recipient_id_required',

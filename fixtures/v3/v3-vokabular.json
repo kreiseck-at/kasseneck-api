@@ -1,9 +1,9 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "cdfa9a1f0480149089c2f5dcc2235fb94f4ea91e13642b585875237b9eef7f32",
-    "inputsSha256": "fd007028219e8fff70c84a50b516037752532f731485ea7e10b97e4ae69230d3",
-    "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
+    "sha256": "ed68f0aa77daea4cc5426c0584a5fa55a32d5691cfc92c294f387388672992d7",
+    "inputsSha256": "3afc1e8081b2065ea029ec88175035fb91e6eee35e7d8063e842294f149e7d0c",
+    "backendPackage": "@kreiseck/kasseneck-api@0.45.0",
     "inputs": [
       "docs/api/fehlercodes.json",
       "functions-kasse/test/unit/fixtures/kassen-codes-v3.js",
@@ -95,6 +95,15 @@
       "listInvoiceItems",
       "setCustomerMandate",
       "revokeCustomerMandate",
+      "createRecurringOrder",
+      "getRecurringOrder",
+      "listRecurringOrders",
+      "endRecurringOrder",
+      "createOneOffItem",
+      "getOneOffItem",
+      "listOneOffItems",
+      "withdrawOneOffItem",
+      "previewCustomerBilling",
       "getArticle",
       "listArticles",
       "lookupArticleByCode",
@@ -234,6 +243,15 @@
       "listInvoiceItems",
       "setCustomerMandate",
       "revokeCustomerMandate",
+      "createRecurringOrder",
+      "getRecurringOrder",
+      "listRecurringOrders",
+      "endRecurringOrder",
+      "createOneOffItem",
+      "getOneOffItem",
+      "listOneOffItems",
+      "withdrawOneOffItem",
+      "previewCustomerBilling",
       "getArticle",
       "listArticles",
       "lookupArticleByCode",
@@ -410,6 +428,15 @@
       "reportTaxiDuty",
       "closeTaxiSession",
       "changeTaxiPin",
+      "listTaxiDrivers",
+      "saveTaxiDriver",
+      "deleteTaxiDriver",
+      "resetTaxiDriverPin",
+      "createTaxiDeviceCode",
+      "listTaxiDevices",
+      "removeTaxiDevice",
+      "requestTaxiCars",
+      "checkTaxiOwnerPin",
       "listPlatformOrders",
       "getPlatformOrder",
       "decidePlatformOrder",
@@ -503,6 +530,15 @@
       "reportTaxiDuty",
       "closeTaxiSession",
       "changeTaxiPin",
+      "listTaxiDrivers",
+      "saveTaxiDriver",
+      "deleteTaxiDriver",
+      "resetTaxiDriverPin",
+      "createTaxiDeviceCode",
+      "listTaxiDevices",
+      "removeTaxiDevice",
+      "requestTaxiCars",
+      "checkTaxiOwnerPin",
       "listPlatformOrders",
       "getPlatformOrder",
       "decidePlatformOrder",
@@ -524,6 +560,7 @@
       "changeStockCondition",
       "changeTaxiPin",
       "checkPartnerCustomerEmail",
+      "checkTaxiOwnerPin",
       "checkTaxiPin",
       "checkVoucher",
       "claimPlatformOrderSlip",
@@ -544,13 +581,16 @@
       "createDepHandoverLink",
       "createInvoiceItem",
       "createMyPromoVouchers",
+      "createOneOffItem",
       "createPartnerCustomer",
       "createPartnerWebhook",
       "createPaymentLinkStripe",
       "createPrintJob",
       "createReceipt",
+      "createRecurringOrder",
       "createReservation",
       "createStocktake",
+      "createTaxiDeviceCode",
       "createVariantGroup",
       "createWebhook",
       "deactivateArticle",
@@ -560,12 +600,14 @@
       "deleteMyVoucherLabelTemplate",
       "deleteMyVoucherType",
       "deletePartnerWebhook",
+      "deleteTaxiDriver",
       "deleteWebhook",
       "discardParkedCart",
       "disconnectCardAccount",
       "downloadDailyReport",
       "downloadReceipt",
       "downloadReport",
+      "endRecurringOrder",
       "endRegisterSession",
       "extendReservation",
       "fetchParkedCart",
@@ -602,6 +644,7 @@
       "getMyTipBalance",
       "getMyVoucher",
       "getMyVoucherSettings",
+      "getOneOffItem",
       "getPartnerBilling",
       "getPartnerBillingMonth",
       "getPartnerCustomer",
@@ -609,6 +652,7 @@
       "getPlatformOrder",
       "getPrintJob",
       "getReceipt",
+      "getRecurringOrder",
       "getRegisterInspectionInfo",
       "getReportV2",
       "getReservation",
@@ -655,12 +699,14 @@
       "listMyVoucherLabelTemplates",
       "listMyVoucherTypes",
       "listMyVouchers",
+      "listOneOffItems",
       "listParkedCarts",
       "listPartnerCustomers",
       "listPartnerWebhookDeliveries",
       "listPartnerWebhooks",
       "listPlatformOrders",
       "listReceipts",
+      "listRecurringOrders",
       "listRegisterSessionsForDevice",
       "listRegisterUsersForDevice",
       "listReservations",
@@ -670,6 +716,8 @@
       "listStocktakeCounts",
       "listStocktakeItems",
       "listStocktakes",
+      "listTaxiDevices",
+      "listTaxiDrivers",
       "listVariantGroups",
       "listVoucherTypes",
       "listVoucherTypesAdmin",
@@ -686,6 +734,7 @@
       "pairCardReader",
       "pairRegisterDevice",
       "parkCart",
+      "previewCustomerBilling",
       "receiveGoods",
       "recordInboundDeliveryCounts",
       "recordInvoicePayment",
@@ -702,6 +751,7 @@
       "registerUserLogin",
       "releaseReservation",
       "removeCardReader",
+      "removeTaxiDevice",
       "renameCardReader",
       "renewRegisterSession",
       "reportConnectState",
@@ -716,7 +766,9 @@
       "reprintMyVoucherLabel",
       "reprintVoucherLabel",
       "requestCustomerSignature",
+      "requestTaxiCars",
       "requestTerminalCode",
+      "resetTaxiDriverPin",
       "resolveCardReaderPayment",
       "reverseStockMovement",
       "reviewStocktake",
@@ -728,6 +780,7 @@
       "saveMyPfandart",
       "saveMyVoucherLabelTemplate",
       "saveMyVoucherType",
+      "saveTaxiDriver",
       "searchCustomers",
       "searchMyCustomers",
       "sendPartnerCustomerFonLink",
@@ -766,7 +819,8 @@
       "voidMyInboundDeliveryCount",
       "voidMyStocktakeCount",
       "voidStocktakeCount",
-      "withdrawInvoiceItem"
+      "withdrawInvoiceItem",
+      "withdrawOneOffItem"
     ],
     "base": "https://api.kasseneck.at/v3/"
   },
@@ -1711,6 +1765,7 @@
       "document_not_found",
       "drawer_inactive",
       "drawer_not_found",
+      "driver_not_found",
       "einvoice_incomplete",
       "einvoice_unavailable",
       "email_confirmation_required",
@@ -1825,6 +1880,7 @@
       "invoice_ambiguous",
       "invoice_api_not_enabled",
       "invoice_has_no_lines",
+      "invoice_issued_in_kasseneck",
       "invoice_missing",
       "invoice_not_found",
       "invoice_number_taken",
@@ -1836,6 +1892,7 @@
       "kind_not_allowed",
       "landed_costs_mismatch",
       "language_not_allowed",
+      "last_manager",
       "licenses_exhausted",
       "link_not_found",
       "live_not_allowed",
@@ -1883,7 +1940,9 @@
       "oss_not_enabled",
       "output_time_out_of_range",
       "own_address_only",
+      "own_device",
       "own_receipts_only",
+      "owner_stays",
       "pairing_code_expired",
       "pairing_code_unknown",
       "pairing_code_used",
@@ -1951,6 +2010,7 @@
       "refund_as_conflict",
       "refund_as_invalid",
       "refund_as_voucher_amount",
+      "refund_as_voucher_invoice_payment",
       "refund_as_voucher_no_type",
       "refund_as_voucher_not_available",
       "refund_as_voucher_reason",
@@ -2046,6 +2106,7 @@
       "too_many_attempts",
       "too_many_card_readers",
       "too_many_changes",
+      "too_many_clarifications",
       "too_many_codes",
       "too_many_counts",
       "too_many_deposit_types",
@@ -2263,7 +2324,8 @@
       "rechnungszahlung_nur_server": "invoice_payment_server_only",
       "rechnungszahlung_gemischt": "invoice_payment_mixed",
       "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-      "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+      "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+      "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
     },
     "edge": [
       "validation",
@@ -2388,6 +2450,7 @@
       "device_takeover_required",
       "drawer_inactive",
       "drawer_not_found",
+      "driver_not_found",
       "email_confirmation_required",
       "export_failed",
       "export_not_found",
@@ -2430,10 +2493,12 @@
       "invalid_serial",
       "invalid_terminal_address",
       "invalid_tip_refund_source",
+      "invoice_issued_in_kasseneck",
       "invoice_missing",
       "invoice_payment_mixed",
       "invoice_payment_not_cancellable",
       "invoice_payment_server_only",
+      "last_manager",
       "licenses_exhausted",
       "link_not_found",
       "location_inactive",
@@ -2461,7 +2526,9 @@
       "note_too_long",
       "output_time_out_of_range",
       "own_address_only",
+      "own_device",
       "own_receipts_only",
+      "owner_stays",
       "pairing_code_expired",
       "pairing_code_unknown",
       "pairing_code_used",
@@ -2505,6 +2572,7 @@
       "refund_as_conflict",
       "refund_as_invalid",
       "refund_as_voucher_amount",
+      "refund_as_voucher_invoice_payment",
       "refund_as_voucher_no_type",
       "refund_as_voucher_not_available",
       "refund_as_voucher_reason",
@@ -2610,7 +2678,8 @@
       "invoice_payment_not_cancellable",
       "invalid_refund_amount",
       "amount_exceeds_remaining",
-      "amount_not_allowed"
+      "amount_not_allowed",
+      "refund_as_voucher_invoice_payment"
     ],
     "payments": [
       "payments_invalid",
@@ -2846,6 +2915,7 @@
       "serial_articles_not_supported",
       "invalid_expiry",
       "invoice_not_found",
+      "too_many_clarifications",
       "recipient_not_allowed",
       "recipient_kind_mismatch",
       "recipient_id_required",
@@ -3024,6 +3094,7 @@
       "device_takeover_required",
       "drawer_inactive",
       "drawer_not_found",
+      "driver_not_found",
       "idempotency_conflict",
       "idempotency_key_required",
       "inbound_delivery_closed",
@@ -3061,7 +3132,9 @@
       "not_permitted",
       "note_required",
       "note_too_long",
+      "own_device",
       "own_receipts_only",
+      "owner_stays",
       "pairing_code_expired",
       "pairing_code_unknown",
       "pairing_code_used",
@@ -3260,7 +3333,8 @@
       "invoice_payment_server_only",
       "invoice_payment_mixed",
       "invalid_invoice_payment",
-      "invoice_payment_not_cancellable"
+      "invoice_payment_not_cancellable",
+      "invoice_issued_in_kasseneck"
     ],
     "receiptMessagesByEndpoint": {
       "createReceipt": [
@@ -3388,6 +3462,7 @@
         "invalid_invoice_payment",
         "invalid_item_kind",
         "invalid_manual_receipt",
+        "invoice_issued_in_kasseneck",
         "invoice_payment_mixed",
         "invoice_payment_server_only",
         "manual_receipt_date_in_future",
@@ -3483,6 +3558,7 @@
         "refund_as_conflict",
         "refund_as_invalid",
         "refund_as_voucher_amount",
+        "refund_as_voucher_invoice_payment",
         "refund_as_voucher_no_type",
         "refund_as_voucher_not_available",
         "refund_as_voucher_reason",
@@ -4266,6 +4342,77 @@
         "too_many_attempts",
         "validation"
       ],
+      "listTaxiDrivers": [
+        "manager_only",
+        "server_error",
+        "session_ended",
+        "validation"
+      ],
+      "saveTaxiDriver": [
+        "driver_not_found",
+        "last_manager",
+        "manager_only",
+        "owner_stays",
+        "pin_not_available",
+        "server_error",
+        "session_ended",
+        "too_many_attempts",
+        "validation"
+      ],
+      "deleteTaxiDriver": [
+        "driver_not_found",
+        "last_manager",
+        "manager_only",
+        "owner_stays",
+        "server_error",
+        "session_ended",
+        "validation"
+      ],
+      "resetTaxiDriverPin": [
+        "driver_not_found",
+        "manager_only",
+        "pin_not_available",
+        "server_error",
+        "session_ended",
+        "too_many_attempts",
+        "validation"
+      ],
+      "createTaxiDeviceCode": [
+        "driver_not_found",
+        "manager_only",
+        "server_error",
+        "session_ended",
+        "too_many_attempts",
+        "validation"
+      ],
+      "listTaxiDevices": [
+        "manager_only",
+        "server_error",
+        "session_ended",
+        "validation"
+      ],
+      "removeTaxiDevice": [
+        "manager_only",
+        "own_device",
+        "server_error",
+        "session_ended",
+        "validation"
+      ],
+      "requestTaxiCars": [
+        "manager_only",
+        "server_error",
+        "session_ended",
+        "too_many_attempts",
+        "validation"
+      ],
+      "checkTaxiOwnerPin": [
+        "login_failed",
+        "manager_only",
+        "server_error",
+        "session_ended",
+        "too_many_attempts",
+        "validation"
+      ],
       "listPlatformOrders": [
         "cashregister_not_assigned",
         "module_inactive",
@@ -4570,7 +4717,8 @@
               "amountCents": "betragCents",
               "partial": "teil",
               "paidOn": "zahlungVom",
-              "taxNote": "steuerhinweis"
+              "taxNote": "steuerhinweis",
+              "external": "extern"
             }
           ],
           "customer": {
@@ -4632,6 +4780,11 @@
             "text": "Ungültige Daten: Kartendaten gibt es nur bei paymentMethod creditCard.",
             "code": "validation",
             "feld": "paymentMethod"
+          },
+          {
+            "praefix": "Ungültige Daten: creditCardProvider sollte einer von: ",
+            "code": "validation",
+            "feld": "creditCardProvider"
           }
         ],
         "nachrichtWoerter": {
@@ -4686,6 +4839,7 @@
     },
     "changeTaxiPin": {},
     "checkPartnerCustomerEmail": {},
+    "checkTaxiOwnerPin": {},
     "checkTaxiPin": {},
     "checkVoucher": {
       "data": {
@@ -5095,7 +5249,8 @@
             "rechnungszahlung_nur_server": "invoice_payment_server_only",
             "rechnungszahlung_gemischt": "invoice_payment_mixed",
             "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-            "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+            "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+            "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
           }
         }
       }
@@ -5142,6 +5297,23 @@
         },
         "notice": {
           "$catalog": "GUTSCHEIN_HINWEIS"
+        }
+      }
+    },
+    "createOneOffItem": {
+      "werte": {
+        "item.taxScheme": {
+          "$catalog": "STEUERFALL"
+        }
+      },
+      "fehler": {
+        "werte": {
+          "scheme": {
+            "$catalog": "STEUERFALL"
+          }
+        },
+        "nachrichtWoerter": {
+          "$catalog": "STEUERFALL"
         }
       }
     },
@@ -5278,9 +5450,21 @@
           "time": "uhrzeit",
           "reason": "grund",
           "note": "grundText"
-        }
+        },
+        "invoicePayments": [
+          {
+            "__": "fremdrechnungen",
+            "invoiceNumber": "nummer",
+            "amountCents": "betragCents",
+            "partial": "teil",
+            "taxNote": "steuerhinweis"
+          }
+        ]
       },
       "paramWerte": {
+        "invoicePayments[].taxNote": {
+          "$catalog": "RECHNUNGSZAHLUNG_STEUERHINWEIS"
+        },
         "vouchers[].type": {
           "$catalog": "GUTSCHEIN_ART"
         },
@@ -5347,7 +5531,8 @@
               "amountCents": "betragCents",
               "partial": "teil",
               "paidOn": "zahlungVom",
-              "taxNote": "steuerhinweis"
+              "taxNote": "steuerhinweis",
+              "external": "extern"
             }
           ],
           "customer": {
@@ -5598,6 +5783,23 @@
         }
       }
     },
+    "createRecurringOrder": {
+      "werte": {
+        "order.taxScheme": {
+          "$catalog": "STEUERFALL"
+        }
+      },
+      "fehler": {
+        "werte": {
+          "scheme": {
+            "$catalog": "STEUERFALL"
+          }
+        },
+        "nachrichtWoerter": {
+          "$catalog": "STEUERFALL"
+        }
+      }
+    },
     "createReservation": {
       "data": {
         "reservation": {
@@ -5641,6 +5843,7 @@
         }
       }
     },
+    "createTaxiDeviceCode": {},
     "createVariantGroup": {
       "data": {
         "variantGroup": {
@@ -5703,6 +5906,7 @@
         "deleted": "geloescht"
       }
     },
+    "deleteTaxiDriver": {},
     "deleteWebhook": {
       "data": {
         "deleted": "geloescht"
@@ -5713,6 +5917,13 @@
     "downloadDailyReport": {},
     "downloadReceipt": {},
     "downloadReport": {},
+    "endRecurringOrder": {
+      "werte": {
+        "order.taxScheme": {
+          "$catalog": "STEUERFALL"
+        }
+      }
+    },
     "endRegisterSession": {},
     "extendReservation": {
       "data": {
@@ -5976,7 +6187,8 @@
           "rechnungszahlung_nur_server": "invoice_payment_server_only",
           "rechnungszahlung_gemischt": "invoice_payment_mixed",
           "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+          "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
         },
         "signatures[].error.code": {
           "zeitraum_offen": "period_not_closed",
@@ -6131,7 +6343,8 @@
           "rechnungszahlung_nur_server": "invoice_payment_server_only",
           "rechnungszahlung_gemischt": "invoice_payment_mixed",
           "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+          "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
         }
       }
     },
@@ -7100,6 +7313,13 @@
         }
       }
     },
+    "getOneOffItem": {
+      "werte": {
+        "item.taxScheme": {
+          "$catalog": "STEUERFALL"
+        }
+      }
+    },
     "getPartnerBilling": {
       "werte": {
         "current.lines[].component": {
@@ -7222,7 +7442,8 @@
               "amountCents": "betragCents",
               "partial": "teil",
               "paidOn": "zahlungVom",
-              "taxNote": "steuerhinweis"
+              "taxNote": "steuerhinweis",
+              "external": "extern"
             }
           ],
           "customer": {
@@ -7326,6 +7547,13 @@
         ]
       }
     },
+    "getRecurringOrder": {
+      "werte": {
+        "order.taxScheme": {
+          "$catalog": "STEUERFALL"
+        }
+      }
+    },
     "getRegisterInspectionInfo": {},
     "getReportV2": {
       "data": {
@@ -7376,7 +7604,8 @@
                 "amountCents": "betragCents",
                 "partial": "teil",
                 "paidOn": "zahlungVom",
-                "taxNote": "steuerhinweis"
+                "taxNote": "steuerhinweis",
+                "external": "extern"
               }
             ],
             "customer": {
@@ -7954,7 +8183,8 @@
           "rechnungszahlung_nur_server": "invoice_payment_server_only",
           "rechnungszahlung_gemischt": "invoice_payment_mixed",
           "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+          "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
         }
       }
     },
@@ -8598,6 +8828,13 @@
         }
       }
     },
+    "listOneOffItems": {
+      "werte": {
+        "items[].taxScheme": {
+          "$catalog": "STEUERFALL"
+        }
+      }
+    },
     "listParkedCarts": {},
     "listPartnerCustomers": {
       "werte": {
@@ -8673,7 +8910,8 @@
                 "amountCents": "betragCents",
                 "partial": "teil",
                 "paidOn": "zahlungVom",
-                "taxNote": "steuerhinweis"
+                "taxNote": "steuerhinweis",
+                "external": "extern"
               }
             ],
             "customer": {
@@ -8722,6 +8960,13 @@
       },
       "ergaenze": {
         "$function": "belegeNachAussen"
+      }
+    },
+    "listRecurringOrders": {
+      "werte": {
+        "orders[].taxScheme": {
+          "$catalog": "STEUERFALL"
+        }
       }
     },
     "listRegisterSessionsForDevice": {
@@ -9291,6 +9536,8 @@
         }
       }
     },
+    "listTaxiDevices": {},
+    "listTaxiDrivers": {},
     "listVariantGroups": {
       "data": {
         "variantGroups": [
@@ -9741,6 +9988,13 @@
       }
     },
     "parkCart": {},
+    "previewCustomerBilling": {
+      "werte": {
+        "invoices[].taxScheme": {
+          "$catalog": "STEUERFALL"
+        }
+      }
+    },
     "receiveGoods": {
       "paramWerte": {
         "allocation": {
@@ -10052,6 +10306,7 @@
       }
     },
     "removeCardReader": {},
+    "removeTaxiDevice": {},
     "renameCardReader": {},
     "renewRegisterSession": {
       "params": {
@@ -10507,7 +10762,8 @@
           "rechnungszahlung_nur_server": "invoice_payment_server_only",
           "rechnungszahlung_gemischt": "invoice_payment_mixed",
           "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+          "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
         }
       },
       "fehler": {
@@ -10516,7 +10772,9 @@
         }
       }
     },
+    "requestTaxiCars": {},
     "requestTerminalCode": {},
+    "resetTaxiDriverPin": {},
     "resolveCardReaderPayment": {},
     "reverseStockMovement": {
       "data": {
@@ -10798,6 +11056,7 @@
         }
       }
     },
+    "saveTaxiDriver": {},
     "searchCustomers": {},
     "searchMyCustomers": {
       "data": {
@@ -11956,7 +12215,8 @@
         }
       }
     },
-    "withdrawInvoiceItem": {}
+    "withdrawInvoiceItem": {},
+    "withdrawOneOffItem": {}
   },
   "events": {
     "article.created": {
@@ -12135,7 +12395,8 @@
           "rechnungszahlung_nur_server": "invoice_payment_server_only",
           "rechnungszahlung_gemischt": "invoice_payment_mixed",
           "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+          "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
         }
       }
     },
@@ -12294,7 +12555,8 @@
           "rechnungszahlung_nur_server": "invoice_payment_server_only",
           "rechnungszahlung_gemischt": "invoice_payment_mixed",
           "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+          "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
         }
       }
     },
@@ -12366,7 +12628,8 @@
               "amountCents": "betragCents",
               "partial": "teil",
               "paidOn": "zahlungVom",
-              "taxNote": "steuerhinweis"
+              "taxNote": "steuerhinweis",
+              "external": "extern"
             }
           ],
           "customer": {
@@ -12449,7 +12712,8 @@
               "amountCents": "betragCents",
               "partial": "teil",
               "paidOn": "zahlungVom",
-              "taxNote": "steuerhinweis"
+              "taxNote": "steuerhinweis",
+              "external": "extern"
             }
           ],
           "customer": {
@@ -12702,7 +12966,8 @@
           "rechnungszahlung_nur_server": "invoice_payment_server_only",
           "rechnungszahlung_gemischt": "invoice_payment_mixed",
           "rechnungszahlung_ungueltig": "invalid_invoice_payment",
-          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable"
+          "rechnungszahlung_nicht_stornierbar": "invoice_payment_not_cancellable",
+          "rechnung_in_kasseneck": "invoice_issued_in_kasseneck"
         }
       }
     },

@@ -1083,6 +1083,7 @@ export const CANCELLATION_VOUCHER_ERROR_MESSAGES = {
   voucher_amount_mismatch: 'cancellation.voucher_type_changed',
   refund_as_invalid: 'cancellation.input_rejected',
   refund_as_conflict: 'cancellation.input_rejected',
+  refund_as_voucher_invoice_payment: 'cancellation.input_rejected',
   idempotency_key_required: 'cancellation.input_rejected',
   idempotency_conflict: 'cancellation.input_rejected',
 } as const satisfies Record<string, MessageKey>;

@@ -1,0 +1,90 @@
+{
+  "company": {
+    "companyName": "Bäckerei Kornblum",
+    "street": "Hauptplatz 1",
+    "zip": "4830",
+    "city": "Hallstatt",
+    "phone": "+43 6134 12345",
+    "vatId": "ATU12345675",
+    "taxNumber": "",
+    "isSmallBusiness": false,
+    "footer1": "Vielen Dank für Ihren Einkauf",
+    "footer2": "",
+    "thanksMessage": [],
+    "showKreiseckLogo": false
+  },
+  "receipt": {
+    "receiptId": "AT0-KASSE1-132",
+    "cashregisterId": "KASSE1",
+    "timeStamp": "2026-12-31T11:02:05",
+    "items": [
+      {
+        "name": "Teilzahlung auf Rechnung RE-2026-0042",
+        "quantity": 1,
+        "unitPriceCents": -10000,
+        "vatRate": 0,
+        "kind": "invoice_payment"
+      },
+      {
+        "name": "Bereits erstattet: Teilzahlung auf Rechnung RE-2026-0042",
+        "quantity": 1,
+        "unitPriceCents": 4000,
+        "vatRate": 0,
+        "kind": "invoice_payment",
+        "partialRefundOf": 0
+      }
+    ],
+    "vouchers": [],
+    "paymentMethod": "cash",
+    "turnoverCounterAES256ICM": "UMSATZ",
+    "signaturePreviousReceipt": "VORGAENGER",
+    "certificateSerialNumber": "5A1C3E07",
+    "receiptType": "cancellation",
+    "sig": "eyJhbGciOiJFUzI1NiJ9.QVQx.SIGNATURWERT",
+    "qr": "_R1-AT1_KASSE1_AT0-KASSE1-132_2026-12-31T11:02:05_0,00_0,00_0,00_-60,00_0,00_UMSATZ_VORGAENGER_5A1C3E07_SIGNATUR",
+    "fullReceiptId": "VOLL",
+    "customerDetails": [],
+    "legalMessage": [],
+    "payments": [
+      {
+        "id": "p1",
+        "method": "cash",
+        "amountCents": -6000,
+        "refundOf": "p1"
+      }
+    ],
+    "cancellationOf": {
+      "receiptId": "AT0-KASSE1-130",
+      "fullReceiptId": null,
+      "timeStamp": "2026-12-31T10:20:41"
+    },
+    "cancellationReason": "input_error",
+    "invoicePayments": [
+      {
+        "external": true,
+        "invoiceId": null,
+        "invoiceNumber": "RE-2026-0042",
+        "paymentId": null,
+        "customerId": null,
+        "amountCents": -10000,
+        "partial": true,
+        "paidOn": null,
+        "taxNote": "incl_vat"
+      },
+      {
+        "external": true,
+        "invoiceId": null,
+        "invoiceNumber": "RE-2026-0042",
+        "paymentId": null,
+        "customerId": null,
+        "amountCents": 4000,
+        "partial": true,
+        "paidOn": null,
+        "taxNote": "incl_vat"
+      }
+    ]
+  },
+  "options": {
+    "paperSize": "mm80"
+  }
+}

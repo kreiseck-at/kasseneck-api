@@ -1,0 +1,82 @@
+{
+  "company": {
+    "companyName": "Bäckerei Kornblum",
+    "street": "Hauptplatz 1",
+    "zip": "4830",
+    "city": "Hallstatt",
+    "phone": "+43 6134 12345",
+    "vatId": "ATU12345675",
+    "taxNumber": "",
+    "isSmallBusiness": false,
+    "footer1": "Vielen Dank für Ihren Einkauf",
+    "footer2": "",
+    "thanksMessage": [],
+    "showKreiseckLogo": false
+  },
+  "receipt": {
+    "receiptId": "AT0-KASSE1-130",
+    "cashregisterId": "KASSE1",
+    "timeStamp": "2026-12-31T10:20:41",
+    "items": [
+      {
+        "name": "Teilzahlung auf Rechnung RE-2026-0042",
+        "quantity": 1,
+        "unitPriceCents": 10000,
+        "vatRate": 0,
+        "kind": "invoice_payment"
+      },
+      {
+        "name": "Zahlung auf Rechnung RE-2026-0043",
+        "quantity": 1,
+        "unitPriceCents": 24000,
+        "vatRate": 0,
+        "kind": "invoice_payment"
+      }
+    ],
+    "vouchers": [],
+    "paymentMethod": "cash",
+    "turnoverCounterAES256ICM": "UMSATZ",
+    "signaturePreviousReceipt": "VORGAENGER",
+    "certificateSerialNumber": "5A1C3E07",
+    "receiptType": "standard",
+    "sig": "eyJhbGciOiJFUzI1NiJ9.QVQx.SIGNATURWERT",
+    "qr": "_R1-AT1_KASSE1_AT0-KASSE1-130_2026-12-31T10:20:41_0,00_0,00_0,00_340,00_0,00_UMSATZ_VORGAENGER_5A1C3E07_SIGNATUR",
+    "fullReceiptId": "VOLL",
+    "customerDetails": [],
+    "legalMessage": [],
+    "payments": [
+      {
+        "id": "p1",
+        "method": "cash",
+        "amountCents": 34000
+      }
+    ],
+    "invoicePayments": [
+      {
+        "external": true,
+        "invoiceId": null,
+        "invoiceNumber": "RE-2026-0042",
+        "paymentId": null,
+        "customerId": null,
+        "amountCents": 10000,
+        "partial": true,
+        "paidOn": null,
+        "taxNote": "incl_vat"
+      },
+      {
+        "external": true,
+        "invoiceId": null,
+        "invoiceNumber": "RE-2026-0043",
+        "paymentId": null,
+        "customerId": null,
+        "amountCents": 24000,
+        "partial": false,
+        "paidOn": null,
+        "taxNote": "see_invoice"
+      }
+    ]
+  },
+  "options": {
+    "paperSize": "mm58"
+  }
+}

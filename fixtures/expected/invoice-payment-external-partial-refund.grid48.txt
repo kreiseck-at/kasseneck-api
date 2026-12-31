@@ -1,0 +1,30 @@
+               Bäckerei Kornblum                
+                  Hauptplatz 1                  
+                 4830 Hallstatt                 
+                  ATU12345675                   
+                 +43 6134 12345                 
+                                                
+================================================
+                  STORNOBELEG                   
+================================================
+     Stornobuchung zu Beleg AT0-KASSE1-130      
+           vom 31.12.2026, 10:20 Uhr            
+               Grund: Fehleingabe               
+                                                
+Datum:                       31.12.2026 11:02:05
+Kassen-ID:                                KASSE1
+Beleg-ID:                         AT0-KASSE1-132
+                                                
+Teilzahlung auf Rechnung               -100,00  
+RE-2026-0042                                    
+  inkl. USt                                     
+Bereits erstattet: Teilzahlung           40,00  
+auf Rechnung RE-2026-0042                       
+  inkl. USt                                     
+------------------------------------------------
+Gesamt:                                 -60,00 €
+Zahlungsart:                          Barzahlung
+                                                
+                   [QR-Code]                    
+                                                
+         Vielen Dank für Ihren Einkauf          

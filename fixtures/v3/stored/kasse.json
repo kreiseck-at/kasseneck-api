@@ -4,8 +4,8 @@
     "default": {
       "sha256": "dd20dc09e9769f392144d18740eb4e276882875c6ea7c3df0f429de0e19cb144",
       "head": [],
-      "inputsSha256": "8dda9acbe49bd1e1806c10bc58fe9139bd180049e0d73f21a268c26e79e6febc",
-      "backendPackage": "@kreiseck/kasseneck-api@0.44.0",
+      "inputsSha256": "4d6248fb0b573a0eb1cbf2675db83f947951cc4d03341cf5160bea012f2b47f4",
+      "backendPackage": "@kreiseck/kasseneck-api@0.45.0",
       "inputs": [
         "functions-kasse/test/unit/fixtures/kassen-welt.js",
         "functions/gemeinsam/api-rand.js",
@@ -19,12 +19,12 @@
       ]
     },
     "kasse": {
-      "sha256": "c4a3fc07f8be138ccf7e03f00362b4fd0a5aae05fcbeaa5de2884e4ab0843435",
+      "sha256": "18528843028e47fe299e87b9acd40fbc4b72809adae9553ff3e6f924ab017773",
       "head": [
         "note",
         "baseline"
       ],
-      "inputsSha256": "16893a90d2446bd9d3cd7f7b2e349d4e96bb287d9d2c02dcf7d8dcb2e4143468",
+      "inputsSha256": "62487d006e7a72d2421c8a816c9dbe7010bc1d755c65d501826543adbdba029c",
       "backendPackage": "@kreiseck/kasseneck-api@0.14.0",
       "inputs": [
         "functions-kasse/gemeinsam/api-rand.js",
@@ -14159,6 +14159,7 @@
                 "kennzeichen": "SL-1234TX"
               }
             },
+            "pinEnc": "enc:EXAMPLE14F8465D",
             "pinWechsel": {
               "tag": "2026-09-26",
               "anzahl": 1
@@ -14197,6 +14198,556 @@
               "fahrerId": "ru_kellner",
               "sitzungId": "taxi_kellner",
               "erstanmeldung": null
+            },
+            "createdAt": 1790323200000,
+            "failedAttempts": 1,
+            "lockedUntil": 0,
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
+            }
+          }
+        }
+      }
+    },
+    "listTaxiDrivers": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "benutzer",
+            "aktion": "eingesehen",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_chef",
+              "rolle": "kassenbenutzer",
+              "name": "Anna Chef"
+            },
+            "geraetId": "dev_taxi",
+            "antragId": null,
+            "aenderungen": [],
+            "kasse": {
+              "id": "KASSE1",
+              "name": "Theke 1"
+            }
+          }
+        }
+      }
+    },
+    "saveTaxiDriver": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/kassen_protokoll/auto2": {
+            "zeit": 1790409600000,
+            "bereich": "benutzer",
+            "aktion": "angelegt",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_chef",
+              "rolle": "kassenbenutzer",
+              "name": "Anna Chef"
+            },
+            "geraetId": "dev_taxi",
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "name",
+                "alt": null,
+                "neu": "Hanna Probe"
+              },
+              {
+                "feld": "kind",
+                "alt": null,
+                "neu": "person"
+              },
+              {
+                "feld": "rolle",
+                "alt": null,
+                "neu": "kassier"
+              },
+              {
+                "feld": "kassen",
+                "alt": null,
+                "neu": [
+                  "Theke 1"
+                ]
+              },
+              {
+                "feld": "recht.articles",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.cancel",
+                "alt": null,
+                "neu": true
+              },
+              {
+                "feld": "recht.cancelScope",
+                "alt": null,
+                "neu": "own"
+              },
+              {
+                "feld": "recht.cashMove",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.cashView",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.depositReturn",
+                "alt": null,
+                "neu": true
+              },
+              {
+                "feld": "recht.discount",
+                "alt": null,
+                "neu": true
+              },
+              {
+                "feld": "recht.drawer",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.layout",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.receiptsScope",
+                "alt": null,
+                "neu": "own"
+              },
+              {
+                "feld": "recht.reports",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.sell",
+                "alt": null,
+                "neu": true
+              },
+              {
+                "feld": "recht.shift",
+                "alt": null,
+                "neu": true
+              },
+              {
+                "feld": "recht.stockCosts",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.stockLocation",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.stockLoss",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.stockMove",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.stockView",
+                "alt": null,
+                "neu": true
+              },
+              {
+                "feld": "recht.stocktakeClose",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.stocktakeCount",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.takeover",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.tipAssign",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.voucherManage",
+                "alt": null,
+                "neu": false
+              },
+              {
+                "feld": "recht.voucherRedeem",
+                "alt": null,
+                "neu": true
+              },
+              {
+                "feld": "recht.voucherSell",
+                "alt": null,
+                "neu": true
+              }
+            ],
+            "benutzer": {
+              "id": "auto1",
+              "name": "Hanna Probe"
+            }
+          },
+          "users/kw_betrieb1/register_users/auto1": {
+            "name": "Hanna Probe",
+            "kind": "person",
+            "registers": [
+              "KASSE1"
+            ],
+            "perms": {
+              "sell": true,
+              "cancel": true,
+              "cancelScope": "own",
+              "articles": false,
+              "layout": false,
+              "reports": false,
+              "takeover": false,
+              "drawer": false,
+              "discount": true,
+              "tipAssign": false,
+              "receiptsScope": "own",
+              "stockView": true,
+              "stockCosts": false,
+              "stockMove": false,
+              "stockLoss": false,
+              "stocktakeCount": false,
+              "stocktakeClose": false,
+              "stockLocation": false,
+              "shift": true,
+              "cashMove": false,
+              "cashView": false,
+              "voucherSell": true,
+              "voucherRedeem": true,
+              "voucherManage": false,
+              "depositReturn": true
+            },
+            "inhaber": false,
+            "pinHash": "<geheim>",
+            "pinSalt": "<geheim>",
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790409600000
+            },
+            "pinEnc": "enc:EXAMPLE14F8465D",
+            "disabled": false,
+            "failedAttempts": 0,
+            "lockedUntil": 0,
+            "currentSession": null,
+            "createdAt": 1790409600000,
+            "lastLoginAt": null
+          }
+        },
+        "pin_taken": {
+          "users/kw_betrieb1/register_devices/dev_taxi": {
+            "secretHash": "<geheim>",
+            "label": "Handy",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "art": "taxi",
+            "taxi": {
+              "fahrerId": "ru_chef",
+              "sitzungId": "taxi_chef_laufend",
+              "erstanmeldung": null,
+              "chefHandy": "ru_chef"
+            },
+            "createdAt": 1790323200000,
+            "failedAttempts": 1,
+            "lockedUntil": 0,
+            "tagesFehlversuche": {
+              "tag": "2026-09-26",
+              "anzahl": 1
+            }
+          }
+        }
+      }
+    },
+    "deleteTaxiDriver": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/cashregisters/KASSE1/sessions/sess_kellner": null,
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "benutzer",
+            "aktion": "geloescht",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_chef",
+              "rolle": "kassenbenutzer",
+              "name": "Anna Chef"
+            },
+            "geraetId": "dev_taxi",
+            "antragId": null,
+            "aenderungen": [],
+            "benutzer": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            }
+          },
+          "users/kw_betrieb1/register_users/ru_kellner": null
+        }
+      }
+    },
+    "resetTaxiDriverPin": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "benutzer",
+            "aktion": "geaendert",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_chef",
+              "rolle": "kassenbenutzer",
+              "name": "Anna Chef"
+            },
+            "geraetId": "dev_taxi",
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "pin",
+                "alt": null,
+                "neu": "geaendert"
+              }
+            ],
+            "benutzer": {
+              "id": "ru_kellner",
+              "name": "Ben Kellner"
+            }
+          },
+          "users/kw_betrieb1/register_users/ru_kellner": {
+            "name": "Ben Kellner",
+            "kind": "person",
+            "perms": {
+              "sell": true,
+              "cancel": true,
+              "cancelScope": "own",
+              "articles": false,
+              "layout": false,
+              "reports": false,
+              "takeover": false,
+              "drawer": false,
+              "discount": true,
+              "tipAssign": false,
+              "receiptsScope": "own"
+            },
+            "registers": [
+              "KASSE1"
+            ],
+            "pinHash": "<geheim>",
+            "pinSalt": "<geheim>",
+            "failedAttempts": 0,
+            "lockedUntil": 0,
+            "currentSession": {
+              "id": "sess_kellner",
+              "cashregisterId": "KASSE1",
+              "deviceId": "dev_auswahl",
+              "expiresAt": 1790409660000
+            },
+            "pinPolicy": {
+              "stellen": 4,
+              "zeichen": "ziffern",
+              "uniqueGeprueft": true,
+              "gesetztAt": 1790409600000
+            },
+            "taxiSitzungen": {
+              "dev_taxi": {
+                "id": "taxi_kellner",
+                "cashregisterId": "KASSE1",
+                "seit": 1790406000000,
+                "kennzeichen": "SL-1234TX"
+              }
+            },
+            "pinEnc": "enc:EXAMPLE14F8465D",
+            "pinWechsel": {
+              "tag": "2026-09-26",
+              "anzahl": 1
+            }
+          }
+        }
+      }
+    },
+    "createTaxiDeviceCode": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "register_pairings/KKKKKKKK": {
+            "ownerUid": "kw_betrieb1",
+            "cashregisterId": "KASSE1",
+            "expiresAt": 1790496000000,
+            "usedAt": null,
+            "createdBy": "ru_chef",
+            "art": "taxi",
+            "fahrerId": null
+          },
+          "users/kw_betrieb1/cashregisters/KASSE1/taxi_dienst/c_2026-09-26": {
+            "anzahl": 1,
+            "loeschenAb": "2027-01-04T08:00:00.000Z"
+          }
+        }
+      }
+    },
+    "removeTaxiDevice": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "geraet",
+            "aktion": "entfernt",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_chef",
+              "rolle": "kassenbenutzer",
+              "name": "Anna Chef"
+            },
+            "geraetId": "dev_taxi",
+            "antragId": null,
+            "aenderungen": [],
+            "geraet": {
+              "id": "dev_taxi2",
+              "name": "Terminal"
+            },
+            "kasse": {
+              "id": "KASSE1",
+              "name": "Theke 1"
+            }
+          },
+          "users/kw_betrieb1/register_devices/dev_taxi2": {
+            "secretHash": "<geheim>",
+            "label": "Terminal",
+            "cashregisterId": "KASSE1",
+            "disabled": true,
+            "art": "taxi",
+            "taxi": {
+              "fahrerId": null,
+              "sitzungId": null,
+              "erstanmeldung": null
+            },
+            "createdAt": 1790323200000
+          }
+        }
+      }
+    },
+    "requestTaxiCars": {
+      "codebase": "kasse",
+      "cases": {
+        "success": {
+          "admin_meldungen/taxi.autos_anfrage~kw_betrieb1~KASSE1~2026-09-26": {
+            "typ": "taxi.autos_anfrage",
+            "art": "vorfall",
+            "bereich": "kassen",
+            "stufe": "normal",
+            "titel": "Andere Zahl Autos angefragt · Café Welt",
+            "text": "Der Betrieb möchte 3 statt 2 Autos. Mit dem Betrieb klären und die Zahl im Admin anpassen.",
+            "bezug": {
+              "uid": "kw_betrieb1",
+              "firma": "Café Welt",
+              "kasseId": "KASSE1"
+            },
+            "daten": {
+              "bisher": 2,
+              "gewuenscht": 3,
+              "tuer": "app"
+            },
+            "status": "offen",
+            "anzahl": 1,
+            "ersteAm": 1790409600000,
+            "letzteAm": 1790409600000,
+            "geoeffnetAm": 1790409600000,
+            "geoeffnetVon": "system",
+            "erledigtVon": null,
+            "erledigtAm": null
+          },
+          "users/kw_betrieb1/cashregisters/KASSE1": {
+            "label": "Theke 1",
+            "token": "<geheim>",
+            "aes_key": "<geheim>",
+            "signature_id": "sig1",
+            "licenses": 5,
+            "create_time": "2026-01-02T08:00:00.000Z",
+            "onboarding": {
+              "cashbox_registered": true,
+              "startbeleg_created": true,
+              "startbeleg_transmitted": true
+            },
+            "monthlyReportJournal": true,
+            "taxi": {
+              "aktiv": true,
+              "autos": 2,
+              "anfrage": {
+                "gewuenscht": 3,
+                "am": 1790409600000,
+                "tuer": "app"
+              }
+            }
+          },
+          "users/kw_betrieb1/cashregisters/KASSE1/taxi_dienst/a_2026-09-26": {
+            "anzahl": 1,
+            "loeschenAb": "2027-01-04T08:00:00.000Z"
+          },
+          "users/kw_betrieb1/kassen_protokoll/auto1": {
+            "zeit": 1790409600000,
+            "bereich": "kasse",
+            "aktion": "eingereicht",
+            "quelle": "kasse",
+            "von": {
+              "uid": "ru_chef",
+              "rolle": "kassenbenutzer",
+              "name": "Anna Chef"
+            },
+            "geraetId": "dev_taxi",
+            "antragId": null,
+            "aenderungen": [
+              {
+                "feld": "taxi.autos",
+                "alt": 2,
+                "neu": 3
+              }
+            ],
+            "kasse": {
+              "id": "KASSE1",
+              "name": "Theke 1"
+            }
+          }
+        }
+      }
+    },
+    "checkTaxiOwnerPin": {
+      "codebase": "kasse",
+      "cases": {
+        "pin_wrong": {
+          "users/kw_betrieb1/register_devices/dev_taxi": {
+            "secretHash": "<geheim>",
+            "label": "Handy",
+            "cashregisterId": "KASSE1",
+            "disabled": false,
+            "art": "taxi",
+            "taxi": {
+              "fahrerId": "ru_chef",
+              "sitzungId": "taxi_chef_laufend",
+              "erstanmeldung": null,
+              "chefHandy": "ru_chef"
             },
             "createdAt": 1790323200000,
             "failedAttempts": 1,
