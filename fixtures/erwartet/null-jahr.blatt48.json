@@ -68,7 +68,13 @@
     },
     {
       "art": "zeile",
-      "text": "      Nullbeleg 2026 — Prüfung mit BMF-App      ",
+      "text": "                 Nullbeleg 2026                 ",
+      "fett": false,
+      "leer": false
+    },
+    {
+      "art": "zeile",
+      "text": "          zugleich Monatsbeleg 12/2026          ",
       "fett": false,
       "leer": false
     },

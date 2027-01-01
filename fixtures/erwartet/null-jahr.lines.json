@@ -41,7 +41,13 @@
     },
     {
       "kind": "text",
-      "text": "Nullbeleg 2026 — Prüfung mit BMF-App",
+      "text": "Nullbeleg 2026",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "zugleich Monatsbeleg 12/2026",
       "align": "center",
       "bold": false
     },

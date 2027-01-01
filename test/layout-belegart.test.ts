@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -111,7 +113,7 @@ test('Nullbeleg-Arten: Untertitel aus zeroKind (Start/Monat/Jahr/Schluss/Ausfall
   assert.ok(alsText(monat).includes('Nullbeleg 08/2026'));
   const jahr = buildReceiptLayout(zero({ zeroKind: 'annual', timeStamp: '2026-12-31T23:59:30' }), FIRMA);
   assert.deepEqual(banner(jahr), ['JAHRESBELEG']);
-  assert.ok(alsText(jahr).includes('Nullbeleg 2026 — Prüfung mit BMF-App'));
+  assert.ok(alsText(jahr).includes('Nullbeleg 2026'));
   assert.deepEqual(banner(buildReceiptLayout(zero({ zeroKind: 'annual_replacement', timeStamp: '2027-01-10T10:00:00' }), FIRMA)), ['JAHRESBELEG']);
   assert.deepEqual(banner(buildReceiptLayout(zero({ zeroKind: 'final' }), FIRMA)), ['SCHLUSSBELEG']);
   assert.ok(alsText(buildReceiptLayout(zero({ zeroKind: 'final' }), FIRMA)).includes('Nullbeleg zur Außerbetriebnahme'));
@@ -248,5 +250,26 @@ test('Andere Nullbelege drucken legalMessage weiter nicht: ihre Überschrift sag
   for (const zeroKind of ['monthly', 'annual', 'annual_replacement', 'final', 'manual'] as const) {
     const l = buildReceiptLayout({ ...BELEG, receiptType: ReceiptType.zero, items: [], paymentMethod: '', zeroKind, legalMessage: ['Hinweis vom Server'] }, FIRMA);
     assert.equal(alsText(l).includes('Hinweis vom Server'), false, zeroKind);
+  }
+});
+
+test('Monats- und Jahresbeleg nennen den Zeitraum, den sie abschließen, nicht den Tag der Ausstellung', () => {
+  const datei = JSON.parse(readFileSync(fileURLToPath(new URL('../../test/nullbeleg-zeitraum-faelle.json', import.meta.url)), 'utf8')) as {
+    cases: Array<{ name: string; zeroKind: Receipt['zeroKind']; timeStamp: string; title: string; lines: string[] }>;
+  };
+  assert.equal(datei.cases.length, 13);
+  for (const f of datei.cases) {
+    const l = buildReceiptLayout({ ...BELEG, receiptType: ReceiptType.zero, items: [], paymentMethod: '', zeroKind: f.zeroKind, timeStamp: f.timeStamp }, FIRMA);
+    assert.deepEqual(banner(l), [f.title], f.name);
+    const i = l.lines.findIndex((z) => z.kind === 'banner');
+    const unter: string[] = [];
+    for (const z of l.lines.slice(i + 1)) {
+      if (z.kind !== 'text') break;
+      assert.equal(z.align, 'center', f.name);
+      unter.push(z.text);
+    }
+    assert.deepEqual(unter, f.lines, f.name);
+    for (const t of f.lines) assert.ok(t.length <= 32, `${f.name}: bricht auf 58 mm um`);
+    assert.ok(!alsText(l).join('\n').includes('BMF-App'), f.name);
   }
 });

@@ -4,6 +4,19 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 0.45.1 (unveröffentlicht)
+
+Monats- und Jahresbeleg nennen den Zeitraum, den sie abschließen. Der Server schließt einen Monat kurz nach Mitternacht am 1. des
+Folgemonats, und die Zeile unter dem Titel nahm Monat und Jahr aus diesem Zeitstempel: Am Jahresbeleg 2026 stand „Nullbeleg 2027“, an
+jedem Monatsbeleg der Folgemonat. Falsch war nur diese gedruckte Zeile; Signatur, DEP und Prüfung bei FinanzOnline sind nicht betroffen.
+
+- **Monatsbeleg:** „Nullbeleg 11/2026“ für einen Beleg vom 01.12.2026, wie im Beispiel des BMF (FAQ zur RKSV, Frage 74). Bis zum 24. gilt
+  der Vormonat, ab dem 25. der eigene Monat.
+- **Jahresbeleg:** „Nullbeleg 2026“, darunter „zugleich Monatsbeleg 12/2026“ (Erlass 4.5.7). Aus dem Jänner gilt er dem Vorjahr, sonst dem
+  eigenen Jahr. „Prüfung mit BMF-App“ entfällt: Kasseneck übermittelt den Beleg an FinanzOnline, dort wird er geprüft.
+- **Ersatz-Jahresbeleg:** „Nullbeleg 2026 (Ersatzbeleg)“.
+- **Fixtures:** nur `null-jahr` geändert; Prüffälle in `test/nullbeleg-zeitraum-faelle.json`.
+
 ## 0.45.0 (unveröffentlicht)
 
 Zahlung auf eine Rechnung aus fremder Software. Wer seine Rechnungen im eigenen Programm schreibt und über die API kassiert, bekommt
