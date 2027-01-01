@@ -140,7 +140,7 @@
     },
     {
       "art": "zeile",
-      "text": "Trinkgeld    AT 0%          5,00",
+      "text": "Trinkgeld    0%             5,00",
       "fett": false,
       "leer": false
     },
@@ -182,7 +182,7 @@
     },
     {
       "art": "zeile",
-      "text": "AT 0%   0,00    5,00        5,00",
+      "text": "0%      0,00    5,00        5,00",
       "fett": false,
       "leer": false
     },

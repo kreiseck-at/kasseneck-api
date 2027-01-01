@@ -4,6 +4,15 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 0.46.1 (unveröffentlicht)
+
+Trinkgeld des Personals an einer Fahrt über die Grenze trug „AT 0%“. Das las sich wie ein Umsatz in Österreich; es ist in keinem Land Umsatz
+des Betriebs.
+
+- **Bon:** An seiner Zeile und in der Steuertabelle steht nur „0%“. Liegt daneben österreichischer Umsatz zu 0 %, bleibt die gemeinsame Zeile
+  „AT 0%“. Das Trinkgeld des Inhabers folgt weiter Land und Satz der Fahrt. Ohne Auslandszeile ändert sich nichts.
+- **Fixtures:** nur `ausland-rabatt-trinkgeld` geändert.
+
 ## 0.46.0 (unveröffentlicht)
 
 Fahrt über die Grenze am Bon. Ein Beleg kann Streckenanteile mit der Umsatzsteuer eines anderen Landes tragen. Das Paket verwarf Land

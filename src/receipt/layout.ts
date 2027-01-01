@@ -687,12 +687,16 @@ export function receiptSignatureIsTest(receipt: Pick<Receipt, 'qr'>): boolean {
 
 // ------------------------------------------------------------- Steuersaetze
 
+type SatzAngabe = Pick<ReceiptItem, 'vat' | 'vatCountry' | 'kind' | 'recipient'>;
+
 interface Steuersatz {
   rate: number;
   /** RKSV-Kategoriebuchstabe (A/B/C/D/E/G) — `?`, wenn der Satz unbekannt ist. Mit Auslandszeile Land und Satz („DE 19%“). */
   category: string;
   /** Nur am Beleg mit Auslandszeile: Breiten von Text, Satz und Betrag; der Satz bekommt dort seine eigene Spalte. */
   spalten?: readonly [number, number, number];
+  /** Nur am Beleg mit Auslandszeile: Trinkgeld des Personals. Es ist in keinem Land Umsatz, darum steht kein Land am Satz. */
+  ohneLand?: true;
 }
 
 /**
@@ -713,10 +717,15 @@ function steuersatz(vat: VatRate | number): Steuersatz {
  * Beleg mit Auslandszeile: an jedem Satz steht das Land, auch am oesterreichischen. Ein Kategoriebuchstabe waere falsch,
  * er gehoert zu den oesterreichischen Saetzen (E ist der Sondersatz, nicht die 19 % in Deutschland). Auf 58 mm braucht die
  * Satzspalte sieben Zeichen („CH 8,1%“) und der Betrag elf; ein langer Name fliesst darunter weiter.
+ * Trinkgeld des Personals ist kein Umsatz des Betriebs: dort steht nur „0%“, „AT 0%“ laese sich wie in Oesterreich versteuert.
  */
-function satzMitLand(item: Pick<ReceiptItem, 'vat' | 'vatCountry'>, paperSize: PosPaperSize): Steuersatz {
+function satzMitLand(item: SatzAngabe, paperSize: PosPaperSize): Steuersatz {
   const { rate } = steuersatz(item.vat);
-  return { rate, category: `${item.vatCountry ?? 'AT'} ${satzText(rate)}%`, spalten: paperSize === 'mm80' ? [7, 2, 3] : [5, 3, 4] };
+  const ohneLand = item.kind === 'tip' && item.recipient?.owner !== true;
+  const land = ohneLand ? '' : `${item.vatCountry ?? 'AT'} `;
+  return {
+    rate, category: `${land}${satzText(rate)}%`, spalten: paperSize === 'mm80' ? [7, 2, 3] : [5, 3, 4], ...(ohneLand ? { ohneLand } : {}),
+  };
 }
 
 /** `20` -> `"20"`, `4.9` -> `"4,9"` (wie im Vorbild). */
@@ -1496,6 +1505,8 @@ export function buildReceiptLayout(
   const gruppeVon = (schluessel: SteuerSchluessel, satz: Steuersatz): Steuergruppe => {
     const vorhanden = gruppen.get(schluessel);
     if (vorhanden !== undefined) {
+      // Neben dem Trinkgeld des Personals liegt auch oesterreichischer Umsatz zu 0 %: dann gehoert das Land an die Zeile.
+      if (vorhanden.satz.ohneLand && !satz.ohneLand) vorhanden.satz = satz;
       return vorhanden;
     }
     const neu: Steuergruppe = { satz, bruttoCents: 0 };
@@ -1503,7 +1514,7 @@ export function buildReceiptLayout(
     return neu;
   };
   const mitLand = receipt.items.some(isForeignTaxItem);
-  const satzFuer = (item: Pick<ReceiptItem, 'vat' | 'vatCountry'>): Steuersatz => (mitLand ? satzMitLand(item, paperSize) : steuersatz(item.vat));
+  const satzFuer = (item: SatzAngabe): Steuersatz => (mitLand ? satzMitLand(item, paperSize) : steuersatz(item.vat));
 
   // Trinkgeld-Positionen gleichen Namens werden auf dem Bon zu EINER Zeile
   // mit der Summe zusammengefasst (die Aufteilung des Inhaber-Trinkgelds auf
