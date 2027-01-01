@@ -22,9 +22,26 @@ import type { ReceiptCompany } from '../src/models/receipt-company.js';
 const lies = (pfad: string) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../${pfad}`, import.meta.url)), 'utf8'));
 const alt = lies('test/fixtures/vor-1.0/layouts-0.31.json') as { version: string; pairs: Array<{ before: string; after: string; layout: Record<string, unknown> }> };
 
+/**
+ * Seit 1.64.1 nennt der Jahresbeleg „zugleich Monatsbeleg 12/2026“ statt
+ * „Prüfung mit BMF-App“. Die alte Ausgabe bleibt, wie sie war; fuer den
+ * Vergleich der Form bekommt sie hier den heutigen Wortlaut.
+ */
+const HEUTIGER_WORTLAUT: Record<string, string[]> = { 'Nullbeleg 2026 — Prüfung mit BMF-App': ['Nullbeleg 2026', 'zugleich Monatsbeleg 12/2026'] };
+let ersetzt = 0;
+for (const p of alt.pairs) {
+  p.layout.lines = (p.layout.lines as Array<Record<string, unknown>>).flatMap((z) => {
+    const neu = HEUTIGER_WORTLAUT[String(z.text)];
+    if (!neu) return [z];
+    ersetzt += 1;
+    return neu.map((text) => ({ ...z, text }));
+  });
+}
+
 test('Golden-Paare: es sind die 40 Zeilenmodelle von 0.31.0, jedes mit einem heutigen Golden', () => {
   assert.equal(alt.version, '0.31.0');
   assert.equal(alt.pairs.length, 40);
+  assert.equal(ersetzt, 1, 'nur der Jahresbeleg hat einen neuen Wortlaut');
   // Die Paare tragen wirklich die innere Form, sonst pruefte der Rundlauf nichts.
   assert.ok(alt.pairs.every((p) => 'regelwerk' in p.layout && !('ruleset' in p.layout)));
   const toene = new Set(alt.pairs.flatMap((p) => (p.layout.lines as Array<Record<string, unknown>>).map((z) => z.ton).filter(Boolean)));

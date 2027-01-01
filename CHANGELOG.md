@@ -4,6 +4,15 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.64.1 - 2027-01-01
+
+Monthly and annual receipts name the period they close. Reason: the server closes a month shortly after midnight on the 1st, and the line under the title took month and year from that timestamp. The annual receipt for 2026 therefore said "Nullbeleg 2027", every monthly receipt the month after. Only this printed line was wrong; signature, data record and the check at FinanzOnline are not affected. A reprint of an existing receipt shows the right period.
+
+- **Monthly receipt:** "Nullbeleg 11/2026" for a receipt of 1 December 2026, as in the example of the ministry (BMF FAQ on the RKSV, question 74). Up to the 24th the receipt belongs to the month before, from the 25th on to its own month.
+- **Annual receipt:** "Nullbeleg 2026" and below it "zugleich Monatsbeleg 12/2026", because the annual receipt is also the monthly receipt for December. Issued in January it belongs to the year before, otherwise to its own year. "Prüfung mit BMF-App" is gone: Kasseneck sends the receipt to FinanzOnline, which checks it.
+- **Replacement annual receipt:** "Nullbeleg 2026 (Ersatzbeleg)".
+- **Contract:** shared cases in `fixtures/zero-receipt-period-cases.json`; of the existing goldens only `zero-annual` changes.
+
 ## 1.64.0 - 2026-12-31
 
 The register names the right place for a payment on an invoice. Reason: such a receipt is never cancelled at the register, and the sentence shown there always pointed to the customer area. An invoice from other software (`external`, since 1.63.0) does not exist there, so nobody could follow it. Additive: every existing call, result and golden stays.
