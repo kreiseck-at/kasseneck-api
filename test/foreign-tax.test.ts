@@ -80,6 +80,25 @@ test('Hinweise: Weg nur bei Steuer, Nummer immer bei Registrierung, unbekanntes 
   ]);
 });
 
+test('Trinkgeld des Personals ist in keinem Land Umsatz: „0%“ ohne Land, das des Inhabers folgt der Fahrt', () => {
+  const trinkgeld = (cents: number, vatRate: number, mehr: Record<string, unknown> = {}): Record<string, unknown> =>
+    ({ name: 'Trinkgeld', quantity: 1, unitPriceCents: cents, vatRate, kind: 'tip', paymentMethod: 'cash', recipient: null, ...mehr });
+  const saetze = (items: unknown[]): string[] => tabelle(beleg({ items, steuerAusland: DE })).map((z) => z[0]!).slice(1);
+  const zeile = (items: unknown[]): string[] => buildReceiptLayout(beleg({ items, steuerAusland: DE }), FIRMA).lines
+    .flatMap((z: LayoutLine) => (z.kind === 'columns' && z.columns[0]!.text === 'Trinkgeld' ? [z.columns[1]!.text] : []));
+  const nurPersonal = [fahrt(11900, 19, 'DE'), fahrt(11000, 10), trinkgeld(500, 0)];
+  assert.deepEqual(saetze(nurPersonal), ['DE 19%', 'AT 10%', '0%']);
+  assert.deepEqual(zeile(nurPersonal), ['0%']);
+  const mitName = [...nurPersonal.slice(0, 2), trinkgeld(500, 0, { recipient: { registerUserId: 'a', name: 'Anna' } })];
+  assert.deepEqual(saetze(mitName), ['DE 19%', 'AT 10%', '0%']);
+  // Daneben oesterreichischer Umsatz zu 0 %: eine Zeile, und sie nennt das Land, gleich in welcher Reihenfolge.
+  assert.deepEqual(saetze([fahrt(11900, 19, 'DE'), trinkgeld(500, 0), fahrt(1000, 0)]), ['DE 19%', 'AT 0%']);
+  assert.deepEqual(saetze([fahrt(11900, 19, 'DE'), fahrt(1000, 0), trinkgeld(500, 0)]), ['DE 19%', 'AT 0%']);
+  const inhaber = { recipient: { registerUserId: 'i', name: 'Mirela', owner: true } };
+  assert.deepEqual(zeile([fahrt(11900, 19, 'DE'), trinkgeld(119, 19, { ...inhaber, steuerLand: 'DE' })]), ['DE 19%']);
+  assert.deepEqual(zeile([fahrt(11900, 19, 'DE'), fahrt(1000, 0), trinkgeld(100, 0, inhaber)]), ['AT 0%']);
+});
+
 test('Kleinunternehmer: der Hinweis gilt den oesterreichischen Zeilen', () => {
   const klein = { ...FIRMA, isSmallBusiness: true };
   const nurAusland = beleg({ items: [fahrt(100, 19, 'DE')], steuerAusland: DE });

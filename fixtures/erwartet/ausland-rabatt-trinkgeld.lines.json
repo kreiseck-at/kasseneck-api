@@ -197,7 +197,7 @@
           "align": "left"
         },
         {
-          "text": "AT 0%",
+          "text": "0%",
           "width": 3,
           "align": "left"
         },
@@ -316,7 +316,7 @@
       "kind": "columns",
       "columns": [
         {
-          "text": "AT 0%",
+          "text": "0%",
           "width": 3,
           "align": "left"
         },
