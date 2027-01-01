@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createReceiptParams, sellReceipt } from '../src/client/receipts.js';
-import { fromReceiptPayload } from '../src/models/index.js';
+import { fromReceiptPayload, toReceiptPayload } from '../src/models/index.js';
 import { RECEIPT_ERROR_CODES, RIDE_PLATFORMS, VatRate, isKasseneckValidationError, isReceiptErrorCode, type ReceiptPayloadRead } from '../src/index.js';
 
 interface Fall { name: string; endpoint: string; params: Record<string, unknown>; response: { status: string; code?: string; data: { receipt: ReceiptPayloadRead } } }
@@ -62,6 +62,15 @@ test('Lesen: unbekannter Wert bleibt lesbar; leer, null oder kein Text ist keine
   for (const platform of ['', null, undefined, 7]) {
     assert.equal(Object.hasOwn(fromReceiptPayload({ ...roh, platform } as never), 'platform'), false);
   }
+});
+
+test('Speichern und wieder lesen: die Plattform bleibt, ohne Plattform fehlt der Schluessel', () => {
+  const roh = verkauf.response.data.receipt;
+  const gespeichert = toReceiptPayload(fromReceiptPayload(roh));
+  assert.equal(gespeichert.platform, 'uber');
+  assert.equal(fromReceiptPayload(JSON.parse(JSON.stringify(gespeichert))).platform, 'uber');
+  const { platform: _p, ...ohne } = roh;
+  assert.equal(Object.hasOwn(toReceiptPayload(fromReceiptPayload(ohne)), 'platform'), false);
 });
 
 test('Werte und Codes', () => {
