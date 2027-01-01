@@ -1,0 +1,99 @@
+{
+  "company": {
+    "companyName": "Reisebus Muster",
+    "street": "Bahnhofplatz 1",
+    "zip": "6020",
+    "city": "Innsbruck",
+    "phone": "+43 512 12345",
+    "uid": "ATU12345678",
+    "taxnr": "",
+    "isSmallBusiness": false,
+    "footer1": "Gute Fahrt",
+    "thanksMessage": [],
+    "showKreiseckLogo": false
+  },
+  "receipt": {
+    "receiptId": "AT0-KASSE1-97",
+    "cashregisterId": "KASSE1",
+    "timeStamp": "2026-08-13T10:15:30",
+    "items": [
+      {
+        "name": "Anteil Deutschland",
+        "quantity": 1,
+        "unitPriceCents": 7000,
+        "vatRate": 19,
+        "kind": "passenger_transport",
+        "steuerLand": "DE"
+      },
+      {
+        "name": "Anteil Österreich",
+        "quantity": 1,
+        "unitPriceCents": 9000,
+        "vatRate": 10,
+        "kind": "passenger_transport"
+      },
+      {
+        "name": "Anteil Schweiz",
+        "quantity": 1,
+        "unitPriceCents": 2000,
+        "vatRate": 8.1,
+        "kind": "passenger_transport",
+        "steuerLand": "CH"
+      },
+      {
+        "name": "Stammkunde",
+        "quantity": 1,
+        "unitPriceCents": -700,
+        "vatRate": 19,
+        "kind": "discount",
+        "steuerLand": "DE"
+      },
+      {
+        "name": "Stammkunde",
+        "quantity": 1,
+        "unitPriceCents": -900,
+        "vatRate": 10,
+        "kind": "discount"
+      },
+      {
+        "name": "Stammkunde",
+        "quantity": 1,
+        "unitPriceCents": -200,
+        "vatRate": 8.1,
+        "kind": "discount",
+        "steuerLand": "CH"
+      },
+      {
+        "name": "Trinkgeld Personal",
+        "quantity": 1,
+        "unitPriceCents": 500,
+        "vatRate": 0,
+        "kind": "tip",
+        "recipient": null
+      }
+    ],
+    "vouchers": [],
+    "paymentMethod": "cash",
+    "turnoverCounterAES256ICM": "UMSATZ",
+    "signaturePreviousReceipt": "VORGAENGER",
+    "certificateSerialNumber": "5A1C3E07",
+    "receiptType": "standard",
+    "sig": "eyJhbGciOiJFUzI1NiJ9.QVQx.SIGNATURWERT",
+    "qr": "_R1-AT1_KASSE1_AT0-KASSE1-97_2026-08-13T10:15:30_0,00_81,00_0,00_86,00_0,00_UMSATZ_VORGAENGER_5A1C3E07_SIGNATUR",
+    "fullReceiptId": "VOLL",
+    "customerDetails": [],
+    "legalMessage": [],
+    "steuerAusland": {
+      "CH": {
+        "weg": "registriert",
+        "nummer": "CHE-123.456.788"
+      },
+      "DE": {
+        "weg": "oss"
+      }
+    }
+  },
+  "options": {
+    "paperSize": "mm58"
+  }
+}

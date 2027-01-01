@@ -1,6 +1,62 @@
 {
   "regelwerk": 2,
   "belege": {
+    "ausland-drei-laender": {
+      "eingabe": "66960d6036926d44961571635762df60c870e61b6f5afa7105f0686f2b0c307c",
+      "erwartet": "ded4a01340b58ee3c363d2a4b11fb1d35fe5b084ca8e520b61d8b863b5cf2556",
+      "grid32": "90f7b3d7d4b5b326f37342940fc452450bb166f7685f03d3ed7a9c4d57975bf6",
+      "grid48": "40690507c1a6d7cdb763e90939cebed7364e1811e4ba2f8a7d229b1bc584d60b",
+      "blatt32": "af1e6681335e5aeee6c28b2487414d26b0f03e3193bdd11d29a72846e297e6c2",
+      "blatt48": "a04ae20fcecc463947c7424ccafe3ee6851977e0fe803dc89c054b59b1c6f78a"
+    },
+    "ausland-drei-laender-58": {
+      "eingabe": "c598b7f890d054f6555099773f7d8f305ae87949968ea15f3460e58459dfd7e9",
+      "erwartet": "6efc7c0647b09941f788b1f2407d7060f0ebfe85e7883328b2f09e360f08e8e4",
+      "grid32": "413eb74b1782e271e191333674e4cb1f8a47800c6989a8419f73db0c65b49b32",
+      "grid48": "544348cd5f4a8282679b619aab0f5e9d623385a61921ab95f4eef437d94662c1",
+      "blatt32": "8c5d5de29190aef4ac11ae0fe84269056ee8f60cd880d729d8975d87777f7d6b",
+      "blatt48": "29179bb5b3b0c74db2fc1be12d7307c5cc58f8e83323fdd64a7f070a1d2b51d2"
+    },
+    "ausland-kleinunternehmer": {
+      "eingabe": "b3a6b7fa7b24f067bb2558578b1162ff3ac634316d1fb150811c219c0b30145c",
+      "erwartet": "f36ecd397da6d63ed18ed878fc99ee5db5eba6c13aeddd67e5ce9127e7ae9480",
+      "grid32": "eaa8009b5b528a577c024503ed2297614e01c421e0ffa07fdc1e3b105bbed561",
+      "grid48": "752d01270de3796e202b44a3594d050ad56bdb350ea8e470a289d55a95d2bbfb",
+      "blatt32": "d61b53ecd3e1837b8282e54fc19b84463b4a2d8148288bbdc284e165d47a3a46",
+      "blatt48": "4cef93d59285feb000869d424f7203f790064b23fc83a0455c0e72d37320c75e"
+    },
+    "ausland-ohne-block": {
+      "eingabe": "505ba8f46a15b1428a60e66e01c5bfab1d79fe157c17ce08d9ee1bcc05e24787",
+      "erwartet": "00d35f077f33326821a31140c5aa58a8d5801f99ce117473f4b891d56e5ee543",
+      "grid32": "fb5100f762a91acc508d8ba55b085f8661476e021e47d664d9712193faf7aba1",
+      "grid48": "f2f0907c20b35e62ee4017c73f79dfd7a0621cf29a945313fe9753b832bfebbb",
+      "blatt32": "ddbf579453bd8c17f7f49e4208c1ac13126e2bcfc121e18465c6601fb3b1c4ca",
+      "blatt48": "172c6d5c04cfc0902b75eba14b4a534521513c38af73cbe2d54b7fd315f87f2d"
+    },
+    "ausland-rabatt-trinkgeld": {
+      "eingabe": "37a08e01c099964876aca8662d70d1c708ea790759052cf77b9cb79ffc773530",
+      "erwartet": "bb72f1b3b17ddccd9f18d1dbaaa1a3257554dbcd1d2a99aba87179d9f3248282",
+      "grid32": "ad9519d907ba2de2a29cba420320a0a145c25f0952c24f63018ab55ee61104b9",
+      "grid48": "35770f07cba72526153fa2c1bd38b05ebadd1aac7946045c158cd6d7cdc1e773",
+      "blatt32": "0f1afcbc03f9a14450f7d0111b32d1ed36d5bb0748595689603c4031fb47949f",
+      "blatt48": "0fd9d70e9e8901c654bca6cfa2ad1a8d3f90340cb3634464205709db9d4acc6f"
+    },
+    "ausland-rabattgutschein": {
+      "eingabe": "0792067a218be238139bc1a5bcff3a61fa354324bc67ffa0f27f167113e5a672",
+      "erwartet": "bf7f0a6323f6f8fc00dbd7216b2cabbad2ea38350c37f4fac8024bf173345e30",
+      "grid32": "4502990de77e676808f47cba25121467232af108df541fd6d08bf0d7e3bf45ef",
+      "grid48": "90acc5750fa21c67b0e1beb86715738604619a763e038bc70cdffb7491bc6ad6",
+      "blatt32": "70bfdab9f3af0144b6b8d0aa963344ce7846e7e99da91da6ab5665b215ae578e",
+      "blatt48": "c81e8154fb4c8cca3cca8fe9942407d681e74fec9f95323a404de0b1996c3f87"
+    },
+    "ausland-storno-teil": {
+      "eingabe": "86f63efc0f6e4fc766fe02383344835e2ec8c17d5f7dc533ab3fd6acb442f449",
+      "erwartet": "bf19c4c92028d2c8abf6c02215aac197e52df0b91a47cb7dcc691ef20eaf8b87",
+      "grid32": "3b68039d5a74e8b3672927f71dc2f317e2bbed1ff8fd6bce58fbb23a1af24bac",
+      "grid48": "27a718509ae091829c0c4675835a9b3e25e884d5651ac29c27b28f4209366ad9",
+      "blatt32": "fe2761288c36e65c7a9935822c4b270582a5c6ad3a924a9eb50e3e28891db3a0",
+      "blatt48": "4ba2d847f64f094037a06c563d9f2b418686c02288ce7ffa9d765e6e5b78f0b9"
+    },
     "deposit": {
       "eingabe": "a58f36b81b8842489c3e2eef57497a2031eeac0672165a23216ab8948dbc6fe4",
       "erwartet": "2f5cc6a061e9690f905b37b75642703864fead6de57140577036873d5ef6af05",

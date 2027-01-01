@@ -40,8 +40,9 @@ export interface ReceiptItem {
    * setzt nur der Server (siehe [isVoucherItem], [isVoucherFloatItem]).
    * `invoice_payment`: Zahlung auf Rechnung (Zahlungsbeleg, nur vom Server; Bezug in
    * `Receipt.rechnungszahlung`), siehe [isInvoicePaymentItem].
+   * `passenger_transport`: Personenbefoerderung, die einzige Art mit Steuer eines anderen Landes ([vatCountry]).
    */
-  kind?: 'tip' | 'discount' | 'voucher' | 'voucher_float' | 'deposit' | 'deposit_return' | 'invoice_payment';
+  kind?: 'tip' | 'discount' | 'voucher' | 'voucher_float' | 'deposit' | 'deposit_return' | 'invoice_payment' | 'passenger_transport';
   /** Empfaenger der Trinkgeld-Position; `null` = nicht zugeordnet. */
   recipient?: TipRecipient | null;
   /** Zahlart der Trinkgeld-Position (kann von der des Belegs abweichen). */
@@ -75,6 +76,18 @@ export interface ReceiptItem {
   ownFilling?: boolean;
   /** Gelernte Leergut-Codes der Zeile (Code -> Menge); nur an `deposit_return`. */
   codes?: Record<string, number>;
+  /**
+   * Land der Umsatzsteuer (0.46.0), nur an Auslandszeilen; intern `steuerLand`. `vat` ist dann der Satz dieses Landes und
+   * hat mit den oesterreichischen Steuerkategorien nichts zu tun. Gesetzt nur, wenn `Receipt.foreignTax` das Land fuehrt.
+   */
+  vatCountry?: string;
+  /** Befreiung in diesem Land (`international_transport`), nur neben [vatCountry]; intern `befreiung`. */
+  vatExemption?: string;
+}
+
+/** Traegt die Position Umsatzsteuer eines anderen Landes? Die eine Erkennungsstelle im Modell. */
+export function isForeignTaxItem(item: ReceiptItem): boolean {
+  return typeof item.vatCountry === 'string' && item.vatCountry !== '';
 }
 
 /** Pfandzeile (Pfand zum Verkauf)? Die eine Erkennungsstelle — niemand prueft `kind` selbst. */
@@ -138,7 +151,7 @@ export interface ReceiptItemPayload {
   unitPriceCents: number;
   vatRate: number;
   /** Trinkgeld-/Rabatt-/Gutschein-Kennzeichnung, siehe [ReceiptItem.kind]. */
-  kind?: 'tip' | 'discount' | 'voucher' | 'voucher_float' | 'pfand' | 'pfand_rueckgabe' | 'invoice_payment';
+  kind?: 'tip' | 'discount' | 'voucher' | 'voucher_float' | 'pfand' | 'pfand_rueckgabe' | 'invoice_payment' | 'passenger_transport';
   recipient?: TipRecipient | null;
   paymentMethod?: string;
   /** Artikel-Verweis, siehe [ReceiptItem.articleId]. */
@@ -154,6 +167,9 @@ export interface ReceiptItemPayload {
   ean?: string;
   eigen?: boolean;
   codes?: Record<string, number>;
+  /** Auslandszeile, interne Schluessel (siehe [ReceiptItem.vatCountry]). */
+  steuerLand?: string;
+  befreiung?: string;
 }
 
 /**
@@ -203,12 +219,16 @@ export interface ReceiptItemPayloadRead {
   ean?: string | null;
   eigen?: boolean | null;
   codes?: Record<string, number> | null;
+  /** Auslandszeile, interne Schluessel; zaehlt nur mit dem Block am Beleg (siehe [ReceiptItem.vatCountry]). */
+  steuerLand?: string | null;
+  befreiung?: string | null;
 }
 
 export function toReceiptItemPayload(item: ReceiptItem): ReceiptItemPayload {
   // Schreibpfad bleibt streng: ein unaufgeloester (unbekannter) Steuersatz
   // darf nicht unbesehen wieder hinausgehen.
-  const vat = typeof item.vat === 'number' ? requireVatRateByRate(item.vat) : item.vat;
+  // Der Satz eines anderen Landes ist keiner der oesterreichischen und geht als Zahl hinaus.
+  const vat = typeof item.vat === 'number' ? (isForeignTaxItem(item) ? { rate: item.vat } : requireVatRateByRate(item.vat)) : item.vat;
   pruefeMenge(item.quantity);
   const nutzlast: ReceiptItemPayload = {
     name: item.name,
@@ -234,6 +254,11 @@ export function toReceiptItemPayload(item: ReceiptItem): ReceiptItemPayload {
   // Zahlung auf Rechnung (vom Server): reist mit wie die Gutschein-Positionen; ein Wunsch an den Server
   // traegt sie nie (createReceipt weist sie ausser beim Selbstaufruf ab).
   if (item.kind === 'invoice_payment') nutzlast.kind = 'invoice_payment';
+  if (item.kind === 'passenger_transport') nutzlast.kind = 'passenger_transport';
+  if (isForeignTaxItem(item)) {
+    nutzlast.steuerLand = item.vatCountry!;
+    if (item.vatExemption != null && item.vatExemption !== '') nutzlast.befreiung = item.vatExemption;
+  }
   // Pfand & Leergut: Kennzeichen und Felder reisen mit, in der inneren Form.
   if (item.kind === 'deposit' || item.kind === 'deposit_return') {
     nutzlast.kind = item.kind === 'deposit' ? 'pfand' : 'pfand_rueckgabe';
@@ -256,9 +281,20 @@ export function toReceiptItemPayload(item: ReceiptItem): ReceiptItemPayload {
 }
 
 /**
+ * Positionen fuer einen Aufruf dieses Pakets. Die Wege der 0.x-Linie (`/v1`, `/api`) kennen kein Land: der Server wuerde
+ * eine Auslandszeile mit dem oesterreichischen Satz gleicher Hoehe signieren. Darum geht sie gar nicht erst hinaus.
+ */
+export function toSendableItemPayload(item: ReceiptItem): ReceiptItemPayload {
+  if (isForeignTaxItem(item)) throw new Error(`Umsatzsteuer eines anderen Landes (${item.vatCountry}) nimmt nur die Schnittstelle /v3 an`);
+  return toReceiptItemPayload(item);
+}
+
+/**
  * Liest beide Nutzlast-Formen (siehe [ReceiptItemPayloadRead]). Reihenfolge
  * wie im Dart-Vorbild: v2 vor v1, Cent-Angabe vor Euro-Angabe (exakt vor
  * gerundet); die Euro-Angabe wird genau einmal auf Cent gerundet.
+ *
+ * Land und Befreiung einer Auslandszeile liest erst `fromReceiptPayload`: ob sie gelten, sagt nur der Beleg.
  */
 export function fromReceiptItemPayload(payload: ReceiptItemPayloadRead): ReceiptItem {
   const cents = ersteZahl(payload.unitPriceCents, payload.priceOneCents);
@@ -292,7 +328,7 @@ export function fromReceiptItemPayload(payload: ReceiptItemPayloadRead): Receipt
         }
       : payload.kind === 'discount'
         ? { kind: 'discount' as const }
-        : payload.kind === 'voucher' || payload.kind === 'voucher_float' || payload.kind === 'invoice_payment'
+        : payload.kind === 'voucher' || payload.kind === 'voucher_float' || payload.kind === 'invoice_payment' || payload.kind === 'passenger_transport'
           ? { kind: payload.kind }
           : payload.kind === 'pfand' || payload.kind === 'pfand_rueckgabe'
             ? {

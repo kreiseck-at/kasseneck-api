@@ -1,0 +1,399 @@
+{
+  "lines": [
+    {
+      "kind": "text",
+      "text": "Reisebus Muster",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "text": "Bahnhofplatz 1",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "6020 Innsbruck",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "ATU12345678",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "+43 512 12345",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Datum:",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "13.08.2026 10:15:30",
+          "width": 8,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Kassen-ID:",
+          "width": 6,
+          "align": "left"
+        },
+        {
+          "text": "KASSE1",
+          "width": 6,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Beleg-ID:",
+          "width": 6,
+          "align": "left"
+        },
+        {
+          "text": "AT0-KASSE1-97",
+          "width": 6,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "1  x Reisekarte",
+          "width": 7,
+          "align": "left"
+        },
+        {
+          "text": "AT 20%",
+          "width": 2,
+          "align": "left"
+        },
+        {
+          "text": "10,00",
+          "width": 3,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "1  x Parken",
+          "width": 7,
+          "align": "left"
+        },
+        {
+          "text": "AT 0%",
+          "width": 2,
+          "align": "left"
+        },
+        {
+          "text": "1,00",
+          "width": 3,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "1  x Anteil Deutschland",
+          "width": 7,
+          "align": "left"
+        },
+        {
+          "text": "DE 19%",
+          "width": 2,
+          "align": "left"
+        },
+        {
+          "text": "3,33",
+          "width": 3,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "1  x Anteil Schweiz",
+          "width": 7,
+          "align": "left"
+        },
+        {
+          "text": "CH 8,1%",
+          "width": 2,
+          "align": "left"
+        },
+        {
+          "text": "3,34",
+          "width": 3,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Aktionsgutschein - Aktion Jänner",
+          "width": 7,
+          "align": "left"
+        },
+        {
+          "text": "-5,00 €",
+          "width": 5,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "MwSt%",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "MwSt",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "Netto",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "Brutto",
+          "width": 2,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "AT 20%",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "1,19",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "5,98",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "7,17",
+          "width": 2,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "AT 0%",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "0,00",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "0,72",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "0,72",
+          "width": 2,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "DE 19%",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "0,38",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "2,01",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "2,39",
+          "width": 2,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "CH 8,1%",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "0,18",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "2,21",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "2,39",
+          "width": 2,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "char": "-"
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Gesamt:",
+          "width": 6,
+          "align": "left"
+        },
+        {
+          "text": "12,67 €",
+          "width": 6,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Zahlungsart:",
+          "width": 6,
+          "align": "left"
+        },
+        {
+          "text": "Barzahlung",
+          "width": 6,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "text",
+      "text": "Streckenanteil Deutschland, Schweiz: in Österreich nicht steuerbar (§ 3a Abs. 10 UStG 1994).",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "Die deutsche Umsatzsteuer schuldet der leistende Unternehmer (§ 13a Abs. 1 Nr. 1, § 13b Abs. 6 Nr. 2 UStG Deutschland).",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "Steuernummer Deutschland: 181/815/08155",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "Die Schweizer Mehrwertsteuer schuldet der leistende Unternehmer.",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "Steuernummer Schweiz: CHE-123.456.788",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "qr",
+      "data": "_R1-AT1_KASSE1_AT0-KASSE1-97_2026-08-13T10:15:30_7,17_0,00_0,00_5,50_0,00_UMSATZ_VORGAENGER_5A1C3E07_SIGNATUR"
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "text",
+      "text": "Gute Fahrt",
+      "align": "center",
+      "bold": false
+    }
+  ],
+  "paperSize": "mm80",
+  "regelwerk": 2
+}

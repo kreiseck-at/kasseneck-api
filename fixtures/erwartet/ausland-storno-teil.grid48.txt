@@ -1,0 +1,35 @@
+                Reisebus Muster                 
+                 Bahnhofplatz 1                 
+                 6020 Innsbruck                 
+                  ATU12345678                   
+                 +43 512 12345                  
+                                                
+================================================
+                  STORNOBELEG                   
+================================================
+      Stornobuchung zu Beleg AT0-KASSE1-96      
+              Grund: kundenwunsch               
+                                                
+Datum:                       13.08.2026 10:15:30
+Kassen-ID:                                KASSE1
+Beleg-ID:                          AT0-KASSE1-97
+                                                
+1  x Transfer               DE 19%       -475,00
+München–Bozen, Anteil Deutschland               
+                                                
+MwSt%       MwSt            Netto         Brutto
+DE 19%      -75,84          -399,16      -475,00
+------------------------------------------------
+Gesamt:                                -475,00 €
+Zahlungsart:                          Barzahlung
+                                                
+Streckenanteil Deutschland: in Österreich nicht 
+      steuerbar (§ 3a Abs. 10 UStG 1994).       
+Die deutsche Umsatzsteuer schuldet der leistende
+ Unternehmer (§ 13a Abs. 1 Nr. 1, § 13b Abs. 6  
+            Nr. 2 UStG Deutschland).            
+    Steuernummer Deutschland: 181/815/08155     
+                                                
+                   [QR-Code]                    
+                                                
+                   Gute Fahrt                   

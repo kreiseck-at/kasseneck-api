@@ -5,9 +5,9 @@ import {
   type StripeUrlSession,
   type StripeUrlSessionPayload,
   fromStripeUrlSessionPayload,
-  toReceiptItemPayload,
   receiptItemIsValid,
 } from '../models/index.js';
+import { toSendableItemPayload } from '../models/receipt-item.js';
 import { KasseneckValidationError } from '../client/errors.js';
 import type { InternerTransport } from '../client/aufrufe.js';
 
@@ -151,7 +151,7 @@ export async function stripeCaptureIntent(
  */
 function positionsNutzlast(items: ReceiptItem[]): ReceiptItemPayload[] {
   try {
-    return items.map(toReceiptItemPayload);
+    return items.map(toSendableItemPayload);
   } catch (ursache) {
     throw eingabefehler(ENDPUNKT_LINK, ursache instanceof Error ? ursache.message : 'Ungueltige Nutzlast uebergeben.');
   }
