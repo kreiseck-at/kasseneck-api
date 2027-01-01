@@ -105,6 +105,9 @@ export const INVOICE_ERROR_CODES = [
   'invalid_delivery_address',
   // Abteilung oder z. H. am Kunden falsch (`department`, `attention`), `errors` je Feld (seit 1.50.0).
   'invalid_recipient',
+  // Seit 1.65.0 (Vertrag): USt der Nachbarlaender, `country` und `field` nennen Land und Feld.
+  'foreign_vat_customer_liable', // die Steuer schuldet dort der Kunde (IT, HU, CZ, SK), ueber die API nicht ausstellbar
+  'vat_exemption_not_available', // die Befreiung gibt es im Land, aber nicht fuer dieses Konto (CH, LI)
 ] as const;
 export type InvoiceErrorCode = (typeof INVOICE_ERROR_CODES)[number];
 
@@ -304,6 +307,10 @@ export const INVOICE_NOTICE_CODES = [
    *  Rechnung entsteht trotzdem, verkauft wird ohne Reservierung (seit 1.5.0).
    *  Der Hinweis nennt `reservationId`, je Reservierung einmal. */
   'reservation_expired',
+  /** Rechnung mit einer Position eines anderen Landes: dazu entsteht keine E-Rechnung, das PDF ist vollstaendig (seit 1.65.0). */
+  'einvoice_skipped',
+  /** Positionen fuer DE und CH ohne OSS: der deutsche Zoll kann die Umsatzsteuer je Fahrt erheben (seit 1.65.0). */
+  'customs_single_trip_taxation',
 ] as const;
 export type InvoiceNoticeCode = (typeof INVOICE_NOTICE_CODES)[number];
 

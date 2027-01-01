@@ -1,9 +1,9 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "d7884eba29f1e83c63b4f5b7a523a9fccb6d9f924eccbb399631ee81a16b97ac",
-    "inputsSha256": "3afc1e8081b2065ea029ec88175035fb91e6eee35e7d8063e842294f149e7d0c",
-    "backendPackage": "@kreiseck/kasseneck-api@0.45.0",
+    "sha256": "c60f80babd899870aca797353a7dd677b3cb047383e06f228647e90ad40773af",
+    "inputsSha256": "cea36eea57d1fd0a21f01ceb903303e268591a4b92990b83534909d191d2cd96",
+    "backendPackage": "@kreiseck/kasseneck-api@0.45.1",
     "inputs": [
       "docs/api/fehlercodes.json",
       "functions-kasse/test/unit/fixtures/kassen-codes-v3.js",
@@ -8884,6 +8884,380 @@
             ]
           }
         }
+      }
+    },
+    {
+      "name": "sale_with_platform",
+      "endpoint": "createReceipt",
+      "path": "/api/v3/createReceipt",
+      "params": {
+        "receiptType": "standard",
+        "items": [
+          {
+            "name": "Fahrt",
+            "quantity": 1,
+            "unitPriceCents": 1840,
+            "vatRate": 10
+          }
+        ],
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": 1840
+          }
+        ],
+        "platform": "uber"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "is_small_business": false,
+          "company": "Bäckerei Kornblum",
+          "phone": "+43 1 234",
+          "street": "Hauptplatz 1",
+          "zip": "1010",
+          "city": "Wien",
+          "footer1": "Danke",
+          "footer2": null,
+          "footer3": null,
+          "footer4": null,
+          "logo_url": null,
+          "kreiseck_logo": false,
+          "thanks_message": "Bis bald",
+          "receipt": {
+            "counter": 21,
+            "receiptType": "standard",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-21",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": null,
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": 0,
+            "amountRateReduced1": 18.4,
+            "amountRateReduced2": 0,
+            "amountRateZero": 0,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "0BHTT2TXYNn/IKpOHi+kvw==",
+            "signaturePreviousReceipt": "B/Ov08UNVLA=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "k2.EXAMPLE768F2EAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": 1840
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMjFfMjAyNi0wOS0yNlQxMDowMDowMF8wLDAwXzE4LDQwXzAsMDBfMCwwMF8wLDAwXzBCSFRUMlRYX0FCQzEyM19CL092MDhVTlZMQT0.fq1eNsI1MCHTCmxKe1cr2Y5T6uevnXpFRNf7q4iB_MUKKj4NFHHoPUjQgWNf4VmxWPg0j8g7IXpQtFGLpxD-IA",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-21_2026-09-26T10:00:00_0,00_18,40_0,00_0,00_0,00_0BHTT2TX_ABC123_B/Ov08UNVLA=_fq1eNsI1MCHTCmxKe1cr2Y5T6uevnXpFRNf7q4iB/MUKKj4NFHHoPUjQgWNf4VmxWPg0j8g7IXpQtFGLpxD+IA==",
+            "platform": "uber",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Fahrt",
+                "quantity": 1,
+                "unitPriceCents": 1840,
+                "vatRate": 10,
+                "amount": 1,
+                "vat": 10,
+                "priceOneCents": 1840,
+                "priceOne": 18.4
+              }
+            ]
+          },
+          "taxNumber": "91-123/4565",
+          "vatId": "ATU12345675",
+          "headerVersionId": "auto3",
+          "registrationInfo": null,
+          "testCashregister": true,
+          "testSignature": false,
+          "logo_scale": "M",
+          "layout": {
+            "paperSize": "mm80",
+            "ruleset": 2,
+            "lines": [
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              },
+              {
+                "kind": "text",
+                "text": "Bäckerei Kornblum",
+                "align": "center",
+                "bold": true
+              },
+              {
+                "kind": "text",
+                "text": "Hauptplatz 1",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "1010 Wien",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "ATU12345675",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "+43 1 234",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Datum:",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "26.09.2026 10:00:00",
+                    "width": 8,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Kassen-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Beleg-ID:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "KECK-1-ID-21",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "1  x Fahrt",
+                    "width": 7,
+                    "align": "left"
+                  },
+                  {
+                    "text": "18,40 B",
+                    "width": 5,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "MwSt%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "MwSt",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Netto",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Brutto",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "B 10%",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "1,67",
+                    "width": 4,
+                    "align": "left"
+                  },
+                  {
+                    "text": "16,73",
+                    "width": 3,
+                    "align": "left"
+                  },
+                  {
+                    "text": "18,40",
+                    "width": 2,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "char": "-"
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Gesamt:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "18,40 €",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "columns",
+                "columns": [
+                  {
+                    "text": "Zahlungsart:",
+                    "width": 6,
+                    "align": "left"
+                  },
+                  {
+                    "text": "Barzahlung",
+                    "width": 6,
+                    "align": "right"
+                  }
+                ]
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "qr",
+                "data": "_R1-AT100_KECK-1_KECK-1-ID-21_2026-09-26T10:00:00_0,00_18,40_0,00_0,00_0,00_0BHTT2TX_ABC123_B/Ov08UNVLA=_fq1eNsI1MCHTCmxKe1cr2Y5T6uevnXpFRNf7q4iB/MUKKj4NFHHoPUjQgWNf4VmxWPg0j8g7IXpQtFGLpxD+IA=="
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "text",
+                "text": "Bis bald",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "text",
+                "text": "Danke",
+                "align": "center",
+                "bold": false
+              },
+              {
+                "kind": "space",
+                "lines": 1
+              },
+              {
+                "kind": "banner",
+                "text": "TESTKASSE — kein gültiger Beleg",
+                "tone": "warning"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "error_invalid_platform",
+      "endpoint": "createReceipt",
+      "path": "/api/v3/createReceipt",
+      "params": {
+        "receiptType": "standard",
+        "items": [
+          {
+            "name": "Fahrt",
+            "quantity": 1,
+            "unitPriceCents": 1840,
+            "vatRate": 10
+          }
+        ],
+        "payments": [
+          {
+            "method": "cash",
+            "amountCents": 1840
+          }
+        ],
+        "platform": "taxi-app"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "error",
+        "message": "Diese Plattform gibt es nicht.",
+        "data": {
+          "code": "invalid_platform"
+        },
+        "code": "invalid_platform"
       }
     },
     {

@@ -106,6 +106,10 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * Titel stehen „Nullbeleg 2026“ und „zugleich Monatsbeleg 12/2026“
  * statt „Nullbeleg 2026 — Prüfung mit BMF-App“. `zero-monthly` und alle anderen Digests blieben.
  *
+ * Fahrtplattform (01.01.2027, 1.65.0, Backend-Spec 2027-01-01-fahrtplattformen): neu aufgenommen das Server-Layout
+ * `sale_with_platform` je in `belege` und `kasse-belege`; die Plattform steht nicht am Bon. Alle vorhandenen Digests
+ * blieben (reine Ergaenzung).
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen

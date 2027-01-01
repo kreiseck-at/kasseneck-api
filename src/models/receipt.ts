@@ -104,6 +104,12 @@ export interface Receipt {
   invoicePayments?: InvoicePaymentRef[];
   /** Der gewaehlte Kunde, eingefroren; fehlt an Belegen ohne Kunden. */
   customer?: ReceiptCustomer;
+  /**
+   * Fahrt ueber eine Plattform (Server 2027-01): `uber`, `bolt`, `freenow` ([RIDE_PLATFORMS]), spaeter auch andere Werte.
+   * Fehlt an direkten Fahrten und an Belegen mit den alten Zahlungsarten `uberApp` bis `boltCard`. Der Storno traegt die
+   * Plattform des Originals. Steht nicht am gedruckten Beleg und ist nicht signiert.
+   */
+  platform?: string;
 }
 
 /** Gemeinsame Ruecknahmestelle fuer Leergut (Name und Anschrift, wie der Server sie am Beleg stempelt). */
@@ -143,6 +149,8 @@ export interface ReceiptPayload {
   tipCents?: number | null;
   /** Nur bei Belegen mit Zahlungsliste (siehe [Receipt.payments]). */
   payments?: ReceiptPaymentPayload[] | null;
+  /** Nur bei Fahrten ueber eine Plattform (siehe [Receipt.platform]). */
+  platform?: string | null;
 }
 
 /**
@@ -209,6 +217,7 @@ export function toReceiptPayload(receipt: Receipt): ReceiptPayload {
     customProjectId: receipt.customProjectId ?? null,
     ...(receipt.tipCents != null ? { tipCents: receipt.tipCents } : {}),
     ...(receipt.payments != null ? { payments: receipt.payments.map(toReceiptPaymentPayload) } : {}),
+    ...(receipt.platform ? { platform: receipt.platform } : {}),
   };
 }
 
@@ -257,6 +266,7 @@ export function fromReceiptPayload(payload: ReceiptPayloadRead): Receipt {
     ...pfandStelleFeld(payload.sharedReturnPoint),
     ...rechnungszahlungFeld(payload.invoicePayments),
     ...kundenFeld(payload.customer),
+    ...(typeof payload.platform === 'string' && payload.platform !== '' ? { platform: payload.platform } : {}),
   };
 }
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Kasseneck Rechnungs-API",
   "version": 2,
-  "package": "1.64.1",
+  "package": "1.65.0",
   "endpoints": {
     "createCustomer": {
       "request": {
@@ -1274,7 +1274,9 @@
     "mixed_tax_scheme",
     "customer_address_required",
     "invalid_delivery_address",
-    "invalid_recipient"
+    "invalid_recipient",
+    "foreign_vat_customer_liable",
+    "vat_exemption_not_available"
   ],
   "creditNoteReasons": [
     "cancellation",
