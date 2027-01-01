@@ -145,6 +145,8 @@ export {
   type ManualReceiptErrorCode,
   MANUAL_RECEIPT_ERROR_CODES,
   isManualReceiptErrorCode,
+  RIDE_PLATFORMS,
+  type RidePlatform,
   TIP_REFUND_SOURCES,
   type TipRefundSource,
   isTipRefundSource,

@@ -179,6 +179,7 @@ function verkaufAus(params: Json): SellReceiptOptions {
     ...(params.tip ? { tip: params.tip as TipOptions } : {}),
     ...(params.manualReceipt ? { manualReceipt: params.manualReceipt as ManualReceipt } : {}),
     ...(params.customerId ? { customerId: params.customerId as string } : {}),
+    ...(params.platform ? { platform: params.platform as string } : {}),
     ...(typeof params.printCustomer === 'boolean' ? { printCustomer: params.printCustomer } : {}),
   };
 }
@@ -692,8 +693,10 @@ test('Kataloge und Codes sind die des /v3-Vokabulars', () => {
   // Kunde am Beleg (1.53.0): ebenso Handler-Codes von createReceipt.
   const kundenCodes = codes.receiptCustomer as string[];
   assert.equal(kundenCodes.length, 3);
-  for (const c of [...pfandCodes, ...kundenCodes]) assert.ok(codes.registerHandlersByEndpoint.createReceipt!.includes(c), c);
-  const beleg = [...new Set([...codes.receiptMessagesByEndpoint.createReceipt, ...codes.receiptMessagesByEndpoint.getReceipt, ...pfandCodes, ...kundenCodes])].sort();
+  // Fahrtplattform (1.65.0): ebenso, ohne eigene Gruppe im Vertrag.
+  const plattformCodes = ['invalid_platform', 'platform_not_allowed', 'platform_payment_method_conflict'];
+  for (const c of [...pfandCodes, ...kundenCodes, ...plattformCodes]) assert.ok(codes.registerHandlersByEndpoint.createReceipt!.includes(c), c);
+  const beleg = [...new Set([...codes.receiptMessagesByEndpoint.createReceipt, ...codes.receiptMessagesByEndpoint.getReceipt, ...pfandCodes, ...kundenCodes, ...plattformCodes])].sort();
   assert.deepEqual([...RECEIPT_ERROR_CODES], mitRand(beleg, signierend));
   for (const c of ['register_user_not_found', 'session_expired', 'dialect_mismatch', 'response_translation_failed', 'not_found', 'route_missing']) {
     for (const liste of [CANCELLATION_ERROR_CODES, PAYMENT_ERROR_CODES, RECEIPT_EMAIL_ERROR_CODES, RECEIPT_ERROR_CODES]) {

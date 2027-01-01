@@ -1,5 +1,5 @@
 {
-  "version": "1.64.1",
+  "version": "1.65.0",
   "baseUrls": {
     "public": "https://api.kasseneck.at/v3",
     "pos": "https://kasse.kasseneck.at/api/v3"
@@ -1688,7 +1688,9 @@
       "mixed_tax_scheme",
       "customer_address_required",
       "invalid_delivery_address",
-      "invalid_recipient"
+      "invalid_recipient",
+      "foreign_vat_customer_liable",
+      "vat_exemption_not_available"
     ],
     "invoiceLanguages": [
       "de",
@@ -1705,7 +1707,9 @@
       "cash_receipt_required",
       "recapitulative_statement_due",
       "place_of_supply_check",
-      "reservation_expired"
+      "reservation_expired",
+      "einvoice_skipped",
+      "customs_single_trip_taxation"
     ],
     "invoicePaymentMethods": [
       "transfer",

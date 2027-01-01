@@ -4,6 +4,16 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.65.0 - 2027-01-01
+
+Rides from a platform (backend spec 2027-01-01-fahrtplattformen). Reason: the payment methods `uberCash`, `boltCard` and so on mix two things, where the ride came from and how it was paid. Cash from a platform ride was therefore missing in the drawer, and every new platform would have needed three more payment methods. Now the platform stands beside the payment. Additive: a call without `platform` sends the same body as before.
+
+- **`createReceipt` / `sellReceipt` with `platform`:** `uber`, `bolt` or `freenow` (`RIDE_PLATFORMS`, type `RidePlatform`), paid as usual with `payments` in cash or by card. Only on a sale or a training receipt. The package rejects an empty text only; which values and payment methods are allowed is decided by the server.
+- **`Receipt.platform`:** the platform of the ride, on a cancellation that of the original. Any text is read, so a platform added later does not break an older version. Not printed on the receipt and not signed.
+- **The old payment methods** `uberApp`, `uberCash`, `uberCard`, `boltApp`, `boltCash`, `boltCard` stay valid, for reading and for selling. They cannot be combined with `platform`.
+- **`RECEIPT_ERROR_CODES`:** `invalid_platform`, `platform_not_allowed`, `platform_payment_method_conflict`.
+- **Contract:** `fixtures/v3` follows the server. VAT of neighbouring countries brings `foreign_vat_customer_liable` and `vat_exemption_not_available` in `INVOICE_ERROR_CODES`, `einvoice_skipped` and `customs_single_trip_taxation` in `INVOICE_NOTICE_CODES`.
+
 ## 1.64.1 - 2027-01-01
 
 Monthly and annual receipts name the period they close. Reason: the server closes a month shortly after midnight on the 1st, and the line under the title took month and year from that timestamp. The annual receipt for 2026 therefore said "Nullbeleg 2027", every monthly receipt the month after. Only this printed line was wrong; signature, data record and the check at FinanzOnline are not affected. A reprint of an existing receipt shows the right period.

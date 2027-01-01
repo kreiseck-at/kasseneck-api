@@ -10,6 +10,7 @@ import {
 import { istWertVerkauf, type IssuedVoucher, type ReturnIssuedVoucher } from '../models/voucher.js';
 import type { ManualReceipt } from '../models/manual-receipt.js';
 import { _externalInvoicePayments, type ExternalInvoicePaymentInput } from '../models/invoice-payment-ref.js';
+import type { RidePlatform } from '../models/ride-platform.js';
 import {
   type Receipt,
   type ReceiptCompany,
@@ -226,6 +227,13 @@ export interface CreateReceiptOptions extends ReceiptCommonOptions {
    * `tip`, `payments[].tipCents` oder `autoDeposits`; die Summe der Zahlungen ist die Summe der `amountCents`.
    */
   invoicePayments?: ExternalInvoicePaymentInput[];
+  /**
+   * Fahrt ueber eine Plattform: `uber`, `bolt` oder `freenow` ([RIDE_PLATFORMS]; Server 2027-01). Bezahlt wird daneben wie
+   * immer ueber `payments`, bar oder mit Karte. Ohne Angabe eine direkte Fahrt. Nur bei `standard` und `training`, nicht mit
+   * `online`, `invoicePayments` oder den alten Zahlungsarten `uberApp` bis `boltCard`; das prueft der Server
+   * (`invalid_platform`, `platform_not_allowed`, `platform_payment_method_conflict`). Der Storno uebernimmt sie von selbst.
+   */
+  platform?: RidePlatform | (string & {});
 }
 
 /**
@@ -243,6 +251,13 @@ export interface SellReceiptOptions extends ReceiptCommonOptions {
    * `tip`, `payments[].tipCents` oder `autoDeposits`; die Summe der Zahlungen ist die Summe der `amountCents`.
    */
   invoicePayments?: ExternalInvoicePaymentInput[];
+  /**
+   * Fahrt ueber eine Plattform: `uber`, `bolt` oder `freenow` ([RIDE_PLATFORMS]; Server 2027-01). Bezahlt wird daneben wie
+   * immer ueber `payments`, bar oder mit Karte. Ohne Angabe eine direkte Fahrt. Nur bei `standard` und `training`, nicht mit
+   * `online`, `invoicePayments` oder den alten Zahlungsarten `uberApp` bis `boltCard`; das prueft der Server
+   * (`invalid_platform`, `platform_not_allowed`, `platform_payment_method_conflict`). Der Storno uebernimmt sie von selbst.
+   */
+  platform?: RidePlatform | (string & {});
 }
 
 /**
@@ -622,6 +637,12 @@ export function createReceiptParams(options: CreateReceiptOptions): Record<strin
     params['tip'] = gepruefterTip(options.tip);
   }
 
+  if (options.platform != null) {
+    if (typeof options.platform !== 'string' || options.platform.trim() === '') {
+      throw eingabefehler('platform muss eine Plattform nennen, zum Beispiel uber (oder weglassen).');
+    }
+    params['platform'] = options.platform;
+  }
   if (options.customProjectId != null) {
     params['customProjectId'] = options.customProjectId;
   }

@@ -105,8 +105,8 @@ test('Empfaenger-Zusatz gleicht dem Backend (department und attention in KUNDE_F
   // Die Rechnung nimmt den Zusatz vom Kunden: kein Feld der Anfrage.
   assert.equal('department' in INVOICE_REQUESTS.issueInvoice, false);
   assert.equal('attention' in INVOICE_REQUESTS.issueInvoice, false);
-  // Neuer Code hinten angehaengt.
-  assert.equal(INVOICE_ERROR_CODES.at(-1), 'invalid_recipient');
+  // Der Code steht hinter dem der Lieferadresse.
+  assert.equal(INVOICE_ERROR_CODES.at(-3), 'invalid_recipient');
   // Schema wie alsSchema im Backend: null loescht, darum ['string', 'null'].
   const s = JSON.parse(readFileSync(schemaDatei, 'utf8'));
   for (const aufruf of ['createCustomer', 'updateCustomer']) {
@@ -360,32 +360,34 @@ test('Vertrag: neue Codes am Ende, bestehende Reihenfolge unveraendert', () => {
   // Angehaengt wird hinten: ein Fremdsystem, das die Liste als Reihenfolge
   // gespeichert hat, behaelt seine Zuordnung. Die sechs vor 0.23.0 stehen an
   // derselben Stelle wie zuvor, die beiden neuen (0.23.0) hinten dran.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-29, -23), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-31, -25), [
     'tax_scheme_mismatch', 'vat_rate_not_in_country', 'reverse_charge_reason_required',
     'reverse_charge_threshold', 'mixed_supply_not_allowed', 'oss_not_enabled',
   ]);
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-23, -21), ['einvoice_unavailable', 'amount_too_large']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-25, -23), ['einvoice_unavailable', 'amount_too_large']);
   // UID-Pruefung (0.x: 0.33.0, hier 1.5.0) vor der Reservierung, wie im Backend.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-21, -19), ['vat_id_invalid', 'vat_id_check_pending']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-23, -21), ['vat_id_invalid', 'vat_id_check_pending']);
   // 1.5.0: Reservierung an der Rechnungsposition, hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-19, -16), ['reservation_not_found', 'reservation_mismatch', 'reservation_not_active']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-21, -18), ['reservation_not_found', 'reservation_mismatch', 'reservation_not_active']);
   // 1.15.0: Rechnungsnummer schon vergeben (Vertrag des Servers), vor den Pfandcodes.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-16, -15), ['invoice_number_taken']);
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-18, -17), ['invoice_number_taken']);
   // 1.36.0: Pfand an Positionen (Backend Kasse-Pfand Teil 4), hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-15, -10), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-17, -12), [
     'deposit_not_enabled', 'deposit_type_not_found', 'deposit_set_by_server', 'invalid_deposit_quantity', 'invalid_deposit',
   ]);
   // 1.38.0: Kassenbeleg der Barzahlung noch nicht fertig (Rechnungs-PDF), vor den USt-Ausland-Codes.
-  assert.equal(INVOICE_ERROR_CODES.at(-10), 'cash_receipt_pending');
+  assert.equal(INVOICE_ERROR_CODES.at(-12), 'cash_receipt_pending');
   // 1.45.0: USt anderer Laender je Position (Backend USt-Ausland Stufe 1a), hinten angehaengt.
-  assert.deepEqual(INVOICE_ERROR_CODES.slice(-9, -2), [
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-11, -4), [
     'vat_country_not_supported', 'vat_country_not_registered', 'vat_rate_date_not_covered',
     'vat_exemption_unknown', 'foreign_vat_kind_not_supported', 'mixed_tax_scheme', 'customer_address_required',
   ]);
   // 1.49.0: Lieferadresse an Kunde und Rechnung (Backend keck#1164), hinten angehaengt.
-  assert.equal(INVOICE_ERROR_CODES.at(-2), 'invalid_delivery_address');
+  assert.equal(INVOICE_ERROR_CODES.at(-4), 'invalid_delivery_address');
   // 1.50.0: Abteilung und z. H. am Kunden (Backend-Spec 2026-12-11-rechnung-sprache-empfaenger), hinten angehaengt.
-  assert.equal(INVOICE_ERROR_CODES.at(-1), 'invalid_recipient');
+  assert.equal(INVOICE_ERROR_CODES.at(-3), 'invalid_recipient');
+  // 1.65.0: USt der Nachbarlaender (Backend-Spec 2026-12-31-ust-ausland-nachbarlaender), hinten angehaengt.
+  assert.deepEqual(INVOICE_ERROR_CODES.slice(-2), ['foreign_vat_customer_liable', 'vat_exemption_not_available']);
   assert.equal(INVOICE_ERROR_CODES[0], 'validation');
 });
 
@@ -453,7 +455,7 @@ test('Vertrag: jeder Reverse-Charge-Grund nennt Stelle, Schwelle und Aufdruck', 
 });
 
 test('Vertrag: Hinweise sind keine Fehler und tragen eigene Codes', () => {
-  assert.deepEqual([...INVOICE_NOTICE_CODES], ['cash_receipt_required', 'recapitulative_statement_due', 'place_of_supply_check', 'reservation_expired']);
+  assert.deepEqual([...INVOICE_NOTICE_CODES], ['cash_receipt_required', 'recapitulative_statement_due', 'place_of_supply_check', 'reservation_expired', 'einvoice_skipped', 'customs_single_trip_taxation']);
   for (const code of INVOICE_NOTICE_CODES) {
     assert.ok(!(INVOICE_ERROR_CODES as readonly string[]).includes(code), `${code} steht faelschlich bei den Fehlern`);
   }

@@ -134,6 +134,7 @@ export {
   type ManualReceiptErrorCode, MANUAL_RECEIPT_ERROR_CODES, isManualReceiptErrorCode,
 } from './manual-receipt.js';
 export { type ReceiptCustomer, readReceiptCustomer } from './receipt-customer.js';
+export { RIDE_PLATFORMS, type RidePlatform } from './ride-platform.js';
 export {
   type ExternalInvoicePaymentInput, type InvoicePaymentRef, type InvoicePaymentTaxNote, readInvoicePaymentRefs,
 } from './invoice-payment-ref.js';

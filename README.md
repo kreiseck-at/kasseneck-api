@@ -125,6 +125,15 @@ rejects the receipt with `payments_sum_mismatch` without using up a receipt
 number; `paymentsExpectedCents(error)` gives its amount. The package never
 retries on its own: a card payment has already been charged.
 
+**Rides from a platform.** For a ride booked through Uber, Bolt or FREE NOW and
+paid to the driver, `platform` (`'uber'`, `'bolt'`, `'freenow'`, see
+`RIDE_PLATFORMS`) goes beside `payments`, which stay cash or card as usual:
+`sellReceipt({ items, payments, platform: 'uber' })`. The reports then show the
+ride under its platform and the cash in the drawer. Rides paid in the app of
+the platform are not entered. `receipt.platform` is not printed and not signed;
+a cancellation takes it from the original. The older payment methods `uberCash`,
+`boltCard` and so on stay valid but cannot be combined with `platform`.
+
 The list may be empty only when the amount due is 0. The single
 `paymentMethod` of 0.x and the card fields beside it (`creditCardProvider`,
 `cardPaymentId`, `cardPaymentData`) are rejected before anything is sent.
