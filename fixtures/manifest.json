@@ -763,11 +763,11 @@
     },
     "zero-annual": {
       "input": "68b12729871bbeb97c0e49642b33b581ae9a4a458d7346d267b71c3be538ed07",
-      "expected": "c45a8143cb14eb631cd126d94ca52c4b86a78785bbee6ccd92cdd198a338bf97",
-      "grid32": "b4cfdc2d224a3ecae6c25723d219d9a9e44af7b8a0b7f61424c1fb5fd93c5e04",
-      "grid48": "a256de9ff7e2a98c3e7f812a6384761609ca5119ab04418ff03ebb6b9c0fbe94",
-      "sheet32": "7cb790af67a595dc0db55e30331324a6aa089bbb3a21f084fc3ef1cc910e4f9a",
-      "sheet48": "ef45b3584933640fce9673a7b31df898f02808b8f2084e2db829501f587fd50d"
+      "expected": "664fcf09021661e578ddd98f4d0aafd7ebd3ac49d9bf7fe86d3c1c2a12c9e039",
+      "grid32": "ce18888969698137c4cdd8a23411902e09f1052fd14cc95dd257a11973809218",
+      "grid48": "fcf9ae8016555148c36917efbc39d92ce584aab645036af263dcbaf41c8d742f",
+      "sheet32": "edb0cf9bc94ea519eb612dfb77f35ef470b49cf4c9dc8a31901c165d1a068de4",
+      "sheet48": "fad931e3390fb1cc6606d6d6ca35368ba6d7e4833e585c6952ed2c34d539cbb0"
     },
     "zero-final": {
       "input": "72fadb9a25a2e77dfc0c2e767aba230e25eb6c3d178eba82aa17f99dd1eca0cf",

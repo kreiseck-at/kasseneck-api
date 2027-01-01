@@ -1320,11 +1320,26 @@ function pruefangabenBlock(receipt: Receipt, angaben: RegistrationInfo | null): 
   return out;
 }
 
-/** Monat/Jahr des Belegs in Wiener Zeit -- fuer „Nullbeleg 08/2026“. */
-function belegMonatJahr(timeStamp: string): { monat: string; jahr: string } {
+/** Ab diesem Tag gilt ein Monatsbeleg dem eigenen Monat, davor dem Vormonat. */
+const MONATSENDE_AB_TAG = 25;
+
+/**
+ * Zeitraum, den ein Monats- oder Jahresbeleg abschliesst -- nicht der Tag der
+ * Ausstellung (BMF-FAQ zur RKSV, Frage 74: „Monatsbeleg 01/2015“). Der Server
+ * schliesst einen Monat kurz nach Mitternacht am 1. des Folgemonats, der Beleg
+ * traegt also schon das naechste Datum. Wer selbst am Monatsletzten oder ein
+ * paar Tage davor abschliesst, bekommt den eigenen Monat. Ein Jahresbeleg aus
+ * dem Jaenner gilt dem Vorjahr, sonst dem eigenen Jahr (Saisonende, 31.12.);
+ * der Ersatz-Jahresbeleg entsteht immer im Folgejahr.
+ */
+function abgeschlossenerZeitraum(timeStamp: string, zeroKind: Receipt['zeroKind']): { monat: string; jahr: string } {
   try {
     const t = toViennaWallClock(parseServerTimeStamp(timeStamp));
-    return { monat: String(t.month).padStart(2, '0'), jahr: String(t.year) };
+    if (zeroKind === 'annual_replacement') return { monat: '12', jahr: String(t.year - 1) };
+    if (zeroKind === 'annual') return { monat: '12', jahr: String(t.month === 1 ? t.year - 1 : t.year) };
+    const vormonat = t.day < MONATSENDE_AB_TAG;
+    const monat = vormonat ? (t.month === 1 ? 12 : t.month - 1) : t.month;
+    return { monat: String(monat).padStart(2, '0'), jahr: String(vormonat && t.month === 1 ? t.year - 1 : t.year) };
   } catch {
     return { monat: '??', jahr: '????' };
   }
@@ -1376,17 +1391,18 @@ function belegartBlock(receipt: Receipt): LayoutLine[] {
     aus.push(bannerZeile('STARTBELEG'));
     aus.push(textZeile('Nullbeleg zur Inbetriebnahme', 'center'));
   } else if (t === 'zero') {
-    const { monat, jahr } = belegMonatJahr(receipt.timeStamp);
+    const { monat, jahr } = abgeschlossenerZeitraum(receipt.timeStamp, receipt.zeroKind);
     switch (receipt.zeroKind) {
       case 'monthly':
         aus.push(bannerZeile('MONATSBELEG'), textZeile(`Nullbeleg ${monat}/${jahr}`, 'center'));
         break;
       case 'annual':
-        aus.push(bannerZeile('JAHRESBELEG'), textZeile(`Nullbeleg ${jahr} — Prüfung mit BMF-App`, 'center'));
+        aus.push(bannerZeile('JAHRESBELEG'), textZeile(`Nullbeleg ${jahr}`, 'center'));
+        // Der Jahresbeleg ist zugleich der Monatsbeleg fuer Dezember (Erlass BMF-AV 175/2026, 4.5.7).
+        aus.push(textZeile(`zugleich Monatsbeleg ${monat}/${jahr}`, 'center'));
         break;
       case 'annual_replacement':
-        // Ersatz-Jahresbeleg wird im Folgejahr erzeugt und gilt fuer das Vorjahr.
-        aus.push(bannerZeile('JAHRESBELEG'), textZeile(`Nullbeleg ${String(Number(jahr) - 1)} — Prüfung mit BMF-App (Ersatzbeleg)`, 'center'));
+        aus.push(bannerZeile('JAHRESBELEG'), textZeile(`Nullbeleg ${jahr} (Ersatzbeleg)`, 'center'));
         break;
       case 'final':
         aus.push(bannerZeile('SCHLUSSBELEG'), textZeile('Nullbeleg zur Außerbetriebnahme', 'center'));

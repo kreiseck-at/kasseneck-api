@@ -7,7 +7,8 @@
 ================================================
                   JAHRESBELEG                   
 ================================================
-      Nullbeleg 2026 — Prüfung mit BMF-App      
+                 Nullbeleg 2026                 
+          zugleich Monatsbeleg 12/2026          
                                                 
 Datum:                       31.12.2026 23:59:30
 Kassen-ID:                                KASSE1

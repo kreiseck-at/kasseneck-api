@@ -1,0 +1,18 @@
+{
+  "description": "Lines under the title of a monthly or annual receipt: the period it closes, not the day it was issued. The server closes a month shortly after midnight on the 1st of the next month. A monthly receipt issued up to the 24th belongs to the month before, from the 25th on to its own month. An annual receipt issued in January belongs to the year before, otherwise to its own year. Times are Vienna wall clock unless they carry a zone.",
+  "cases": [
+    { "name": "monthly, nightly run", "zeroKind": "monthly", "timeStamp": "2026-12-01T00:05:12", "title": "MONATSBELEG", "lines": ["Nullbeleg 11/2026"] },
+    { "name": "monthly, last minute of the month", "zeroKind": "monthly", "timeStamp": "2026-08-31T23:59:30", "title": "MONATSBELEG", "lines": ["Nullbeleg 08/2026"] },
+    { "name": "monthly, late on the 24th", "zeroKind": "monthly", "timeStamp": "2026-09-24T23:59:59", "title": "MONATSBELEG", "lines": ["Nullbeleg 08/2026"] },
+    { "name": "monthly, early close on the 25th", "zeroKind": "monthly", "timeStamp": "2026-09-25T00:00:00", "title": "MONATSBELEG", "lines": ["Nullbeleg 09/2026"] },
+    { "name": "monthly, over the turn of the year", "zeroKind": "monthly", "timeStamp": "2027-01-01T00:05:12", "title": "MONATSBELEG", "lines": ["Nullbeleg 12/2026"] },
+    { "name": "monthly, UTC evening is already the 1st in Vienna", "zeroKind": "monthly", "timeStamp": "2026-08-31T22:05:12Z", "title": "MONATSBELEG", "lines": ["Nullbeleg 08/2026"] },
+    { "name": "annual, nightly run", "zeroKind": "annual", "timeStamp": "2027-01-01T00:05:23", "title": "JAHRESBELEG", "lines": ["Nullbeleg 2026", "zugleich Monatsbeleg 12/2026"] },
+    { "name": "annual, late in January", "zeroKind": "annual", "timeStamp": "2027-01-31T23:59:59", "title": "JAHRESBELEG", "lines": ["Nullbeleg 2026", "zugleich Monatsbeleg 12/2026"] },
+    { "name": "annual, last minute of the year", "zeroKind": "annual", "timeStamp": "2026-12-31T23:59:30", "title": "JAHRESBELEG", "lines": ["Nullbeleg 2026", "zugleich Monatsbeleg 12/2026"] },
+    { "name": "annual, end of season", "zeroKind": "annual", "timeStamp": "2026-09-30T20:00:00", "title": "JAHRESBELEG", "lines": ["Nullbeleg 2026", "zugleich Monatsbeleg 12/2026"] },
+    { "name": "annual, UTC evening is already January in Vienna", "zeroKind": "annual", "timeStamp": "2026-12-31T23:05:23Z", "title": "JAHRESBELEG", "lines": ["Nullbeleg 2026", "zugleich Monatsbeleg 12/2026"] },
+    { "name": "annual replacement", "zeroKind": "annual_replacement", "timeStamp": "2027-01-10T10:00:00", "title": "JAHRESBELEG", "lines": ["Nullbeleg 2026 (Ersatzbeleg)"] },
+    { "name": "annual replacement, after the deadline", "zeroKind": "annual_replacement", "timeStamp": "2027-03-02T06:15:00", "title": "JAHRESBELEG", "lines": ["Nullbeleg 2026 (Ersatzbeleg)"] }
+  ]
+}

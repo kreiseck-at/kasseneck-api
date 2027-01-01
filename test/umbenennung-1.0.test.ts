@@ -632,6 +632,8 @@ const NEU_SEIT_1_0 = ['receipts/card-sumup-cloud.json', 'receipts/card-sumup-clo
   'parked-cart-cases.json',
   // Zahlung auf Rechnung (1.64.0): Satz statt des Storno-Knopfs, gleich im Dart-Zwilling.
   'invoice-payment-cancel-cases.json',
+  // Zeitraum am Monats- und Jahresbeleg (1.64.1), gleich im Dart-Zwilling.
+  'zero-receipt-period-cases.json',
   // Bestellungen der Lieferplattformen (1.61.0), byte-gleich aus dem Backend.
   'platform-order-cases.json', 'kitchen-slip-cases.json',
   // Papierschnitt am Bon (1.23.0): Prueffaelle und Bytes, gleich im Dart-Zwilling.

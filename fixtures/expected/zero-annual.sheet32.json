@@ -68,13 +68,13 @@
     },
     {
       "kind": "line",
-      "text": "  Nullbeleg 2026 — Prüfung mit  ",
+      "text": "         Nullbeleg 2026         ",
       "bold": false,
       "blank": false
     },
     {
       "kind": "line",
-      "text": "            BMF-App             ",
+      "text": "  zugleich Monatsbeleg 12/2026  ",
       "bold": false,
       "blank": false
     },
