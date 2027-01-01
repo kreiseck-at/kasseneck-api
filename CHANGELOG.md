@@ -4,6 +4,22 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 0.46.0 (unveröffentlicht)
+
+Fahrt über die Grenze am Bon. Ein Beleg kann Streckenanteile mit der Umsatzsteuer eines anderen Landes tragen. Das Paket verwarf Land
+und Befreiung: „DE 19 %“ stand als österreichischer Satz mit Kategorie E in der Steuertabelle, und der QR-Code zeigte etwas anderes.
+
+- **Modell:** `ReceiptItem.vatCountry`, `vatExemption` und `kind: 'passenger_transport'`, `Receipt.foreignTax` (je Land `country`,
+  `method`, `number`), `isForeignTaxItem`. Ein Land gilt nur, wenn der Beleg es in `foreignTax` führt; ein alter Beleg mit gleichnamigen
+  Feldern an der Position bleibt, wie er ist.
+- **Bon:** Mit einer solchen Position steht an jedem Satz das Land („DE 19%“, „AT 10%“), in eigener Spalte und je Zeile in der
+  Steuertabelle. Darunter Leistungsort, Weg der Erklärung, Nummer des Landes und Befreiung (`foreignTaxNotices`).
+- **Rabattgutschein:** Im Feld „Null“ liegen alle Länder zusammen. Der Anteil dieses Feldes geht in einer zweiten Stufe auf sie, wie am
+  Server; gemeinsame Prüffälle in `fixtures/foreign-tax-cases.json`.
+- **Senden:** `createReceipt` und der Stripe-Link lehnen solche Positionen ab. Die Wege dieser Linie kennen kein Land, der Server würde sie
+  mit dem österreichischen Satz gleicher Höhe signieren.
+- **Fixtures:** sieben neue (`ausland-*`), alle bestehenden unverändert.
+
 ## 0.45.1 (unveröffentlicht)
 
 Monats- und Jahresbeleg nennen den Zeitraum, den sie abschließen. Der Server schließt einen Monat kurz nach Mitternacht am 1. des

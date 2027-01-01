@@ -62,8 +62,9 @@ test('Blatt-Zeichner: alle Golden-Belege liegen vor', () => {
   // zwei Fremdgutscheine (gutschein-fremd-*, 0.38.0) und zwei Pfandbelege (deposit*, 0.39.0)
   // und zehn Zahlungen auf Rechnung (rechnungszahlung-*, 0.40.0)
   // und drei SumUp-Solo-Belege (karte-sumup-cloud*, storno-sumup-cloud, 0.41.1)
-  // und zwei Zahlungen auf eine Rechnung aus fremder Software (rechnungszahlung-fremd*, 0.45.0).
-  assert.equal(namen.length, 100);
+  // und zwei Zahlungen auf eine Rechnung aus fremder Software (rechnungszahlung-fremd*, 0.45.0)
+  // und sieben Belege zur Fahrt ueber die Grenze (ausland-*, 0.46.0).
+  assert.equal(namen.length, 107);
 });
 
 for (const name of namen) {

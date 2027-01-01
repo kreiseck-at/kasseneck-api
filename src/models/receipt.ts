@@ -2,6 +2,7 @@ import { ReceiptType, KeckPaymentMethod, CreditCardProvider, VoucherAction, Vouc
 import { readEnumKey, requireEnumKey } from './enum-payload.js';
 import { type Handbeleg, leseHandbeleg } from './handbeleg.js';
 import { type Rechnungszahlung, leseRechnungszahlung } from './rechnungszahlung.js';
+import { type ForeignTax, type ForeignTaxPayload, readForeignTax, toForeignTaxPayload } from './foreign-tax.js';
 import {
   type ReceiptItem,
   type ReceiptItemPayload,
@@ -87,6 +88,8 @@ export interface Receipt {
    * Siehe [Rechnungszahlung].
    */
   rechnungszahlung?: Rechnungszahlung[];
+  /** Nur an Belegen mit Umsatzsteuer anderer Laender (0.46.0): je Land Weg und Nummer. Siehe [ForeignTax]. */
+  foreignTax?: ForeignTax[];
 }
 
 /** Gemeinsame Ruecknahmestelle fuer Leergut (Name und Anschrift, wie der Server sie am Beleg stempelt). */
@@ -120,6 +123,8 @@ export interface ReceiptPayload {
   tipCents?: number | null;
   /** Nur bei Belegen mit Zahlungsliste (siehe [Receipt.payments]). */
   payments?: ReceiptPaymentPayload[] | null;
+  /** Nur bei Belegen mit Steuer anderer Laender (siehe [Receipt.foreignTax]). */
+  steuerAusland?: ForeignTaxPayload | null;
 }
 
 /**
@@ -128,7 +133,7 @@ export interface ReceiptPayload {
  * der v1-Form, die das Backend ablegt (siehe [ReceiptItemPayloadRead]).
  * Nullbelege haben ueberhaupt keine Positionen.
  */
-export interface ReceiptPayloadRead extends Omit<ReceiptPayload, 'items' | 'vouchers'> {
+export interface ReceiptPayloadRead extends Omit<ReceiptPayload, 'items' | 'vouchers' | 'steuerAusland'> {
   items?: ReceiptItemPayloadRead[] | null;
   vouchers?: VoucherPayload[] | null;
   cancellationOf?: CancellationOf | null;
@@ -139,6 +144,7 @@ export interface ReceiptPayloadRead extends Omit<ReceiptPayload, 'items' | 'vouc
   vorOrt?: boolean | null;
   pfandStelle?: { name?: string | null; adresse?: string | null } | null;
   rechnungszahlung?: unknown;
+  steuerAusland?: unknown;
 }
 
 /**
@@ -182,6 +188,7 @@ export function toReceiptPayload(receipt: Receipt): ReceiptPayload {
     customProjectId: receipt.customProjectId ?? null,
     ...(receipt.tipCents != null ? { tipCents: receipt.tipCents } : {}),
     ...(receipt.payments != null ? { payments: receipt.payments.map(toReceiptPaymentPayload) } : {}),
+    ...(receipt.foreignTax != null && receipt.foreignTax.length > 0 ? { steuerAusland: toForeignTaxPayload(receipt.foreignTax) } : {}),
   };
 }
 
@@ -189,11 +196,12 @@ export function toReceiptPayload(receipt: Receipt): ReceiptPayload {
 const leereZeile = (text: string | null | undefined): string[] => (text ? text.split('\n') : []);
 
 export function fromReceiptPayload(payload: ReceiptPayloadRead): Receipt {
+  const foreignTax = readForeignTax(payload.steuerAusland);
   return {
     receiptId: payload.receiptId,
     cashregisterId: payload.cashregisterId,
     timeStamp: payload.timeStamp,
-    items: (payload.items ?? []).map(fromReceiptItemPayload),
+    items: (payload.items ?? []).map((p) => ({ ...fromReceiptItemPayload(p), ...auslandsfelder(p, foreignTax) })),
     vouchers: (payload.vouchers ?? []).map(fromVoucherPayload),
     paymentMethod: readEnumKey(KeckPaymentMethod, payload.paymentMethod),
     turnoverCounterAES256ICM: payload.turnoverCounterAES256ICM,
@@ -224,7 +232,15 @@ export function fromReceiptPayload(payload: ReceiptPayloadRead): Receipt {
     ...(typeof payload.vorOrt === 'boolean' ? { onPremises: payload.vorOrt } : {}),
     ...pfandStelleFeld(payload.pfandStelle),
     ...rechnungszahlungFeld(payload.rechnungszahlung),
+    ...(foreignTax ? { foreignTax } : {}),
   };
+}
+
+/** Land und Befreiung einer Position, nur wenn der Block am Beleg das Land fuehrt (siehe [ForeignTax]). */
+function auslandsfelder(p: ReceiptItemPayloadRead, foreignTax: readonly ForeignTax[] | undefined): Pick<ReceiptItem, 'vatCountry' | 'vatExemption'> {
+  const land = p.steuerLand;
+  if (typeof land !== 'string' || !foreignTax?.some((f) => f.country === land)) return {};
+  return { vatCountry: land, ...(typeof p.befreiung === 'string' && p.befreiung !== '' ? { vatExemption: p.befreiung } : {}) };
 }
 
 function rechnungszahlungFeld(roh: unknown): { rechnungszahlung?: Rechnungszahlung[] } {

@@ -16,7 +16,6 @@ import {
   type Voucher,
   fromReceiptCompanyPayload,
   fromReceiptPayload,
-  toReceiptItemPayload,
   toVoucherPayload,
   receiptItemIsValid,
   negateReceiptItem,
@@ -33,6 +32,7 @@ import {
   isCancellationReason,
   type ReceiptPaymentInput,
 } from '../models/index.js';
+import { toSendableItemPayload } from '../models/receipt-item.js';
 import { parseServerTimeStamp, toViennaWallClock } from '../vienna-time.js';
 import { euroToCents } from '../money.js';
 import { KasseneckValidationError } from './errors.js';
@@ -312,7 +312,7 @@ export function createReceiptParams(options: CreateReceiptOptions): Record<strin
   }
 
   if (items != null && items.length > 0) {
-    params['items'] = alsNutzlast(items, toReceiptItemPayload);
+    params['items'] = alsNutzlast(items, toSendableItemPayload);
   } else if (items != null && (vouchers?.some(isNewFormVoucher) ?? false)) {
     // Verkauf/Auszahlung der neuen Form ohne Positionen: die leere Liste geht
     // mit (die Altform ohne Positionen bleibt byte-gleich).

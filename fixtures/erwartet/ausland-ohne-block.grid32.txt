@@ -1,0 +1,22 @@
+        Reisebus Muster         
+         Bahnhofplatz 1         
+         6020 Innsbruck         
+          ATU12345678           
+         +43 512 12345          
+                                
+Datum:       13.08.2026 10:15:30
+Kassen-ID:                KASSE1
+Beleg-ID:          AT0-KASSE1-97
+                                
+1  x Fahrt               59,00 E
+Flughafen                       
+                                
+MwSt%   MwSt      Netto   Brutto
+E 19%   9,42      49,58    59,00
+--------------------------------
+Gesamt:                  59,00 €
+Zahlungsart:          Barzahlung
+                                
+           [QR-Code]            
+                                
+           Gute Fahrt           
