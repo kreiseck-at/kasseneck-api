@@ -45,6 +45,7 @@ import {
 import { KasseneckApiError } from '../src/client/errors.js';
 import { randUndAnmeldung } from './kassenweg-codes.js';
 import type { FetchLike, HttpRequestInit, HttpResponseLike } from '../src/client/transport.js';
+import { RECEIPT_NOTICE_CODES } from '../src/models/index.js';
 
 /*
  * Rechnungs-API am englischen Draht `/v3`, gegen den Vertrags-Export des
@@ -85,7 +86,10 @@ test('Kataloge: Steuerfall, Belegart, Abschreibungsgrund und fehlende E-Rechnung
   assert.deepEqual([...WRITE_OFF_REASON_CODES], katalog('ABSCHREIBUNG'));
   assert.deepEqual([...EINVOICE_MISSING_CODES], katalog('EINVOICE_FEHLT'));
   assert.deepEqual([...INVOICE_ERROR_CODES], VOKABULAR.errorCodes.invoice);
-  assert.deepEqual([...INVOICE_NOTICE_CODES], VOKABULAR.noticeCodes);
+  // Ein Katalog fuer Rechnung und Beleg: `customer_address_recommended` gibt es nur am Beleg (RECEIPT_NOTICE_CODES).
+  const nurBeleg = RECEIPT_NOTICE_CODES.filter((c) => !(INVOICE_NOTICE_CODES as readonly string[]).includes(c));
+  assert.deepEqual(nurBeleg, ['customer_address_recommended']);
+  assert.deepEqual([...INVOICE_NOTICE_CODES, ...nurBeleg], VOKABULAR.noticeCodes);
 });
 
 test('Anfragen: taxScheme und docType nehmen nur die englischen Werte an', () => {

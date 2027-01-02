@@ -721,7 +721,7 @@ for await (const receipt of api.listAllReceipts({ from: '2026-10-01', to: '2026-
   (`null` when the day has no statistics): `receiptCount` counts every
   receipt of the day, `revenueCents` only standard and cancellation receipts,
   without employee tips and after promotion discounts, and `revenueByRate`
-  per rate in basis points. It is not the sum of the list; to sum the list,
+  per Austrian rate in basis points (`foreignRevenue` for other countries). It is not the sum of the list; to sum the list,
   sum the list.
 - **`listAllReceipts`** fetches page after page with the same window, `order`
   and `view` and yields each receipt once, in the server's order. Without
@@ -735,6 +735,45 @@ for await (const receipt of api.listAllReceipts({ from: '2026-10-01', to: '2026-
   `invalid_order`, `invalid_view`, `invalid_cursor` (a cursor of another
   cash register or query, or changed window, `order` or `view`),
   `server_error`, plus the codes of sign-in and edge.
+
+### Rides across the border: VAT of another country
+
+A bus or taxi ride from Munich to Bolzano is taxed in each country for the
+distance driven there. Each country gets its own item with `vatCountry` and the
+rate of that country; the Austrian part has neither field. Only on `/v3`, and
+only for `kind: 'passenger_transport'` and for a discount on such a ride.
+
+```ts
+await api.sellReceiptWithCompany({
+  items: [
+    { name: 'Share Germany', quantity: 1, priceCents: 47500, vat: 19, kind: 'passenger_transport', vatCountry: 'DE' },
+    { name: 'Share Austria', quantity: 1, priceCents: 55000, vat: 10, kind: 'passenger_transport' },
+    { name: 'Share Italy', quantity: 1, priceCents: 42500, vat: 0, kind: 'passenger_transport', vatCountry: 'IT', vatExemption: 'international_transport' },
+  ],
+  payments: [{ method: 'cash', amountCents: 145000 }],
+});
+```
+
+- **Who may:** the business must be registered in the country, which Kasseneck
+  enters on the account (`vat_country_not_registered`). Until the country is
+  available the server answers `vat_country_not_supported`. Nothing is signed
+  and no receipt number is used.
+- **On the receipt** `receipt.foreignTax` names each country, how the business
+  settles the VAT there (`method`) and its tax number. An item counts as
+  foreign only when its country is in this list; `buildReceiptLayout` prints
+  the VAT table per country and the required notices.
+- **A rate is not enough:** 10 % exists in Austria and in Italy. Sum by country,
+  rate and exemption. `receiptDueCents`, `distributeDiscount`,
+  `proratedDiscountCents`, `cancellationRefund` and `refundableAmountsCents` do.
+  Single-purpose and service vouchers were sold with Austrian VAT and never
+  cover a foreign item.
+- **`result.notices`** can carry advice for a receipt that has been issued
+  (`RECEIPT_NOTICE_CODES`); show the German `message` to the cashier. Only in
+  the first answer, never in a repetition.
+- **`listReceipts`** reports this revenue in `daySummary.foreignRevenue`. In
+  `grossByRateCents` and on the signed receipt it is in `zero`, whatever the
+  rate.
+- **Payment links** (`createStripeLink`) do not take foreign items.
 
 ### DEP export for the cash register inspection (*Kassennachschau*)
 

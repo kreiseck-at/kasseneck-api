@@ -695,8 +695,11 @@ test('Kataloge und Codes sind die des /v3-Vokabulars', () => {
   assert.equal(kundenCodes.length, 3);
   // Fahrtplattform (1.65.0): ebenso, ohne eigene Gruppe im Vertrag.
   const plattformCodes = ['invalid_platform', 'platform_not_allowed', 'platform_payment_method_conflict'];
-  for (const c of [...pfandCodes, ...kundenCodes, ...plattformCodes]) assert.ok(codes.registerHandlersByEndpoint.createReceipt!.includes(c), c);
-  const beleg = [...new Set([...codes.receiptMessagesByEndpoint.createReceipt, ...codes.receiptMessagesByEndpoint.getReceipt, ...pfandCodes, ...kundenCodes, ...plattformCodes])].sort();
+  // Fahrt ueber die Grenze (1.66.0): ebenso, ohne eigene Gruppe im Vertrag.
+  const auslandsCodes = ['foreign_vat_customer_liable', 'foreign_vat_kind_not_supported', 'vat_country_not_registered', 'vat_country_not_supported',
+    'vat_exemption_not_available', 'vat_exemption_unknown', 'vat_rate_date_not_covered', 'vat_rate_not_in_country'];
+  for (const c of [...pfandCodes, ...kundenCodes, ...plattformCodes, ...auslandsCodes]) assert.ok(codes.registerHandlersByEndpoint.createReceipt!.includes(c), c);
+  const beleg = [...new Set([...codes.receiptMessagesByEndpoint.createReceipt, ...codes.receiptMessagesByEndpoint.getReceipt, ...pfandCodes, ...kundenCodes, ...plattformCodes, ...auslandsCodes])].sort();
   assert.deepEqual([...RECEIPT_ERROR_CODES], mitRand(beleg, signierend));
   for (const c of ['register_user_not_found', 'session_expired', 'dialect_mismatch', 'response_translation_failed', 'not_found', 'route_missing']) {
     for (const liste of [CANCELLATION_ERROR_CODES, PAYMENT_ERROR_CODES, RECEIPT_EMAIL_ERROR_CODES, RECEIPT_ERROR_CODES]) {

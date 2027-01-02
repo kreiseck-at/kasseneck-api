@@ -116,6 +116,7 @@ export {
   type ListReceiptsGrossByRate,
   type ListReceiptsSummary,
   type ListReceiptsDaySummary,
+  type ListReceiptsForeignRevenue,
   type ListReceiptsPage,
   type ListedReceipt,
   type ListedFullReceipt,

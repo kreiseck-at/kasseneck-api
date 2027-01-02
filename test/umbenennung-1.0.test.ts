@@ -618,6 +618,10 @@ const NEU_SEIT_1_0 = ['receipts/card-sumup-cloud.json', 'receipts/card-sumup-clo
   // Zahlung auf eine Rechnung aus fremder Software (1.63.0).
   ...['invoice-payment-external', 'invoice-payment-external-partial-refund']
     .flatMap((n) => [`receipts/${n}.json`, `expected/${n}.lines.json`, `expected/${n}.grid32.txt`, `expected/${n}.grid48.txt`, `expected/${n}.sheet32.json`, `expected/${n}.sheet48.json`]),
+  // Umsatzsteuer anderer Laender am Beleg (1.66.0): Golden-Belege, Faelle in innerer Form (Backend) und gerechnete Faelle.
+  ...['foreign-tax-cancellation-partial', 'foreign-tax-discount-tip', 'foreign-tax-promo-voucher', 'foreign-tax-small-business', 'foreign-tax-three-countries', 'foreign-tax-three-countries-58', 'foreign-tax-without-block']
+    .flatMap((n) => [`receipts/${n}.json`, `expected/${n}.lines.json`, `expected/${n}.grid32.txt`, `expected/${n}.grid48.txt`, `expected/${n}.sheet32.json`, `expected/${n}.sheet48.json`]),
+  'stored/foreign-tax-cases.json', 'foreign-tax-generated.json',
   // Belegduplikat (1.14.0): Prueffaelle und Bytes der Nachdrucke.
   'duplicate-cases.json', ...DUPLIKAT_FAELLE.cases.filter((c) => c.print).map((c) => `expected/duplicate.${c.name}.hex`),
   // Beleg-Ausgaben (1.14.0): gemeinsame Prueffaelle mit dem Dart-Zwilling.

@@ -163,6 +163,39 @@
       },
       "totalCents": 3500,
       "itemCount": 1
+    },
+    {
+      "name": "Fahrt über Österreich, Deutschland und Italien",
+      "cart": {
+        "items": [
+          {
+            "name": "Fahrt Österreich",
+            "quantity": 1,
+            "unitPriceCents": 5000,
+            "vatRate": 10,
+            "kind": "passenger_transport"
+          },
+          {
+            "name": "Fahrt Deutschland",
+            "quantity": 1,
+            "unitPriceCents": 3000,
+            "vatRate": 19,
+            "kind": "passenger_transport",
+            "vatCountry": "DE"
+          },
+          {
+            "name": "Fahrt Italien",
+            "quantity": 1,
+            "unitPriceCents": 2000,
+            "vatRate": 0,
+            "kind": "passenger_transport",
+            "vatCountry": "IT",
+            "vatExemption": "international_transport"
+          }
+        ]
+      },
+      "totalCents": 10000,
+      "itemCount": 3
     }
   ],
   "invalid": [
@@ -377,6 +410,53 @@
         }
       },
       "field": "cart.customer.id"
+    },
+    {
+      "name": "Steuer eines anderen Landes an Ware",
+      "cart": {
+        "items": [
+          {
+            "name": "Strauß groß",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 19,
+            "vatCountry": "DE"
+          }
+        ]
+      },
+      "field": "cart.items[0].kind"
+    },
+    {
+      "name": "Land kleingeschrieben",
+      "cart": {
+        "items": [
+          {
+            "name": "Fahrt",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 19,
+            "kind": "passenger_transport",
+            "vatCountry": "de"
+          }
+        ]
+      },
+      "field": "cart.items[0].vatCountry"
+    },
+    {
+      "name": "Befreiung ohne Land",
+      "cart": {
+        "items": [
+          {
+            "name": "Fahrt",
+            "quantity": 1,
+            "unitPriceCents": 3500,
+            "vatRate": 0,
+            "kind": "passenger_transport",
+            "vatExemption": "international_transport"
+          }
+        ]
+      },
+      "field": "cart.items[0].vatExemption"
     }
   ]
 }

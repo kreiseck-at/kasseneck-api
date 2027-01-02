@@ -110,6 +110,10 @@ import { blattWieAufgenommen, druckAusgaben, sha } from './druck-ausgaben.js';
  * `sale_with_platform` je in `belege` und `kasse-belege`; die Plattform steht nicht am Bon. Alle vorhandenen Digests
  * blieben (reine Ergaenzung).
  *
+ * Umsatzsteuer anderer Laender (02.01.2027, 1.66.0, Backend-Spec 2026-12-31-ust-ausland-nachbarlaender): neu aufgenommen
+ * die sieben Golden-Belege `foreign-tax-*` und die Server-Layouts `sale_with_foreign_tax` und
+ * `get_receipt_with_foreign_tax` je in `belege` und `kasse-belege`. Alle vorhandenen Digests blieben (reine Ergaenzung).
+ *
  * Kartenseriennummer (1.2.2/0.32.2): die Fixtures tragen statt einer echten die erfundene
  * Seriennummer `5A1C3E07` (gleiche Laenge); die Digests sind darum neu gezogen.
  * Gegenprobe: das alte Layout mit ersetzter Seriennummer ergibt Byte fuer Byte die neuen

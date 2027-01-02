@@ -1,0 +1,282 @@
+{
+  "lines": [
+    {
+      "kind": "text",
+      "text": "Reisebus Muster",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "text": "Bahnhofplatz 1",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "6020 Innsbruck",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "ATU12345675",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "+43 512 12345",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Datum:",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "13.08.2026 10:15:30",
+          "width": 8,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Kassen-ID:",
+          "width": 6,
+          "align": "left"
+        },
+        {
+          "text": "KASSE1",
+          "width": 6,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Beleg-ID:",
+          "width": 6,
+          "align": "left"
+        },
+        {
+          "text": "AT0-KASSE1-97",
+          "width": 6,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "1  x Anteil Deutschland",
+          "width": 7,
+          "align": "left"
+        },
+        {
+          "text": "DE 0%",
+          "width": 2,
+          "align": "left"
+        },
+        {
+          "text": "70,00",
+          "width": 3,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "1  x Anteil Österreich",
+          "width": 7,
+          "align": "left"
+        },
+        {
+          "text": "AT 0%",
+          "width": 2,
+          "align": "left"
+        },
+        {
+          "text": "90,00",
+          "width": 3,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "MwSt%",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "MwSt",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "Netto",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "Brutto",
+          "width": 2,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "DE 0%",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "0,00",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "70,00",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "70,00",
+          "width": 2,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "AT 0%",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "0,00",
+          "width": 4,
+          "align": "left"
+        },
+        {
+          "text": "90,00",
+          "width": 3,
+          "align": "left"
+        },
+        {
+          "text": "90,00",
+          "width": 2,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "rule",
+      "char": "-"
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Gesamt:",
+          "width": 6,
+          "align": "left"
+        },
+        {
+          "text": "160,00 €",
+          "width": 6,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "columns",
+      "columns": [
+        {
+          "text": "Zahlungsart:",
+          "width": 6,
+          "align": "left"
+        },
+        {
+          "text": "Barzahlung",
+          "width": 6,
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "text",
+      "text": "Umsatzsteuerbefreit – Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG.",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "Streckenanteil Deutschland: in Österreich nicht steuerbar (§ 3a Abs. 10 UStG 1994).",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "text": "In Deutschland gilt die Steuerbefreiung für Kleinunternehmer (§ 19 Abs. 1 und 4 UStG Deutschland). Kleinunternehmer-Identifikationsnummer: AT12345678-EX.",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "qr",
+      "data": "_R1-AT1_KASSE1_AT0-KASSE1-97_2026-08-13T10:15:30_0,00_0,00_0,00_160,00_0,00_UMSATZ_VORGAENGER_5A1C3E07_SIGNATUR"
+    },
+    {
+      "kind": "space",
+      "lines": 1
+    },
+    {
+      "kind": "text",
+      "text": "Gute Fahrt",
+      "align": "center",
+      "bold": false
+    }
+  ],
+  "paperSize": "mm80",
+  "ruleset": 2
+}

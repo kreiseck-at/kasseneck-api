@@ -5,8 +5,9 @@ import {
   type StripeUrlSession,
   type StripeUrlSessionPayload,
   fromStripeUrlSessionPayload,
-  toReceiptItemPayload,
+  isForeignTaxItem,
   receiptItemIsValid,
+  toReceiptItemPayload,
 } from '../models/index.js';
 import { KasseneckValidationError, signiertGelesen } from '../client/errors.js';
 import type { InternerTransport } from '../client/aufrufe.js';
@@ -94,6 +95,10 @@ export async function createStripeLink(
   }
   if (items.some((item) => !receiptItemIsValid(item))) {
     throw eingabefehler(ENDPUNKT_LINK, 'Ungueltige Position uebergeben.');
+  }
+  // Der Server kennt am Zahlungslink kein Land: er setzte fuer 19 % aus Deutschland den oesterreichischen Satz gleicher Hoehe an.
+  if (items.some(isForeignTaxItem)) {
+    throw eingabefehler(ENDPUNKT_LINK, 'Umsatzsteuer eines anderen Landes gibt es am Zahlungslink nicht.');
   }
 
   const params: Record<string, unknown> = {

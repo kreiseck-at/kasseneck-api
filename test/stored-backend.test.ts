@@ -196,6 +196,10 @@ test('stored-backend: Belege mit Firma und Layout wie belegAntwort und Rand des 
     // Teilerstattung: Betraege an den Eintraegen des Originals und der Bezug an der Zeile des Storno-Belegs.
     { ...docs[2], cancellations: [{ receiptId: 'X-3', at: 1, by: null, note: null, items: [{ index: 0, quantity: 0, betragCents: 3510 }, { index: 1, quantity: 1, ausgleichCents: 100, rueckgabe: 'defekt' }], idempotencyKey: 'k-1', idemPruefsumme: 'p-1', marke: 'm3' }] },
     { ...docs[2], ewpVorOrt: true },
+    // Umsatzsteuer anderer Laender: jeder Weg, ein unbekannter, mit und ohne Nummer; ein Land ohne Eintrag im Block; leerer Block.
+    { ...docs[2], items: [{ ...docs[2].items[0], kind: 'passenger_transport', vatRate: 19, steuerLand: 'DE' }, { ...docs[2].items[0], kind: 'passenger_transport', vatRate: 0, steuerLand: 'IT', befreiung: 'international_transport' }, { ...docs[2].items[0], steuerLand: 'HU' }],
+      steuerAusland: { SI: { weg: 'kleinunternehmer' }, IT: { weg: 'befreit' }, DE: { weg: 'registriert', nummer: '181/815/08155' }, CZ: { weg: 'oss', nummer: '' }, CH: { weg: 'neu' } } },
+    { ...docs[2], steuerAusland: {} },
     { ...storno, items: storno.items.map((it: Json, i: number) => (i === 0 ? { ...it, teilbetragZu: 0 } : it)) },
     // Alter Kartenbeleg ohne payments[]: die Kartenfelder gehen an die Kasse hinaus wie die Anbieterdaten in payments[].
     (() => { const { payments: _p, ...alt } = docs[1]; return { ...alt, cardPaymentId: 'cp-1', cardPaymentData: { terminal: 'T1' }, creditCardProvider: 'sumup' }; })(),

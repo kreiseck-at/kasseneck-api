@@ -1,11 +1,13 @@
 import type { ReceiptItem } from '../models/receipt-item.js';
-import { isDepositItem, isDepositReturnItem, receiptItemTotalCents } from '../models/receipt-item.js';
+import { isDepositItem, isDepositReturnItem, isForeignTaxItem, receiptItemTotalCents } from '../models/receipt-item.js';
+import { steuerSchluessel } from '../models/rabattgutschein.js';
 
 /**
  * Rabatt als negative Position(en) — eine je Steuersatz, anteilig zum
  * Bruttoumsatz dieses Satzes. So stimmt die MwSt-Tabelle des Belegs immer, das
  * DEP zeigt den Rabatt als Position, und Backend/Signatur bleiben unberuehrt
- * (createReceipt erlaubt negative Positionen).
+ * (createReceipt erlaubt negative Positionen). Bei Umsatzsteuer eines anderen Landes zaehlt je Land, Satz und Befreiung
+ * eine eigene Zeile; sie traegt das Land der Fahrt (sonst lehnt der Server den Nachlass ab).
  *
  * Rundung nach dem groessten Rest (Hare-Niemeyer): die Cent, die beim
  * Abrunden uebrig bleiben, gehen der Reihe nach an die Gruppen mit dem
@@ -17,14 +19,16 @@ export function distributeDiscount(items: ReceiptItem[], discountCents: number, 
   }
   if (discountCents === 0) return [];
   // Umsatz je Steuersatz (nur positive Positionen -- Rabatte/Stornos zaehlen nicht mit)
-  const gruppen = new Map<string, { vat: ReceiptItem['vat']; umsatz: number }>();
+  const gruppen = new Map<string, { vat: ReceiptItem['vat']; land: Pick<ReceiptItem, 'vatCountry' | 'vatExemption'>; umsatz: number }>();
   for (const p of items) {
     // Pfand und Leergut werden nie rabattiert (durchlaufend, Spec E17).
     if (isDepositItem(p) || isDepositReturnItem(p)) continue;
     const betrag = receiptItemTotalCents(p);
     if (betrag <= 0) continue;
-    const key = typeof p.vat === 'object' ? p.vat.value : String(p.vat);
-    const g = gruppen.get(key) ?? { vat: p.vat, umsatz: 0 };
+    const ausland = isForeignTaxItem(p);
+    const key = ausland ? String(steuerSchluessel(p)) : typeof p.vat === 'object' ? p.vat.value : String(p.vat);
+    const land = ausland ? { vatCountry: p.vatCountry!, ...(p.vatExemption ? { vatExemption: p.vatExemption } : {}) } : {};
+    const g = gruppen.get(key) ?? { vat: p.vat, land, umsatz: 0 };
     g.umsatz += betrag;
     gruppen.set(key, g);
   }
@@ -43,6 +47,6 @@ export function distributeDiscount(items: ReceiptItem[], discountCents: number, 
     }
   }
   return liste
-    .map((g, i) => ({ name, quantity: 1, vat: g.vat, priceCents: -anteile[i]!, kind: 'discount' as const }))
+    .map((g, i) => ({ name, quantity: 1, vat: g.vat, priceCents: -anteile[i]!, kind: 'discount' as const, ...g.land }))
     .filter((z) => z.priceCents < 0);
 }

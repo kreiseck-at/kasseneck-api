@@ -97,8 +97,13 @@
     },
     {
       "datei": "functions/gemeinsam/api-vokabular-v3.js",
+      "marke": "function belegAuslandNachAussen(",
+      "sha256": "16b86a6933fe03de97f71562c71b79c3cd216ef5b12ec56cc9d7aa72c2da85c2"
+    },
+    {
+      "datei": "functions/gemeinsam/api-vokabular-v3.js",
       "marke": "function belegNachAussen(",
-      "sha256": "082036c14b34d4970940976acfc178ff206150f8940c02d5f27322481bb8860a"
+      "sha256": "c845da0c89df7c01c626ae4feaddd31844e143894ff31483c974ee6b2b08d855"
     },
     {
       "datei": "functions/gemeinsam/api-vokabular-v3.js",
@@ -121,6 +126,16 @@
       "sha256": "570adb5c274052fc00b53de5771b0505ad0a343c54e9c6236322a4e418748892"
     },
     {
+      "datei": "functions/gemeinsam/beleg-ausland.js",
+      "marke": "const WEGE = ",
+      "sha256": "f84e75275d19551671b35aa686c22c54a93cef946b081fc205f7e4bec5adc5a0"
+    },
+    {
+      "datei": "functions/gemeinsam/beleg-ausland.js",
+      "marke": "function nachAussen(",
+      "sha256": "6725f8092b3f9f6e755ce00940b0fe31ce864fe4f6038f40798f522769e9006b"
+    },
+    {
       "datei": "functions/beleg-voll.js",
       "marke": "function belegTeile(",
       "sha256": "ce01ab1ab3bfc6c72ffbd46387e78ff4e61134b6d6a0b45b19ca90943a775c6a"
@@ -138,7 +153,7 @@
   ],
   "zwilling": {
     "src/stored/bon-layout.ts": "a032c4c58d794fab0cf97cfe0be74ead3842ec6201d4318bbd554e8360561bbe",
-    "src/stored/draht.ts": "05ce07c6ebf1935f80f146dccd01a8a0a45c8193bc9b04e8a6b58c4b0a9ddbfb",
+    "src/stored/draht.ts": "03afd784436e943c32687b9f56efdad5207f762d8528eed03827d4962a6e7919",
     "src/stored/einstellungen.ts": "b6cf97a09d9ac68cb8d14ef7eb3ade5684028d39a2aa6dd60353bc83d32fce6b",
     "src/stored/index.ts": "949e6ad7d35fbd49c5276598ca0c9ef6edefacc3e58e899b5d8598ebf5bca20c"
   }

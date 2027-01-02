@@ -11,6 +11,7 @@ import { istWertVerkauf, type IssuedVoucher, type ReturnIssuedVoucher } from '..
 import type { ManualReceipt } from '../models/manual-receipt.js';
 import { _externalInvoicePayments, type ExternalInvoicePaymentInput } from '../models/invoice-payment-ref.js';
 import type { RidePlatform } from '../models/ride-platform.js';
+import { type ReceiptNotice, readReceiptNotices } from '../models/foreign-tax.js';
 import {
   type Receipt,
   type ReceiptCompany,
@@ -424,6 +425,11 @@ export interface ReceiptWithCompany {
    * Fremdgutschein (`source: 'external'`) bzw. als eigenen ueber eine Sorte senden. Fehlt sonst.
    */
   deprecation?: string;
+  /**
+   * Nur nach einem Verkauf und nur in der ersten Antwort: Hinweise zum ausgestellten Beleg ([RECEIPT_NOTICE_CODES]), etwa
+   * dass ein Firmenkunde eine Rechnung braucht. Der Beleg gilt. Fehlt ohne Hinweis.
+   */
+  notices?: ReceiptNotice[];
 }
 
 /**
@@ -1739,8 +1745,10 @@ export function belegMitFirmaAusHuelle(daten: unknown, functionName: string): Re
     outputs?: unknown;
     replayed?: unknown;
     deprecation?: unknown;
+    notices?: unknown;
   };
   const outputs = receiptOutputsFromWire(d.outputs);
+  const notices = readReceiptNotices(d.notices);
   const layout = d.layout && typeof d.layout === 'object' && Array.isArray((d.layout as { lines?: unknown }).lines) ? (d.layout as ReceiptLayout) : null;
   const angaben = d.registrationInfo && typeof d.registrationInfo === 'object' ? readRegistrationInfo(d.registrationInfo as Record<string, unknown>) : null;
   return {
@@ -1756,6 +1764,7 @@ export function belegMitFirmaAusHuelle(daten: unknown, functionName: string): Re
     // Nur genau true: ohne Wiederholung bleibt die Form des Ergebnisses wie bisher.
     ...(d.replayed === true ? { replayed: true as const } : {}),
     ...(typeof d.deprecation === 'string' && d.deprecation !== '' ? { deprecation: d.deprecation } : {}),
+    ...(notices !== undefined ? { notices } : {}),
   };
 }
 

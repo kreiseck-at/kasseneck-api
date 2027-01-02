@@ -36,6 +36,11 @@ export const RECEIPT_ERROR_CODES = Object.freeze([
   'deposit_type_not_issued',
   'final_receipt_expired',
   'final_receipt_not_allowed',
+  // Seit 1.66.0 (Fahrt ueber die Grenze): `vatCountry` und `vatExemption` an einer Position; die Codes mit `vat_` stehen weiter unten.
+  // Der Kunde schuldet die Steuer im anderen Land selbst: dafuer braucht es eine Rechnung.
+  'foreign_vat_customer_liable',
+  // Nur `kind: 'passenger_transport'` und ein Nachlass zu einer Fahrt mit demselben Land und Satz.
+  'foreign_vat_kind_not_supported',
   // Seit 1.15.0 (Vertrag): derselbe idempotencyKey mit anderem Inhalt, nichts geschrieben. Seit 1.22.0 sendet
   // dieses Paket den Schluessel, wenn der Aufrufer ihn angibt (`idempotencyKey` an sellReceipt/createReceipt).
   'idempotency_conflict',
@@ -64,6 +69,13 @@ export const RECEIPT_ERROR_CODES = Object.freeze([
   'tip_not_allowed',
   'tip_recipient_unknown',
   'validation',
+  'vat_country_not_registered',
+  // `data.supported` nennt die Laender, die gehen; leer heisst: Umsatzsteuer anderer Laender ist am Beleg nicht freigeschaltet.
+  'vat_country_not_supported',
+  'vat_exemption_not_available',
+  'vat_exemption_unknown',
+  'vat_rate_date_not_covered',
+  'vat_rate_not_in_country',
   'voucher_balance_changed',
   // Anmeldung und Rand (errorCodes.auth ohne Partner-Zugang, errorCodes.edge)
   'account_not_found',
