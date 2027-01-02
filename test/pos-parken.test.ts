@@ -139,6 +139,22 @@ test('Parken: nach einem Abbruch ist der Ausgang unklar, nur die Liste nicht', a
   assert.deepEqual(ENDPUNKTE.map((e) => isUnknownOutcomeCall(e as never)), [false, true, true, true, true]);
 });
 
+test('Parken: jeder gueltige Korb geht unveraendert hinaus und kommt unveraendert zurueck, auch die Fahrt ueber die Grenze', async () => {
+  const faelle = lies('parked-cart-cases.json').valid as Json[];
+  assert.ok(faelle.some((f) => (f.cart as Json).items.some((i: Json) => i.vatCountry && i.vatExemption)), 'kein Fall mit Land und Befreiung');
+  for (const f of faelle) {
+    const gesendet: Json[] = [];
+    const t = kassenweg(async (_url, init) => {
+      const { params } = JSON.parse(init.body) as { params: Json };
+      gesendet.push(params);
+      return antwortAus(erfolg(params.cartId ? { version: 2, id: params.cartId, cart: f.cart, customer: null, parked: null } : { version: 1, parked: null }));
+    });
+    await parkCart(t, { holdKey: SCHLUESSEL, cart: f.cart as ParkedCartContent, idempotencyKey: 'v1' });
+    assert.deepEqual(gesendet[0]!.cart, f.cart, f.name);
+    assert.deepEqual((await fetchParkedCart(t, { holdKey: SCHLUESSEL, cartId: 'i1' })).cart, f.cart, f.name);
+  }
+});
+
 test('Parken: Summe und Stueckzahl wie am Server', () => {
   const faelle = lies('parked-cart-cases.json').valid as Json[];
   assert.ok(faelle.length >= 5, String(faelle.length));

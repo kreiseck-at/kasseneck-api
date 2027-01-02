@@ -182,3 +182,13 @@ test('Zahlungslink: eine Fahrt mit der Steuer eines anderen Landes geht nie hina
   await assert.rejects(createStripeLink(rufen, { items: [item], createReceiptAfterPayment: false, mode: 'payment' }), /anderen Landes/);
   assert.deepEqual(gesendet, []);
 });
+
+test('createReceipt: Saetze, die es in Oesterreich nicht gibt, gehen mit Land und Zahl hinaus', async () => {
+  for (const [vat, vatCountry] of [[8.1, 'CH'], [22, 'IT'], [27, 'HU'], [9.5, 'SI'], [21, 'CZ'], [23, 'SK']] as const) {
+    const { rufen, gesendet } = server(VERKAUF.response.data);
+    const item = { name: 'Anteil', quantity: 1, vat, priceCents: 1000, kind: 'passenger_transport', vatCountry } as unknown as ReceiptItem;
+    await sellReceiptWithCompany(rufen, { items: [item], payments: [{ method: 'cash', amountCents: 1000 }] } as never);
+    const [zeile] = gesendet[0]!.items as Json[];
+    assert.deepEqual([zeile!.vatRate, zeile!.vatCountry, zeile!.kind, zeile!.unitPriceCents], [vat, vatCountry, 'passenger_transport', 1000], `${vatCountry} ${vat}`);
+  }
+});

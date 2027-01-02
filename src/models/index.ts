@@ -161,6 +161,6 @@ export {
   hobexReceiptNeedsSignature,
 } from './hobex-receipt.js';
 export {
-  type ForeignTax, type ForeignTaxMethod, type ForeignTaxPayload, leseWeg, readForeignTax, toForeignTaxPayload,
+  type ForeignTax, type ForeignTaxMethod, type ForeignTaxPayload, readForeignTax, toForeignTaxPayload,
   RECEIPT_NOTICE_CODES, type ReceiptNotice, type ReceiptNoticeCode, readReceiptNotices,
 } from './foreign-tax.js';
