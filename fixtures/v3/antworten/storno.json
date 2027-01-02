@@ -1,9 +1,9 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "341fd72115b4a1bbbf41fbf19683793d88e5e68e5022c27e69c1193c09e1de30",
-    "inputsSha256": "cea36eea57d1fd0a21f01ceb903303e268591a4b92990b83534909d191d2cd96",
-    "backendPackage": "@kreiseck/kasseneck-api@0.45.1",
+    "sha256": "880d920c39ba8414ef38683b230685d3c56aca9f8fca6cf24970492deffebf5f",
+    "inputsSha256": "7e89ec477e6c74f3c6719022b6de84f28eaf5a1b6d46af74d1fa7a370ffd992a",
+    "backendPackage": "@kreiseck/kasseneck-api@0.46.0",
     "inputs": [
       "docs/api/fehlercodes.json",
       "functions-kasse/test/unit/fixtures/kassen-codes-v3.js",
@@ -1171,6 +1171,108 @@
                 "vat": 10,
                 "priceOneCents": -1840,
                 "priceOne": -18.4
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "channel": "api",
+      "name": "cancel_partial_with_foreign_tax",
+      "endpoint": "cancelReceipt",
+      "path": "/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-23",
+        "items": [
+          {
+            "index": 1,
+            "quantity": 1
+          }
+        ],
+        "reason": "customer_cancelled"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-23",
+            "fullReceiptId": "k2.EXAMPLE7686EEC6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            1,
+            0
+          ],
+          "receipt": {
+            "counter": 24,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-24",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-23 – Kunde hat storniert",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": 0,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": -170,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "HmdzORZNii3j+Xi8rLCghw==",
+            "signaturePreviousReceipt": "TPy6w9apGWI=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "k2.EXAMPLE50696F7CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -17000,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMjRfMjAyNi0wOS0yNlQxMDowMDowMF8wLDAwXzAsMDBfMCwwMF8tMTcwLDAwXzAsMDBfVTFSUF9BQkMxMjNfVFB5Nnc5YXBHV0k9.TmTbEcIweumxu8JP--LseIv0KocyEWWBZIN9IYEgWp8u4kCl8natJ-wFZgqCQ5Hq-bJfX8XHhK-9Ux6RHL1FwQ",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-24_2026-09-26T10:00:00_0,00_0,00_0,00_-170,00_0,00_U1RP_ABC123_TPy6w9apGWI=_TmTbEcIweumxu8JP++LseIv0KocyEWWBZIN9IYEgWp8u4kCl8natJ+wFZgqCQ5Hq+bJfX8XHhK+9Ux6RHL1FwQ==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-23",
+              "fullReceiptId": "k2.EXAMPLE7686EEC6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "customer_cancelled",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Anteil Deutschland",
+                "quantity": 1,
+                "unitPriceCents": -17000,
+                "vatRate": 19,
+                "kind": "passenger_transport",
+                "amount": 1,
+                "vat": 19,
+                "priceOneCents": -17000,
+                "priceOne": -170,
+                "vatCountry": "DE"
+              }
+            ],
+            "foreignTax": [
+              {
+                "country": "DE",
+                "method": "registered",
+                "number": "181/815/08155"
               }
             ]
           }
@@ -2525,6 +2627,108 @@
                 "vat": 10,
                 "priceOneCents": -1840,
                 "priceOne": -18.4
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "channel": "app",
+      "name": "cancel_partial_with_foreign_tax",
+      "endpoint": "cancelReceipt",
+      "path": "/api/v3/cancelReceipt",
+      "params": {
+        "cashregisterId": "KECK-1",
+        "originalReceiptId": "KECK-1-ID-23",
+        "items": [
+          {
+            "index": 1,
+            "quantity": 1
+          }
+        ],
+        "reason": "customer_cancelled"
+      },
+      "httpStatus": 200,
+      "headers": {
+        "Kasseneck-Api-Version": "v3",
+        "Access-Control-Expose-Headers": "Kasseneck-Api-Version"
+      },
+      "response": {
+        "status": "success",
+        "message": "",
+        "data": {
+          "cancellationOf": {
+            "receiptId": "KECK-1-ID-23",
+            "fullReceiptId": "k2.EXAMPLE7686EEC6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "timeStamp": "2026-09-26T10:00:00"
+          },
+          "remaining": [
+            1,
+            0
+          ],
+          "receipt": {
+            "counter": 24,
+            "receiptType": "cancellation",
+            "zeroKind": null,
+            "receiptId": "KECK-1-ID-24",
+            "cashregisterId": "KECK-1",
+            "timeStamp": "2026-09-26T10:00:00",
+            "vouchers": [],
+            "paymentMethod": "cash",
+            "customerDetails": null,
+            "legalMessage": "STORNO zu KECK-1-ID-23 – Kunde hat storniert",
+            "customProjectId": null,
+            "creditCardProvider": null,
+            "cardPaymentId": null,
+            "cardPaymentData": null,
+            "amountRateStandard": 0,
+            "amountRateReduced1": 0,
+            "amountRateReduced2": 0,
+            "amountRateZero": -170,
+            "amountRateSpecial": 0,
+            "turnoverCounterAES256ICM": "HmdzORZNii3j+Xi8rLCghw==",
+            "signaturePreviousReceipt": "TPy6w9apGWI=",
+            "certificateSerialNumber": "ABC123",
+            "fullReceiptId": "k2.EXAMPLE50696F7CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "payments": [
+              {
+                "id": "p1",
+                "method": "cash",
+                "amountCents": -17000,
+                "refundOf": "p1"
+              }
+            ],
+            "sig": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMTAwX0tFQ0stMV9LRUNLLTEtSUQtMjRfMjAyNi0wOS0yNlQxMDowMDowMF8wLDAwXzAsMDBfMCwwMF8tMTcwLDAwXzAsMDBfVTFSUF9BQkMxMjNfVFB5Nnc5YXBHV0k9.TmTbEcIweumxu8JP--LseIv0KocyEWWBZIN9IYEgWp8u4kCl8natJ-wFZgqCQ5Hq-bJfX8XHhK-9Ux6RHL1FwQ",
+            "signatureSuccess": true,
+            "qr": "_R1-AT100_KECK-1_KECK-1-ID-24_2026-09-26T10:00:00_0,00_0,00_0,00_-170,00_0,00_U1RP_ABC123_TPy6w9apGWI=_TmTbEcIweumxu8JP++LseIv0KocyEWWBZIN9IYEgWp8u4kCl8natJ+wFZgqCQ5Hq+bJfX8XHhK+9Ux6RHL1FwQ==",
+            "cancellationOf": {
+              "receiptId": "KECK-1-ID-23",
+              "fullReceiptId": "k2.EXAMPLE7686EEC6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "timeStamp": "2026-09-26T10:00:00"
+            },
+            "cancellationReason": "customer_cancelled",
+            "headerVersionId": "auto3",
+            "layoutRuleset": 2,
+            "items": [
+              {
+                "name": "Anteil Deutschland",
+                "quantity": 1,
+                "unitPriceCents": -17000,
+                "vatRate": 19,
+                "kind": "passenger_transport",
+                "amount": 1,
+                "vat": 19,
+                "priceOneCents": -17000,
+                "priceOne": -170,
+                "vatCountry": "DE"
+              }
+            ],
+            "foreignTax": [
+              {
+                "country": "DE",
+                "method": "registered",
+                "number": "181/815/08155"
               }
             ]
           }
