@@ -4,6 +4,20 @@ Was vor 0.7.0 geschah, steht in der Commit-Historie (`git log`); ab hier wird
 es hier geführt. Ein Eintrag nennt die Änderung **und ihren Grund** —
 nur der Grund überlebt den nächsten Umbau.
 
+## 1.66.0 - 2027-01-02
+
+VAT of other countries on a receipt (backend spec 2026-12-31-ust-ausland-nachbarlaender). Reason: a ride across the border is taxed in each country for the distance driven there, so one receipt can carry 10 % from Austria and 10 % from Italy. Every calculation that grouped by rate alone would have mixed the two. Additive: a receipt without `vatCountry` is sent, read, calculated and printed exactly as before. The server still has this switched off and answers `vat_country_not_supported`.
+
+- **`ReceiptItem.vatCountry`, `vatExemption`, `kind: 'passenger_transport'`:** sent as given, with the rate of that country as a number.
+- **`Receipt.foreignTax`** (`ForeignTax`: `country`, `method`, `number`): an item is foreign only when this list names its country, `isForeignTaxItem(item)` tells. A method this version does not know is read as `unknown`, so the item never turns Austrian.
+- **Layout:** VAT table per country ("DE 19%", "AT 10%"), notices below the total. Tips for employees show "0%" without a country, they are no revenue anywhere. Receipts without foreign VAT keep every byte.
+- **Calculations per country, rate and exemption:** `receiptDueCents`, `receiptDueBreakdown`, `distributeDiscount`, `proratedDiscountCents`, `cancellationRefund`, `refundableAmountsCents`, `remainingQuantities`. The owner's tip follows the ride into its country. `voucherRedeemMaxCents`: single-purpose and service vouchers never cover a foreign item. 628 cases calculated with the server code in `fixtures/foreign-tax-generated.json`.
+- **`ReceiptWithCompany.notices`** (`RECEIPT_NOTICE_CODES`), **`daySummary.foreignRevenue`** and `foreignTax` in the rows of `listReceipts`.
+- **`RECEIPT_ERROR_CODES`:** `foreign_vat_customer_liable`, `foreign_vat_kind_not_supported`, `vat_country_not_registered`, `vat_country_not_supported`, `vat_exemption_not_available`, `vat_exemption_unknown`, `vat_rate_date_not_covered`, `vat_rate_not_in_country`.
+- **`createStripeLink`** rejects foreign items before sending: the server knows no country there and would use the Austrian rate of the same height.
+- **Parked carts** keep `kind: 'passenger_transport'`, `vatCountry` and `vatExemption`. **`./stored`** reads the stored form of all of this.
+- **Contract:** `fixtures/v3` follows the server. New `fixtures/stored/foreign-tax-cases.json`.
+
 ## 1.65.0 - 2027-01-01
 
 Rides from a platform (backend spec 2027-01-01-fahrtplattformen). Reason: the payment methods `uberCash`, `boltCard` and so on mix two things, where the ride came from and how it was paid. Cash from a platform ride was therefore missing in the drawer, and every new platform would have needed three more payment methods. Now the platform stands beside the payment. Additive: a call without `platform` sends the same body as before.

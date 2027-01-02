@@ -3,6 +3,7 @@ import { bekannterCode, feldfehlerVon } from '../client/fehlercodes.js';
 import type { Receipt } from './receipt.js';
 import type { ReceiptPaymentInput } from './receipt-payment.js';
 import { isDepositItem, isTipItem, type ReceiptItem } from './receipt-item.js';
+import { steuerSchluessel, type SteuerSchluessel } from './rabattgutschein.js';
 
 /**
  * Storno-Metadaten — Zwilling von `functions/storno-core.js`.
@@ -263,21 +264,24 @@ const summe = (zahlen: Iterable<number>): number => [...zahlen].reduce((s, z) =>
 /** Halbe Cent weg von der Null, entschieden am Dezimalwert (wie `centAusEuro`, Rundung `dezimal`, im Backend). */
 const ganzeCent = (cent: number): number => Math.sign(cent) * Math.round(Math.abs(cent) + 1e-6);
 
-const satzVon = (z: ReceiptItem): number => (typeof z.vat === 'number' ? z.vat : z.vat.rate);
+/** Der ganze Beleg oder eine Steuergruppe: der oesterreichische Satz, im Ausland Land, Satz und Befreiung. */
+type Topf = SteuerSchluessel | 'beleg';
 
 /**
- * Woraus die Erstattung einer Position kommt: aus dem ganzen Beleg und aus ihrem Steuersatz; ein Rabatt mindert beide.
+ * Woraus die Erstattung einer Position kommt: aus dem ganzen Beleg und aus ihrer Steuergruppe; ein Rabatt mindert beide.
+ * 10 % in Oesterreich und 10 % in Italien erstatten nie fuereinander (Zwilling: `steuertopf` in storno-teilbetrag.js).
  * Pfand wird nie rabattiert und zaehlt nur zum Beleg, Trinkgeld ist kein Teil des Preises.
  */
-const toepfeVon = (z: ReceiptItem): Array<number | 'beleg'> => (z.kind === 'tip' ? [] : isDepositItem(z) ? ['beleg'] : ['beleg', satzVon(z)]);
+const toepfeVon = (z: ReceiptItem): Topf[] => (z.kind === 'tip' ? [] : isDepositItem(z) ? ['beleg'] : ['beleg', steuerSchluessel(z)]);
 
-/** Ganze Cent je Topf aus dem Wert je Position; wie am Beleg rundet jeder Steuersatz einmal. */
-function jeTopf(zeilen: readonly ReceiptItem[], wert: readonly number[]): Map<number | 'beleg', number> {
-  const jeSatz = new Map<number | 'beleg', Map<number, number>>();
+/** Ganze Cent je Topf aus dem Wert je Position; wie am Beleg rundet jede Steuergruppe einmal. */
+function jeTopf(zeilen: readonly ReceiptItem[], wert: readonly number[]): Map<Topf, number> {
+  const jeSatz = new Map<Topf, Map<SteuerSchluessel, number>>();
   zeilen.forEach((z, i) => {
     for (const t of toepfeVon(z)) {
       if (!jeSatz.has(t)) jeSatz.set(t, new Map());
-      jeSatz.get(t)!.set(satzVon(z), (jeSatz.get(t)!.get(satzVon(z)) ?? 0) + wert[i]!);
+      const gruppe = steuerSchluessel(z);
+      jeSatz.get(t)!.set(gruppe, (jeSatz.get(t)!.get(gruppe) ?? 0) + wert[i]!);
     }
   });
   return new Map([...jeSatz].map(([t, saetze]) => [t, summe([...saetze.values()].map(ganzeCent))]));
@@ -287,7 +291,7 @@ function jeTopf(zeilen: readonly ReceiptItem[], wert: readonly number[]): Map<nu
  * Was am Beleg noch offen ist: Menge und Wert je Position (bei gebrochenen Mengen mit Nachkommastellen) und ganze Cent je
  * Topf. Zwilling von `stand` und `ohneErstattete` in functions/gemeinsam/storno-teilbetrag.js.
  */
-function offenes(receipt: Receipt, nowMs: number): { rest: number[]; wert: number[]; toepfe: Map<number | 'beleg', number>; mitBetrag: Set<number> } {
+function offenes(receipt: Receipt, nowMs: number): { rest: number[]; wert: number[]; toepfe: Map<Topf, number>; mitBetrag: Set<number> } {
   const zeilen = receipt.items;
   const rest = zeilen.map((z) => z.quantity);
   const wert = zeilen.map((z) => z.quantity * z.priceCents);
@@ -350,8 +354,8 @@ const gewuenscht = (items: StornoWunsch | undefined, index: number, feld: 'quant
 
 /**
  * Was `cancelReceipt` mit `prorateDiscount: true` an den Rabattzeilen zuruecknimmt: je Position Cent, positiv, an jeder
- * anderen Zeile 0. Der offene Rabatt verteilt sich je Steuersatz nach Wert auf die offene Ware, die letzte Ware nimmt den
- * Rest; ist in einem Satz mehr Rabatt offen als Ware, traegt ihn die ganze Ware des Belegs. Trinkgeld und Pfand zaehlen nicht.
+ * anderen Zeile 0. Der offene Rabatt verteilt sich je Steuersatz (im Ausland je Land und Satz) nach Wert auf die offene Ware,
+ * die letzte Ware nimmt den Rest; ist in einem Satz mehr Rabatt offen als Ware, traegt ihn die ganze Ware des Belegs. Trinkgeld und Pfand zaehlen nicht.
  *
  * Fuer die Kasse: sie zeigt den Betrag und bucht eine Karte zurueck, bevor der Storno-Beleg entsteht, und braucht darum
  * denselben Betrag wie der Server. Zwilling von `functions/gemeinsam/storno-rabatt.js`, gemeinsame Faelle:
@@ -390,8 +394,8 @@ export function proratedDiscountCents(
     return cents;
   };
   const uebrig: number[] = []; let gedeckterRabatt = 0; let vergeben = 0;
-  for (const satz of new Set(rabatte.map((i) => satzVon(zeilen[i]!)))) {
-    const imSatz = (liste: readonly number[]): number[] => liste.filter((i) => satzVon(zeilen[i]!) === satz);
+  for (const satz of new Set(rabatte.map((i) => steuerSchluessel(zeilen[i]!)))) {
+    const imSatz = (liste: readonly number[]): number[] => liste.filter((i) => steuerSchluessel(zeilen[i]!) === satz);
     const rabattCents = werte(imSatz(rabatte), offenerRabatt); const wareCents = werte(imSatz(ware), offeneWare);
     if (rabattCents > wareCents) { uebrig.push(...imSatz(rabatte)); continue; }
     gedeckterRabatt += rabattCents;
@@ -427,12 +431,12 @@ export function cancellationRefund(receipt: Receipt, items?: StornoWunsch, nowMs
     const schonErstattet = menge > 0 && mitBetrag.has(i) ? Math.round(voll) - Math.round(menge >= rest[i]! ? wert[i]! : (wert[i]! * menge) / rest[i]!) : 0;
     return voll - schonErstattet + gewuenscht(items, i, 'amountCents');
   });
-  const saetze = new Map<number, number>();
-  zeilen.forEach((z, i) => { saetze.set(satzVon(z), (saetze.get(satzVon(z)) ?? 0) + roh[i]!); });
+  const saetze = new Map<SteuerSchluessel, number>();
+  zeilen.forEach((z, i) => { saetze.set(steuerSchluessel(z), (saetze.get(steuerSchluessel(z)) ?? 0) + roh[i]!); });
   let totalCents = summe([...saetze.values()].map(ganzeCent));
   if (mitBetrag.size > 0 || (items ?? []).some((p) => 'amountCents' in p)) {
     // Mit Betraegen nie mehr, als offen ist: bei gebrochenen Mengen ginge allein das Runden um Cent darueber hinaus.
-    const ueber = (zurueck: number, t: number | 'beleg'): number => Math.max(0, zurueck - Math.max(0, toepfe.get(t) ?? 0));
+    const ueber = (zurueck: number, t: Topf): number => Math.max(0, zurueck - Math.max(0, toepfe.get(t) ?? 0));
     const zurueck = jeTopf(zeilen, roh);
     const jeSatz = summe([...zurueck].filter(([t]) => t !== 'beleg').map(([t, cents]) => ueber(cents, t)));
     totalCents -= jeSatz + ueber((zurueck.get('beleg') ?? 0) - jeSatz, 'beleg');

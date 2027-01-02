@@ -25,6 +25,7 @@ export {
 } from './layout.js';
 export { markAsDuplicate } from './duplikat.js';
 export { type ReceiptNote, type ReceiptNoteKind, type ReceiptNotesOptions, receiptNotes } from './vermerke.js';
+export { foreignTaxNotices } from './foreign-tax-notices.js';
 
 export {
   type EscPosLayoutOptions,

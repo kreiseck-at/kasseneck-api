@@ -8,7 +8,7 @@ export {
   receiptItemIsValid,
   negateReceiptItem,
   type TipRecipient,
-  isTipItem, isDiscountItem, isVoucherItem, isVoucherFloatItem, isDepositItem, isDepositReturnItem, isInvoicePaymentItem,
+  isTipItem, isDiscountItem, isVoucherItem, isVoucherFloatItem, isDepositItem, isDepositReturnItem, isInvoicePaymentItem, isForeignTaxItem,
 } from './receipt-item.js';
 export {
   type Voucher, type VoucherArticle, type IssuedVoucher, type ReturnIssuedVoucher, type VoucherPayload, toVoucherPayload, fromVoucherPayload, voucherIsValid, isNewFormVoucher, voucherServerFields,
@@ -160,3 +160,7 @@ export {
   hobexReceiptToCardPaymentData,
   hobexReceiptNeedsSignature,
 } from './hobex-receipt.js';
+export {
+  type ForeignTax, type ForeignTaxMethod, type ForeignTaxPayload, readForeignTax, toForeignTaxPayload,
+  RECEIPT_NOTICE_CODES, type ReceiptNotice, type ReceiptNoticeCode, readReceiptNotices,
+} from './foreign-tax.js';

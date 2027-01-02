@@ -1,6 +1,6 @@
 import { ReceiptType, type ReceiptTypeKey, KeckPaymentMethod, VoucherAction, VoucherType } from '../enums/index.js';
-import { verteileRabatt } from '../models/rabattgutschein.js';
-import type { ReceiptItem } from '../models/receipt-item.js';
+import { steuerSchluessel, vergleicheSchluessel, verteileRabatt } from '../models/rabattgutschein.js';
+import { isForeignTaxItem, type ReceiptItem } from '../models/receipt-item.js';
 import type { Voucher } from '../models/voucher.js';
 import type { PosExternalVouchers, PosVoucherSettings, VoucherCheck } from '../pos/gutschein.js';
 import { VoucherCode } from '@kreiseck/validator';
@@ -8,7 +8,7 @@ import { toViennaWallClock } from '../vienna-time.js';
 import {
   centAusEuro,
   centSumme,
-  istDeckbar,
+  deckbareImTopf,
   istPfandZeile,
   leergutCents,
   kuSaetze,
@@ -374,8 +374,7 @@ export function voucherRedeemMaxCents(items: readonly ReceiptItem[], voucher: Vo
   // Rundung je Topf: hoechstens ein halber Cent je Topf ueber dem offenen Betrag. Das Trinkgeld deckt nie ein Gutschein.
   let oben = Math.min(saldo, r.ergebnis.dueCents + r.auszahlungCents - trinkgeldCents(r.kunde) + 6, HOECHSTBETRAG_CENTS);
   if (voucher.type === 'single_purpose') {
-    const deckbar = r.kunde.filter(istDeckbar);
-    const topfBasis = (topf: string) => centSumme(deckbar.filter((it) => topfFuerSatz(it.vat) === topf));
+    const topfBasis = (topf: string) => centSumme(deckbareImTopf(r.kunde, topf));
     if (voucher.exempt === true || options.smallBusiness === true) {
       oben = Math.min(oben, kuGrenze(r.kunde, topfBasis, r.minusJeTopf));
     } else {
@@ -494,6 +493,7 @@ function innen(item: ReceiptItem, i: number): Innen {
     // `kind: null` ist wie keines (der Server prueft `!it.kind`).
     ...(item.kind != null ? { kind: item.kind } : {}),
     ...(item.articleId != null ? { articleId: item.articleId } : {}),
+    ...(isForeignTaxItem(item) ? { ausland: String(steuerSchluessel(item)) } : {}),
   };
 }
 
@@ -546,10 +546,13 @@ function pruefeCent(wert: unknown, was: string): void {
   }
 }
 
-/** `tip-core.buildTipItems`: Personal in den Null-%-Satz, Inhaber anteilig auf die Saetze der Ware. */
+/**
+ * `tip-core.buildTipItems`: Personal in den Null-%-Satz, Inhaber anteilig auf die Gruppen der Ware. Das Trinkgeld des
+ * Inhabers gehoert zum Entgelt der Leistung und folgt ihr auch in ein anderes Land.
+ */
 function trinkgeldPositionen(auftrag: Auftrag, positionen: readonly Innen[], standard: ReceiptDueTipRecipient | undefined): Innen[] {
-  const basis = warenCentsJeSatz(positionen);
-  const summe = Object.values(basis).reduce((s, c) => s + c, 0);
+  const basis = tipGruppen(positionen);
+  const summe = basis.reduce((s, g) => s + g.basis, 0);
   if (summe <= 0) throw new ReceiptDueError('tip_without_goods', 'Trinkgeld braucht mindestens eine Position mit Betrag.');
   const raus: Innen[] = [];
   for (const e of auftrag.empfaenger) {
@@ -564,33 +567,47 @@ function trinkgeldPositionen(auftrag: Auftrag, positionen: readonly Innen[], sta
       raus.push({ amount: 1, priceOne: e.cents / 100, vat: 0, tip: 'staff' });
       continue;
     }
-    const teile = splitOwnerTip(e.cents, basis);
+    const teile = verteileTrinkgeld(e.cents, basis);
     if (teile.length === 0) throw new ReceiptDueError('tip_without_goods', 'Inhaber-Trinkgeld braucht mindestens eine Position mit Betrag.');
-    for (const teil of teile) {
-      if (teil.cents !== 0) raus.push({ amount: 1, priceOne: teil.cents / 100, vat: teil.vat, tip: 'owner' });
+    for (const { vat, cents, ausland } of teile) {
+      if (cents !== 0) raus.push({ amount: 1, priceOne: cents / 100, vat, tip: 'owner', ...(ausland !== undefined ? { ausland } : {}) });
     }
   }
   return raus;
 }
 
-/** `tip-core.warenCentsJeSatz`: Summe je Satz in Euro, dann einmal runden. */
-function warenCentsJeSatz(positionen: readonly Innen[]): Record<string, number> {
-  const roh: Record<string, number> = {};
-  for (const p of positionen) {
-    if (p.tip != null) continue;
-    roh[p.vat] = (roh[p.vat] ?? 0) + p.amount * p.priceOne;
-  }
-  const raus: Record<string, number> = {};
-  for (const [satz, wert] of Object.entries(roh)) raus[satz] = Math.round(wert * 100);
-  return raus;
+/** Warenwert einer Steuergruppe: ein oesterreichischer Satz oder Land, Satz und Befreiung (`ausland`). */
+interface TipGruppe {
+  vat: number;
+  basis: number;
+  ausland?: string;
 }
 
-/** `tip-core.splitOwnerTip`. */
-function splitOwnerTip(cents: number, jeSatz: Record<string, number>): Array<{ vat: number; cents: number }> {
-  const saetze = Object.entries(jeSatz)
-    .map(([vat, c]) => ({ vat: Number(vat), basis: c }))
-    .filter((s) => Number.isFinite(s.vat) && s.basis > 0)
-    .sort((a, b) => b.vat - a.vat);
+/** `tip-core.tipGruppen`: oesterreichische Saetze, danach die Gruppen anderer Laender in fester Reihenfolge. */
+function tipGruppen(positionen: readonly Innen[]): TipGruppe[] {
+  const ware = positionen.filter((p) => p.tip == null);
+  // `tip-core.warenCentsJeSatz`: Summe je Satz in Euro, dann einmal runden.
+  const roh: Record<string, number> = {};
+  for (const p of ware) if (p.ausland === undefined) roh[p.vat] = (roh[p.vat] ?? 0) + p.amount * p.priceOne;
+  const inland = Object.entries(roh).map(([vat, wert]) => ({ vat: Number(vat), basis: Math.round(wert * 100) }));
+  const ausland = [...auslandsgruppen(ware)].map(([gruppe, zeilen]) => ({
+    vat: zeilen[0]!.vat, basis: Math.round(zeilen.reduce((s, p) => s + p.amount * p.priceOne, 0) * 100), ausland: gruppe,
+  }));
+  return [...inland, ...ausland];
+}
+
+/** Positionen mit Umsatzsteuer eines anderen Landes je Gruppe, in fester Reihenfolge (`beleg-ausland.trenne`). */
+function auslandsgruppen(positionen: readonly Innen[]): Map<string, Innen[]> {
+  const gruppen = new Map<string, Innen[]>();
+  for (const p of positionen) {
+    if (p.ausland !== undefined) gruppen.set(p.ausland, [...(gruppen.get(p.ausland) ?? []), p]);
+  }
+  return new Map([...gruppen].sort(([a], [b]) => vergleicheSchluessel(a, b)));
+}
+
+/** `tip-core.verteileAufGruppen`; gleich hohe Saetze bleiben in der Reihenfolge der Eingabe (Oesterreich zuerst). */
+function verteileTrinkgeld(cents: number, gruppen: readonly TipGruppe[]): Array<TipGruppe & { cents: number }> {
+  const saetze = gruppen.filter((s) => Number.isFinite(s.vat) && s.basis > 0).sort((a, b) => b.vat - a.vat);
   const basis = saetze.reduce((s, x) => s + x.basis, 0);
   if (basis <= 0) return [];
   let vergeben = 0;
@@ -598,7 +615,7 @@ function splitOwnerTip(cents: number, jeSatz: Record<string, number>): Array<{ v
     const exakt = (cents * s.basis) / basis;
     const anteil = Math.floor(exakt);
     vergeben += anteil;
-    return { vat: s.vat, cents: anteil, frac: exakt - anteil };
+    return { ...s, cents: anteil, frac: exakt - anteil };
   });
   const rest = cents - vergeben;
   if (rest > 0) {
@@ -606,7 +623,7 @@ function splitOwnerTip(cents: number, jeSatz: Record<string, number>): Array<{ v
     for (const e of verteilt) if (e.frac > bester.frac || (e.frac === bester.frac && e.vat > bester.vat)) bester = e;
     bester.cents += rest;
   }
-  return verteilt.map(({ vat, cents: c }) => ({ vat, cents: c }));
+  return verteilt;
 }
 
 type TopfName = ReturnType<typeof topfFuerSatz>;
@@ -621,13 +638,15 @@ function belegToepfe(positionen: readonly Innen[], gutscheine: readonly Gutschei
   for (const p of positionen) {
     if (p.tip === 'staff') durchlauf.amountRateZero += p.amount * p.priceOne;
     else if (istPfandZeile(p)) durchlauf[topfFuerSatz(p.vat)] += p.amount * p.priceOne;
-    else t[topfFuerSatz(p.vat)] += p.priceOne * p.amount;
+    else if (p.ausland === undefined) t[topfFuerSatz(p.vat)] += p.priceOne * p.amount;
   }
+  // Umsatzsteuer anderer Laender liegt im 0-%-Topf, gleich mit welchem Satz; jede Gruppe rundet fuer sich.
+  let auslandCents = [...auslandsgruppen(positionen).values()].reduce((s, zeilen) => s + centSumme(zeilen), 0);
 
   if (gutscheine.length > 0) {
     let rabatt = 0;
     for (const v of gutscheine) if (v.action === VoucherAction.redeem && v.type === VoucherType.promo) rabatt += v.value;
-    const cents = FUENF.map((n) => centAusEuro(t[n]));
+    const cents = FUENF.map((n) => centAusEuro(t[n]) + (n === 'amountRateZero' ? auslandCents : 0));
     const basis = cents.reduce((s, c) => s + c, 0);
     // Deckel auf die gerundeten Toepfe: sonst bliebe bei Bruchmengen ein Cent offen oder ginge unter null.
     const nutzbarCents = Math.min(centAusEuro(rabatt), basis);
@@ -635,8 +654,10 @@ function belegToepfe(positionen: readonly Innen[], gutscheine: readonly Gutschei
     FUENF.forEach((n, i) => {
       t[n] = (cents[i]! - anteil[i]!) / 100;
     });
+    auslandCents = 0; // steckt jetzt im 0-%-Topf
   }
   for (const n of [...FUENF, 'amountRatOthers'] as const) t[n] += durchlauf[n];
+  if (auslandCents !== 0) t.amountRateZero = (centAusEuro(t.amountRateZero) + auslandCents) / 100;
   const zaehlerDeltaCents =
     centAusEuro(t.amountRateStandard) + centAusEuro(t.amountRateReduced1) + centAusEuro(t.amountRateReduced2) +
     centAusEuro(t.amountRateZero) + centAusEuro(t.amountRateSpecial) + centAusEuro(t.amountRatOthers);

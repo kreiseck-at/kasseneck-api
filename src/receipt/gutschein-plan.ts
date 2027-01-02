@@ -53,6 +53,11 @@ export interface Innen {
   /** `kind` der Position (Trinkgeld, Rabatt, Gutscheinzeile); Ware hat keines. */
   kind?: string;
   articleId?: string;
+  /**
+   * Umsatzsteuer eines anderen Landes: die Gruppe aus Land, Satz und Befreiung (`steuerSchluessel`). Die Position liegt dann
+   * im 0-%-Topf, `vat` gehoert keinem oesterreichischen Topf.
+   */
+  ausland?: string;
 }
 
 /** Gutschein-Eintrag in Belegform, soweit Toepfe und Fluss ihn lesen. */
@@ -154,6 +159,13 @@ export function istPfandZeile(p: { kind?: string }): boolean {
 /** Position, die ein Gutschein decken darf: weder Trinkgeld noch Gutscheinzeile noch Pfand oder Leergut (E18). */
 export function istDeckbar(p: Innen): boolean {
   return p.tip == null && p.kind !== 'tip' && !istGutscheinZeile(p) && !istPfandZeile(p);
+}
+/**
+ * Deckbare Positionen eines Topfs. Einzweck- und Leistungsgutscheine sind mit oesterreichischer Steuer verkauft und decken
+ * nie eine Position mit der Umsatzsteuer eines anderen Landes (`basisFuer` in gutschein-beleg.plane).
+ */
+export function deckbareImTopf(kunde: readonly Innen[], topf: string): Innen[] {
+  return kunde.filter((it) => istDeckbar(it) && it.ausland === undefined && topfFuerSatz(it.vat) === topf);
 }
 /** Summe der Leergutzeilen in Cent (<= 0), wie `pfand-core.leergutCents`: Menge x Einzelpreis, auf Cent gerundet. */
 export function leergutCents(positionen: readonly Innen[]): number {
@@ -582,7 +594,7 @@ export function planeGutscheine(kunde: readonly Innen[], vouchers: readonly Vouc
       const jeSatz = new Map<number, Innen[]>();
       for (const k of v.positions ?? []) {
         const it = kunde[k];
-        if (it == null || it.kind !== undefined || it.tip != null || !artikelId || it.articleId !== artikelId
+        if (it == null || it.kind !== undefined || it.tip != null || it.ausland !== undefined || !artikelId || it.articleId !== artikelId
           || !Number.isInteger(it.amount) || it.amount < 1 || belegt.has(k)) {
           return nein('voucher_item_mismatch', `Gutschein ${i + 1}: Position ${k + 1} passt nicht zum Leistungsgutschein.`);
         }
@@ -614,7 +626,7 @@ export function planeGutscheine(kunde: readonly Innen[], vouchers: readonly Vouc
 
   // Einloese-Minuszeilen eines Topfs uebersteigen nie die deckbaren Positionen dieses Topfs.
   for (const [topf, c] of minusJeTopf) {
-    const basis = centSumme(kunde.filter((it) => istDeckbar(it) && topfFuerSatz(it.vat) === topf));
+    const basis = centSumme(deckbareImTopf(kunde, topf));
     if (c > basis) return nein('voucher_rate_mismatch', 'Ein Gutschein deckt mehr als die Positionen seines Steuersatzes.');
   }
   return { zusatz, gutscheine, auszahlungCents, mitPlan: true, minusJeTopf };

@@ -1,9 +1,9 @@
 {
   "_hinweis": "Vertrags-Export /v3, erzeugt aus den echten Handlern (npm run vertrag:v3 in functions/ und functions-kasse/). Nicht von Hand pflegen.",
   "_quelle": {
-    "sha256": "5b3dfe83c4abb04331b716ca910ee351d186366c6e7b1ea9de639c0d78576661",
-    "inputsSha256": "cea36eea57d1fd0a21f01ceb903303e268591a4b92990b83534909d191d2cd96",
-    "backendPackage": "@kreiseck/kasseneck-api@0.45.1",
+    "sha256": "590322dac910e6871ccdc430fef520f12e8575729fd1f4a764075d6324d5884d",
+    "inputsSha256": "7e89ec477e6c74f3c6719022b6de84f28eaf5a1b6d46af74d1fa7a370ffd992a",
+    "backendPackage": "@kreiseck/kasseneck-api@0.46.0",
     "inputs": [
       "docs/api/fehlercodes.json",
       "functions-kasse/test/unit/fixtures/kassen-codes-v3.js",
@@ -2411,6 +2411,7 @@
       "article_not_tracked",
       "cancellation_failed",
       "cancellation_outcome_unknown",
+      "cancellation_reference_unavailable",
       "cancellation_refund_exceeds_payment",
       "cancellation_refund_reference_required",
       "cancellation_refund_reference_unknown",
@@ -2471,6 +2472,8 @@
       "external_voucher_type_not_enabled",
       "file_not_available",
       "filler_role_required",
+      "foreign_vat_customer_liable",
+      "foreign_vat_kind_not_supported",
       "idempotency_conflict",
       "idempotency_key_required",
       "inbound_delivery_closed",
@@ -2631,7 +2634,13 @@
       "unknown_reason",
       "user_disabled",
       "validation",
+      "vat_country_not_registered",
+      "vat_country_not_supported",
+      "vat_exemption_not_available",
+      "vat_exemption_unknown",
       "vat_lookup_limit",
+      "vat_rate_date_not_covered",
+      "vat_rate_not_in_country",
       "voucher_already_used",
       "voucher_amount_mismatch",
       "voucher_balance_changed",
@@ -3459,6 +3468,7 @@
       ],
       "getReceipt": [],
       "createReceipt": [
+        "cancellation_reference_unavailable",
         "customer_details_conflict",
         "customer_not_allowed",
         "customer_not_found",
@@ -3472,6 +3482,8 @@
         "external_voucher_number_invalid",
         "external_voucher_number_is_own_code",
         "external_voucher_type_not_enabled",
+        "foreign_vat_customer_liable",
+        "foreign_vat_kind_not_supported",
         "idempotency_conflict",
         "invalid_deposit",
         "invalid_deposit_quantity",
@@ -3508,6 +3520,12 @@
         "tip_exceeds_payment",
         "tip_payment_method_invalid",
         "tip_payment_method_required",
+        "vat_country_not_registered",
+        "vat_country_not_supported",
+        "vat_exemption_not_available",
+        "vat_exemption_unknown",
+        "vat_rate_date_not_covered",
+        "vat_rate_not_in_country",
         "voucher_already_used",
         "voucher_amount_mismatch",
         "voucher_balance_changed",
@@ -4495,7 +4513,8 @@
     "place_of_supply_check",
     "reservation_expired",
     "einvoice_skipped",
-    "customs_single_trip_taxation"
+    "customs_single_trip_taxation",
+    "customer_address_recommended"
   ],
   "warningCodes": {
     "inventory": [
@@ -4712,7 +4731,9 @@
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
               "perUnit": "jeStueck",
-              "ownFilling": "eigen"
+              "ownFilling": "eigen",
+              "vatCountry": "steuerLand",
+              "vatExemption": "befreiung"
             }
           ],
           "manualReceipt": {
@@ -5444,7 +5465,9 @@
             "depositFor": "pfandZu",
             "depositKind": "pfandArt",
             "perUnit": "jeStueck",
-            "ownFilling": "eigen"
+            "ownFilling": "eigen",
+            "vatCountry": "steuerLand",
+            "vatExemption": "befreiung"
           }
         ],
         "autoDeposits": "pfandAuto",
@@ -5529,7 +5552,9 @@
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
               "perUnit": "jeStueck",
-              "ownFilling": "eigen"
+              "ownFilling": "eigen",
+              "vatCountry": "steuerLand",
+              "vatExemption": "befreiung"
             }
           ],
           "manualReceipt": {
@@ -7446,7 +7471,9 @@
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
               "perUnit": "jeStueck",
-              "ownFilling": "eigen"
+              "ownFilling": "eigen",
+              "vatCountry": "steuerLand",
+              "vatExemption": "befreiung"
             }
           ],
           "manualReceipt": {
@@ -7608,7 +7635,9 @@
                 "depositFor": "pfandZu",
                 "depositKind": "pfandArt",
                 "perUnit": "jeStueck",
-                "ownFilling": "eigen"
+                "ownFilling": "eigen",
+                "vatCountry": "steuerLand",
+                "vatExemption": "befreiung"
               }
             ],
             "manualReceipt": {
@@ -8917,7 +8946,9 @@
                 "depositFor": "pfandZu",
                 "depositKind": "pfandArt",
                 "perUnit": "jeStueck",
-                "ownFilling": "eigen"
+                "ownFilling": "eigen",
+                "vatCountry": "steuerLand",
+                "vatExemption": "befreiung"
               }
             ],
             "manualReceipt": {
@@ -12644,7 +12675,9 @@
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
               "perUnit": "jeStueck",
-              "ownFilling": "eigen"
+              "ownFilling": "eigen",
+              "vatCountry": "steuerLand",
+              "vatExemption": "befreiung"
             }
           ],
           "manualReceipt": {
@@ -12728,7 +12761,9 @@
               "depositFor": "pfandZu",
               "depositKind": "pfandArt",
               "perUnit": "jeStueck",
-              "ownFilling": "eigen"
+              "ownFilling": "eigen",
+              "vatCountry": "steuerLand",
+              "vatExemption": "befreiung"
             }
           ],
           "manualReceipt": {

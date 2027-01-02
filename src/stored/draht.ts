@@ -272,6 +272,30 @@ function rechnungszahlungNachAussen(beleg: Objekt): Objekt {
   return { ...beleg, invoicePayments };
 }
 
+/** Wege in `steuerAusland`, innen -> aussen (Zwilling von `beleg-ausland.WEGE`; der Vertrag kennt sie nicht, am Server baut eine Funktion das Feld). */
+export const _WEGE_NACH_AUSSEN: Readonly<Record<string, string>> = Object.freeze({
+  registriert: 'registered', oss: 'oss', kleinunternehmer: 'small_business', befreit: 'exempt', unbekannt: 'unknown',
+});
+
+/**
+ * Zwilling von `belegAuslandNachAussen` und `beleg-ausland.nachAussen`: die Abbildung je Land wird die Liste `foreignTax`,
+ * nach Land sortiert. Ein Land mit unbekanntem Weg bleibt stehen, sonst zaehlte seine Position als oesterreichisch.
+ */
+function belegAuslandNachAussen(beleg: Objekt): Objekt {
+  if (!hat(beleg, 'steuerAusland')) return beleg;
+  const { steuerAusland, ...raus } = beleg;
+  if (!istObjekt(steuerAusland) || Object.keys(steuerAusland).length === 0) return raus;
+  const foreignTax = Object.keys(steuerAusland).sort().map((country) => {
+    const { weg, nummer } = istObjekt(steuerAusland[country]) ? steuerAusland[country] : ({} as Objekt);
+    return {
+      country,
+      method: typeof weg === 'string' && hat(_WEGE_NACH_AUSSEN, weg) ? _WEGE_NACH_AUSSEN[weg] : 'unknown',
+      ...(typeof nummer === 'string' && nummer ? { number: nummer } : {}),
+    };
+  });
+  return { ...raus, foreignTax };
+}
+
 /**
  * Eine Beleg-Huelle der inneren Form (`receipt`, Betriebsfelder, `kopfId`,
  * `pruefangaben`, `testKasse` ...) in die Drahtform von `getReceipt` unter
@@ -280,7 +304,7 @@ function rechnungszahlungNachAussen(beleg: Objekt): Objekt {
 export function _receiptEnvelopeToWire(huelle: Objekt): Objekt {
   const schema = SCHEMAS.getReceipt;
   const draht = werteNachAussen(schluesselNachAussen(huelle, schema.data), schema.werte) as Objekt;
-  return istObjekt(draht.receipt) ? { ...draht, receipt: rechnungszahlungNachAussen(belegGutscheineNachAussen(belegRueckgabeNachAussen(draht.receipt))) } : draht;
+  return istObjekt(draht.receipt) ? { ...draht, receipt: belegAuslandNachAussen(rechnungszahlungNachAussen(belegGutscheineNachAussen(belegRueckgabeNachAussen(draht.receipt)))) } : draht;
 }
 
 /**

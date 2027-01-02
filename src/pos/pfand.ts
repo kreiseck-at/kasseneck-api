@@ -238,7 +238,7 @@ const nachId = <T>(karte: ReadonlyMap<string, T> | Readonly<Record<string, T>>, 
 };
 const fehler = (code: DepositPreviewErrorCode): { ok: false; code: DepositPreviewErrorCode } => ({ ok: false, code });
 
-const OHNE_PFAND = ['tip', 'discount', 'voucher', 'voucher_float', 'deposit', 'deposit_return'];
+const OHNE_PFAND = ['tip', 'discount', 'voucher', 'voucher_float', 'deposit', 'deposit_return', 'passenger_transport'];
 const istHaupt = (it: unknown): it is Obj => istObj(it) && !OHNE_PFAND.includes(it['kind'] as string);
 const mengeVon = (it: Obj): unknown => (it['amount'] !== undefined && it['amount'] !== null ? it['amount'] : it['quantity']);
 const satzVon = (it: Obj): unknown => (it['vat'] !== undefined && it['vat'] !== null ? it['vat'] : it['vatRate']);

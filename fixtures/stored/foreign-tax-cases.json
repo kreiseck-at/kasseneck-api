@@ -1,0 +1,529 @@
+{
+  "_purpose": "Belege mit Umsatzsteuer anderer Länder: eine Zeile gilt nur mit dem Block am Beleg, jede Gruppe (Land, Satz, Befreiung) rundet für sich, der Rabattgutschein geht in zwei Stufen. `zeroCents` ist das signierte Feld Betrag-Satz-Null, `rows` die Steuertabelle nach dem Gutschein (AT zuerst). Vertrag zwischen Server (functions/gemeinsam/beleg-ausland.js, stats-core.js), npm-Paket und Dart-Paket; alle Seiten ändern.",
+  "cases": [
+    {
+      "name": "Fahrt über drei Länder",
+      "items": [
+        {
+          "name": "Anteil Deutschland",
+          "quantity": 1,
+          "unitPriceCents": 47500,
+          "vatRate": 19,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        },
+        {
+          "name": "Anteil Österreich",
+          "quantity": 1,
+          "unitPriceCents": 55000,
+          "vatRate": 10,
+          "kind": "passenger_transport"
+        },
+        {
+          "name": "Anteil Italien",
+          "quantity": 1,
+          "unitPriceCents": 42500,
+          "vatRate": 0,
+          "kind": "passenger_transport",
+          "steuerLand": "IT",
+          "befreiung": "international_transport"
+        }
+      ],
+      "vouchers": [],
+      "steuerAusland": {
+        "DE": {
+          "weg": "registriert",
+          "nummer": "181/815/08155"
+        },
+        "IT": {
+          "weg": "befreit"
+        }
+      },
+      "zeroCents": 90000,
+      "rows": [
+        {
+          "country": "AT",
+          "rateBp": 1000,
+          "exemption": null,
+          "grossCents": 55000
+        },
+        {
+          "country": "DE",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": 47500
+        },
+        {
+          "country": "IT",
+          "rateBp": 0,
+          "exemption": "international_transport",
+          "grossCents": 42500
+        }
+      ]
+    },
+    {
+      "name": "Ohne Block am Beleg bleibt die Zeile österreichisch",
+      "items": [
+        {
+          "name": "Fahrt",
+          "quantity": 1,
+          "unitPriceCents": 1000,
+          "vatRate": 19,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        }
+      ],
+      "vouchers": [],
+      "steuerAusland": null,
+      "zeroCents": 0,
+      "rows": [
+        {
+          "country": "AT",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": 1000
+        }
+      ]
+    },
+    {
+      "name": "Land, das der Block nicht führt, bleibt österreichisch",
+      "items": [
+        {
+          "name": "Fahrt",
+          "quantity": 1,
+          "unitPriceCents": 1000,
+          "vatRate": 20,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        },
+        {
+          "name": "Anteil Schweiz",
+          "quantity": 1,
+          "unitPriceCents": 500,
+          "vatRate": 8.1,
+          "kind": "passenger_transport",
+          "steuerLand": "CH"
+        }
+      ],
+      "vouchers": [],
+      "steuerAusland": {
+        "CH": {
+          "weg": "registriert",
+          "nummer": "CHE-123.456.788"
+        }
+      },
+      "zeroCents": 500,
+      "rows": [
+        {
+          "country": "AT",
+          "rateBp": 2000,
+          "exemption": null,
+          "grossCents": 1000
+        },
+        {
+          "country": "CH",
+          "rateBp": 810,
+          "exemption": null,
+          "grossCents": 500
+        }
+      ]
+    },
+    {
+      "name": "Jede Gruppe rundet für sich",
+      "items": [
+        {
+          "name": "Anteil Deutschland",
+          "quantity": 0.5,
+          "unitPriceCents": 35,
+          "vatRate": 19,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        },
+        {
+          "name": "Anteil Italien",
+          "quantity": 0.5,
+          "unitPriceCents": 35,
+          "vatRate": 0,
+          "kind": "passenger_transport",
+          "steuerLand": "IT",
+          "befreiung": "international_transport"
+        },
+        {
+          "name": "Parken",
+          "quantity": 0.5,
+          "unitPriceCents": 35,
+          "vatRate": 0
+        }
+      ],
+      "vouchers": [],
+      "steuerAusland": {
+        "DE": {
+          "weg": "registriert",
+          "nummer": "181/815/08155"
+        },
+        "IT": {
+          "weg": "befreit"
+        }
+      },
+      "zeroCents": 54,
+      "rows": [
+        {
+          "country": "AT",
+          "rateBp": 0,
+          "exemption": null,
+          "grossCents": 18
+        },
+        {
+          "country": "DE",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": 18
+        },
+        {
+          "country": "IT",
+          "rateBp": 0,
+          "exemption": "international_transport",
+          "grossCents": 18
+        }
+      ]
+    },
+    {
+      "name": "Rabattgutschein in zwei Stufen",
+      "items": [
+        {
+          "name": "Karte",
+          "quantity": 1,
+          "unitPriceCents": 1000,
+          "vatRate": 20
+        },
+        {
+          "name": "Parken",
+          "quantity": 1,
+          "unitPriceCents": 100,
+          "vatRate": 0
+        },
+        {
+          "name": "Anteil Deutschland",
+          "quantity": 1,
+          "unitPriceCents": 333,
+          "vatRate": 19,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        },
+        {
+          "name": "Anteil Schweiz",
+          "quantity": 1,
+          "unitPriceCents": 334,
+          "vatRate": 8.1,
+          "kind": "passenger_transport",
+          "steuerLand": "CH"
+        }
+      ],
+      "vouchers": [
+        {
+          "type": "promo",
+          "action": "redeem",
+          "valueCents": 500,
+          "name": "Aktion"
+        }
+      ],
+      "steuerAusland": {
+        "CH": {
+          "weg": "registriert"
+        },
+        "DE": {
+          "weg": "registriert",
+          "nummer": "181/815/08155"
+        }
+      },
+      "zeroCents": 550,
+      "rows": [
+        {
+          "country": "AT",
+          "rateBp": 2000,
+          "exemption": null,
+          "grossCents": 717
+        },
+        {
+          "country": "AT",
+          "rateBp": 0,
+          "exemption": null,
+          "grossCents": 72
+        },
+        {
+          "country": "CH",
+          "rateBp": 810,
+          "exemption": null,
+          "grossCents": 239
+        },
+        {
+          "country": "DE",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": 239
+        }
+      ]
+    },
+    {
+      "name": "Rabattgutschein über dem ganzen Betrag",
+      "items": [
+        {
+          "name": "Anteil Österreich",
+          "quantity": 1,
+          "unitPriceCents": 500,
+          "vatRate": 10,
+          "kind": "passenger_transport"
+        },
+        {
+          "name": "Anteil Deutschland",
+          "quantity": 1,
+          "unitPriceCents": 500,
+          "vatRate": 19,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        }
+      ],
+      "vouchers": [
+        {
+          "type": "promo",
+          "action": "redeem",
+          "valueCents": 5000,
+          "name": "Aktion"
+        }
+      ],
+      "steuerAusland": {
+        "DE": {
+          "weg": "registriert",
+          "nummer": "181/815/08155"
+        }
+      },
+      "zeroCents": 0,
+      "rows": [
+        {
+          "country": "AT",
+          "rateBp": 1000,
+          "exemption": null,
+          "grossCents": 0
+        },
+        {
+          "country": "DE",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": 0
+        }
+      ]
+    },
+    {
+      "name": "Rest-Cent bei gleich großen Ländern",
+      "items": [
+        {
+          "name": "Anteil Italien",
+          "quantity": 1,
+          "unitPriceCents": 100,
+          "vatRate": 0,
+          "kind": "passenger_transport",
+          "steuerLand": "IT",
+          "befreiung": "international_transport"
+        },
+        {
+          "name": "Anteil Deutschland",
+          "quantity": 1,
+          "unitPriceCents": 100,
+          "vatRate": 19,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        }
+      ],
+      "vouchers": [
+        {
+          "type": "promo",
+          "action": "redeem",
+          "valueCents": 1,
+          "name": "Aktion"
+        }
+      ],
+      "steuerAusland": {
+        "DE": {
+          "weg": "registriert",
+          "nummer": "181/815/08155"
+        },
+        "IT": {
+          "weg": "befreit"
+        }
+      },
+      "zeroCents": 199,
+      "rows": [
+        {
+          "country": "DE",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": 99
+        },
+        {
+          "country": "IT",
+          "rateBp": 0,
+          "exemption": "international_transport",
+          "grossCents": 100
+        }
+      ]
+    },
+    {
+      "name": "Rabattgutschein, Auslandsteil unter null",
+      "items": [
+        {
+          "name": "Karte",
+          "quantity": 1,
+          "unitPriceCents": 1000,
+          "vatRate": 20
+        },
+        {
+          "name": "Nachlass Deutschland",
+          "quantity": 1,
+          "unitPriceCents": -300,
+          "vatRate": 19,
+          "kind": "discount",
+          "steuerLand": "DE"
+        },
+        {
+          "name": "Anteil Italien",
+          "quantity": 1,
+          "unitPriceCents": 100,
+          "vatRate": 0,
+          "kind": "passenger_transport",
+          "steuerLand": "IT",
+          "befreiung": "international_transport"
+        }
+      ],
+      "vouchers": [
+        {
+          "type": "promo",
+          "action": "redeem",
+          "valueCents": 100,
+          "name": "Aktion"
+        }
+      ],
+      "steuerAusland": {
+        "DE": {
+          "weg": "registriert",
+          "nummer": "181/815/08155"
+        },
+        "IT": {
+          "weg": "befreit"
+        }
+      },
+      "zeroCents": -175,
+      "rows": [
+        {
+          "country": "AT",
+          "rateBp": 2000,
+          "exemption": null,
+          "grossCents": 875
+        },
+        {
+          "country": "DE",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": -262
+        },
+        {
+          "country": "IT",
+          "rateBp": 0,
+          "exemption": "international_transport",
+          "grossCents": 87
+        }
+      ]
+    },
+    {
+      "name": "Trinkgeld: Personal österreichisch, Inhaber im Land der Fahrt",
+      "items": [
+        {
+          "name": "Anteil Deutschland",
+          "quantity": 1,
+          "unitPriceCents": 5000,
+          "vatRate": 19,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        },
+        {
+          "name": "Trinkgeld",
+          "quantity": 1,
+          "unitPriceCents": 119,
+          "vatRate": 19,
+          "kind": "tip",
+          "recipient": {
+            "registerUserId": "u1",
+            "name": "Max",
+            "owner": true
+          },
+          "steuerLand": "DE"
+        },
+        {
+          "name": "Trinkgeld Personal",
+          "quantity": 1,
+          "unitPriceCents": 200,
+          "vatRate": 0,
+          "kind": "tip",
+          "recipient": null
+        }
+      ],
+      "vouchers": [
+        {
+          "type": "promo",
+          "action": "redeem",
+          "valueCents": 1000,
+          "name": "Aktion"
+        }
+      ],
+      "steuerAusland": {
+        "DE": {
+          "weg": "registriert",
+          "nummer": "181/815/08155"
+        }
+      },
+      "zeroCents": 4319,
+      "rows": [
+        {
+          "country": "AT",
+          "rateBp": 0,
+          "exemption": null,
+          "grossCents": 200
+        },
+        {
+          "country": "DE",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": 4119
+        }
+      ]
+    },
+    {
+      "name": "Storno eines Anteils",
+      "items": [
+        {
+          "name": "Anteil Deutschland",
+          "quantity": 1,
+          "unitPriceCents": -47500,
+          "vatRate": 19,
+          "kind": "passenger_transport",
+          "steuerLand": "DE"
+        }
+      ],
+      "vouchers": [],
+      "steuerAusland": {
+        "DE": {
+          "weg": "registriert",
+          "nummer": "181/815/08155"
+        }
+      },
+      "zeroCents": -47500,
+      "rows": [
+        {
+          "country": "DE",
+          "rateBp": 1900,
+          "exemption": null,
+          "grossCents": -47500
+        }
+      ]
+    }
+  ]
+}

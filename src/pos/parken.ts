@@ -40,7 +40,12 @@ export interface ParkedCartItem {
   maxQuantity?: number;
   /** Zusatz: Stelle der Hauptposition in `items`, die immer davor steht. */
   addOnOf?: number;
-  kind?: 'deposit_return';
+  /** Leergut oder Personenbefoerderung; alles andere traegt keine Art. */
+  kind?: 'deposit_return' | 'passenger_transport';
+  /** Umsatzsteuer eines anderen Landes, nur an einer Fahrt (wie `ReceiptItem.vatCountry`). Ohne das Land kaeme sie oesterreichisch zurueck. */
+  vatCountry?: string;
+  /** Befreiung in diesem Land, nur neben `vatCountry`. */
+  vatExemption?: string;
   depositTypeId?: string;
   depositKind?: 'single_use' | 'reusable';
   ean?: string;

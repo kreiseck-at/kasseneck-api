@@ -5,6 +5,7 @@ import {
   isDepositItem,
   isDepositReturnItem,
   isDiscountItem,
+  isForeignTaxItem,
   isInvoicePaymentItem,
   isTipItem,
   receiptSubSumCents,
@@ -21,11 +22,12 @@ import {
   type RegistrationInfo,
   type Voucher,
 } from '../models/index.js';
-import { centsJeSatz, ganzeCent, rabattwirkung } from '../models/rabattgutschein.js';
+import { centsJeSatz, ganzeCent, rabattwirkung, steuerSchluessel, type SteuerSchluessel } from '../models/rabattgutschein.js';
 import { parseServerTimeStamp, toViennaWallClock } from '../vienna-time.js';
 import { KasseneckValidationError } from '../client/errors.js';
 import type { PosPaperSize } from '../printing/escpos.js';
 import { addOnDisplayOrder, istGueltigerZusatz } from '../pos/zusaetze.js';
+import { foreignTaxNotices } from './foreign-tax-notices.js';
 import {
   belegtyp,
   nacherfassungTeile,
@@ -751,10 +753,16 @@ export function receiptSignatureIsTest(receipt: Pick<Receipt, 'qr'>): boolean {
 
 // ------------------------------------------------------------- Steuersaetze
 
+type SatzAngabe = Pick<ReceiptItem, 'vat' | 'vatCountry' | 'kind' | 'recipient'>;
+
 interface Steuersatz {
   rate: number;
-  /** RKSV-Kategoriebuchstabe (A/B/C/D/E/G) — `?`, wenn der Satz unbekannt ist. */
+  /** RKSV-Kategoriebuchstabe (A/B/C/D/E/G) — `?`, wenn der Satz unbekannt ist. Mit Auslandszeile Land und Satz („DE 19%“). */
   category: string;
+  /** Nur am Beleg mit Auslandszeile: Breiten von Text, Satz und Betrag; der Satz bekommt dort seine eigene Spalte. */
+  spalten?: readonly [number, number, number];
+  /** Nur am Beleg mit Auslandszeile: Trinkgeld des Personals. Es ist in keinem Land Umsatz, darum steht kein Land am Satz. */
+  ohneLand?: true;
 }
 
 /**
@@ -769,6 +777,21 @@ function steuersatz(vat: VatRate | number): Steuersatz {
     return { rate: vat, category: '?' };
   }
   return { rate: vat.rate, category: vat.category };
+}
+
+/**
+ * Beleg mit Auslandszeile: an jedem Satz steht das Land, auch am oesterreichischen. Ein Kategoriebuchstabe waere falsch,
+ * er gehoert zu den oesterreichischen Saetzen (E ist der Sondersatz, nicht die 19 % in Deutschland). Auf 58 mm braucht die
+ * Satzspalte sieben Zeichen („CH 8,1%“) und der Betrag elf; ein langer Name fliesst darunter weiter.
+ * Trinkgeld des Personals ist kein Umsatz des Betriebs: dort steht nur „0%“, „AT 0%“ laese sich wie in Oesterreich versteuert.
+ */
+function satzMitLand(item: SatzAngabe, paperSize: PosPaperSize): Steuersatz {
+  const { rate } = steuersatz(item.vat);
+  const ohneLand = item.kind === 'tip' && item.recipient?.owner !== true;
+  const land = ohneLand ? '' : `${item.vatCountry ?? 'AT'} `;
+  return {
+    rate, category: `${land}${formatVatRate(rate)}%`, spalten: paperSize === 'mm80' ? [7, 2, 3] : [5, 3, 4], ...(ohneLand ? { ohneLand } : {}),
+  };
 }
 
 /** `20` -> `"20"`, `4.9` -> `"4,9"` (wie im Vorbild). */
@@ -984,13 +1007,7 @@ function gutscheinPositionsZeilen(item: ReceiptItem, satz: Steuersatz, zu: Gutsc
     if (v.type === VoucherType.value) zeilen.push(textZeile(MEHRZWECK_UST_TEXT));
     return zeilen;
   }
-  const zeilen: LayoutLine[] = [{
-    kind: 'columns',
-    columns: [
-      { text: item.name, width: 8, align: 'left' },
-      { text: `${formatCents(receiptItemTotalCents(item))} ${satz.category}`, width: 4, align: 'right' },
-    ],
-  }];
+  const zeilen: LayoutLine[] = [satzZeile(item.name, receiptItemTotalCents(item), satz, [8, 4])];
   if (!zu.letzte) return zeilen;
   if (v.action === VoucherAction.payout) {
     const grund = typeof v.reason === 'string' ? v.reason.trim() : '';
@@ -1035,6 +1052,28 @@ function paarZeile(links: string, rechts: string, linksBreite = 6, rechtsBreite 
   };
 }
 
+/** Betrag mit Satz: der Kategoriebuchstabe steht hinter dem Betrag, am Beleg mit Auslandszeile „DE 19%“ in eigener Spalte. */
+function satzZeile(text: string, cents: number, satz: Steuersatz, breiten: readonly [number, number]): LayoutColumnsLine {
+  if (satz.spalten) {
+    const [links, mitte, rechts] = satz.spalten;
+    return {
+      kind: 'columns',
+      columns: [
+        { text, width: links, align: 'left' },
+        { text: satz.category, width: mitte, align: 'left' },
+        { text: formatCents(cents), width: rechts, align: 'right' },
+      ],
+    };
+  }
+  return {
+    kind: 'columns',
+    columns: [
+      { text, width: breiten[0], align: 'left' },
+      { text: `${formatCents(cents)} ${satz.category}`, width: breiten[1], align: 'right' },
+    ],
+  };
+}
+
 /** Vier Spalten der USt-Tabelle (Vorbild: `_addTable`). */
 function tabellenZeile(werte: [string, string, string, string], paperSize: PosPaperSize): LayoutColumnsLine {
   const breit = paperSize === 'mm80';
@@ -1060,28 +1099,22 @@ function tabellenZeile(werte: [string, string, string, string], paperSize: PosPa
 function trinkgeldZeilen(name: string, teile: Array<{ satz: Steuersatz; cents: number }>): LayoutLine[] {
   const summe = teile.reduce((s, t) => s + t.cents, 0);
   if (teile.length === 1) {
-    return [{
-      kind: 'columns',
-      columns: [
-        { text: name, width: 8, align: 'left' },
-        { text: `${formatCents(summe)} ${teile[0]!.satz.category}`, width: 4, align: 'right' },
-      ],
-    }];
+    return [satzZeile(name, summe, teile[0]!.satz, [8, 4])];
   }
   const sortiert = [...teile].sort((a, b) => a.satz.category.localeCompare(b.satz.category));
   return [
-    {
-      kind: 'columns',
-      columns: [
-        { text: name, width: 8, align: 'left' },
-        // Stern statt Kategorie-Buchstabe: fluchtet mit den Warenbetraegen
-        // (" B" ist zwei Zeichen, " *" auch) und verweist auf die
-        // Aufteilungszeile darunter — klassische Fussnote.
-        { text: `${formatCents(summe)} *`, width: 4, align: 'right' },
-      ],
-    },
-    { kind: 'text', text: `* davon ${sortiert.map((t) => `${formatCents(t.cents)} ${t.satz.category}`).join(', ')}`, align: 'left', bold: false },
+    // Stern statt Kategorie-Buchstabe: fluchtet mit den Warenbetraegen
+    // (" B" ist zwei Zeichen, " *" auch) und verweist auf die
+    // Aufteilungszeile darunter — klassische Fussnote.
+    satzZeile(name, summe, { ...teile[0]!.satz, category: '*' }, [8, 4]),
+    { kind: 'text', text: `* davon ${sortiert.map(davonText).join(', ')}`, align: 'left', bold: false },
   ];
+}
+
+/** „3,00 B“; mit Land mehrteilig („-2,00 CH 8,1%“) und darum mit geschuetzten Leerzeichen, sonst bricht die Zeile mitten im Satz. */
+function davonText({ satz, cents }: { satz: Steuersatz; cents: number }): string {
+  const text = `${formatCents(cents)} ${satz.category}`;
+  return satz.spalten ? text.replaceAll(' ', '\u00a0') : text;
 }
 
 /**
@@ -1102,13 +1135,7 @@ function positionsZeile(item: ReceiptItem, satz: Steuersatz, zusatz = false): La
   const kopf = menge.padEnd(2) + (menge.length > 2 ? ' x' : ' x ');
   // "je" und Preis mit geschuetztem Leerzeichen: bricht die Zeile, bleibt "je 0,79" zusammen.
   const einzelpreis = item.quantity > 1 ? ` je\u00a0${formatCents(item.priceCents)}` : '';
-  return {
-    kind: 'columns',
-    columns: [
-      { text: `${zusatz ? ZUSATZ_VORSATZ : ''}${kopf}${item.name}${einzelpreis}`, width: 7, align: 'left' },
-      { text: `${formatCents(receiptItemTotalCents(item))} ${satz.category}`, width: 5, align: 'right' },
-    ],
-  };
+  return satzZeile(`${zusatz ? ZUSATZ_VORSATZ : ''}${kopf}${item.name}${einzelpreis}`, receiptItemTotalCents(item), satz, [7, 5]);
 }
 
 // ------------------------------------------------------------ Pfand & Leergut
@@ -1349,9 +1376,10 @@ function abgeschlossenerZeitraum(timeStamp: string, zeroKind: Receipt['zeroKind'
  * Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG, unechte Befreiung): auf dem Beleg
  * darf keine USt stehen -- jede Position 0 %. Sagt, ob der Beleg dazu passt;
  * das Backend weist Widersprueche beim Ausstellen ab, hier ist es die Probe.
+ * Die Befreiung gilt in Oesterreich; eine Auslandszeile traegt den Satz ihres Landes.
  */
 export function receiptIsSmallBusinessConsistent(receipt: Receipt): boolean {
-  return receipt.items.every((it) => Number(steuersatz(it.vat).rate) === 0);
+  return receipt.items.every((it) => isForeignTaxItem(it) || Number(steuersatz(it.vat).rate) === 0);
 }
 
 /**
@@ -1360,12 +1388,13 @@ export function receiptIsSmallBusinessConsistent(receipt: Receipt): boolean {
  * dass der Beleg fuer die USt ein Duplikat ist. Der Zeitstempel des Belegs
  * bleibt der der Nacherfassung und steht wie immer unter „Datum:“.
  * Kleinunternehmer (keine USt am Beleg) bekommen den USt-Hinweis nicht, ebenso
- * ein Zahlungsbeleg (seine Umsatzsteuer steht auf der Rechnung).
+ * ein Zahlungsbeleg (seine Umsatzsteuer steht auf der Rechnung). Eine Auslandszeile
+ * traegt auch beim Kleinunternehmer Umsatzsteuer.
  */
 function nacherfassungBlock(receipt: Receipt, company: ReceiptCompany): LayoutLine[] {
   const teile = nacherfassungTeile(receipt);
   if (!teile) return [];
-  const ust = !company.isSmallBusiness && !istNurRechnungszahlung(receipt);
+  const ust = (!company.isSmallBusiness || receipt.items.some(isForeignTaxItem)) && !istNurRechnungszahlung(receipt);
   return [
     bannerZeile(teile.title),
     ...teile.anlass.map((z) => textZeile(z, 'center')),
@@ -1519,16 +1548,20 @@ export function buildReceiptLayout(
 
   // --- Positionen; dabei die Steuergruppen aufsammeln (Reihenfolge des
   //     ersten Auftretens, wie im Vorbild).
-  const gruppen = new Map<number, Steuergruppe>();
-  const gruppeVon = (satz: Steuersatz): Steuergruppe => {
-    const vorhanden = gruppen.get(satz.rate);
+  const gruppen = new Map<SteuerSchluessel, Steuergruppe>();
+  const gruppeVon = (schluessel: SteuerSchluessel, satz: Steuersatz): Steuergruppe => {
+    const vorhanden = gruppen.get(schluessel);
     if (vorhanden !== undefined) {
+      // Neben dem Trinkgeld des Personals liegt auch oesterreichischer Umsatz zu 0 %: dann gehoert das Land an die Zeile.
+      if (vorhanden.satz.ohneLand && !satz.ohneLand) vorhanden.satz = satz;
       return vorhanden;
     }
     const neu: Steuergruppe = { satz, bruttoCents: 0 };
-    gruppen.set(satz.rate, neu);
+    gruppen.set(schluessel, neu);
     return neu;
   };
+  const mitLand = receipt.items.some(isForeignTaxItem);
+  const satzFuer = (item: SatzAngabe): Steuersatz => (mitLand ? satzMitLand(item, paperSize) : steuersatz(item.vat));
 
   // Trinkgeld-Positionen gleichen Namens werden auf dem Bon zu EINER Zeile
   // mit der Summe zusammengefasst (die Aufteilung des Inhaber-Trinkgelds auf
@@ -1563,8 +1596,8 @@ export function buildReceiptLayout(
       continue;
     }
     if (!isTipItem(item) && !isDiscountItem(item)) {
-      const satz = steuersatz(item.vat);
-      gruppeVon(satz);
+      const satz = satzFuer(item);
+      gruppeVon(steuerSchluessel(item), satz);
       const gutschein = gutscheinZuordnung.get(reihe[i]!);
       lines.push(...(gutschein ? gutscheinPositionsZeilen(item, satz, gutschein) : [positionsZeile(item, satz, istGueltigerZusatz(receipt.items, reihe[i]!) || gebundenesPfand.has(reihe[i]!))]));
       i += 1;
@@ -1579,8 +1612,8 @@ export function buildReceiptLayout(
     }
     const teile: Array<{ satz: Steuersatz; cents: number }> = [];
     for (const teil of gruppe) {
-      const satz = steuersatz(teil.vat);
-      gruppeVon(satz);
+      const satz = satzFuer(teil);
+      gruppeVon(steuerSchluessel(teil), satz);
       const vorhanden = teile.find((t) => t.satz.category === satz.category);
       if (vorhanden) vorhanden.cents += receiptItemTotalCents(teil);
       else teile.push({ satz, cents: receiptItemTotalCents(teil) });
@@ -1591,8 +1624,9 @@ export function buildReceiptLayout(
       lines.push({ kind: 'rule', char: '-' });
       // Zwei Fuellzeichen, wo bei den Warenzeilen " B" steht — so fluchten
       // ALLE Betraege (Waren, Zwischensumme, Rabatt, Trinkgeld) in einer
-      // Spalte; die letzten zwei Zeichen sind die Kategorie-/Stern-Spalte.
-      lines.push(paarZeile('Zwischensumme', `${formatCents(warenSummeCents)}  `, 8, 4));
+      // Spalte; die letzten zwei Zeichen sind die Kategorie-/Stern-Spalte. Am
+      // Beleg mit Auslandszeile steht der Satz davor, der Betrag ganz rechts.
+      lines.push(paarZeile('Zwischensumme', `${formatCents(warenSummeCents)}${mitLand ? '' : '  '}`, 8, 4));
       zwischensummeGezeigt = true;
     }
     lines.push(...(art === 'discount' ? rabattZeilen(item.name, teile) : trinkgeldZeilen(item.name, teile)));
@@ -1611,20 +1645,15 @@ export function buildReceiptLayout(
     const wert = voucher.valueCents ?? 0;
     const vz = voucher.type === VoucherType.value ? wgVz : 1;
     if (eintragGueltig(voucher) && voucher.action === VoucherAction.sell) {
-      gruppeVon(steuersatz(VatRate.vat0)).bruttoCents += vz * wert;
+      gruppeVon(VatRate.vat0.rate, satzFuer({ vat: VatRate.vat0 })).bruttoCents += vz * wert;
     }
     if (voucher.action === VoucherAction.sell && voucher.type === VoucherType.value) {
       // Mehrzweck mit Code (vor dem Stichtag nur als Eintrag): wie die Position im 0-%-Topf.
       const mehrzweck = istMehrzweckMitCode(voucher);
       const code = gutscheinCodeZusatz(voucher);
       const fremd = fremdZeile(voucher);
-      lines.push({
-        kind: 'columns',
-        columns: [
-          { text: `1  x ${fremd != null ? `${fremd} (Mehrzweckgutschein)` : mehrzweck ? `Mehrzweckgutschein${code}` : gutscheinText(voucher)}`, width: 7, align: 'left' },
-          { text: `${formatCents(vz * wert)} ${VatRate.vat0.category}`, width: 5, align: 'right' },
-        ],
-      });
+      const text = fremd != null ? `${fremd} (Mehrzweckgutschein)` : mehrzweck ? `Mehrzweckgutschein${code}` : gutscheinText(voucher);
+      lines.push(satzZeile(`1  x ${text}`, vz * wert, satzFuer({ vat: VatRate.vat0 }), [7, 5]));
       if (mehrzweck) lines.push(textZeile(MEHRZWECK_UST_TEXT));
     }
     if (voucher.action === VoucherAction.redeem && voucher.type === VoucherType.promo) {
@@ -1660,7 +1689,7 @@ export function buildReceiptLayout(
     lines.push(
       tabellenZeile(
         [
-          `${gruppe.satz.category} ${formatVatRate(gruppe.satz.rate)}%`,
+          mitLand ? gruppe.satz.category : `${gruppe.satz.category} ${formatVatRate(gruppe.satz.rate)}%`,
           formatCents(bruttoCents - nettoCents),
           formatCents(nettoCents),
           formatCents(bruttoCents),
@@ -1729,9 +1758,13 @@ export function buildReceiptLayout(
 
   // --- Rechtshinweise und Ausfallhinweis. Der Kleinunternehmer-Hinweis erklaert die 0-%-Zeilen der
   //     Steuertabelle; ein Zahlungsbeleg hat keine, den Hinweis traegt seine Rechnung.
-  const hinweise = company.isSmallBusiness && !nurRechnungszahlung
-    ? [SMALL_BUSINESS_NOTICE, ...receipt.legalMessage]
-    : receipt.legalMessage;
+  //     Traegt der Beleg nur Auslandszeilen, erklaert er nichts. Die Hinweise zu den anderen Laendern stehen danach.
+  const nurAusland = mitLand && receipt.items.every(isForeignTaxItem);
+  const hinweise = [
+    ...(company.isSmallBusiness && !nurRechnungszahlung && !nurAusland ? [SMALL_BUSINESS_NOTICE] : []),
+    ...foreignTaxNotices(receipt),
+    ...receipt.legalMessage,
+  ];
   if (hinweise.length > 0) {
     for (const zeile of hinweise) {
       lines.push(textZeile(zeile, 'center'));

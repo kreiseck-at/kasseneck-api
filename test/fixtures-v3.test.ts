@@ -296,6 +296,22 @@ test('Fixtures: receipt-due-voucher-generated.json stammt vom Backend-Stand in K
   }
 });
 
+test('Fixtures: foreign-tax-generated.json und stored/foreign-tax-cases.json stammen vom Backend-Stand in KASSENECK_BACKEND', (t) => {
+  const backend = process.env['KASSENECK_BACKEND'];
+  if (!backend) {
+    t.skip('KASSENECK_BACKEND fehlt; vor der Veroeffentlichung mit frischem keck main laufen lassen');
+    return;
+  }
+  const quelle = (lies('foreign-tax-generated.json') as { _source: Record<string, string> })._source;
+  assert.ok(Object.keys(quelle).length >= 9);
+  for (const [datei, hash] of Object.entries(quelle)) {
+    const ist: string = createHash('sha256').update(readFileSync(join(backend, 'functions', 'gemeinsam', datei))).digest('hex');
+    assert.equal(ist, hash, `${datei}: Backend weicht ab, KASSENECK_BACKEND=... node scripts/v3-ausland-generieren.mjs`);
+  }
+  const faelle = readFileSync(join(backend, 'functions/test/unit/fixtures/beleg-ausland-faelle.json'));
+  assert.ok(readFileSync(join(fixtures, 'stored/foreign-tax-cases.json')).equals(faelle), 'stored/foreign-tax-cases.json weicht vom Backend ab');
+});
+
 test('Fixtures: receipt-due-generated.json stammt vom Backend-Stand in KASSENECK_BACKEND (_source)', (t) => {
   const backend = process.env['KASSENECK_BACKEND'];
   if (!backend) {

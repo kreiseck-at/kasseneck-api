@@ -19,6 +19,7 @@ import type { ReceiptWithCompany } from './receipts.js';
 import type { SheetLogoSize } from '../receipt/blatt.js';
 import { readEnumKey } from '../models/enum-payload.js';
 import { type ManualReceipt, readManualReceipt } from '../models/manual-receipt.js';
+import { type ForeignTax, type ForeignTaxMethod, leseWeg, readForeignTax } from '../models/foreign-tax.js';
 import { KasseneckValidationError } from './errors.js';
 import type { InternerTransport } from './aufrufe.js';
 
@@ -173,6 +174,11 @@ export interface ListReceiptsSummary {
   fullReceiptId: string | null;
   /** Nur an nacherfassten Belegen: der Handbeleg. */
   manualReceipt?: ManualReceipt;
+  /**
+   * Nur an Belegen mit Umsatzsteuer anderer Laender: ihr Umsatz steckt in `grossByRateCents.zero`, gleich mit welchem Satz.
+   * Land und Satz je Position stehen am Beleg selbst (`view: 'full'` oder `getReceipt`).
+   */
+  foreignTax?: ForeignTax[];
 }
 
 /**
@@ -209,8 +215,25 @@ export interface ListReceiptsDaySummary {
   date: string;
   receiptCount: number;
   revenueCents: number;
-  /** Je Steuersatz (Basispunkte, 2000 = 20 %), hoechster zuerst; Saetze ohne Umsatz fehlen. */
+  /** Je oesterreichischem Steuersatz (Basispunkte, 2000 = 20 %), hoechster zuerst; Saetze ohne Umsatz fehlen. */
   revenueByRate: Array<{ rateBp: number; grossCents: number }>;
+  /**
+   * Umsatz mit der Umsatzsteuer anderer Laender, je Land, Weg, Satz und Befreiung; fehlt ohne solchen Umsatz. In
+   * `revenueCents` ist er enthalten, in `revenueByRate` nicht.
+   */
+  foreignRevenue?: ListReceiptsForeignRevenue[];
+}
+
+/** Eine Zeile von [ListReceiptsDaySummary.foreignRevenue]. */
+export interface ListReceiptsForeignRevenue {
+  /** ISO-Kennzeichen des Landes (`DE`). */
+  country: string;
+  method: ForeignTaxMethod;
+  /** Satz dieses Landes in Basispunkten (1900 = 19 %). */
+  rateBp: number;
+  /** Befreiung (`international_transport`), sonst fehlt das Feld. */
+  vatExemption?: string;
+  grossCents: number;
 }
 
 /** Eine Seite von [listReceipts]. */
@@ -358,6 +381,7 @@ export function fromListReceiptsSummaryPayload(payload: Record<string, unknown>)
   const brutto = istObjekt(payload['grossByRateCents']) ? payload['grossByRateCents'] : {};
   const bediener = payload['operator'];
   const bezug = payload['cancellationOf'];
+  const foreignTax = readForeignTax(payload['foreignTax']);
   return {
     receiptId: text(payload['receiptId']),
     counter: typeof payload['counter'] === 'number' ? payload['counter'] : null,
@@ -385,6 +409,7 @@ export function fromListReceiptsSummaryPayload(payload: Record<string, unknown>)
     customProjectId: text(payload['customProjectId']),
     fullReceiptId: text(payload['fullReceiptId']),
     ...handbelegFeld(payload['manualReceipt']),
+    ...(foreignTax ? { foreignTax } : {}),
   };
 }
 
@@ -392,11 +417,23 @@ function tagessumme(roh: unknown): ListReceiptsDaySummary | null {
   if (roh === null) return null;
   if (!istObjekt(roh)) throw antwortfehler('daySummary ist weder ein Objekt noch null');
   const saetze = Array.isArray(roh['revenueByRate']) ? roh['revenueByRate'] : [];
+  const ausland = (Array.isArray(roh['foreignRevenue']) ? roh['foreignRevenue'] : []).filter(istObjekt).map(auslandszeile);
   return {
     date: typeof roh['date'] === 'string' ? roh['date'] : '',
     receiptCount: cent(roh['receiptCount']),
     revenueCents: cent(roh['revenueCents']),
     revenueByRate: saetze.filter(istObjekt).map((z) => ({ rateBp: cent(z['rateBp']), grossCents: cent(z['grossCents']) })),
+    ...(ausland.length > 0 ? { foreignRevenue: ausland } : {}),
+  };
+}
+
+function auslandszeile(z: Record<string, unknown>): ListReceiptsForeignRevenue {
+  return {
+    country: text(z['country']) ?? '',
+    method: leseWeg(z['method']),
+    rateBp: cent(z['rateBp']),
+    ...(text(z['vatExemption']) ? { vatExemption: z['vatExemption'] as string } : {}),
+    grossCents: cent(z['grossCents']),
   };
 }
 

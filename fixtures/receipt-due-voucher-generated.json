@@ -1,11 +1,11 @@
 {
   "_note": "Erzeugt von scripts/v3-zahlbetrag-gutscheine-generieren.mjs mit dem echten Backend-Code. Nicht von Hand pflegen.",
   "_source": {
-    "beleg-toepfe.js": "5b7b92dcf5de319c633a2dcb733d99ff5fa68b6a1072418e4658a0fb16bd1a50",
-    "gutschein-beleg.js": "e65b4016f9041b3865253fb055730ff0c2cb2f5a69235b6ba0f96727aee1d111",
+    "beleg-toepfe.js": "d2edb8f37ecece0b0985a227f02a515d72a3f4b30350196184271661340ad6c6",
+    "gutschein-beleg.js": "2d81c174004b45c71d9d9b1179cc549409742e3196fa4b565ffeebd151165daf",
     "gutschein-core.js": "f1a18c75a3003a7c76d4f13bd070c0ac44a02dcd513274bd50bb9f8cfa1d2fc7",
-    "tip-core.js": "024444c4bd0410c8f04e5ccad9245f259710db6509ab4cc7f4076e01b40d8f8b",
-    "vat-buckets.js": "92c69632c0120dbb09a22cef5a36b052e81605d99907eeda7289b0d3db78454c",
+    "tip-core.js": "fa14d5b9903b44a2400ae6faf4c08a1bcce0a2a294836d1feb6f2cf3cdb7fcd4",
+    "vat-buckets.js": "49ff40b4996fdc1f8c4855f23ab1244771f7fdb5cdb212df5c954f515a0353ae",
     "zahlungen-core.js": "27e7850c3327378aa9dc4b66b251bab2d310134b96e4865de8dc45c15f3555f1"
   },
   "seed": 20261027,

@@ -1,5 +1,5 @@
 import { VatRate, VoucherAction, VoucherType } from '../enums/index.js';
-import { type ReceiptItem, isDepositItem, isDepositReturnItem, isInvoicePaymentItem, isTipItem, receiptItemTotalCents } from './receipt-item.js';
+import { type ReceiptItem, isDepositItem, isDepositReturnItem, isForeignTaxItem, isInvoicePaymentItem, isTipItem, receiptItemTotalCents } from './receipt-item.js';
 import type { Voucher } from './voucher.js';
 
 /**
@@ -22,6 +22,18 @@ export function satzVon(item: ReceiptItem): number {
 }
 
 /**
+ * Gruppe der Steuertabelle: im Inland der Satz, bei einer Auslandszeile Land, Satz in Basispunkten und Befreiung
+ * (`DE_1900`, `IT_0_international_transport`). Jede Gruppe rundet fuer sich. Signiert liegen alle Auslandsgruppen im
+ * Feld „Null“, zusammen mit der oesterreichischen Ware zu 0 %.
+ */
+export type SteuerSchluessel = number | string;
+
+export function steuerSchluessel(item: ReceiptItem): SteuerSchluessel {
+  if (!isForeignTaxItem(item)) return satzVon(item);
+  return [item.vatCountry, Math.round(satzVon(item) * 100), ...(item.vatExemption ? [item.vatExemption] : [])].join('_');
+}
+
+/**
  * Zaehlt die Position zum Entgelt, das ein Rabattgutschein mindert? Nicht: Trinkgeld fuer Mitarbeiter (durchlaufender
  * Posten; das des Inhabers ist Umsatz), Pfand und Leergut, Zahlungen auf Rechnungen.
  */
@@ -30,18 +42,18 @@ export function istRabattfaehig(item: ReceiptItem): boolean {
   return !isDepositItem(item) && !isDepositReturnItem(item) && !isInvoicePaymentItem(item);
 }
 
-function gerundetJeSatz(items: readonly ReceiptItem[]): Map<number, number> {
-  const roh = new Map<number, number>();
-  for (const item of items) roh.set(satzVon(item), (roh.get(satzVon(item)) ?? 0) + receiptItemTotalCents(item));
+function gerundetJeSatz(items: readonly ReceiptItem[]): Map<SteuerSchluessel, number> {
+  const roh = new Map<SteuerSchluessel, number>();
+  for (const item of items) roh.set(steuerSchluessel(item), (roh.get(steuerSchluessel(item)) ?? 0) + receiptItemTotalCents(item));
   return new Map([...roh].map(([satz, cents]) => [satz, ganzeCent(cents)]));
 }
 
 /**
- * Summe je Steuersatz in ganzen Cent, vor dem Abzug eines Rabattgutscheins. Traegt der Beleg Gutscheine, rundet der Server
+ * Summe je Steuergruppe ([steuerSchluessel]) in ganzen Cent, vor dem Abzug eines Rabattgutscheins. Traegt der Beleg Gutscheine, rundet der Server
  * das Entgelt fuer sich und legt Trinkgeld, Pfand und Rechnungszahlungen (ganze Cent) danach dazu. Verschieden ist das nur
  * bei einem halben Cent mit umgekehrtem Vorzeichen: Ware 0,175 und Leergut -2,00 ergeben so -1,82, zusammen gerundet -1,83.
  */
-export function centsJeSatz(items: readonly ReceiptItem[], vouchers: readonly Voucher[]): Map<number, number> {
+export function centsJeSatz(items: readonly ReceiptItem[], vouchers: readonly Voucher[]): Map<SteuerSchluessel, number> {
   if (vouchers.length === 0) return gerundetJeSatz(items);
   const cents = gerundetJeSatz(items.filter(istRabattfaehig));
   for (const [satz, dazu] of gerundetJeSatz(items.filter((item) => !istRabattfaehig(item)))) cents.set(satz, (cents.get(satz) ?? 0) + dazu);
@@ -70,14 +82,50 @@ export function verteileRabatt(betraege: readonly number[], rabattCents: number)
   return anteile;
 }
 
+/** [verteileRabatt] auf benannte Betraege, in der Reihenfolge der Liste. */
+function verteile<K>(basis: ReadonlyArray<readonly [K, number]>, rabattCents: number): Map<K, number> {
+  const anteile = verteileRabatt(basis.map(([, cents]) => cents), rabattCents);
+  return new Map(basis.map(([k], i) => [k, anteile[i]!]));
+}
+
+const NULL_SATZ = VatRate.vat0.rate;
+
+/** Feste Reihenfolge im Feld „Null“: oesterreichische Ware zu 0 %, dann Land, Satz absteigend, steuerpflichtig vor befreit. */
+export function vergleicheSchluessel(a: SteuerSchluessel, b: SteuerSchluessel): number {
+  if (typeof a !== 'string' || typeof b !== 'string') return Number(typeof a === 'string') - Number(typeof b === 'string');
+  const [landA = '', satzA, freiA = ''] = teileVon(a);
+  const [landB = '', satzB, freiB = ''] = teileVon(b);
+  const text = (x: string, y: string): number => (x < y ? -1 : Number(x > y));
+  return text(landA, landB) || Number(satzB) - Number(satzA) || text(freiA, freiB);
+}
+const teileVon = (schluessel: string): string[] => /^([^_]*)_(-?\d+)(?:_(.*))?$/.exec(schluessel)?.slice(1).map((t) => t ?? '') ?? [];
+
+/**
+ * Anteil je Steuergruppe in zwei Stufen, wie am Server: zuerst auf die signierten Felder (die Auslandsgruppen zaehlen
+ * zusammen mit der Ware zu 0 %), dann der Anteil des Feldes „Null“ auf seine Gruppen. Ein Feld „Null“ unter null (Rabattzeile
+ * groesser als die Ware) spiegelt dieselbe Rechnung.
+ */
+function verteileAufGruppen(basis: ReadonlyMap<SteuerSchluessel, number>, rabattCents: number): Map<SteuerSchluessel, number> {
+  const nullGruppen = [...basis].filter(([k]) => typeof k === 'string' || k === NULL_SATZ).sort(([a], [b]) => vergleicheSchluessel(a, b));
+  const felder = new Map<number, number>([...basis].filter((e): e is [number, number] => typeof e[0] === 'number'));
+  if (nullGruppen.length > 0) felder.set(NULL_SATZ, nullGruppen.reduce((s, [, c]) => s + c, 0));
+  const anteile = new Map<SteuerSchluessel, number>(verteile([...felder].sort(([a], [b]) => rang(a) - rang(b)), rabattCents));
+  const anteilNull = anteile.get(NULL_SATZ) ?? 0;
+  // Der Anteil gehoert ab hier den Gruppen: bliebe er unter 0 % stehen, traefe er ohne AT-Ware zu 0 % das Trinkgeld.
+  anteile.delete(NULL_SATZ);
+  const vz = anteilNull < 0 ? -1 : 1;
+  for (const [k, cents] of verteile(nullGruppen.map(([k, c]) => [k, vz * c] as const), vz * anteilNull)) anteile.set(k, vz * cents || 0);
+  return anteile;
+}
+
 const istEingeloesterRabatt = (v: Voucher): boolean =>
   v.zeroRateBucket !== true && v.action === VoucherAction.redeem && v.type === VoucherType.promo;
 
 export interface Rabattwirkung {
   /** Geminderter Betrag, hoechstens die rabattfaehige Summe. */
   gesamtCents: number;
-  /** Davon je Steuersatz. */
-  jeSatz: ReadonlyMap<number, number>;
+  /** Davon je Steuergruppe ([steuerSchluessel]). */
+  jeSatz: ReadonlyMap<SteuerSchluessel, number>;
   /** Davon je Gutschein, in Reihenfolge der Eintraege: der letzte zaehlt nur noch mit dem, was uebrig ist. */
   jeGutschein: ReadonlyMap<Voucher, number>;
 }
@@ -96,7 +144,5 @@ export function rabattwirkung(items: readonly ReceiptItem[], vouchers: readonly 
     frei -= cents;
     gesamtCents += cents;
   }
-  const saetze = [...basis].sort((a, b) => rang(a[0]) - rang(b[0]));
-  const anteile = verteileRabatt(saetze.map(([, cents]) => cents), gesamtCents);
-  return { gesamtCents, jeSatz: new Map(saetze.map(([satz], i) => [satz, anteile[i]!])), jeGutschein };
+  return { gesamtCents, jeSatz: verteileAufGruppen(basis, gesamtCents), jeGutschein };
 }

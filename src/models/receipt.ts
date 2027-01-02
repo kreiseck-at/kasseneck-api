@@ -3,6 +3,7 @@ import { readEnumKey, requireEnumKey } from './enum-payload.js';
 import { type ManualReceipt, readManualReceipt } from './manual-receipt.js';
 import { type InvoicePaymentRef, readInvoicePaymentRefs } from './invoice-payment-ref.js';
 import { readReceiptCustomer, type ReceiptCustomer } from './receipt-customer.js';
+import { type ForeignTax, type ForeignTaxPayload, readForeignTax, toForeignTaxPayload } from './foreign-tax.js';
 import {
   type ReceiptItem,
   type ReceiptItemPayload,
@@ -110,6 +111,11 @@ export interface Receipt {
    * Plattform des Originals. Steht nicht am gedruckten Beleg und ist nicht signiert.
    */
   platform?: string;
+  /**
+   * Nur an Belegen mit Umsatzsteuer anderer Laender (Fahrt ueber die Grenze): je Land, wie der Betrieb sie dort erklaert,
+   * und die Nummer. Der Server friert es beim Ausstellen ein; der Storno uebernimmt es. Siehe [ForeignTax].
+   */
+  foreignTax?: ForeignTax[];
 }
 
 /** Gemeinsame Ruecknahmestelle fuer Leergut (Name und Anschrift, wie der Server sie am Beleg stempelt). */
@@ -151,6 +157,8 @@ export interface ReceiptPayload {
   payments?: ReceiptPaymentPayload[] | null;
   /** Nur bei Fahrten ueber eine Plattform (siehe [Receipt.platform]). */
   platform?: string | null;
+  /** Nur bei Belegen mit Umsatzsteuer anderer Laender (siehe [Receipt.foreignTax]). */
+  foreignTax?: ForeignTaxPayload[];
 }
 
 /**
@@ -159,7 +167,7 @@ export interface ReceiptPayload {
  * der v1-Form, die das Backend ablegt (siehe [ReceiptItemPayloadRead]).
  * Nullbelege haben ueberhaupt keine Positionen.
  */
-export interface ReceiptPayloadRead extends Omit<ReceiptPayload, 'items' | 'vouchers'> {
+export interface ReceiptPayloadRead extends Omit<ReceiptPayload, 'items' | 'vouchers' | 'foreignTax'> {
   items?: ReceiptItemPayloadRead[] | null;
   vouchers?: VoucherPayload[] | null;
   cancellationOf?: CancellationOf | null;
@@ -174,6 +182,7 @@ export interface ReceiptPayloadRead extends Omit<ReceiptPayload, 'items' | 'vouc
   sharedReturnPoint?: { name?: string | null; address?: string | null } | null;
   invoicePayments?: unknown;
   customer?: unknown;
+  foreignTax?: unknown;
 }
 
 /**
@@ -218,6 +227,7 @@ export function toReceiptPayload(receipt: Receipt): ReceiptPayload {
     ...(receipt.tipCents != null ? { tipCents: receipt.tipCents } : {}),
     ...(receipt.payments != null ? { payments: receipt.payments.map(toReceiptPaymentPayload) } : {}),
     ...(receipt.platform ? { platform: receipt.platform } : {}),
+    ...(receipt.foreignTax != null && receipt.foreignTax.length > 0 ? { foreignTax: toForeignTaxPayload(receipt.foreignTax) } : {}),
   };
 }
 
@@ -225,11 +235,12 @@ export function toReceiptPayload(receipt: Receipt): ReceiptPayload {
 const leereZeile = (text: string | null | undefined): string[] => (text ? text.split('\n') : []);
 
 export function fromReceiptPayload(payload: ReceiptPayloadRead): Receipt {
+  const foreignTax = readForeignTax(payload.foreignTax);
   return {
     receiptId: payload.receiptId,
     cashregisterId: payload.cashregisterId,
     timeStamp: payload.timeStamp,
-    items: (payload.items ?? []).map(fromReceiptItemPayload),
+    items: (payload.items ?? []).map((p) => ({ ...fromReceiptItemPayload(p), ...auslandsfelder(p, foreignTax) })),
     vouchers: (payload.vouchers ?? []).map(fromVoucherPayload),
     paymentMethod: readEnumKey(KeckPaymentMethod, payload.paymentMethod),
     turnoverCounterAES256ICM: payload.turnoverCounterAES256ICM,
@@ -267,7 +278,15 @@ export function fromReceiptPayload(payload: ReceiptPayloadRead): Receipt {
     ...rechnungszahlungFeld(payload.invoicePayments),
     ...kundenFeld(payload.customer),
     ...(typeof payload.platform === 'string' && payload.platform !== '' ? { platform: payload.platform } : {}),
+    ...(foreignTax ? { foreignTax } : {}),
   };
+}
+
+/** Land und Befreiung einer Position, nur wenn der Block am Beleg das Land fuehrt (siehe [ForeignTax]). */
+function auslandsfelder(p: ReceiptItemPayloadRead, foreignTax: readonly ForeignTax[] | undefined): Pick<ReceiptItem, 'vatCountry' | 'vatExemption'> {
+  const { vatCountry, vatExemption } = p;
+  if (typeof vatCountry !== 'string' || !foreignTax?.some((f) => f.country === vatCountry)) return {};
+  return { vatCountry, ...(typeof vatExemption === 'string' && vatExemption !== '' ? { vatExemption } : {}) };
 }
 
 function kundenFeld(roh: unknown): { customer?: ReceiptCustomer } {
